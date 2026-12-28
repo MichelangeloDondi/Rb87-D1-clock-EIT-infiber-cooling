@@ -57,7 +57,7 @@ The loading and the tolerances, the noise and the sequences of a run, and what a
 
 What the cooled cloud is worth, and the same design for another atom.
 
-[31. ⁸⁵Rb in the same lattice](31_rubidium85/README.md) · [40. Uses of the cooled cloud](40_uses/README.md)
+[31. ⁸⁵Rb in the same lattice](31_rubidium85/README.md) · [40. Uses of the cooled cloud](40_uses/README.md) · [46. Cesium in the same lattice](46_cesium/README.md)
 <!-- end chapters -->
 
 ## How the optimum moves

@@ -54,6 +54,43 @@ in the laboratory:
   the field                4.39 G along the fiber
 ```
 
+## The whole experiment in one command
+
+```bash
+.venv/bin/python experiment.py
+```
+
+The program follows the same atoms from the molasses to the counts, as in [one run of the experiment](MEASUREMENT.md#one-run-of-the-experiment). The moving lattice carries them into the core, where the light of one laser with an EOM and an AOM cools them for 10 ms. With one drive of the EOM off, this light collects them in |1,−1⟩. A [modulator in one lattice beam](../chapters/45_lattice_light/README.md#in-a-lattice-beam) then moves atoms to F = 2 on the red or on the blue sideband:
+
+```text
+transport  the lattice captures 0.22 percent of the molasses, and 98 percent of these atoms are in the core after 24 ms
+           100 uK across and 18 uK along the fiber, <n> = 1.0   (23 s)
+cooling    <n> = 0.044 +- 0.007 after 10 ms, from 960 atoms   (106 s)
+           then 98 percent of them are collected in |1,-1>
+counts     percent of the atoms in F = 2, with the sweep over the red sideband, over the blue one and without a sweep   (216 s)
+           at once                 2.72   28.5   0.41
+           after a wait of 10 ms   8.13   31.3   0.41
+analysis   <n> = 0.053 +- 0.009 at the end of the cooling, from these counts
+```
+
+A quarter of the cooling light returns, the field scatters by 10 mG from run to run, and an atom shares its site with 1.4 others. The noise of the lattice phase adds 28 quanta per second, as measured in [a conveyor belt](../chapters/45_lattice_light/README.md#cooling-with-the-same-beam). Options change the extinction ratio, the partners, the heating and the scatter of the field.
+
+Let N<sub>r</sub> and N<sub>b</sub> be the counts in F = 2 after a sweep over the red and over the blue sideband, and N₀ those without a sweep. For a thermal cloud they give
+
+```math
+\langle n\rangle = \frac{N_\mathrm{r} - N_0}{N_\mathrm{b} - N_\mathrm{r}}, \qquad (1)
+```
+
+for any share of the atoms that a sweep moves. The lattice heats the atoms until the sweep. Runs that wait 10 ms before it measure this heating, and a straight line gives ⟨n⟩ at the end of the cooling.
+
+![The mean axial occupation of the simulated atoms during the cooling for three extinction ratios, the atoms counted in F = 2 after each sweep, and the mean axial occupation from the counts against that of the atoms](../images/experiment.png)
+
+*__Fig. 3. The experiment with simulated atoms,__ <!--v:run_atoms-->18432<!--/v--> in each case. (a) ⟨n⟩ during the cooling for three extinction ratios. (b) The atoms counted in F = 2 after a sweep over each sideband, at once (filled) and after a wait of 10 ms (open). (c) ⟨n⟩ of Eq. (1) against that of the atoms, with 1.4 partners in a site (filled) and without (open). The colors are those of (a).*
+
+At 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the counts give <!--v:run_read_20-->0.039 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_n_15-->0.049 ± 0.001<!--/v--> and <!--v:run_read_15-->0.045 ± 0.002<!--/v-->, and at 10 dB <!--v:run_n_10-->0.086 ± 0.002<!--/v--> and <!--v:run_read_10-->0.068 ± 0.003<!--/v-->.
+
+The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta only <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. [The measurement](MEASUREMENT.md#from-a-reading-to-a-claim) compares this ratio with two others that need no factor from a model.
+
 ## One program to read from top to bottom
 
 [`minimal.py`](../minimal.py) solves the smallest version of the problem with NumPy alone and without `core/`. An atom of three levels oscillates in a harmonic site, and 80 lines hold its master equation, the stationary state and the cooling:
@@ -64,7 +101,7 @@ in the laboratory:
 
 ![The stationary occupation against the detuning with the limit of EIT cooling, and the cooling at the optimum of chapter 1, from minimal.py and from the study](../images/minimal.png)
 
-*__Fig. 3. EIT cooling from 80 lines.__ (a) The stationary ⟨n⟩ against the detuning of the control, with the limit of [Eq. (T.27)](../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit). The recoil of the photons keeps ⟨n⟩ above it. (b) The cooling at the optimum of [chapter 1](../chapters/01_three_level/README.md) from the start at 100/15 µK, with the model of the chapter.*
+*__Fig. 4. EIT cooling from 80 lines.__ (a) The stationary ⟨n⟩ against the detuning of the control, with the limit of [Eq. (T.27)](../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit). The recoil of the photons keeps ⟨n⟩ above it. (b) The cooling at the optimum of [chapter 1](../chapters/01_three_level/README.md) from the start at 100/15 µK, with the model of the chapter.*
 
 At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 × 10⁻⁵<!--/v-->.
 
@@ -72,7 +109,7 @@ At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 �
 
 ![The values of second calculations against those of the study, and the model over the measured values of eight published quantities](../images/tests.png)
 
-*__Fig. 4. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
+*__Fig. 5. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
 
 The second programs share no more than the measured constants with the study, or take one step in another way:
 
@@ -91,15 +128,15 @@ Two values of ⟨n⟩ disagree. In a flat lattice in free space the model ends <
 [`sources.py`](../sources.py) names the file of results behind every computed number of a page, and the command that computes this file:
 
 ```bash
-.venv/bin/python sources.py docs/RESULTS.md 0.0073
+.venv/bin/python sources.py docs/RESULTS.md 0.0049
 ```
 
 ```text
-eats within 10 mG (chapter 29) and a second pair of coils. It reaches  >0.0073<   [eq_d2_stretched_eom_pure]
-    chapters/14_polarization/results/equal.json
-        cd chapters/14_polarization && python run.py equal
-        every configuration of core.optima with all its settings searched for each extinction ratio,
-        and its clouds at each phase of the ellipse
+hed pair to 0.0064, and independent tones with one more bring them to  >0.0049<   [free_d1_shifted]
+    chapters/34_cooling_channels/results/shifting.json
+        cd chapters/34_cooling_channels && python run.py shifting
+        one channel without and with a tone far below resonance that shifts the two sublevels apart:
+        searches for one atom, at 20 dB and in a dense cloud, rates and clouds
 ```
 
 The programs write these numbers into the pages, and a check refuses a page whose number differs from the results.

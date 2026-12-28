@@ -119,7 +119,7 @@ Chapter 10 searches with quantum trajectories and moves only when a neighbor low
 
 - [`chapters/`](chapters/README.md) holds one folder per chapter, with its three pages, its three scripts and the folders `results/` and `images/`.
 - [`theory/`](theory/README.md) holds the derivations, one page per part.
-- [`simulate.py`](simulate.py), [`minimal.py`](minimal.py) and [`sources.py`](sources.py) are the programs of [the testing page](docs/TESTING.md), and [`config.py`](config.py) holds the settings.
+- [`config.py`](config.py) holds the settings. [`simulate.py`](simulate.py), [`experiment.py`](experiment.py), [`minimal.py`](minimal.py) and [`sources.py`](sources.py) are the programs of [the testing page](docs/TESTING.md).
 - [`core/`](core/README.md) holds the shared physics, the numerical methods, the figures and the tests.
 - [`tools/`](tools/README.md) holds the studies beside the chapters and the figures of the photographs.
 - [`docs/`](docs/README.md) holds the pages on the results and their limits, on the apparatus and on the applications.

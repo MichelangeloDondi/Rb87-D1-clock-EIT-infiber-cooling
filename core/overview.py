@@ -1187,13 +1187,20 @@ def _two_beams(ax):
         _go(ax, (a, y), (b, y), color, 1.5)
 
 
-ICONS = {"lattice_light": _two_beams, "tripods": _tripod, "sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
+def _cesium(ax):
+    """the sixteen ground sublevels of cesium with the end pair in color"""
+    for y, F, pair in ((0.22, 3, -3), (0.52, 4, -1)):
+        for m in range(-F, F + 1):
+            _levels(ax, y, (0.5 + 0.115 * m,), 0.045, lw=2.2 if m == pair else 1.2, color=style.OKABE_ITO["vermilion"] if m == pair else style.INK)
+    ax.text(0.5, 0.86, "Cs", ha="center", va="center", fontsize=style.TEXT_MIN_PT + 5, fontweight="bold")
+
+ICONS = {"cesium": _cesium, "lattice_light": _two_beams, "tripods": _tripod, "sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
          "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions, "changing_light": _program, "circular_lattice": _turning, "uses": _pulse_stored}
-TITLES = {"lattice_light": "pulses with the\nlattice light", "tripods": "tripods and\ndouble EIT", "sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
+TITLES = {"cesium": "cesium in the\nsame lattice", "lattice_light": "pulses with the\nlattice light", "tripods": "tripods and\ndouble EIT", "sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
@@ -1652,6 +1659,17 @@ def lone_rows(root, isotope, case):
     return [r for r in rows if not r["partners"]]
 
 
+def cesium_rows(root, pair):
+    """the clouds of a pair of cesium (chapter 46): on the D1 line with the further tone, on the D2 line with four tones, at 10 dB those of its stage followed where they lower the estimate, and last those of the stage minima whose clouds end lower"""
+    if "46_cesium" not in places.numbered(root):
+        return []
+    here = os.path.join(places.folder(root, "46_cesium"), "results")
+    read = lambda name: _load(root, "46_cesium", name) if os.path.exists(os.path.join(here, name)) else {}
+    rows = list(read("further.json").get(pair, [])) + (read("clouds.json").get("133", {}).get(pair, []) if pair.startswith("D2") else [])
+    last = read("followed.json").get(pair, {})
+    return rows + ([dict(last, start="default", extinction_dB=10.0, scatter_mG=0.0)] if "n_window" in last else []) + [r for r in read("minima.json").get(pair, []) if r["n_window"] < r["before"]]
+
+
 def same_vapor(root):
     """{pair of 85Rb: {(extinction ratio, partners): row}} of these clouds in a steady field"""
     return {case: {(r["extinction_dB"], r["partners"]): r for r in rows if not r.get("scatter_mG")} for case, rows in heavy_rows(root).items()}
@@ -1978,6 +1996,45 @@ def minimal_figure(root):
         style.panel(axis, letter, y=1.02)
     save(fig, os.path.join(root, "images"), "minimal", [stored])
 
+def experiment_figure(root):
+    """the simulated runs of experiment.py (chapter 45, stage experiment): (a) <n> during the cooling, (b) the share of the atoms that each sweep leaves in F = 2 and (c) <n> from the counts against that of
+    the atoms themselves"""
+    path = os.path.join(places.folder(root, "45_lattice_light"), "results", "experiment.json")
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    looks = {20.0: ("blue", "o"), 15.0: ("bluish_green", "s"), 10.0: ("vermilion", "D")}
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.3 * style.CM))
+    style.setup()
+    ax, bx, cx = fig.add_axes([0.070, 0.180, 0.265, 0.735]), fig.add_axes([0.405, 0.180, 0.235, 0.735]), fig.add_axes([0.725, 0.180, 0.265, 0.735])
+    shared = [r for r in q["rows"] if r["partners"]]
+    for k, r in enumerate(shared):
+        color, marker = style.OKABE_ITO[looks[r["extinction_dB"]][0]], looks[r["extinction_dB"]][1]
+        t, n = [0.0] + [1e-3 * v for v in r["times_us"]], [q["level"]] + r["n_t"]
+        ax.errorbar(t, n, yerr=[0.0] + r["sem_t"], color=color, marker=marker, ms=3.4, lw=1.0, elinewidth=0.7, label="%.0f dB" % r["extinction_dB"])
+        for side, shape in ((1, "^"), (0, "v")):
+            bx.plot([k - 0.13], [100 * r["at_once"][side]], ls="none", marker=shape, ms=6, color=style.OKABE_ITO["blue" if side else "vermilion"])
+            bx.plot([k + 0.13], [100 * r["waited"][side]], ls="none", marker=shape, ms=6, mfc="white", color=style.OKABE_ITO["blue" if side else "vermilion"])
+        bx.plot([k - 0.3, k + 0.3], [100 * r["at_once"][2]] * 2, color=GRAY, lw=1.4)
+    for words, y in (("blue sideband", 1.45 * 100 * max(r["waited"][1] for r in shared)), ("red sideband", 0.62 * 100 * min(r["at_once"][0] for r in shared)), ("no sweep", 0.70 * 100 * min(r["at_once"][2] for r in shared))):
+        bx.text(0.5 * (len(shared) - 1), y, words, ha="center", va="center", **SMALL)
+    ax.set(yscale="log", xlabel="cooling time (ms)", ylabel="mean axial occupation ⟨n⟩", xlim=(-0.3, 10.4), ylim=(0.02, 1.6))
+    ax.set_yticks([0.02, 0.05, 0.1, 0.2, 0.5, 1.0], ["0.02", "0.05", "0.1", "0.2", "0.5", "1"])
+    ax.legend(loc="upper right", **SMALL)
+    bx.set(yscale="log", ylabel="atoms counted in F = 2 (%)", xlabel="extinction ratio (dB)", xlim=(-0.5, len(shared) - 0.5), ylim=(0.2, 90))
+    bx.set_xticks(range(len(shared)), ["%.0f" % r["extinction_dB"] for r in shared])
+    bx.set_yticks([0.3, 1, 3, 10, 30], ["0.3", "1", "3", "10", "30"])
+    top = 1.25 * max(max(r["reading"] + r["reading_sem"], r["n"] + r["sem"]) for r in q["rows"])
+    cx.plot([0, top], [0, top], color=style.INK, lw=0.8)
+    for r in q["rows"]:
+        color, marker = style.OKABE_ITO[looks[r["extinction_dB"]][0]], looks[r["extinction_dB"]][1]
+        cx.errorbar([r["n"]], [r["reading"]], xerr=[r["sem"]], yerr=[r["reading_sem"]], color=color, marker=marker, ms=5, mfc=color if r["partners"] else "white", elinewidth=0.8, ls="none")
+    cx.set(xlim=(0, top), ylim=(0, top), xlabel="⟨n⟩ of the atoms", ylabel="⟨n⟩ from the counts")
+    for axis in (ax, bx):
+        axis.minorticks_off()
+    for axis, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
+        style.panel(axis, letter, x=0.0, y=1.02)
+    save(fig, os.path.join(root, "images"), "experiment", [path])
+
 # the questions of docs/OPEN_QUESTIONS.md by the place where they arise: the name of the place, its drawing, and for each question its number, its short name and what it needs first
 QUESTIONS = (("the atoms in the core", lambda ax: _core(ax, True), ((1, "temperature\nand number", "a measurement"), (4, "light that the\natoms exchange", "a computation"), (9, "motion across\nthe core", "new light"))),
              ("the cooling light", lambda ax: _tones(ax, True), ((2, "returned light\nand its purity", "a measurement"), (5, "probe and control\nswapped", "a computation"), (7, "flat cooling\nbeams", "new light"))),
@@ -2019,7 +2076,7 @@ def questions_figure(root):
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
     for draw in (designs_figure, results_figure, conditions_figure, implementations_figure, fiber_figure, clouds_figure, limits_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
-                 optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure, tests_figure, model_figure, cards_figure, examples_figure, minimal_figure, questions_figure):
+                 optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure, tests_figure, model_figure, cards_figure, examples_figure, experiment_figure, minimal_figure, questions_figure):
         draw(root)
 
 

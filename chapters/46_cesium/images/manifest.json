@@ -1,0 +1,13 @@
+{
+ "fig1_levels": {
+  "../../31_rubidium85/results/levels.json": "41bcbfb50d052d317f60470a7c34d79d8f8368e7b8277b40ebb7860f2df07c84",
+  "../results/lines.json": "5bdc5571649843f342665610b03a41ced9644ae004503fe6f656ea0a48a95325"
+ },
+ "fig2_across": {
+  "../results/across.json": "485b40cce5fbbcefecd6026b0f44ed27330179d079a295b1b9361c43e8f44eaf"
+ },
+ "fig3_clouds": {
+  "../results/clouds.json": "b0d7267a64a3825a59dba8f002ad4f3b94c7887b2b579395503b66e735188f67",
+  "../results/further.json": "a21bee203658676e501c95b867c6c40494f6bc4589ec6212c0771fcf66fa6e7f"
+ }
+}

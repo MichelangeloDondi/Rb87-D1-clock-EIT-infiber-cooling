@@ -1,11 +1,22 @@
 """Checks of core.polarizability: the sums over states against the published polarizabilities and wavelengths of equal light shifts of Arora and Sahoo (2012), the values that the study
-uses at 1064 nm, and the scattering of the lattice against that of two separate lines. python core/test_polarizability.py"""
+uses at 1064 nm, and the scattering of the lattice against that of two separate lines, and in a process of its own the sums for cesium against the wavelength at which 6S1/2 has no light shift, measured by Ratkata et al.,
+Phys. Rev. A 104, 052813 (2021), and against that of equal light shifts of 6S1/2 and 6P3/2 of Le Kien et al., Eur. Phys. J. D 67, 92 (2013). python core/test_polarizability.py"""
+import json
 import os
+import subprocess
 import sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if sys.argv[1:] == ["cesium"]:
+    import config
+    config.ISOTOPE = 133
+    from scipy.optimize import brentq
+    from core import constants as C, polarizability as P           # noqa: E402
+    a = P.sum_over_states
+    print(json.dumps(dict(static=list(a(np.inf)), lattice=[a(1064.0).S, C.ALPHA_5S_1064], tune_out_nm=brentq(lambda nm: a(nm).S, 879.0, 882.0), equal_nm=brentq(lambda nm: a(nm).S - a(nm).P32, 933.0, 938.0))))
+    sys.exit()
 from core import constants as k, polarizability as PZ, trap        # noqa: E402
 from core.checks import report, finish                             # noqa: E402
 
@@ -27,4 +38,9 @@ for line in (k.D1, k.D2):
 apart, (total, change) = (2 * np.pi * 1e6) ** 2 * trap.depth_MHz() * up / down, PZ.scattering(1064.0, trap.depth_MHz())
 report("an atom scatters the lattice at the rate of the two lines apart within 1 percent, and few of these photons can change its state", abs(total / apart - 1) < 0.01 and change / total < 2e-3,
        "%.2f and %.2f photons per second" % (total, apart))
+r = subprocess.run([sys.executable, os.path.abspath(__file__), "cesium"], capture_output=True, text=True)
+q = json.loads(r.stdout) if r.returncode == 0 else sys.exit(r.stderr[-2000:])
+report("cesium: the light shift of 6S1/2 vanishes at the measured 880.218 nm within 0.1 nm", abs(q["tune_out_nm"] - 880.218) < 0.1, "%.3f nm" % q["tune_out_nm"])
+report("cesium: 6S1/2 and 6P3/2 have the same scalar polarizability near 935 nm, and the sum gives the value of core.constants at 1064 nm", abs(q["equal_nm"] - 935.2) < 0.3 and abs(q["lattice"][0] / q["lattice"][1] - 1) < 1e-3,
+       "%.1f nm, %.1f a.u." % (q["equal_nm"], q["lattice"][0]))
 finish()

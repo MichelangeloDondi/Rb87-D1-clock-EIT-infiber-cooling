@@ -45,7 +45,7 @@ An EOM for each beam of the cooling light makes every tone independent. The two 
 
 With a laser at 795 nm one more tone brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)). In circular lattice light the stretched pair ends at <!--v:use_circle_d1-->0.0034<!--/v--> ([chapter 39](chapters/39_circular_lattice/README.md#the-stretched-pair-in-circular-light)). Chapters from 13 on follow the first settings of the clock pair, which reach <!--v:best_tone-->0.027<!--/v--> ([chapter 13](chapters/13_second_drive/README.md)).
 
-In a cloud of 10⁴ atoms an atom shares its site with 1.4 others on average, and their collisions give back heat (Fig. 4b). The collisions of ⁸⁵Rb heat less, and AOMs alone make its light. The same vapor gives 2.6 times more of its atoms. In the cloud that takes the place of 10⁵ atoms of ⁸⁷Rb its stretched pair ends at <!--v:vapor_85_D1_stretched_363-->0.020<!--/v--> on the D1 line, and that of ⁸⁷Rb at <!--v:vapor_87_D1_stretched_140-->0.034<!--/v--> ([both isotopes](chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). At an optical depth of 100 the last atoms that the probe meets end at <!--v:od_last-->0.029<!--/v--> and the first ones at <!--v:od_first-->0.027<!--/v--> ([chapter 26](chapters/26_optical_depth/README.md)).
+In a cloud of 10⁴ atoms an atom shares its site with 1.4 others on average, and their collisions give back heat (Fig. 4b). The collisions of ⁸⁵Rb heat less, and AOMs alone make its light. The same vapor gives 2.6 times more of its atoms. In the cloud that takes the place of 10⁵ atoms of ⁸⁷Rb its stretched pair ends at <!--v:vapor_85_D1_stretched_363-->0.020<!--/v--> on the D1 line, and that of ⁸⁷Rb at <!--v:vapor_87_D1_stretched_140-->0.034<!--/v--> ([both isotopes](chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium in the same lattice ends at <!--v:cesium_d1s-->0.0029<!--/v--> on its D1 line at 895 nm ([chapter 46](chapters/46_cesium/README.md)).
 
 [Full results](docs/RESULTS.md) cover every scheme and condition.
 
@@ -71,7 +71,7 @@ Second programs, some of them written from scratch, repeat the results. One of t
 .venv/bin/python simulate.py --purity 10
 ```
 
-[The model](docs/MODEL.md) states every equation on one page. [Testing the simulation](docs/TESTING.md) explains this program and a second one of 80 lines without the code of the study. It also shows how to trace a number of a page to its source.
+The command [`experiment.py`](docs/TESTING.md#the-whole-experiment-in-one-command) follows the same atoms through a whole run, from the molasses to the counts that read ⟨n⟩. [The model](docs/MODEL.md) states every equation on one page. [Testing the simulation](docs/TESTING.md) explains both programs and one of 80 lines without the code of the study. It also shows how to trace a number of a page to its source.
 
 ## EIT cooling and Raman pulses
 
@@ -89,7 +89,7 @@ A slow release of the cooled atoms leaves <!--v:use_T_low-->77<!--/v--> nK along
 
 ## Chapters
 
-The [theory](theory/README.md) derives EIT cooling from the two-level atom to the D1 line of ⁸⁷Rb. Then <!--v:done_count-->forty-five<!--/v--> chapters add one effect each and optimize the settings again. [The map of the chapters](chapters/README.md) orders them by <!--v:theme_count-->eight<!--/v--> themes:
+The [theory](theory/README.md) derives EIT cooling from the two-level atom to the D1 line of ⁸⁷Rb. Then <!--v:done_count-->forty-six<!--/v--> chapters add one effect each and optimize the settings again. [The map of the chapters](chapters/README.md) orders them by <!--v:theme_count-->eight<!--/v--> themes:
 
 [One atom on the fiber axis](chapters/README.md#one-atom-on-the-fiber-axis) · [The cloud in the core](chapters/README.md#the-cloud-in-the-core) · [The cooling light](chapters/README.md#the-cooling-light) · [Free tones and further couplings](chapters/README.md#free-tones-and-further-couplings) · [The lattice and the guided mode](chapters/README.md#the-lattice-and-the-guided-mode) · [Raman pulses](chapters/README.md#raman-pulses) · [The experiment](chapters/README.md#the-experiment) · [Uses and other atoms](chapters/README.md#uses-and-other-atoms)
 
@@ -111,7 +111,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.10.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.0.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

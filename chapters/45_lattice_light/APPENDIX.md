@@ -1,7 +1,7 @@
 # Appendix 45. The strength of the pulses, the displaced sites and the counting
 
 <!-- begin nav -->
-[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
+[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [46. Cesium in the same lattice →](../46_cesium/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

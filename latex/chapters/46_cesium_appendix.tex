@@ -1,0 +1,68 @@
+% written by tools/latex.py from chapters/46_cesium/APPENDIX.md
+
+\pageappendix{chapters:46_cesium_appendix}
+
+\section{The atom in the model}\label{chapters:46_cesium_appendix:a-the-atom-in-the-model}
+
+The model diagonalizes the hyperfine, Zeeman and lattice Stark terms in the product states of the electron and the nucleus, as for rubidium. \texttt{config.\allowbreak{}ISOTOPE} selects the nuclear spin and the constants of cesium \cite{Steck2025_lableo}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{46.1}{tab:46.1}\textbf{The data of both atoms.} The intervals follow from the constants. The lattice has 0.5~W in each beam at 1064~nm.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Quantity & $^{87}$Rb & $^{133}$Cs \\
+\midrule
+nuclear spin I & 3/2 & 7/2 \\
+interval of the ground level (MHz) & 6834.68 & 9192.63 \\
+interval of the upper level of the D1 line (MHz) & 816.66 & 1167.68 \\
+intervals of the upper level of the D2 line (MHz) & 72.22, 156.94, 266.65 & 151.22, 201.29, 251.09 \\
+natural linewidths of the D1 and D2 lines (MHz) & 5.750, 6.067 & 4.575, 5.234 \\
+ground sublevels & 8 & 16 \\
+field of the clock pair ($G$) & 3.229 & 1.393 \\
+depth of the lattice of 0.5~W ($\mu K$) & 537 & 909 \\
+its axial frequency (kHz) & 301 & 317 \\
+shift of the D1 and D2 lines over the depth & 2.80, 2.63 & 1.36, 1.04 \\
+lattice photons that an atom scatters in a second & 1.9 & 5.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The lattice}\label{chapters:46_cesium_appendix:b-the-lattice}
+
+The polarizabilities are sums over the levels that 6S and 6P reach, with the published matrix elements of Le Kien et al. \cite{Kien2013_92} for $6S_{1}/_{2}$ and $6P_{3}/_{2}$ and of Arora et al. \cite{Arora2007_052509} for $6P_{1}/_{2}$. At 1064~nm they are 1164, $-414$ and $-43$ atomic units for $6S_{1}/_{2}$, $6P_{1}/_{2}$ and $6P_{3}/_{2}$, with a tensor part of 528 for $6P_{3}/_{2}$. For $^{87}$Rb the first value is 687.
+
+The two ground levels shift by slightly different amounts, as in \hyperref[chapters:40_uses]{chapter 40}. The measured shift of the clock transition in a static field \cite{Simon1998_436} sets this difference for cesium.
+
+\section{The collisions}\label{chapters:46_cesium_appendix:c-the-collisions}
+
+The cross section follows from the van der Waals potential with $C_{6} = 6860$ atomic units and the triplet scattering length of 2440 $a_{0}$ \cite{Chin2000_2717,Leo2000_2721}, by the method of \hyperref[chapters:23_density_appendix]{chapter 23}. The $s$ wave comes close to the unitarity limit below 20~$\mu K$ and vanishes near 230~$\mu K$, a Ramsauer--Townsend minimum. The $d$ wave gives most of the cross section there. The cross section is $4.0\times10^{-3}$ $\mu m^{2}$ at 20~$\mu K$ and $8.9\times10^{-5}$ $\mu m^{2}$ at 200~$\mu K$.
+
+An atom of the cloud meets one partner 6.6 times per second. A collision leaves an atom of $n = 0$ with 1.0 axial quanta on average.
+
+Changes of the spin in a collision are left out. The atoms of the stretched pair spend most of their time in $|3,+3\rangle$, the lowest sublevel, whose spin cannot relax. Those of the end pair are in $|3,-3\rangle$. Its rate coefficient is about $10^{-12}$ cm$^{3}/s$ in calculations, and $2\times10^{-12}$ cm$^{3}/s$ were measured at 139~G \cite{Frye2019_022702}. One partner has a mean density of $5.4\times10^{10}$ cm$^{-3}$ at the atom. With 14 partners 0.8 to 1.5~percent of the atoms of this pair then change their sublevel within 10~ms.
+
+\section{The settings}\label{chapters:46_cesium_appendix:d-the-settings}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{46.2}{tab:46.2}\textbf{The settings of the clouds of cesium in pure light.} The pump of the end pair is $\sigma^{-}$ light on $F = 3$, and that of the stretched pair $\sigma^{+}$ light. The repumper acts on $F = 4$. A reduced Rabi frequency is that of a transition with a Clebsch--Gordan coefficient of one.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Setting & D1, stretched pair & D1, end pair & D2, stretched pair & D2, end pair \\
+\midrule
+detuning of the pair $\Delta/2\pi$ & 67~MHz & 74~MHz & 41~MHz & 49~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.059 & 0.072 & 0.058 & 0.067 \\
+offset of the narrow resonance $\varepsilon/2\pi$ & +58~kHz & +31~kHz & +29~kHz & +31~kHz \\
+two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ & +46~kHz & +21~kHz & +21~kHz & +20~kHz \\
+magnetic field $B$ & $-23.7$~G & $-3.6$~G & $-50.0$~G & 10.5~G \\
+detuning of the pump & $-7$~MHz & $-8$~MHz & $-92$~MHz & $-6$~MHz \\
+its reduced Rabi frequency & 1.9~MHz & 3.5~MHz & 0.6~MHz & 1.0~MHz \\
+detuning of the repumper & $-198$~MHz & $-200$~MHz & $-5$~MHz & $-82$~MHz \\
+its reduced Rabi frequency & 10.5~MHz & 17.7~MHz & 3.6~MHz & 13.0~MHz \\
+detuning of the further tone & $-692$~MHz & $-615$~MHz & -- & -- \\
+its reduced Rabi frequency & 33~MHz & 54~MHz & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

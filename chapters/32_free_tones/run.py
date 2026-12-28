@@ -45,17 +45,18 @@ WORKERS = int(os.environ.get("RUN_WORKERS", "8"))
 POPULATION = {k: int(os.environ.get("RUN_POPULATION", v)) for k, v in (("search", 24), ("condition", 16))}
 ROUNDS = {"search": max(20, 80 * 24 // POPULATION["search"]), "condition": max(12, 22 * 16 // POPULATION["condition"])}
 # the largest detuning (MHz) of the control on the D2 line, where the next excited hyperfine level lies above: {isotope: {label of the level: MHz}}
-BELOW_NEXT = {"87": {1: 120.0, 2: 200.0}, "85": {1: 50.0, 2: 95.0}}
+BELOW_NEXT = {"87": {1: 120.0, 2: 200.0}, "85": {1: 50.0, 2: 95.0}, "133": {1: 150.0, 2: 190.0}}
 SCHEMES = {"clock 2": F.clock(2), "clock 1": F.clock(1), "stretched": F.stretched()}
 CASES = [(line, name) for line in ("D2", "D1") for name in SCHEMES]
 FIELD_G = 50.0                                                     # the largest field along the fiber
-WIDTH = {"87": 0.04, "85": 0.12}                                   # of the first round of a search, in units of the box
+WIDTH = {"87": 0.04, "85": 0.12, "133": 0.12}                                 # of the first round of a search, in units of the box
 # the settings from which each search begins: for 87Rb the best of searches with ten radii from several starts, for 85Rb two starts of each pair
 STARTS = {"87": {"D2 clock 2": ([1.80, -1.09, 30.0, 13.0, 23.0, -5.2, -0.22, -43.0, 1.26],), "D2 clock 1": ([1.28, -1.09, 29.0, -3.3, 0.5, 8.3, -0.07, -2.6, 0.66],),
                  "D2 stretched": ([1.70, -1.22, 43.0, 27.0, -30.6, -56.0, -0.64, -17.5, 0.52],), "D1 clock 2": ([1.75, -0.91, 99.0, -14.0, 36.0, -4.9, 0.37, 28.0, 0.34], [1.785, -0.853, 69.0, -15.6, 21.5, -5.98, 0.40, 14.8, 0.11]),
                  "D1 clock 1": ([1.545, -0.94, 89.0, -18.0, 21.7, 1.0, 0.42, 5.5, 0.84],), "D1 stretched": ([1.89, -0.96, 25.0, -43.0, -50.0, -6.4, 0.03, -6.4, -0.08], [1.89, -0.97, 23.0, -44.0, 50.0, -6.9, 0.11, -7.0, -0.12])},
           "85": {"%s %s" % (line, name): ([1.7, -1.0, 80.0, 20.0, 1.0, -3.0, 0.1, -20.0, 0.7], [1.5, -1.0, 100.0, -30.0, 10.0, 5.0, 0.2, 20.0, 0.3]) if name.startswith("clock") else
                  ([1.62, -1.0, 0.0, -20.0, -27.0, -50.0, -0.2, -15.0, 0.0], [1.5, -1.0, 100.0, 0.0, 20.0, 0.0, 0.0, 20.0, 0.0]) for line, name in CASES}}
+STARTS["133"] = STARTS["85"]                                        # chapter 46
 CONDITIONS = {"clock": [F.Condition("colder"), F.Condition("hotter"), F.Condition(extinction_dB=20.0), F.Condition(extinction_dB=10.0)]}
 CONDITIONS["stretched"] = CONDITIONS["clock"] + [F.Condition(scatter_mG=v) for v in (10.0, 20.0)]
 if ISOTOPE == "85":

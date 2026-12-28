@@ -1,11 +1,11 @@
 # Chapter 45 validation
 
 <!-- begin nav -->
-[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
+[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [46. Cesium in the same lattice →](../46_cesium/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The strength of the transition](#a-the-strength-of-the-transition) · [B. The atoms of n = 0](#b-the-atoms-of-n--0) · [C. The sweep](#c-the-sweep) · [D. The turned lattice](#d-the-turned-lattice) · [Reproduction](#reproduction)
+**Contents:** [A. The strength of the transition](#a-the-strength-of-the-transition) · [B. The atoms of n = 0](#b-the-atoms-of-n--0) · [C. The sweep](#c-the-sweep) · [D. The turned lattice](#d-the-turned-lattice) · [E. The sweeps in a whole run](#e-the-sweeps-in-a-whole-run) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The strength of the transition
@@ -24,7 +24,13 @@ The atoms in n = 1 do not depend on the radii. Their share is 22.3, 22.4 and 22.
 
 ## C. The sweep
 
-For an atom at rest the steps of the pulse move the share of Landau and Zener within 0.1 percent.
+For an atom at rest the steps of the pulse move the share of Eq. (A45.3),
+
+```math
+P = 1 - \exp\left(-\frac{\pi \Omega_\mathrm{s}^2}{2 \alpha}\right),
+```
+
+within 0.1 percent.
 
 A second program follows an atom of two levels on classical orbits across the core. It shares only the starting points of the cloud with the first one. For 10 mW in 2 ms it finds <!--v:route_10-->22.9<!--/v--> percent of n = 1, against <!--v:known_10-->22.4<!--/v--> percent. For 20 and 100 mW in 1 ms it finds <!--v:route_20-->23.7<!--/v--> and <!--v:route_100-->49.4<!--/v--> percent, against <!--v:known_20-->23.1<!--/v--> and <!--v:known_100-->51.6<!--/v--> percent.
 
@@ -33,6 +39,16 @@ With the modulator in a lattice beam (Fig. 45.6b) the atoms near the axis are al
 ## D. The turned lattice
 
 With parallel polarizations the clouds of Fig. 45.5c repeat the values of [chapter 14](../14_polarization/README.md) within their standard errors.
+
+## E. The sweeps in a whole run
+
+The program [`experiment.py`](../../experiment.py) uses the modulator in a lattice beam to count atoms that it has carried into the core and cooled. The elliptical light of the lattice acts during the cooling as well. The counts N<sub>r</sub>, N<sub>b</sub> and N₀ after a sweep on the red and on the blue side and without a sweep give
+
+```math
+\langle n\rangle = \frac{N_\mathrm{r} - N_0}{N_\mathrm{b} - N_\mathrm{r}}.
+```
+
+In light of 20 dB this reads <!--v:run_read_20-->0.039 ± 0.002<!--/v--> for a cloud with ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_read_15-->0.045 ± 0.002<!--/v--> and <!--v:run_n_15-->0.049 ± 0.001<!--/v-->, and at 10 dB <!--v:run_read_10-->0.068 ± 0.003<!--/v--> and <!--v:run_n_10-->0.086 ± 0.002<!--/v-->. [Testing the simulation](../../docs/TESTING.md#the-whole-experiment-in-one-command) shows these runs. `python run.py quarter` searches the light for them, and `python run.py experiment` computes them in two hours with eight processes. It takes 1.5 GB of memory for each process.
 
 ## Reproduction
 

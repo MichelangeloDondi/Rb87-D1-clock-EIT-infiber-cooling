@@ -56,7 +56,8 @@
   "../chapters/42_noise/results/headline.json": "f9aa612080969b5ae091954bcb927a13ed409e0b07ddcaa41caeb7d407c89c2e",
   "../chapters/43_claims/results/headline.json": "9605e21a76435d04b21f0db928afd7cdfd40b321d38c6dcb11b1f41a86a8d8ed",
   "../chapters/44_tripods/results/headline.json": "19d2baa90088c3f495ee5568c8d7ba8cedb157d0ea980faf394f38964588d477",
-  "../chapters/45_lattice_light/results/headline.json": "6f8dfdf1e6dbe8d8a46a13c3fadf54ddaa53fc25b30873219ff4c1111a2a52a7"
+  "../chapters/45_lattice_light/results/headline.json": "6f8dfdf1e6dbe8d8a46a13c3fadf54ddaa53fc25b30873219ff4c1111a2a52a7",
+  "../chapters/46_cesium/results/headline.json": "e0bfb179240409dd6d41316bd57e05ec81bac9ea3f6d9a157ec98e165d31d4c1"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
@@ -99,8 +100,11 @@
   "../chapters/14_polarization/results/occupied.json": "1aea905ae2fc6daf99edbd2ad05ced68d87506f88b9a9a8b68d494b2cfc410e3",
   "examples.json": "518818c494635f4c9d7b053806eb90ae0cfa397abea32a2e1955b22605cda55f"
  },
+ "experiment": {
+  "../chapters/45_lattice_light/results/experiment.json": "3f5a280b3098ac0ecb49a837fbf9306f20ac8121ab768130cab552a02c11dcc5"
+ },
  "fiber": {
-  "../config.py": "db1cf001fb90006c9c4a81e4793663a5a0eef213db03b049118d9ec3d3ad9068",
+  "../config.py": "dac2e0cc4bde1723d43724f92545c36f87432956f6986f8c21668bdedc19489b",
   "../core/transport.py": "46701022cb273d093081b383efe99c92440533a6e72405f1de5035e7537bf0bc"
  },
  "headline": {

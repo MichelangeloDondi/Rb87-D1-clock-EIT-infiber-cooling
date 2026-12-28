@@ -14,7 +14,7 @@ Each page is one file: `theory/`, `chapters/` and `docs/` have the names of the 
 \input{path/to/the/clone/latex/chapters/17_stretched_pair}
 ```
 
-[`preamble.tex`](preamble.tex) lists the packages and defines the few commands that the files use.
+[`preamble.tex`](preamble.tex) lists the packages and defines the few commands that the files use. A reference to a page that your document leaves out prints ?? and gives a warning.
 
 ## Numbers of equations, figures and tables
 

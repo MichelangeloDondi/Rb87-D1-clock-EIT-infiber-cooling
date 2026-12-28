@@ -8,17 +8,23 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 
 ## Physics
 
-- [`constants.py`](constants.py): constants and atomic data, each with its source.
+- [`constants.py`](constants.py) and [`cesium_levels.py`](cesium_levels.py): constants and atomic data, each with its source.
 - [`structure.py`](structure.py): the sublevels and dipole matrix elements of both lines.
 - [`trap.py`](trap.py): the guided mode, the lattice and the Rabi frequency of a guided beam.
 - [`motion.py`](motion.py) and [`oscillator.py`](oscillator.py): the axial motion and the recoil.
-- [`dressed.py`](dressed.py) and [`spectrum.py`](spectrum.py): the closed forms and the Fano profile.
+- [`dressed.py`](dressed.py), [`spectrum.py`](spectrum.py) and [`narrow.py`](narrow.py): the closed forms, the Fano profile and the narrow resonance across the core.
+- [`ground_shift.py`](ground_shift.py): the light shift of the ground sublevels in the lattice.
 - [`polarizability.py`](polarizability.py) and [`tube.py`](tube.py): polarizabilities and mode radii.
+- [`rydberg.py`](rydberg.py) and [`storage.py`](storage.py): Rydberg levels, and the coherence of stored light.
 - [`parameters.py`](parameters.py): the parameters and their chapters.
+
+![The five steps of the model, from the light to the mean axial occupation of the cloud, each with its equation and its files](../images/model.png)
+
+*__Fig. 2. The model and its files.__ Each step names its equation and the modules that compute it.*
 
 ## Models
 
-- [`threelevel.py`](threelevel.py) and [`d1.py`](d1.py): the three-level atom and both D lines.
+- [`threelevel.py`](threelevel.py), [`tripod.py`](tripod.py) and [`d1.py`](d1.py): atoms of three and of four levels, and both D lines.
 - [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the clouds of chapters 8 to 10.
 - [`ensemble.py`](ensemble.py), [`pumping.py`](pumping.py) and [`stretched.py`](stretched.py): many settings at once, the pump of |1,0⟩ and the stretched pairs.
 - [`clouds.py`](clouds.py): the clouds that several chapters compare.
@@ -30,9 +36,12 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`level_rates.py`](level_rates.py) and [`optima.py`](optima.py): a quick estimate of ⟨n⟩ and the configurations that are optimized alike.
 - [`aom.py`](aom.py) and [`vapor.py`](vapor.py): the frequency plans with acousto-optic modulators and the lines of a vapor cell.
 - [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`raman_apparatus.py`](raman_apparatus.py): pulses that cool a cloud.
-- [`shelving.py`](shelving.py): pulses that count a cloud.
+- [`one_laser.py`](one_laser.py) and [`lattice_raman.py`](lattice_raman.py): the light of these pulses from one modulated laser, from a second laser or from the lattice.
+- [`shelving.py`](shelving.py) and [`band_mapping.py`](band_mapping.py): two ways to count the atoms of each axial level.
+- [`sequence.py`](sequence.py) and [`experiment.py`](experiment.py): the sequence of a run as a table, and [the run itself](../docs/TESTING.md#the-whole-experiment-in-one-command) with simulated atoms.
 - [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): two further programs for the pulses.
 - [`quantum_3d.py`](quantum_3d.py) and [`eit_3d.py`](eit_3d.py): one atom whose whole motion is a wave function, for pulses and for EIT cooling.
+- [`waves_and_orbits.py`](waves_and_orbits.py): the same atoms as wave functions and on classical orbits.
 - [`lattice_eit.py`](lattice_eit.py): EIT cooling in the light of published experiments.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the [optics on the fiber axis](../docs/OPTICS.md) and the Raman pulse.
 

@@ -2,6 +2,24 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.0.0
+
+Cesium joins the two isotopes of rubidium, and one command now follows the same atoms through a whole run of the experiment.
+
+![⟨n⟩ of the best pairs of cesium and of rubidium on both lines, for three initial temperatures, impure light, a field that scatters and several atoms in a site](chapters/46_cesium/images/fig3_clouds.png)
+
+*⟨n⟩ of the best pairs of ¹³³Cs, ⁸⁷Rb and ⁸⁵Rb under each condition.*
+
+[Chapter 46](chapters/46_cesium/README.md) puts ¹³³Cs into the same lattice and cools it with free tones at 895 and 852 nm, with every setting optimized as for rubidium. In pure light the stretched pair of cesium ends at 0.0029 on the D1 line and at 0.0042 on the D2 line, against 0.0044 and 0.0058 for ⁸⁷Rb. The lattice shifts the lines of cesium less, so that the narrow resonance stays closer to the red sideband across the core. No pump fills the clock pair of cesium, and its other pairs take a field that repeats within about 10 mG. The polarizabilities, the collisions and the lines of cesium stand in `core/`, and `ISOTOPE = 133` in `config.py` selects them. The polarizabilities give two published wavelengths.
+
+[`experiment.py`](experiment.py) loads atoms from the molasses into the moving lattice, cools them in the core, collects them in one sublevel and counts them with sweeps on both sidebands. A quarter of the light returns, and the atoms collide and are heated by the lattice. In light of 20 dB they end at ⟨n⟩ = 0.045 ± 0.002, and the counts give 0.039 ± 0.002, since the hotter atoms are counted in part only ([testing](docs/TESTING.md#the-whole-experiment-in-one-command)).
+
+![The mean axial occupation of the simulated atoms during the cooling, the atoms counted after each sweep, and the mean axial occupation from the counts against that of the atoms](images/experiment.png)
+
+*The simulated runs of experiment.py for three extinction ratios.*
+
+The [guide to the shared code](core/README.md) now names every module.
+
 ## 2.10.1
 
 **Correction.** The power of a tone on the D2 line was too low by a factor of two wherever `core/aom.py` gave it. It took the dipole of the whole line in place of that of its strongest transition. A test now compares it with the saturation intensity of the line. No occupation changes, since the model works with Rabi frequencies.

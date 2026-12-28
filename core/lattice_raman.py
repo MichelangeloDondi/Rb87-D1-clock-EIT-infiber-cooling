@@ -42,6 +42,11 @@ def rabi_kHz(P_mW, sublevel=(1, -1), wavelength_nm=None):
     return float(2e3 * kappa(wavelength_nm) * ELEMENTS[sublevel] * single * np.sqrt(1e-3 * P_mW / config.TRAP_POWER_W))
 
 
+def moved_kHz(circular):
+    """how far the circular part of the lattice light moves the line |1,-1> -> |2,-1> of an atom on the axis"""
+    return float(1e3 * kappa() * circular * trap.depth_MHz())
+
+
 def lamb_dicke(p=1.0):
     """k z_0 of the lattice light at the distance from the axis where the depth is p times that on the axis"""
     return trap.lamb_dicke(config.TRAP_POWER_W) * C.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * max(p, 1e-6) ** -0.25

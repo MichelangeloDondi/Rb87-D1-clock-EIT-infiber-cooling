@@ -21,7 +21,8 @@ import numpy as np
 import config
 from . import constants as k, polarizability, structure
 
-STATIC_HZ = {87: -1.240e-10, 85: -1.240e-10 * 3035.732439 / 6834.682611}          # k_S in Hz/(V/m)^2. That of 85Rb follows the hyperfine splitting
+STATIC_HZ = {87: -1.240e-10, 85: -1.240e-10 * 3035.732439 / 6834.682611, 133: -2.271e-10}          # k_S in Hz/(V/m)^2. That of 85Rb follows the hyperfine splitting, and that of 133Cs was measured [E. Simon, P. Laurent,
+                                                                   # and A. Clairon, Phys. Rev. A 57, 436 (1998)]
 AU_HZ = k.AU_POLARIZABILITY / k.H                                  # one atomic unit of the polarizability over h, in Hz/(V/m)^2
 VECTOR = True                                                      # False leaves out the part that changes its sign with the sense of the light (chapter 39, stage causes)
 

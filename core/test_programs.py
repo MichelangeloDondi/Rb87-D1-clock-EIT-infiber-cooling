@@ -1,5 +1,5 @@
 """Test of the programs at the top of the repository (docs/TESTING.md): minimal.py gives the stationary <n> of chapter 1, simulate.py gives <n> of chapter 14 with few atoms and prints the
-tones of its light and what the laboratory sets, and docs/sources.json, which sources.py reads, holds every computed number of the pages with a file and a command that exist."""
+tones of its light and what the laboratory sets, experiment.py cools one run of atoms and counts them, sources.py finds the number of its example, and docs/sources.json, which it reads, holds every computed number of the pages with a file and a command that exist."""
 import json
 import os
 import re
@@ -34,9 +34,18 @@ report("simulate.py prints the tones of its light", len(tones) >= 5, ", ".join(t
 drives = re.findall(r"(first|second) drive of the EOM +([\d.]+) MHz, modulation index ([\d.]+)", text)
 report("simulate.py prints what the laboratory sets", len(drives) == 2 and all(6000 < float(f) < 7700 and 0 < float(b) < 1 for _, f, b in drives), ", ".join("%s drive %s MHz, index %s" % d for d in drives) or text)
 
+text = said("experiment.py", "--atoms", "96", "--processes", "4")
+found = re.search(r"cooling +<n> = (\S+) \+- (\S+) after 10 ms.*?analysis +<n> = (\S+) \+- (\S+) at the end", text, re.S)
+n, error, read, read_error = map(float, found.groups()) if found else (1.0,) * 4
+report("experiment.py cools 96 atoms and reads <n> from their counts", bool(found) and n < 0.3 and abs(read - n) < max(0.15, 5 * (read_error ** 2 + error ** 2) ** 0.5), "<n> = %.2g +- %.1g, from the counts %.2g +- %.1g" % (n, error, read, read_error) if found else text)
+
 import sources as trace                                                 # noqa: E402
 with open(trace.LIST, encoding="utf-8") as f:
     sources = json.load(f)
+with open(os.path.join(ROOT, "docs", "TESTING.md"), encoding="utf-8") as f:
+    page, number = re.search(r"python sources\.py (\S+) (\S+)\n", f.read()).groups()
+text = said("sources.py", page, number)
+report("the example of sources.py in docs/TESTING.md finds its number", ">%s<" % number in text, text.strip().split("\n")[0][-70:])
 missing = ["%s: %s" % (page, name) for page in sources for name in trace.marked(page) if name not in sources[page]]
 report("docs/sources.json holds every computed number of its pages (python sources.py --build adds them)", not missing, "%d numbers on %d pages" % (sum(map(len, sources.values())), len(sources)) if not missing
        else ", ".join(missing[:8]))

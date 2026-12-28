@@ -4,7 +4,7 @@
 [← 16. Returned light and lattice power](../16_light_powers/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [18. Initial temperature and a second drive tone →](../18_initial_temperature/README.md)
 <!-- end nav -->
 
-The clock pair of the earlier chapters reaches its excited states through F′ = 2 and F′ = 1 and has no exact dark state. This chapter takes the pair |1,+1⟩ and |2,+1⟩, which meet on |2′,+2⟩. Light takes F = 1 to no other sublevel with m′ = 2, so that the main component of the dark state is exposed to nothing. The pair pays with a linear Zeeman shift and with a sublevel, |2,+2⟩, that collects the atoms.
+The clock pair of the earlier chapters reaches its excited states through F′ = 2 and F′ = 1 and has no exact dark state. This chapter takes the pair |1,+1⟩ and |2,+1⟩, which meet on |2′,+2⟩. Light takes F = 1 to no other sublevel with m′ = 2, so that the main component of the dark state is exposed to nothing. The frequency of the pair moves linearly with the field, and the sublevel |2,+2⟩ collects the atoms.
 
 A field tilted from the fiber empties this sublevel with the cooling light itself. On the D1 line the moving cloud then reaches ⟨n⟩ = <!--v:n_along-->(1.2 ± 0.1) × 10⁻²<!--/v-->, and on the D2 line <!--v:n_D2_along-->(1.3 ± 0.1) × 10⁻²<!--/v-->. Between 7 and 10 ms the D2 cloud is <!--v:alike_D2-->1.5<!--/v--> times colder than the clock pair of this line with settings optimized alike, and <!--v:alike_50-->2.0<!--/v--> times in 50 G. Both pairs take the same laser and modulators. After 3 ms both clouds have about a third of the ⟨n⟩ of the clock pair.
 

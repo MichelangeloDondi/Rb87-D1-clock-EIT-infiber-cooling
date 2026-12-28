@@ -177,7 +177,12 @@ def problems(folder):
             p.append("plots.py does not synchronize its pages through core.pages.sync_all")
     required = {"chapter.pages_and_figures"} if theory else {"chapter.refinement"} if refinement else \
         {"chapter.standard", "chapter.manifold", "chapter.trajectories"}
-    if "checks.py" not in missing and not required & calls(os.path.join(folder, "checks.py")):
+    called = calls(os.path.join(folder, "checks.py")) if "checks.py" not in missing else set()
+    if "checks.py" not in missing:
+        with open(os.path.join(folder, "checks.py"), encoding="utf-8") as f:
+            if '"plots.py"), "check"' in f.read():                 # a chapter on another atom checks its pages in a process of its own
+                called |= calls(os.path.join(folder, "plots.py"))
+    if "checks.py" not in missing and not required & called:
         p.append("checks.py does not call core.%s" % " or core.".join(sorted(required)))
     if "README.md" not in missing and not theory and not refinement:
         pages = ["README.md"] + ([os.path.join(DETAILS, f) for f in os.listdir(os.path.join(folder, DETAILS)) if f.endswith(".md")] if split else [])

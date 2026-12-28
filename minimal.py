@@ -11,7 +11,8 @@ derives this model (theory/motion.md), and chapter 1 solves it with the code of 
 import json
 import os
 
-import numpy as np
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                            # one thread, since many small matrices take longer with several
+import numpy as np                                                            # noqa: E402
 
 G, W, ETA, B = 2 * np.pi * 5.75, 2 * np.pi * 0.30124, 0.10981, 0.25          # the linewidth and the axial frequency (rad/us), the Lamb-Dicke parameter and the share of the decay into |1>
 N = 12                                                                        # the axial levels

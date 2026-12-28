@@ -80,7 +80,7 @@ The cooling light acts along the fiber alone, and the atoms keep their radial te
 
 *__Fig. 3. The two rubidium isotopes and cesium.__ (a) The hyperfine interval of the ground level. (b) That of the excited level of the D1 line. (c) The number of ground sublevels.*
 
-⁸⁵Rb gives 2.6 times more atoms from the same vapor and ends as cold as ⁸⁷Rb on the D1 line and hotter on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium has a hyperfine interval of 1168 MHz in its excited D1 level, against 817 MHz in ⁸⁷Rb, which weakens the path through the second excited level ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)). It also allows lattices whose light leaves the D2 line unshifted. Its data belong in [`core/constants.py`](../core/constants.py) beside those of the two isotopes, which `ISOTOPE` in [`config.py`](../config.py) selects.
+⁸⁵Rb gives 2.6 times more atoms from the same vapor and ends as cold as ⁸⁷Rb on the D1 line and hotter on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium in the lattice of the study ends below ⁸⁷Rb in pure light, at <!--v:cesium_d1s-->0.0029<!--/v--> on the D1 line ([chapter 46](../chapters/46_cesium/README.md)). Open are its cooling with one laser and an EOM at 9.2 GHz, and the number of atoms that a molasses brings into the core. A lattice near 935 nm leaves the D2 line of cesium unshifted, so that every atom sees the same detuning. `ISOTOPE` in [`config.py`](../config.py) selects the atom, and its data stand in [`core/constants.py`](../core/constants.py).
 
 ### 11. The release of the cooled atoms
 

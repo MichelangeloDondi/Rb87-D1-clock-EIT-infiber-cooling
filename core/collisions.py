@@ -30,7 +30,8 @@ from scipy.special import spherical_jn, spherical_yn
 import config
 from . import constants as C, trap
 
-SPECIES = {87: (4707.0, 98.96, (20.05, 20.15)), 85: (4707.0, -470.0, (20.50, 20.60))}          # C6 (E_h a_0^6) and the scattering length (a_0) of two atoms in the sublevel of the probe, and two core radii that hold one solution
+# C6 (E_h a_0^6) and the scattering length (a_0) of two atoms in the sublevel of the probe, and two core radii that hold one solution. Cesium: C. Chin et al., Phys. Rev. Lett. 85, 2717 (2000), and P. J. Leo et al., ibid., 2721
+SPECIES = {87: (4707.0, 98.96, (20.05, 20.15)), 85: (4707.0, -470.0, (20.50, 20.60)), 133: (6860.0, 2440.0, (20.0, 20.012))}
 C6_AU, LENGTH_A0, CORES_A0 = SPECIES[config.ISOTOPE]
 HARTREE_UK = 4.3597447222071e-18 / C.KB * 1e6
 MU_AU = 0.5 * C.MASS / 9.1093837015e-31                            # the reduced mass of two atoms in electron masses

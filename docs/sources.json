@@ -4,6 +4,9 @@
 "chapters/13_second_drive/results/final.json",
 "chapters/14_polarization/results/pump.json"
 ],
+"cesium_d1s": [
+"chapters/46_cesium/results/further.json"
+],
 "concept_chapter": [],
 "concept_ratio": [
 "chapters/07_f1_interference/results/optimum.json"
@@ -103,12 +106,6 @@
 ],
 "free_d1_shifted": [
 "chapters/34_cooling_channels/results/shifting.json"
-],
-"od_first": [
-"chapters/26_optical_depth/results/headline.json"
-],
-"od_last": [
-"chapters/26_optical_depth/results/headline.json"
 ],
 "pulses_far_ideal": [
 "chapters/36_raman_cooling/results/pairs.json"
@@ -8955,6 +8952,210 @@
 ],
 "route_red": [
 "chapters/45_lattice_light/results/route.json"
+],
+"run_n_10": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_n_15": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_n_20": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_10": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_15": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_20": [
+"chapters/45_lattice_light/results/experiment.json"
+]
+},
+"chapters/46_cesium/APPENDIX.md": {
+"density": [
+"chapters/46_cesium/results/collisions.json"
+],
+"met": [
+"chapters/46_cesium/results/collisions.json"
+],
+"quanta": [
+"chapters/46_cesium/results/collisions.json"
+],
+"relaxed_hi": [
+"chapters/46_cesium/results/collisions.json"
+],
+"relaxed_lo": [
+"chapters/46_cesium/results/collisions.json"
+],
+"sigma_20": [
+"chapters/46_cesium/results/collisions.json"
+],
+"sigma_200": [
+"chapters/46_cesium/results/collisions.json"
+]
+},
+"chapters/46_cesium/README.md": {
+"axial": [
+"chapters/46_cesium/results/lines.json"
+],
+"clock_field": [
+"chapters/46_cesium/results/lines.json"
+],
+"cs_S": [
+"chapters/46_cesium/results/across.json"
+],
+"cs_d1_clock_10dB": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d1_clock_pure": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d1_stretched_10dB": [
+"chapters/46_cesium/results/minima.json"
+],
+"cs_d1_stretched_14p": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d1_stretched_20mG": [
+"chapters/46_cesium/results/minima.json"
+],
+"cs_d1_stretched_cold": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d1_stretched_pure": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d2_clock_10dB": [
+"chapters/46_cesium/results/clouds.json"
+],
+"cs_d2_clock_14p": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d2_clock_pure": [
+"chapters/46_cesium/results/clouds.json"
+],
+"cs_d2_stretched_14p": [
+"chapters/46_cesium/results/further.json"
+],
+"cs_d2_stretched_pure": [
+"chapters/46_cesium/results/clouds.json"
+],
+"cs_most": [
+"chapters/46_cesium/results/across.json"
+],
+"cs_ratio": [
+"chapters/46_cesium/results/across.json"
+],
+"d1_MHz": [
+"chapters/46_cesium/results/lines.json"
+],
+"deeper": [
+"chapters/46_cesium/results/lines.json"
+],
+"depth": [
+"chapters/46_cesium/results/lines.json"
+],
+"met": [
+"chapters/46_cesium/results/collisions.json"
+],
+"met_87": [],
+"quanta": [
+"chapters/46_cesium/results/collisions.json"
+],
+"quanta_87": [],
+"rb85_d1_stretched_14p": [
+"chapters/33_aom_light/results/vapors.json"
+],
+"rb_S": [
+"chapters/46_cesium/results/across.json"
+],
+"rb_axis": [
+"chapters/46_cesium/results/across.json"
+],
+"rb_d1_clock_10dB": [
+"chapters/34_cooling_channels/results/toned.json"
+],
+"rb_d1_clock_pure": [
+"chapters/34_cooling_channels/results/toned.json"
+],
+"rb_d1_stretched_10dB": [
+"chapters/33_aom_light/results/vapors.json"
+],
+"rb_d1_stretched_14p": [
+"chapters/33_aom_light/results/vapors.json"
+],
+"rb_d1_stretched_20mG": [
+"chapters/33_aom_light/results/vapors.json"
+],
+"rb_d1_stretched_pure": [
+"chapters/33_aom_light/results/vapors.json"
+],
+"rb_d2_clock_10dB": [
+"chapters/14_polarization/results/equal.json"
+],
+"rb_d2_clock_14p": [
+"chapters/37_best_scheme/results/together.json"
+],
+"rb_d2_clock_pure": [
+"chapters/14_polarization/results/equal.json"
+],
+"rb_d2_stretched_14p": [
+"chapters/37_best_scheme/results/together.json"
+],
+"rb_d2_stretched_pure": [
+"chapters/14_polarization/results/equal.json"
+],
+"rb_edge": [
+"chapters/46_cesium/results/across.json"
+],
+"rb_ratio": [
+"chapters/46_cesium/results/across.json"
+],
+"shift_d1": [
+"chapters/46_cesium/results/lines.json"
+],
+"shift_d2": [
+"chapters/46_cesium/results/lines.json"
+],
+"sigma_ratio": [
+"chapters/46_cesium/results/collisions.json"
+],
+"slope_end": [
+"chapters/46_cesium/results/lines.json"
+],
+"slope_stretched": [
+"chapters/46_cesium/results/lines.json"
+],
+"systems": []
+},
+"chapters/46_cesium/VALIDATION.md": {
+"base_d1_clock": [
+"chapters/46_cesium/results/finer.json"
+],
+"base_d1_stretched": [
+"chapters/46_cesium/results/finer.json"
+],
+"base_d2_clock": [
+"chapters/46_cesium/results/finer.json"
+],
+"base_d2_stretched": [
+"chapters/46_cesium/results/finer.json"
+],
+"finer_d1_clock": [
+"chapters/46_cesium/results/finer.json"
+],
+"finer_d1_stretched": [
+"chapters/46_cesium/results/finer.json"
+],
+"finer_d2_clock": [
+"chapters/46_cesium/results/finer.json"
+],
+"finer_d2_stretched": [
+"chapters/46_cesium/results/finer.json"
+],
+"finer_rise": [
+"chapters/46_cesium/results/finer.json"
 ]
 },
 "chapters/README.md": {
@@ -9757,6 +9958,9 @@
 "start_wz": []
 },
 "docs/OPEN_QUESTIONS.md": {
+"cesium_d1s": [
+"chapters/46_cesium/results/further.json"
+],
 "fair_R25_cn": [
 "chapters/16_light_powers/results/returned.json"
 ],
@@ -9948,6 +10152,12 @@
 ],
 "c9_kept": [
 "chapters/09_radial_motion/results/orbits.json"
+],
+"cesium_d1s": [
+"chapters/46_cesium/results/further.json"
+],
+"cesium_d2s": [
+"chapters/46_cesium/results/clouds.json"
 ],
 "circular_deep": [
 "chapters/39_circular_lattice/results/deep.json"
@@ -10292,6 +10502,40 @@
 ],
 "ex_quarter": [
 "chapters/16_light_powers/results/returned.json"
+],
+"run_atoms": [],
+"run_n_10": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_n_10_alone": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_n_15": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_n_20": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_n_20_alone": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_10": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_10_alone": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_15": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_20": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_read_20_alone": [
+"chapters/45_lattice_light/results/experiment.json"
+],
+"run_three": [
+"chapters/45_lattice_light/results/experiment.json"
 ],
 "wave_ratio": [
 "chapters/14_polarization/results/waves.json"

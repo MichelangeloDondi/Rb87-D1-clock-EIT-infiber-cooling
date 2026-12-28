@@ -814,7 +814,7 @@ THEMES = (
      ("20_transport", "24_tolerances", "29_field_noise", "41_sequences", "42_noise", "43_claims")),
     ("Uses and other atoms",
      "What the cooled cloud is worth, and the same design for another atom.",
-     ("31_rubidium85", "40_uses")),
+     ("31_rubidium85", "40_uses", "46_cesium")),
 )
 
 
@@ -1269,6 +1269,17 @@ def examples_content(root):
                 **{k: both(runs[o]["n"], runs[o]["error"]) for k, o in (("ex_held", "--returned 0.25"), ("ex_again", "--returned 0.25 --optimize")) if o in runs})
 
 
+def experiment_content(root):
+    """the values of docs/TESTING.md from the simulated runs of experiment.py (chapter 45, stage experiment)"""
+    from . import optimize as O
+    q = O.load(os.path.join(places.folder(root, "45_lattice_light"), "results"), "experiment.json")
+    out = dict(run_atoms="%d" % q["rows"][0]["atoms"], run_three="%.1f" % (q["moved"][3] / q["moved"][1]))
+    for r in q["rows"]:
+        key = "%.0f%s" % (r["extinction_dB"], "" if r["partners"] else "_alone")
+        out.update({"run_n_" + key: "%.3f ± %.3f" % (r["n"], r["sem"]), "run_read_" + key: "%.3f ± %.3f" % (r["reading"], r["reading_sem"])})
+    return out
+
+
 def estimates_content(path):
     """the values of the effects that the study leaves out because they are small, for docs/LIMITATIONS.md, from images/estimates.json of tools/estimates.py"""
     from .constants import MU_B_MHZ_PER_G
@@ -1294,7 +1305,7 @@ def designs_content(root):
 
 def headline_content(root):
     """the generated parts of the README of the repository and of the pages of docs/: the blocks and the values, from the stored results of the chapters and the tools"""
-    from . import optimize as O
+    from . import optimize as O, overview
     worth = os.path.join(root, "images", "worth.json")
     worth_values = worth_content(worth) if os.path.exists(worth) else {}
     blocks = {"chapters": chapters_block(root)}
@@ -1308,6 +1319,8 @@ def headline_content(root):
         worth_values.update(estimates_content(small))
     if os.path.exists(os.path.join(root, "images", "examples.json")):
         worth_values.update(examples_content(root))
+    if os.path.exists(os.path.join(places.folder(root, "45_lattice_light"), "results", "experiment.json")):
+        worth_values.update(experiment_content(root))
     final = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
         worth_values.update({k: v for k, v in designs_content(root).items() if k != "design_later"})          # which docs/DESIGN.md quotes alone
@@ -1452,6 +1465,10 @@ def headline_content(root):
         said, one = O.load(path, "limits.json"), next(r for r in O.load(path, "sweeps.json")["rows"] if (r["power_mW"], r["length_us"], r["level"]) == (10.0, 2000.0, 1))
         k = int(np.argmin(np.abs(np.array(said["atoms"]) - 1e5)))
         values.update(ll_one="%.0f" % (100 * one["share"]), ll_limit="%.0f" % (100 * said["rows"]["lattice light, 10 mW"][k]))
+    for pair, key in (("D1 stretched", "d1s"), ("D2 stretched", "d2s")):          # cesium_PAIR: the clouds of chapter 46 in pure light with one atom in a site
+        for r in overview.cesium_rows(root, pair):
+            if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("default", None, 0.0) and not r.get("partners"):
+                values["cesium_" + key] = plain(r["n_window"])
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})

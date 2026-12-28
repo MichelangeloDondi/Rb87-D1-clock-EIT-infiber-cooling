@@ -58,6 +58,45 @@ in the laboratory:
   the field                4.39 G along the fiber
 \end{pagecode}
 
+\section{The whole experiment in one command}\label{docs:testing:the-whole-experiment-in-one-command}
+
+\begin{pagecode}
+.venv/bin/python experiment.py
+\end{pagecode}
+
+The program follows the same atoms from the molasses to the counts, as in \hyperref[docs:measurement:one-run-of-the-experiment]{one run of the experiment}. The moving lattice carries them into the core, where the light of one laser with an EOM and an AOM cools them for 10~ms. With one drive of the EOM off, this light collects them in $|1,-1\rangle$. A \hyperref[chapters:45_lattice_light:in-a-lattice-beam]{modulator in one lattice beam} then moves atoms to $F = 2$ on the red or on the blue sideband:
+
+\begin{pagecode}
+transport  the lattice captures 0.22 percent of the molasses, and 98 percent of these atoms are in the core after 24 ms
+           100 uK across and 18 uK along the fiber, <n> = 1.0   (23 s)
+cooling    <n> = 0.044 +- 0.007 after 10 ms, from 960 atoms   (106 s)
+           then 98 percent of them are collected in |1,-1>
+counts     percent of the atoms in F = 2, with the sweep over the red sideband, over the blue one and without a sweep   (216 s)
+           at once                 2.72   28.5   0.41
+           after a wait of 10 ms   8.13   31.3   0.41
+analysis   <n> = 0.053 +- 0.009 at the end of the cooling, from these counts
+\end{pagecode}
+
+A quarter of the cooling light returns, the field scatters by 10~mG from run to run, and an atom shares its site with 1.4 others. The noise of the lattice phase adds 28 quanta per second, as measured in \hyperref[chapters:45_lattice_light:cooling-with-the-same-beam]{a conveyor belt}. Options change the extinction ratio, the partners, the heating and the scatter of the field.
+
+Let Nr and Nb be the counts in $F = 2$ after a sweep over the red and over the blue sideband, and $N_{0}$ those without a sweep. For a thermal cloud they give
+\begin{equation}
+\langle n\rangle = \frac{N_\mathrm{r} - N_0}{N_\mathrm{b} - N_\mathrm{r}},
+\pageeq{1}{eq:docs:testing:1}
+\end{equation}
+
+\noindent for any share of the atoms that a sweep moves. The lattice heats the atoms until the sweep. Runs that wait 10~ms before it measure this heating, and a straight line gives $\langle n\rangle$ at the end of the cooling.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/experiment.pdf}
+  \caption{\pagefig{3}{fig:docs:testing:3}\textbf{The experiment with simulated atoms,} 18432 in each case. (a) $\langle n\rangle$ during the cooling for three extinction ratios. (b) The atoms counted in $F = 2$ after a sweep over each sideband, at once (filled) and after a wait of 10~ms (open). (c) $\langle n\rangle$ of Eq.~\eqref{eq:docs:testing:1} against that of the atoms, with 1.4 partners in a site (filled) and without (open). The colors are those of (a).}
+\end{figure}
+
+At 20~dB the atoms end at $\langle n\rangle = 0.045$ $\pm$ 0.002, and the counts give 0.039 $\pm$ 0.002. At 15~dB the two values are 0.049 $\pm$ 0.001 and 0.045 $\pm$ 0.002, and at 10~dB 0.086 $\pm$ 0.002 and 0.068 $\pm$ 0.003.
+
+The value from the counts is too low for two reasons. The sweep acts on $|1,-1\rangle$ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta only 1.7 times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give 0.033 $\pm$ 0.002 for $\langle n\rangle = 0.032$ $\pm$ 0.001 at 20~dB, and 0.062 $\pm$ 0.003 for 0.070 $\pm$ 0.001 at 10~dB. \hyperref[docs:measurement:from-a-reading-to-a-claim]{The measurement} compares this ratio with two others that need no factor from a model.
+
 \section{One program to read from top to bottom}\label{docs:testing:one-program-to-read-from-top-to-bottom}
 
 \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/minimal.py}{\texttt{minimal.\allowbreak{}py}} solves the smallest version of the problem with NumPy alone and without \texttt{core/\allowbreak{}}. An atom of three levels oscillates in a harmonic site, and 80 lines hold its master equation, the stationary state and the cooling:
@@ -69,7 +108,7 @@ in the laboratory:
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/minimal.pdf}
-  \caption{\pagefig{3}{fig:docs:testing:3}\textbf{EIT cooling from 80 lines.} (a) The stationary $\langle n\rangle$ against the detuning of the control, with the limit of \hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Eq.~\eqref{eq:T.27}}. The recoil of the photons keeps $\langle n\rangle$ above it. (b) The cooling at the optimum of \hyperref[chapters:01_three_level]{chapter 1} from the start at 100/15~$\mu K$, with the model of the chapter.}
+  \caption{\pagefig{4}{fig:docs:testing:4}\textbf{EIT cooling from 80 lines.} (a) The stationary $\langle n\rangle$ against the detuning of the control, with the limit of \hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Eq.~\eqref{eq:T.27}}. The recoil of the photons keeps $\langle n\rangle$ above it. (b) The cooling at the optimum of \hyperref[chapters:01_three_level]{chapter 1} from the start at 100/15~$\mu K$, with the model of the chapter.}
 \end{figure}
 
 At this optimum both programs give the stationary value $8.4\times10^{-5}$.
@@ -79,7 +118,7 @@ At this optimum both programs give the stationary value $8.4\times10^{-5}$.
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/tests.pdf}
-  \caption{\pagefig{4}{fig:docs:testing:4}\textbf{Two kinds of tests.} (a) Every value that a second program computed, against that of the study. The band is 20~percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.}
+  \caption{\pagefig{5}{fig:docs:testing:5}\textbf{Two kinds of tests.} (a) Every value that a second program computed, against that of the study. The band is 20~percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.}
 \end{figure}
 
 The second programs share no more than the measured constants with the study, or take one step in another way:
@@ -101,15 +140,15 @@ Two values of $\langle n\rangle$ disagree. In a flat lattice in free space the m
 \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/sources.py}{\texttt{sources.\allowbreak{}py}} names the file of results behind every computed number of a page, and the command that computes this file:
 
 \begin{pagecode}
-.venv/bin/python sources.py docs/RESULTS.md 0.0073
+.venv/bin/python sources.py docs/RESULTS.md 0.0049
 \end{pagecode}
 
 \begin{pagecode}
-eats within 10 mG (chapter 29) and a second pair of coils. It reaches  >0.0073<   [eq_d2_stretched_eom_pure]
-    chapters/14_polarization/results/equal.json
-        cd chapters/14_polarization && python run.py equal
-        every configuration of core.optima with all its settings searched for each extinction ratio,
-        and its clouds at each phase of the ellipse
+hed pair to 0.0064, and independent tones with one more bring them to  >0.0049<   [free_d1_shifted]
+    chapters/34_cooling_channels/results/shifting.json
+        cd chapters/34_cooling_channels && python run.py shifting
+        one channel without and with a tone far below resonance that shifts the two sublevels apart:
+        searches for one atom, at 20 dB and in a dense cloud, rates and clouds
 \end{pagecode}
 
 The programs write these numbers into the pages, and a check refuses a page whose number differs from the results.

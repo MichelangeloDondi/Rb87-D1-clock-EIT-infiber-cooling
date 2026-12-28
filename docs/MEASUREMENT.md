@@ -10,7 +10,7 @@ This page follows one run of the experiment, the ways to read ⟨n⟩ inside the
 
 *__Fig. 1. One run.__ Each row is an output of the control system, over its largest value. The five windows have times of their own. The loading of the trap before the first window takes a second, which is assumed.*
 
-A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap. The lattice carries the atoms into the core within <!--v:seq_transport-->24<!--/v--> ms, and the cooling light is on for 10 ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every knob finds its settings within ten runs of 10⁴ atoms ([chapter 41](../chapters/41_sequences/README.md)). Every sequence is a table that a control system can read ([format](../chapters/41_sequences/README.md#a-file-for-the-control-system)).
+A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap. The lattice carries the atoms into the core within <!--v:seq_transport-->24<!--/v--> ms, and the cooling light is on for 10 ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every knob finds its settings within ten runs of 10⁴ atoms ([chapter 41](../chapters/41_sequences/README.md)). Every sequence is a table that a control system can read ([format](../chapters/41_sequences/README.md#a-file-for-the-control-system)). One command follows simulated atoms through such a run, from the molasses to the counts ([testing](TESTING.md#the-whole-experiment-in-one-command)).
 
 ## The reading of ⟨n⟩
 

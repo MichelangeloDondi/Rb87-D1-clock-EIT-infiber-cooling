@@ -93,6 +93,27 @@ if _config.ISOTOPE == 85:
     D2_F_TEXT, D2_WAVELENGTH_TEXT = "384.230 406 373(14) THz", "780.241 368 271(27) nm"
     GROUND_HFS_TEXT = "3.035 732 439 0(60) GHz"
 
+if _config.ISOTOPE == 133:
+    # 133Cs [SteckCs]: D. A. Steck, "Cesium D Line Data", revision 2.3.4 (8 August 2025), https://steck.us/alkalidata, Tables 2 to 7. The names of the levels stay those of rubidium: 5S1/2 stands for 6S1/2 and
+    # 5P for 6P. The lifetimes are those of its revision, and the octupole constant of 6P3/2, 0.56 kHz, is left out
+    MASS = 132.905451931 * AMU
+    I_NUCLEAR = 3.5
+    G_I = -0.00039885395
+    LEVELS = {
+        "5S1/2": dict(A_MHz=2298.1579425, g_J=2.002540261),
+        "5P1/2": dict(A_MHz=291.9201, g_J=0.665900),
+        "5P3/2": dict(A_MHz=50.28827, B_MHz=-0.4934, g_J=1.33408749),
+    }
+    GROUND_HFS_MHZ = 4 * LEVELS["5S1/2"]["A_MHz"]
+    EXCITED_HFS_MHZ = 4 * LEVELS["5P1/2"]["A_MHz"]
+    D1 = dict(f_Hz=335.116048807e12, wavelength_nm=894.59295986, gamma_MHz=4.575, dipole_Cm=2.7020e-29)
+    D2 = dict(f_Hz=351.72571850e12, wavelength_nm=852.34727582, gamma_MHz=5.234, dipole_Cm=3.8014e-29)
+    D1_F_TEXT, D1_WAVELENGTH_TEXT = "335.116 048 807(41) THz", "894.592 959 86(10) nm"
+    D2_F_TEXT, D2_WAVELENGTH_TEXT = "351.725 718 50(11) THz", "852.347 275 82(27) nm"
+    GROUND_HFS_TEXT = "9.192 631 770 GHz"
+    # at 1064 nm, from the sums over states of core.polarizability with the levels of core.cesium_levels
+    ALPHA_5S_1064, ALPHA_5P12_1064, ALPHA0_5P32_1064, ALPHA2_5P32_1064 = 1164.1, -413.5, -42.6, 527.6
+
 KHZ_PER_UK = KB * 1e-6 / H / 1e3        # one microkelvin over h, in kHz (20.8366 kHz)
 
 # the atomic data of the study as the pages list them (core.pages.atomic_data_block, Appendix 3): quantity, value as the source writes it

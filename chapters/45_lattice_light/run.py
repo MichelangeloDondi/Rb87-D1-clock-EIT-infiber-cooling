@@ -14,6 +14,8 @@
     python run.py modulator  results/modulator.json the share of the atoms of n = 1 that one sweep moves with the modulator in the second beam, for two modulation indices, and the lines of the modulated beam
     python run.py arm        results/arm.json      the same with the modulator in a lattice beam, whose light is elliptical, against the ellipse and against the index, and with a carrier that an imperfect modulation leaves
     python run.py searched   results/searched.json the estimate of ⟨n⟩ of both pairs of the D2 line in this elliptical light, with the light of one EOM held and with every setting searched again
+    python run.py quarter    results/quarter.json  the light of the clock pair in this elliptical light with a quarter of it returned, for the program experiment.py
+    python run.py experiment results/experiment.json the whole experiment (experiment.py) with 18432 atoms in each case, for three extinction ratios and with and without partners
     python run.py moving     results/moving.json    <n> of an atom in the ground level after 10 ms in the pattern that the second beam forms with the lattice beam from above, against the difference of their frequencies
     python run.py limits     results/limits.json    the uncertainty of the share of the excited atoms against the number of atoms, beside that of the train of chapter 35
     python run.py route      results/route.json     the share of the atoms of n = 1 from an atom of two levels on classical orbits, for VALIDATION
@@ -30,7 +32,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
-from core import ensemble as EN, keep, lattice_raman as L, motion as MO, optima as OPT, optimize as O, raman_cooling as RC, raman_schemes as RS, shelving as SH          # noqa: E402
+from core import ensemble as EN, experiment as X, keep, lattice_raman as L, motion as MO, optima as OPT, optimize as O, raman_cooling as RC, raman_schemes as RS, shelving as SH          # noqa: E402
 import config                                                      # noqa: E402
 
 RESULTS, UNITS, OTHERS = os.path.join(HERE, "results"), os.path.join(HERE, "units"), os.path.dirname(HERE)
@@ -166,10 +168,7 @@ def felt():
     O.save(RESULTS, "felt.json", dict(rows=[dict(name=n, circular=c, n=x) for (n, c), x in zip(jobs, v)]))
 
 
-def moved_kHz(circular):
-    """how far the circular part of the lattice light moves the line |1,-1> -> |2,-1> of an atom on the axis"""
-    from core import trap
-    return float(1e3 * L.kappa() * circular * trap.depth_MHz())
+moved_kHz = L.moved_kHz
 
 
 def across_fiber(circular, B_G=3.0):
@@ -396,13 +395,14 @@ def arm():
     O.save(RESULTS, "arm.json", dict(ARM, circular=L.ellipse(a, b)[0], depth=L.ellipse(a, b)[3], line_mW=arm_power_mW(a, b), strengths=dict(ellipse=kHz(a, b), linear=kHz(0.0, b, CROSSED_DEG), turned={"%g" % t: kHz(a, b, t) for t in TURNED_DEG}), rows=rows))
 
 
+class One:                                                         # a pool of the process that calls it
+    def map(self, f, jobs, chunksize=1):
+        return [f(j) for j in jobs]
+
+
 def _searched(job):
     name, c, dB = job
     config.LATTICE_CIRCULAR = c                                    # in a process of its own, since the sites of a lattice are kept
-
-    class One:                                                     # a pool of this process
-        def map(self, f, jobs, chunksize=1):
-            return [f(j) for j in jobs]
 
     def compute():
         rows = [r for r in O.load(folder(14), "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] in (None, dB)]
@@ -423,6 +423,94 @@ def searched():
     for j, r in zip(jobs, v):
         print("%s, circular part %+.2f, %s dB: held %s, searched %.5f" % (*j, r["held"], r["n"]), flush=True)
     O.save(RESULTS, "searched.json", dict(circular=c, rows=[dict(name=n, circular=x, extinction_dB=dB, **r) for (n, x, dB), r in zip(jobs, v)]))
+
+
+# one run of the whole experiment -------------------------------------------------------------------------------------------------------------------------------------
+RUNS, TOGETHER, CASES = 192, 6, ((20.0, 1.4), (15.0, 1.4), (10.0, 1.4), (20.0, 0.0), (10.0, 0.0))          # (the extinction ratio, the partners of an atom)
+
+
+def _quarter(dB):
+    X.prepare()                                                    # in a process of its own, as in _searched
+
+    def compute():
+        starts = [r["y"] for r in O.load(folder(16), "returned.json")["rows"] if (r["name"], r["R"]) == (X.SCHEME, X.RETURNED)]
+        starts += [r["y"] for r in O.load(RESULTS, "searched.json")["rows"] if (r["name"], r["circular"]) == (X.SCHEME, X.CIRCULAR)]
+        q = OPT.search(X.SCHEME, starts, One(), dB, rounds=20, best=2)
+        return dict(n=q["n"], y=q["y"])
+    return keep.unit(UNITS, "quarter_%g" % dB, [X.SCHEME, X.CIRCULAR, X.RETURNED, dB], compute)
+
+
+def quarter():
+    values = sorted({c[0] for c in CASES}, reverse=True)
+    with Pool(min(WORKERS, len(values)), maxtasksperchild=1) as pool:
+        rows = [dict(name=X.SCHEME, circular=X.CIRCULAR, returned=X.RETURNED, extinction_dB=dB, **r) for dB, r in zip(values, pool.map(_quarter, values, chunksize=1))]
+    print({r["extinction_dB"]: round(r["n"], 5) for r in rows}, flush=True)
+    O.save(RESULTS, "quarter.json", dict(rows=rows))
+
+
+def _loaded(run):
+    X.prepare()
+    return keep.unit(UNITS, "experiment_loaded_%d" % run, [X.LOADED, X.GROUP, X.SPEED, X.REFLECTED], lambda: X.loaded([run])[0])
+
+
+def _run(job):
+    (dB, partners), run = job
+    X.prepare()
+    return keep.unit(UNITS, "experiment_%g_%g_%d" % (dB, partners, run), [dB, partners, X.settings(dB), X.GROUP, X.DRAWN], lambda: X.cooled(dB, run, _loaded(run), partners))
+
+
+def groups():
+    """the runs whose field lies on one step of the grid, in groups of at most TOGETHER that share the propagators of a sweep: (step, number of the group, runs)"""
+    steps = {}
+    for r in range(RUNS):
+        steps.setdefault(X.field_step(r, 10.0), []).append(r)
+    return [(k, i // TOGETHER, runs[i:i + TOGETHER]) for k, runs in sorted(steps.items()) for i in range(0, len(runs), TOGETHER)]
+
+
+def _swept(job):
+    (step, number, runs), side = job
+    X.prepare()
+
+    def compute():
+        core = X.sweep(step, side)
+        return [[[X.counted(core, r, _run((c, r)), wait) for wait in (0.0, X.WAIT_MS)] for r in runs] for c in CASES]
+    return keep.unit(UNITS, "experiment_sweep_%+d_%d_%+d" % (step, number, side), [CASES, runs, [X.settings(c[0]) for c in CASES], X.RATIO, X.INDEX], compute)
+
+
+def experiment():
+    """docs/TESTING.md: the program experiment.py with RUNS runs for each of the cases. FARM_PART shares the groups of runs among several computers"""
+    k, parts = shared()
+    mine = groups()[k::parts]
+    chosen = [r for _, _, runs in mine for r in runs]
+    jobs = [(c, r) for c in CASES for turn in (0, 1) for r in chosen if r % 2 == turn]          # the runs in the same light in a row, which a process keeps
+    with Pool(WORKERS, maxtasksperchild=2) as pool:
+        atoms = pool.map(_loaded, chosen, chunksize=1)
+        runs = dict(zip(jobs, pool.map(_run, jobs, chunksize=6)))
+        both = [(g, side) for g in mine for side in (1, -1)]
+        swept = pool.map(_swept, both, chunksize=1)
+    if parts > 1:
+        return
+    rows, order = [], [r for _, _, members in mine for r in members]
+    for i, c in enumerate(CASES):
+        pairs = [[[swept[2 * g + a][i][j][wait] for a in (0, 1)] for wait in (0, 1)] for g, (_, _, members) in enumerate(mine) for j in range(len(members))]
+        q = X.summary([runs[c, r] for r in order], [p[0] for p in pairs], [p[1] for p in pairs])
+        rows.append(dict(extinction_dB=c[0], partners=c[1], **q))
+        print("%g dB, %g partners: <n> = %.4f +- %.4f, from the counts %.4f +- %.4f, ratio %.2f +- %.2f, excited over ground %.4f" % (*c, q["n"], q["sem"], q["reading"], q["reading_sem"], q["over"], q["over_sem"], q["odds"]), flush=True)
+    mean = lambda key: float(np.mean([a[key] for a in atoms]))
+    levels, up = [], []                                            # of the atoms in |1,-1> at the sweep over the red sideband, and what it moves of each level
+    for g, (_, _, members) in enumerate(mine):
+        for i, c in enumerate(CASES):
+            for j, r in enumerate(members):
+                for w, wait in enumerate((0.0, X.WAIT_MS)):
+                    s, n = X.at_the_sweep(r, runs[c, r], wait)
+                    moved = np.array(swept[2 * g][i][j][w]["up"])
+                    ok = (s == X.STATES.index((1, -1))) & (moved >= 0)
+                    levels.append(n[ok])
+                    up.append(moved[ok])
+    levels, up = np.concatenate(levels), np.concatenate(up)
+    by_level = [float(up[levels == n].mean()) for n in range(5)]
+    print("moved by the red sweep of n = 0 to 4:", np.round(by_level, 4).tolist(), flush=True)
+    O.save(RESULTS, "experiment.json", dict(moved=by_level, rows=rows, level=float(np.mean(np.concatenate([a["level"] for a in atoms]))), **{key: mean(key) for key in ("captured", "carried", "time_ms", "across_uK", "along_uK")}))
 
 
 APART_MHZ = np.unique(np.concatenate([np.geomspace(0.2, 1.2, 110), np.geomspace(1.2, 7000.0, 26), [110.0]]))          # the differences of the two frequencies
@@ -530,7 +618,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=r["n_t"][k], sem=r["sem_t"][k], start="default", label="%s, sweeps", what="sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"))
 
 
-STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, moving=moving, limits=limits, route=route, headline=headline)
+STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, quarter=quarter, experiment=experiment, moving=moving, limits=limits, route=route, headline=headline)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

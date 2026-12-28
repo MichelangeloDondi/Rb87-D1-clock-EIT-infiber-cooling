@@ -86,4 +86,4 @@ The laser has to stay within 2 MHz of its frequency, where ⟨n⟩ rises by at m
 
 The field is the critical error of the stretched pair, with a factor of <!--v:err_field_10-->1.6<!--/v--> at 10 mG and <!--v:err_field_20-->2.4<!--/v--> at 20 mG (Fig. 38.6f). For the pulses it is the power of the Raman beams. With 10 percent too much ⟨n⟩ of the pulses on |1,−1⟩ rises by a factor of <!--v:err_area-->1.5<!--/v-->.
 
-A servo thus pays in three places. It holds the control and the repumper of the clock pair within 5 percent of each other, the field of the stretched pair within 10 mG, and the power of the Raman beams within 5 percent.
+A servo thus helps in three places. It holds the control and the repumper of the clock pair within 5 percent of each other, the field of the stretched pair within 10 mG, and the power of the Raman beams within 5 percent.

@@ -40,6 +40,8 @@ DIPOLES = {
 CORE = {"5s1/2": 9.1 - 0.26, "5p1/2": 9.1, "5p3/2": 9.1}           # the core with its correction by the valence electron
 TAIL = {"5s1/2": (0.11, 0.0), "5p1/2": (12.6, 0.0), "5p3/2": (13.40, -3.15)}          # scalar and tensor
 TENSOR = {"1/2": -1.0, "3/2": 0.8, "5/2": -0.2}                    # t(J_k) of J = 3/2
+if config.ISOTOPE == 133:
+    from .cesium_levels import CORE, DIPOLES, ENERGY_CM, TAIL      # noqa: F811
 
 Alpha = namedtuple("Alpha", "S P12 P32 P32_tensor")                # alpha of 5S1/2, 5P1/2 and 5P3/2, and alpha_2 of 5P3/2 (a.u.)
 

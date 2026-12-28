@@ -373,6 +373,8 @@ def page_values(d):
         q = d["limits"]
         i = int(np.argmin(abs(np.array(q["atoms"]) - 1e5)))
         v.update(P1=two(q["P1"]), limit_light="%.0f" % (100 * q["rows"]["lattice light, 10 mW"][i]), limit_mw="%.0f" % (100 * q["rows"]["microwave, 33 kHz"][i]), limit_train="%.0f" % (100 * q["rows"]["train at 780 nm"][int(np.argmin(abs(np.array(q["train_atoms"]) - 1e5)))]))
+    if os.path.exists(os.path.join(RESULTS, "experiment.json")):
+        v.update(pages.experiment_content(os.path.dirname(os.path.dirname(HERE))))
     return v
 
 
