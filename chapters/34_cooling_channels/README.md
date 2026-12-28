@@ -96,7 +96,7 @@ On the D1 line S lies between <!--v:asked_d1_lo-->−0.12<!--/v--> and <!--v:ask
 
 The estimate has one minimum as a function of S (Fig. 34.6b), and lies within a tenth of it for S between <!--v:strong_lo-->0.5<!--/v--> and <!--v:strong_hi-->0.8<!--/v--> ω_z. Equation (34.2) is fulfilled at <!--v:strong_meet-->0.8<!--/v--> ω_z.
 
-The powers of the control and of the tone have to keep their ratio (Fig. 34.6c). An error of 2 percent in one of them raises the estimate from <!--v:tone_est-->0.0045<!--/v--> to <!--v:tone_one_2-->0.0055<!--/v--> at most. An error of 5 percent that all the tones of one laser share leaves it at <!--v:tone_all_5-->0.0050<!--/v-->.
+The powers of the control and of the tone have to keep their ratio (Fig. 34.6c). An error of 2 percent in one of them raises the estimate from <!--v:tone_est-->0.0045<!--/v--> to <!--v:tone_one_2-->0.0056<!--/v--> at most. An error of 5 percent that all the tones of one laser share leaves it at <!--v:tone_all_5-->0.0050<!--/v-->.
 
 The stretched pair of the D1 line gains from the tone as well, from <!--v:bare_d1_stretched-->0.0086<!--/v--> to <!--v:tone_d1_stretched-->0.0044<!--/v--> for one atom in a site and in the estimate from <!--v:bare_d1_stretched_dense-->0.046<!--/v--> to <!--v:tone_d1_stretched_dense-->0.033<!--/v--> for a cloud of 10⁵ atoms. On the D2 line F′ = 3 supplies the shift, and the search turns the tone off.
 

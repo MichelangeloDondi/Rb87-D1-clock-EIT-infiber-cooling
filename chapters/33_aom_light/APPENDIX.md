@@ -37,7 +37,7 @@ The frequencies of the four tones are those of the clouds of [chapter 32](../32_
 |---|---|---|---|---|---|---|---|
 | ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 3 → F′ = 4 | laser | +2 × 1506.0 | −85.4 | −2 × 83.6 | −106.4 | −190.3 |
 | ⁸⁷Rb, clock pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1562.0 | −183.5 | −2 × 202.2 | +2 × 201.6 | +2 × 79.0 |
-| ⁸⁷Rb, stretched pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1545.0 | −224.6 | −2 × 204.9 | +2 × 193.7 | +2 × 82.0 |
+| ⁸⁷Rb, stretched pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1543.0 | −227.1 | −2 × 204.2 | +2 × 196.1 | +2 × 84.1 |
 <!-- end tones_D2 -->
 
 *__Table 33.2. The drives on the D1 line (MHz),__ with a laser at 795 nm in the place of that at 780 nm.*
@@ -45,9 +45,9 @@ The frequencies of the four tones are those of the clouds of [chapter 32](../32_
 <!-- begin tones_D1 -->
 | Pair | lock | lower arm | upper arm | control | repumper | probe | pump |
 |---|---|---|---|---|---|---|---|
-| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 3 | −2 × 1530.0 | laser | +78.0 | −2 × 200.1 | +2 × 73.4 | −334.1 |
-| ⁸⁷Rb, clock pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −3 × 1486.7 | +2 × 1400.0 | +2 × 308.6 | −216.4 | +192.0 | −2 × 335.2 |
-| ⁸⁷Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −3 × 1522.7 | +2 × 1432.0 | +2 × 371.8 | −227.6 | +217.4 | −2 × 377.2 |
+| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 3 | −2 × 1532.0 | laser | +82.0 | −2 × 198.1 | +2 × 73.4 | −334.1 |
+| ⁸⁷Rb, clock pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −3 × 1493.3 | +2 × 1400.0 | +2 × 322.9 | −173.6 | +2 × 100.5 | −2 × 333.4 |
+| ⁸⁷Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −3 × 1525.3 | +2 × 1420.0 | +2 × 373.2 | −219.6 | +2 × 118.1 | −2 × 365.9 |
 <!-- end tones_D1 -->
 
 On the D1 line the excited levels F′ = 1 and F′ = 2 of ⁸⁷Rb lie 817 MHz apart. Its pairs use F′ = 2 and their pumps F′ = 1, so that the tones of one arm lie far apart. Some of them need double passes near 350 MHz, and gigahertz AOMs then stand in both arms.

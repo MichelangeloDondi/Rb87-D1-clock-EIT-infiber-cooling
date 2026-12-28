@@ -2,6 +2,15 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.10.1
+
+**Correction.** The power of a tone on the D2 line was too low by a factor of two wherever `core/aom.py` gave it. It took the dipole of the whole line in place of that of its strongest transition. A test now compares it with the saturation intensity of the line. No occupation changes, since the model works with Rabi frequencies.
+
+- The further tone of [chapter 43](chapters/43_claims/README.md#the-motion-across-the-core) takes 2.2 and 4.4 µW below the control and 1.7 µW above it, in place of 1.1, 2.2 and 0.8 µW.
+- The control of the AOM light needs up to 0.20 µW in place of 0.098 µW, and the larger of the two weak tones 1.3 nW in place of 0.64 nW. Every tone keeps a reserve of a factor of 1000 or more, in place of 3000 ([chapter 33](chapters/33_aom_light/README.md)). The drives in the table of its [appendix](chapters/33_aom_light/APPENDIX.md#b-the-drives) follow the present settings of the light.
+- The pump of the clock pair brings 7.5 × 10⁶ photons into the fiber in 10 ms and that of the stretched pair 1.1 × 10⁶. A cloud of 10⁴ atoms absorbs at most 4 and 12 percent of them, in place of 8 and 24 percent ([chapter 32](chapters/32_free_tones/README.md)).
+- `simulate.py --tones` prints the corrected powers as well.
+
 ## 2.10.0
 
 An experiment can test the central result of the study with one more weak tone ([chapter 43](chapters/43_claims/README.md#the-motion-across-the-core)). EIT cooling reaches the moving cloud when its narrow resonance stays on the red sideband of the atoms across the core. This takes a light shift of the two sublevels of the pair against each other, which the level F′ = 3 supplies in the design to build now. A tone of 1 to 2 µW, 3 GHz from the control, changes this shift. At 20 dB ⟨n⟩ of the moving cloud then rises from 0.021 to 0.042 and 0.086. An atom at rest stays between 0.018 and 0.024, since the frequency of the probe follows the shift.

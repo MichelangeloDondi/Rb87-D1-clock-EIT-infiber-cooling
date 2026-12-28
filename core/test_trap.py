@@ -7,7 +7,7 @@ from scipy.integrate import quad
 from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config  # noqa: E402
-from core import trap as T, constants as k
+from core import aom, trap as T, constants as k
 from core.checks import report, finish
 
 w = T.MODE_RADIUS_UM
@@ -35,6 +35,8 @@ report("bound levels: (n + 1/2) omega_z below the depth", n - 0.5 < x and n + 0.
 
 om = T.rabi_MHz(1e-6, 0.5)
 report("power and Rabi frequency are inverse", abs(T.power_W(om, 0.5) - 1e-6) < 1e-18, "1 uW gives %.4f MHz on a factor 0.5" % om)
+I = T.peak_intensity(aom.power_W("D2", k.D2["gamma_MHz"] / np.sqrt(2)))
+report("a tone that saturates the cycling transition of the D2 line has its saturation intensity [Steck, Table 7] on the axis", abs(I / 16.6933 - 1) < 0.01, "%.2f W/m2 against 16.69" % I)
 
 report("thermal occupation at 30 uK", abs(T.thermal_occupation(30.0) - 1 / np.expm1(T.axial_frequency_kHz() / (k.KHZ_PER_UK * 30))) < 1e-12,
        "nbar = %.4f" % T.thermal_occupation(30.0))

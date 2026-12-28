@@ -24,7 +24,7 @@ The light of the laser is the lower arm, from which common AOMs make the control
 \nu_\mathrm{u} = \nu_\mathrm{L} + N f. \qquad (33.1)
 ```
 
-For ⁸⁵Rb two passes at <!--v:giga_85-->1.51<!--/v--> GHz bridge the ground splitting, as published for rubidium [2]. For ⁸⁷Rb four passes at <!--v:giga_87-->1.56<!--/v--> GHz do the same with two such AOMs. The tones then take drives between <!--v:drive_low-->79<!--/v--> and <!--v:drive_high-->225<!--/v--> MHz, which common AOMs reach ([Appendix B](APPENDIX.md#b-the-drives)). Both pairs of ⁸⁷Rb use the same <!--v:mods_87-->six<!--/v--> AOMs at other drives. In impure light a weak line that empties |1,0⟩ helps the stretched pair as a fifth tone, with one more AOM ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
+For ⁸⁵Rb two passes at <!--v:giga_85-->1.51<!--/v--> GHz bridge the ground splitting, as published for rubidium [2]. For ⁸⁷Rb four passes at <!--v:giga_87-->1.56<!--/v--> GHz do the same with two such AOMs. The tones then take drives between <!--v:drive_low-->79<!--/v--> and <!--v:drive_high-->227<!--/v--> MHz, which common AOMs reach ([Appendix B](APPENDIX.md#b-the-drives)). Both pairs of ⁸⁷Rb use the same <!--v:mods_87-->six<!--/v--> AOMs at other drives. In impure light a weak line that empties |1,0⟩ helps the stretched pair as a fifth tone, with one more AOM ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
 
 The plan follows a change of the lattice. The lines of the trapped atoms lie <!--v:line_shift-->29<!--/v--> MHz above those of the free ones and move in proportion to the depth. Every tone can move by <!--v:margin-->8<!--/v--> MHz within the range of its AOM, enough for a change of the depth by <!--v:depth_margin-->25<!--/v--> percent.
 
@@ -46,9 +46,9 @@ The undiffracted light and the other orders leave each AOM at another angle, so 
 
 An AOM at 1.5 GHz shifted light of 795 nm by 3 GHz in two passes, with 5 percent of it left [2]. More light is left after many passes at common drives. Eight passes gave 2.8 GHz with more than 20 percent [3], and twelve passes 4.2 GHz with 11 percent [4]. Every pass is one more alignment, and here the light is no concern.
 
-With the efficiency of ref. [2] the upper arm keeps <!--v:left_85-->5.0<!--/v--> percent of its light for ⁸⁵Rb and <!--v:left_87-->0.25<!--/v--> percent for ⁸⁷Rb. This arm serves the two weak tones, whose larger one needs <!--v:need_weak-->0.64<!--/v--> nW. It can have <!--v:have_weak_85-->52<!--/v--> µW for ⁸⁵Rb and <!--v:have_weak_87-->2.2<!--/v--> µW for ⁸⁷Rb.
+With the efficiency of ref. [2] the upper arm keeps <!--v:left_85-->5.0<!--/v--> percent of its light for ⁸⁵Rb and <!--v:left_87-->0.25<!--/v--> percent for ⁸⁷Rb. This arm serves the two weak tones, whose larger one needs <!--v:need_weak-->1.3<!--/v--> nW. It can have <!--v:have_weak_85-->52<!--/v--> µW for ⁸⁵Rb and <!--v:have_weak_87-->2.2<!--/v--> µW for ⁸⁷Rb.
 
-The control needs up to <!--v:need-->0.098<!--/v--> µW and does not pass the gigahertz AOM. Behind the splittings, a coupler with one output in use and two injections of 70 percent it can have <!--v:have_strong-->1.0<!--/v--> mW. Every tone thus keeps a reserve of a factor of <!--v:reserve-->3000<!--/v--> or more (Fig. 33.3b).
+The control needs up to <!--v:need-->0.20<!--/v--> µW and does not pass the gigahertz AOM. Behind the splittings, a coupler with one output in use and two injections of 70 percent it can have <!--v:have_strong-->1.0<!--/v--> mW. Every tone thus keeps a reserve of a factor of <!--v:reserve-->1000<!--/v--> or more (Fig. 33.3b).
 
 ## Noise
 

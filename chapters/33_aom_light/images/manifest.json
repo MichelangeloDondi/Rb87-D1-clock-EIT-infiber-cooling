@@ -1,16 +1,16 @@
 {
  "fig1_arms": {
   "../results/lines.json": "31d4f37589abb61f637472d5e7761ec587c80d65fc2de1b94eb4eec931911021",
-  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b",
+  "../results/plan.json": "80839814dc4952d33b603dff3a1f22352281724eb7152333bf8f199bf97f2002",
   "../results/vapor.json": "3e6e7afd9474c13284f98e5eab8cc06ea447dd1b7372f3d868f59cfc4b2ed54d"
  },
  "fig2_layout": {
   "../results/lines.json": "31d4f37589abb61f637472d5e7761ec587c80d65fc2de1b94eb4eec931911021",
-  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b"
+  "../results/plan.json": "80839814dc4952d33b603dff3a1f22352281724eb7152333bf8f199bf97f2002"
  },
  "fig3_power": {
   "../results/lines.json": "31d4f37589abb61f637472d5e7761ec587c80d65fc2de1b94eb4eec931911021",
-  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b"
+  "../results/plan.json": "80839814dc4952d33b603dff3a1f22352281724eb7152333bf8f199bf97f2002"
  },
  "fig4_leftover": {
   "../results/leak.json": "31ec868b02cde10fb5b53daff92a21f74a34e3cfd5c6df4120be17e5746ba34d",
@@ -24,8 +24,8 @@
   "../results/vapors.json": "c5f4431a17c931123f1952ae91af8c160628059c31cdb824f36ef2f7325d2624"
  },
  "figA1_ranking": {
-  "../results/layouts.json": "cb60bf197d6f6d5345dd65ea0caebd0c7c167970f656e4f0dceb51158f9b58b7",
-  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b",
+  "../results/layouts.json": "88d3e83cf8ad5d10e7e4708755a61013f3e7c2ce29f5c00dba4d3ab9136fb3d6",
+  "../results/plan.json": "80839814dc4952d33b603dff3a1f22352281724eb7152333bf8f199bf97f2002",
   "../results/vapor.json": "3e6e7afd9474c13284f98e5eab8cc06ea447dd1b7372f3d868f59cfc4b2ed54d"
  },
  "figV1_pump": {

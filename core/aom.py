@@ -140,6 +140,6 @@ def at_hand_W(laser_W, plan, name):
 
 
 def power_W(line, rabi0_MHz):
-    """the power in the guided mode of a tone with the reduced Rabi frequency rabi0_MHz"""
+    """the power in the guided mode of a tone with the reduced Rabi frequency rabi0_MHz, that of a transition of the strength one of its line (core.structure.rabi_dipole_Cm)"""
     from . import trap
-    return float(trap.power_W_per_rabi2(1.0) * rabi0_MHz ** 2 * (C.D1["dipole_Cm"] / (C.D1 if line == "D1" else C.D2)["dipole_Cm"]) ** 2)
+    return float(trap.power_W_per_rabi2(1.0) * rabi0_MHz ** 2 * (structure.rabi_dipole_Cm("D1") / structure.rabi_dipole_Cm(line)) ** 2)
