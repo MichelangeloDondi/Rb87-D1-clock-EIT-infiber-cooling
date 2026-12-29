@@ -39,4 +39,13 @@ def ideal(t):
 
 got = X.reading(ideal(late), ideal(late + X.WAIT_MS))
 report("the analysis of ideal counts of a thermal cloud gives <n> at the end of the cooling", abs(got - odds) < 1e-12, "%.6f against %.6f" % (got, odds))
+
+rng, many, size, apart, wide = np.random.default_rng(9), 60, 96, 0.01, 0.02          # runs that differ by apart from each other, as by their field, whose atoms scatter by wide
+means = 0.05 + apart * rng.standard_normal(many)
+runs = [dict(n=(m + wide * rng.standard_normal(size)).tolist(), ground=[0.95] * size, trapped=[True] * size, n_t=np.full((len(X.TIMES_US), size), m).tolist(), atom=list(range(size)), addressed=[1.0, 0.05], home=1.0, after=0.05) for m in means]
+counts = lambda share: dict(up=[share] * (X.DRAWN * size), before=[0] * (X.DRAWN * size))
+pairs = [(counts(0.01 + 0.1 * m), counts(0.25)) for m in means]
+r = X.summary(runs, [k % 2 for k in range(many)], pairs, pairs)
+want = float(np.hypot(np.std(means, ddof=1), wide / np.sqrt(size)) / np.sqrt(many))
+report("the error of <n> holds the differences between the runs, within a fifth", abs(r["sem"] / want - 1) < 0.2, "%.5f against %.5f, and %.5f from single atoms" % (r["sem"], want, np.hypot(apart, wide) / np.sqrt(many * size)))
 finish()

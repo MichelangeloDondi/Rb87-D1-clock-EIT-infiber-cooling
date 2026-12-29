@@ -6,7 +6,7 @@ Fig. 19.1 (images/fig1_modes.png): the depth of the lattice along the fiber with
 Fig. 19.2 (images/fig2_shares.png): <n> of four clouds against the share of the LP02 mode, in the lattice, in the cooling light and in both.
 Fig. 19.3 (images/fig3_clouds.png): the configurations of chapter 14 on the D2 line in one mode, in two modes, and in two modes with the settings optimized for them.
 Fig. 19.4 (images/fig4_test.png): what shows the second mode in the laboratory, the spread of the axial frequency, and the share that a launched beam gives.
-Fig. 19.5 (images/fig5_returned.png): two configurations against the share of every beam, when the returned light has the phase of the forward beam between its modes and when it has one of its own.
+Fig. 19.5 (images/fig5_launch.png): two configurations against the sum of the phases of the two cooling beams for several shares of the LP02 mode, and in the light of Gaussian beams against the length of the fiber.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -180,32 +180,44 @@ def test_figure(d):
     figures.save(fig, IMAGES, "fig4_test", [])
 
 
-def returned_figure(d):
-    fig, axs = style.figure("two", 6.0, ncols=2, sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.18, top=0.83, wspace=0.07)
-    zero = 0.07                                                    # the place of the light in one mode on the logarithmic axis
-    for ax, name in zip(axs, run.RETURNED):
-        rows, color = [r for r in d["returned"]["clouds"][name] if r["light"] == "one mode" and r["share"] == r["returned"]], style.COLOR["D2 line"] if "clock" in name else style.OKABE_ITO["vermilion"]
-        one = next(q for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if q["name"] == name and q["extinction_dB"] is None)
-        for own, look in ((False, dict(marker="o", mfc="white", ls=style.DASHED)), (True, dict(marker="s", ls="-"))):
-            q = [r for r in rows if r["own"] == own]
-            ax.errorbar([zero] + [100 * r["share"] for r in q], [one["n_window"]] + [r["n_window"] for r in q], yerr=[one["sem_window"]] + [r["sem_window"] for r in q], color=color, lw=1.2, ms=4.4, elinewidth=0.8, **look)
-        ax.set_xscale("log")
-        ax.set_xticks([zero] + [100 * s for s in run.EVERY], ["0"] + ["%g" % (100 * s) for s in run.EVERY])
-        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
-        ax.minorticks_off()
-        ax.set(xlim=(0.05, 4.2), xlabel="power of every beam in LP$_{02}$ (%)")
-        ax.set_title({"D2 clock, EOM": "clock pair", "D2 stretched, EOM": "stretched pair"}[name], fontsize=style.LABEL_PT, pad=5)
-    decimals(axs[0], 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
-    axs[0].set(ylabel="⟨n⟩ from 7 to 10 ms")
-    for ax, letter in zip(axs, "ab"):
-        style.panel(ax, letter, x=-0.03, y=1.03)
-    fig.legend(handles=[Line2D([], [], color=style.INK, lw=1.2, ms=4.4, label=label, **look) for label, look in (("one phase in both cooling beams", dict(marker="o", mfc="white", ls=style.DASHED)), ("a phase of its own in the returned light", dict(marker="s", ls="-")))],
-               loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.6)
-    figures.save(fig, IMAGES, "fig5_returned", [])
+PAIRS = {"D2 clock, EOM": ("clock pair", style.OKABE_ITO["blue"], "o"), "D2 stretched, EOM": ("stretched pair", style.OKABE_ITO["vermilion"], "s")}
 
 
-FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized",)), "fig4_test": (test_figure, ()), "fig5_returned": (returned_figure, ("returned",))}
+def launch_figure(d):
+    """<n> of the two pairs of the D2 line in the light of one EOM, whose settings are those for one mode: (a) against the sum of the phases of the two cooling beams, and (b) for Gaussian beams against the length of the fiber"""
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.86, wspace=0.07)
+    looks, equal = {0.002: ":", 0.01: "-", 0.03: style.DASHED}, {r["name"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["extinction_dB"] is None}
+    for name, (said, color, marker) in PAIRS.items():
+        q = d["launch"]["clouds"].get(name)
+        if q is None:
+            continue
+        for share in sorted({r["share"] for r in q["sums"]}):
+            rows = sorted((r for r in q["sums"] if r["share"] == share), key=lambda r: r["sum_over_pi"])
+            x, n, e = (np.array([r[k] for r in rows]) for k in ("sum_over_pi", "n_window", "sem_window"))
+            x, n, e = np.append(x, x[0] + 2), np.append(n, n[0]), np.append(e, e[0])          # the sum 2 pi is the sum 0
+            wave = lambda s: np.cos(np.pi * np.outer(s, np.arange(3)))          # the sums s and -s give the same pairs of profiles, so that ln <n> is even and has the period 2 pi
+            fine = np.linspace(0, 2, 200)
+            ax.plot(fine, np.exp(wave(fine) @ np.linalg.lstsq(wave(x[:-1]), np.log(n[:-1]), rcond=None)[0]), color=color, ls=looks[share], lw=1.2)
+            ax.errorbar(x, n, yerr=np.minimum(e, 0.9 * n), ls="none", marker=marker, ms=4.4, color=color, mfc=color if share == 0.01 else "white", elinewidth=0.9, zorder=3)
+        x, held = [r["length_mm"] for r in q["beams"]], [r["held"] for r in q["beams"]]
+        bx.errorbar(x, [r["n_window"] for r in held], yerr=[r["sem_window"] for r in held], ls="none", marker=marker, ms=4.6, color=color, elinewidth=0.9, zorder=3)
+        for a in (ax, bx):
+            a.axhline(equal[name], color=color, lw=0.8, ls=style.DOTTED, zorder=1)
+    ax.set(yscale="log", ylim=(0.004, 0.5), xlim=(-0.08, 2.08), xlabel="sum of the phases of the two cooling beams", ylabel="⟨n⟩ from 7 to 10 ms")
+    ax.set_xticks([0, 0.5, 1, 1.5, 2], ["0", "π/2", "π", "3π/2", "2π"])
+    decimals(ax, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
+    bx.set(xlim=(99.6, 103.8), xlabel="length of the fiber (mm)")
+    bx.set_xticks([100, 101, 102, 103])
+    for a, letter in ((ax, "a"), (bx, "b")):
+        style.panel(a, letter, x=-0.03, y=1.03)
+    handles = [Line2D([], [], color=color, ls="none", marker=marker, ms=4.6, label=said) for said, color, marker in PAIRS.values()]
+    handles += [Line2D([], [], color=style.INK, lw=1.2, ls=looks[s], label="%g percent" % (100 * s)) for s in sorted(looks)] + [Line2D([], [], color=style.MUTED, lw=0.8, ls=style.DOTTED, label="LP$_{01}$ alone")]
+    fig.legend(handles=handles, loc="upper center", ncol=6, frameon=False, fontsize=style.TICK_PT, columnspacing=1.4, handlelength=2.0, handletextpad=0.5)
+    figures.save(fig, IMAGES, "fig5_launch", [os.path.join(RESULTS, "launch.json")])
+
+
+FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized",)), "fig4_test": (test_figure, ()), "fig5_launch": (launch_figure, ("launch",))}
 
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
@@ -255,11 +267,18 @@ def page_values(d):
     if "optimized" in d:                                           # what the search gains in the estimate, over the settings of one mode
         v.update({"two_rise_" + name.lower().replace(", ", "_").replace(" ", "_"): "%.0f" % (100 * (q["estimates"]["searched"] / q["estimates"]["one"] - 1)) for name, q in d["optimized"]["clouds"].items()})
         v["two_gain"] = "%.0f" % max(100 * (1 - q["estimates"]["searched"] / q["estimates"]["held"]) for q in d["optimized"]["clouds"].values())
-    for name, rows in d.get("returned", dict(clouds={}))["clouds"].items():          # own_ and same_ with the share of every beam in tenths of a percent, much_ with more in the returned light, and light_ at the settings searched for two modes
+    for name, q in d.get("launch", dict(clouds={}))["clouds"].items():          # launch_ with the share of every beam in tenths of a percent and the lowest, the highest or the mean value over the sums, and beams_ over the lengths
         t = {"D2 clock, EOM": "clock", "D2 stretched, EOM": "stretched"}[name]
-        for r in rows:
-            k = "light" if r["light"] == "two modes" else "much" if r["returned"] > r["share"] else "%s%g" % ("own" if r["own"] else "same", 1000 * r["share"])
-            v["%s_%s" % (k, t)] = two(r["n_window"])
+        cases = {"launch%g" % (1000 * s): [r["n_window"] for r in q["sums"] if r["share"] == s] for s in {r["share"] for r in q["sums"]}}
+        cases.update(beams=[r["held"]["n_window"] for r in q["beams"]])
+        for key, n in cases.items():
+            v.update({"%s_%s_%s" % (key, t, end): pages.plain(value) for end, value in (("low", min(n)), ("high", max(n)), ("mean", float(np.mean(n))))})
+    if "launch" in d:
+        for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"]:          # the same two pairs in LP01 alone
+            if r["extinction_dB"] is None and r["name"] in d["launch"]["clouds"]:
+                v["alone_" + ("clock" if "clock" in r["name"] else "stretched")] = pages.plain(r["n_window"])
+        s = 100 * np.array(d["launch"]["shares"])
+        v.update(beam_other="%.1f" % (100 - s[0]), beam_third=two(s[2]), beam_fourth=two(s[3]), beam_radius="%.1f" % d["launch"]["radius_um"])
     wide = [w for w in np.linspace(best, 0.85 * a, 400) if share(w) < 0.002]          # the radii that give the LP02 mode less than 0.2 percent of the guided power
     v.update(waist_from="%.1f" % min(wide), waist_to="%.1f" % max(wide))
     return v
@@ -288,7 +307,7 @@ def pure_block(d):
 
 
 def page_content():
-    d = load("shares", "optimized", "returned")
+    d = load("shares", "optimized", "launch")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -297,7 +316,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("shares", "optimized", "returned")
+    d = load("shares", "optimized", "launch")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

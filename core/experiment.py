@@ -238,22 +238,30 @@ def reading(at_once, waited):
     return y[0] - 1e-3 * (COLLECT_US + 0.5 * SWEEP_US) * (y[1] - y[0]) / WAIT_MS
 
 
-def summary(runs, at_once, waited, again=200):
-    """what the atoms of several runs do and what their counts say. runs is a list of cooled(), and at_once and waited hold for each of them the pair of counted() of the red and of the blue sweep. The two sidebands give <n> of a
-    thermal distribution. odds is the number of atoms above the ground level over the number in it, which would be <n> as well. The errors come from atoms drawn again, each with all its draws"""
-    rng, size = np.random.default_rng(1), sum(len(q["n"]) for q in runs)
+def summary(runs, turns, at_once, waited, again=400):
+    """what the atoms of several runs do and what their counts say. runs is a list of cooled(), turns the ellipses of the light of each (0 or 1), and at_once and waited hold for each of them the pair of counted() of the red and of the
+    blue sweep. The two sidebands give <n> of a thermal distribution. odds is the number of atoms above the ground level over the number in it, which would be <n> as well. The atoms of a run share its field and its light. The errors
+    therefore come from whole runs drawn again among those with the same ellipses, each with all its atoms and both of its sweeps, or from single atoms when there is one run of a kind"""
+    rng, sizes = np.random.default_rng(1), np.array([len(q["n"]) for q in runs])
     n, ground, ok = (np.concatenate([q[k] for q in runs]) for k in ("n", "ground", "trapped"))
     t = np.concatenate([q["n_t"] for q in runs], axis=1)
-    t = np.where(t < 0, np.nan, t)
-    start = np.cumsum([0] + [len(q["n"]) for q in runs])
+    here, t = t >= 0, np.where(t < 0, 0.0, t)
+    start, run = np.cumsum(np.append(0, sizes)), np.repeat(np.arange(len(runs)), sizes)
     atom = np.concatenate([np.tile(np.array(q["atom"]) + s, DRAWN) for q, s in zip(runs, start)])
-    odds = lambda w: float(np.sum(w * (1 - ground) * ok) / np.sum(w * ground * ok))
-    x, mean, draws = reading(shares(at_once), shares(waited)), float(n[ok].mean()), []
-    for _ in range(again):
-        w = np.bincount(rng.integers(size, size=size), minlength=size)
-        y = reading(shares(at_once, w[atom]), shares(waited, w[atom]))
-        draws.append((y, y * np.sum(w * ok) / np.sum(w * n * ok), odds(w)))
-    sem = np.std(draws, axis=0)
-    return dict(atoms=size, runs=len(runs), trapped=float(ok.mean()), n=mean, sem=float(n[ok].std() / np.sqrt(ok.sum())), odds=odds(np.ones(size)), odds_sem=float(sem[2]), odds_addressed=float(np.divide(*np.sum([q["addressed"][::-1] for q in runs], axis=0))), times_us=TIMES_US.tolist(), n_t=np.nanmean(t, axis=1).tolist(),
-                sem_t=(np.nanstd(t, axis=1) / np.sqrt(np.isfinite(t).sum(axis=1))).tolist(), home=float(np.mean([q["home"] for q in runs])), after=float(np.mean([q["after"] for q in runs])), at_once=shares(at_once), waited=shares(waited),
-                reading=float(x), reading_sem=float(sem[0]), over=float(x / mean), over_sem=float(sem[1]))
+    alike = [g for g in (np.nonzero(np.array(turns) == k)[0] for k in (0, 1)) if len(g)]
+    few = min(len(g) for g in alike)
+
+    def weights():
+        if few < 2:
+            return np.bincount(rng.integers(len(n), size=len(n)), minlength=len(n))
+        return sum(np.bincount(rng.choice(g, len(g)), minlength=len(runs)) for g in alike)[run]
+
+    def values(w):
+        """<n> at the end and at the times, the excited over the ground level, the reading, and the reading over <n>"""
+        mean, read = np.sum(w * n * ok) / np.sum(w * ok), reading(shares(at_once, w[atom]), shares(waited, w[atom]))
+        return np.concatenate([[mean, np.sum(w * (1 - ground) * ok) / np.sum(w * ground * ok), read, read / mean], (t @ w) / (here @ w)])
+    v = values(np.ones(len(n)))
+    sem = np.std([values(weights()) for _ in range(again)], axis=0) * (np.sqrt(few / (few - 1)) if few > 1 else 1.0)          # a spread among few runs comes out too small
+    return dict(atoms=len(n), runs=len(runs), trapped=float(ok.mean()), n=float(v[0]), sem=float(sem[0]), odds=float(v[1]), odds_sem=float(sem[1]), odds_addressed=float(np.divide(*np.sum([q["addressed"][::-1] for q in runs], axis=0))),
+                times_us=TIMES_US.tolist(), n_t=v[4:].tolist(), sem_t=sem[4:].tolist(), home=float(np.mean([q["home"] for q in runs])), after=float(np.mean([q["after"] for q in runs])), at_once=shares(at_once), waited=shares(waited),
+                reading=float(v[2]), reading_sem=float(sem[2]), over=float(v[3]), over_sem=float(sem[3]))

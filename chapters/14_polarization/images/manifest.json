@@ -30,7 +30,8 @@
  },
  "figV3_waves": {
   "../../33_aom_light/results/waves.json": "192ae3188034283e643cf9bc47c44edd1f5a6689cccb69a7d28ffba7b665eb86",
-  "../results/waves.json": "6ba08ea34a5f707c4c1fbcdb7ac5d7da9cfa5b31112d469d652f7da9a1782090"
+  "../results/waves.json": "6ba08ea34a5f707c4c1fbcdb7ac5d7da9cfa5b31112d469d652f7da9a1782090",
+  "../results/waves_more.json": "039312e57bd21dd717c7d907faeb14ea1d364db87d025a7d0776b45f91a35236"
  },
  "figV4_minima": {
   "../results/minima.json": "9ca1aaa937a8dd8049a436468c089cd7494a77c9db787bab5affbe270012aead"

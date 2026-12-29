@@ -29,6 +29,14 @@ rng, n, N = np.random.default_rng(40), 0.03, 20000
 counts = rng.binomial(N, n / (1 + n), 4000) / N
 spread = np.std(counts / (1 - counts))
 report("the counting error of <n> is that of Eq. (A40.4)", abs(spread / (np.sqrt(n / (1 + n) * (1 - n / (1 + n)) / N) * (1 + n) ** 2) - 1) < 0.05, "%.2e" % spread)
+w, n = d["sensing"]["shared"], d["sensing"]["n_cooled"]
+want = (1 + n) * np.sqrt(2 * n / np.array(w["atoms"])) / 0.1
+report("with one atom in each site the smallest rate of heating is that of Eq. (40.1)", np.allclose(w["alone"], want, rtol=1e-9), "%.4f per second for %.0f atoms" % (w["alone"][0], w["atoms"][0]))
+rng, N, partners, t = np.random.default_rng(41), 20000, 0.5, 0.05         # counts of two thermal clouds, before and after a wait with collisions
+later = n + w["per_partner_per_s"] * partners * t
+draw = lambda m: (lambda c: c / (1 - c))(rng.binomial(N, m / (1 + m), 4000) / N)
+got, want = np.std(draw(later) - draw(n)) / t, np.sqrt((n * (1 + n) ** 2 + later * (1 + later) ** 2) / N) / t
+report("with collisions it is that of Eq. (A40.5), from simulated counts", abs(got / want - 1) < 0.05, "%.4f and %.4f per second" % (got, want))
 cold = d["merit"]["lowered"]["transferred"][0]                # of the coldest cloud of Fig. 40.4, whose atoms fill the velocities up to one recoil evenly
 u = np.linspace(0, run.V_LATTICE, 20001)
 W, tau = np.hypot(np.pi / (1e-6 * run.PULSE_US), 4 * np.pi * u / 780.241e-9), 1e-6 * run.PULSE_US

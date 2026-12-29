@@ -24,7 +24,7 @@ With a quarter of the light returned in place of a half ⟨n⟩ of the clock pai
 
 ### 3. The second guided mode
 
-One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.022<!--/v--> even with its light optimized again, when both cooling beams have one phase between the modes. The returned light has its own phase, and the same share then brings the pair to <!--v:md_own1-->0.057<!--/v--> in unchanged light. The photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
+One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.022<!--/v--> even with its light optimized again, when both cooling beams have the same profile. Their launch at the two ends of the fiber decides this. In unchanged light it puts the pair between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
 
 ## In the model
 
@@ -84,7 +84,7 @@ The cooling light acts along the fiber alone, and the atoms keep their radial te
 
 ### 11. The release of the cooled atoms
 
-An atom released at once from the axial ground level keeps a spread of several photon momenta. A slow release brings the cloud to <!--v:use_T_low-->77<!--/v--> nK along the fiber ([chapter 40](../chapters/40_uses/README.md)). After a free expansion for a time t, a short harmonic kick of frequency ω_k and duration τ can remove the correlation of position and velocity:
+An atom released at once from the axial ground level keeps a spread of several photon momenta. A slow release brings the cloud to <!--v:use_T_low-->75<!--/v--> nK along the fiber ([chapter 40](../chapters/40_uses/README.md)). After a free expansion for a time t, a short harmonic kick of frequency ω_k and duration τ can remove the correlation of position and velocity:
 
 ```math
 \omega_k^2\tau = \frac{1}{t} \quad \Rightarrow \quad v_\mathrm{f} = -\frac{z_\mathrm{i}}{t}. \qquad (4)

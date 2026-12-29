@@ -6,7 +6,9 @@
 
 The chapters before take every beam in the fundamental mode LP₀₁ of the hollow core. The core guides more modes, and a beam that enters the fiber excites several of them. This chapter puts a share of the power into LP₀₂, the next mode with the symmetry of the model. It reads the photographs of the guided light with these two modes and follows four clouds in them.
 
-The flat top of the photographs needs at least <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.027<!--/v--> to <!--v:both10_d2_tone-->0.038<!--/v-->. A beam of <!--v:waist_none-->18.4<!--/v--> µm at the entry of the fiber avoids this. It excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent of its power into LP₀₁.
+The flat top of the photographs needs at least <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.027<!--/v--> to <!--v:both10_d2_tone-->0.038<!--/v-->. A beam of <!--v:waist_none-->18.4<!--/v--> µm at the entry of the fiber excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent of its power into LP₀₁.
+
+The two cooling beams enter at opposite ends, so that their profiles differ along the fiber. The clock pair then ends between <!--v:launch10_clock_low-->0.020<!--/v--> and <!--v:launch10_clock_high-->0.094<!--/v--> with one percent of LP₀₂ in every beam, by the launch. The stretched pair stays at or below <!--v:launch10_stretched_high-->0.012<!--/v--> ([the last section](#the-launch-of-the-two-cooling-beams)).
 
 ## Two modes in the core
 
@@ -70,14 +72,22 @@ The launch sets the share. A centered beam of <!--v:waist_best-->16.8<!--/v--> �
 
 A beam off the axis also excites modes without this symmetry, which the model omits ([validation](VALIDATION.md#b-the-light)). The settings are in the [appendix](APPENDIX.md).
 
-## The returned light
+## The launch of the two cooling beams
 
-![The mean axial occupation of the clock pair and of the stretched pair against the share of the second mode, with one phase between the modes in both cooling beams and with a phase of its own in the returned light](images/fig5_returned.png)
+![The mean axial occupation of the clock pair and of the stretched pair against the sum of the phases of the two cooling beams for three shares of the second mode, and against the length of the fiber for Gaussian beams](images/fig5_launch.png)
 
-*__Fig. 19.5. A phase of its own in the returned light.__ ⟨n⟩ between 7 and 10 ms against the share of every beam in LP₀₂, (a) for the clock pair and (b) for the stretched pair of the D2 line in the light of one laser with the EOM. Every setting is that of one mode.*
+*__Fig. 19.5. The launch of the two cooling beams.__ ⟨n⟩ of the two pairs of the D2 line in the light of one laser with the EOM, in the settings for one mode. (a) With three shares of every beam in LP₀₂, against the sum of the phases of the two beams. A sum and its opposite give the same pairs of profiles, so that the curves are even. (b) For centered Gaussian beams of <!--v:beam_radius-->18.4<!--/v--> µm against the length of the fiber.*
 
-The sections above give all the cooling light one phase between its two modes. The returned light leaves the fiber at the tip and enters it anew. Its phase is then its own, and the two cooling beams have different profiles. The light shifts of the control and of the repumper no longer fall together along an orbit.
+The sections above give both cooling beams the same profile at every place. They enter the fiber at opposite ends and run against each other. At the height z the phases between their two modes are
 
-This matters for the clock pair (Fig. 19.5). With one percent in every beam it ends at <!--v:same10_clock-->0.026<!--/v--> with one phase and at <!--v:own10_clock-->0.057<!--/v--> with two. The light that is optimized for one phase gives <!--v:light_clock-->0.058<!--/v-->. Ten percent in the returned light and one percent in the other beams give <!--v:much_clock-->0.19<!--/v-->. The stretched pair hardly feels the second phase at one percent, with <!--v:own10_stretched-->0.014<!--/v--> against <!--v:same10_stretched-->0.013<!--/v-->. At three percent it ends at <!--v:own30_stretched-->0.044<!--/v--> against <!--v:same30_stretched-->0.028<!--/v-->.
+```math
+\varphi_\mathrm{f} = a + 2\pi z/L_\mathrm{b}, \qquad \varphi_\mathrm{r} = b - 2\pi z/L_\mathrm{b}, \qquad (19.3)
+```
 
-The launch avoids this. A centered beam with a radius between <!--v:waist_from-->17.4<!--/v--> and <!--v:waist_to-->19.6<!--/v--> µm gives LP₀₂ less than 0.2 percent of the guided power. With 0.2 percent in every beam the clock pair ends at <!--v:own2_clock-->0.022<!--/v-->.
+with a and b set where the beams enter. Every atom meets another pair of phases, but their sum a + b is the same for all of them. The launch sets it. The two profiles are equal for the sum zero. For the sum π one beam is peaked where the other one is flat.
+
+This matters for the clock pair. The light shifts of the control and of the returned repumper have to fall together away from the axis, or the resonance leaves the red sideband. With one percent in every beam ⟨n⟩ is <!--v:launch10_clock_low-->0.020<!--/v--> at best and <!--v:launch10_clock_high-->0.094<!--/v--> at worst (Fig. 19.5a), and <!--v:launch10_clock_mean-->0.054<!--/v--> on average over the launches. With 0.2 percent the worst launch gives <!--v:launch2_clock_high-->0.026<!--/v-->, and with 3 percent <!--v:launch30_clock_high-->0.23<!--/v-->. The stretched pair hardly feels the launch, with <!--v:launch10_stretched_low-->0.0091<!--/v--> to <!--v:launch10_stretched_high-->0.012<!--/v--> at one percent.
+
+A centered Gaussian beam of <!--v:beam_radius-->18.4<!--/v--> µm excites no LP₀₂, and any radius between <!--v:waist_from-->17.4<!--/v--> and <!--v:waist_to-->19.6<!--/v--> µm gives it less than 0.2 percent of the guided power. It still puts <!--v:beam_other-->0.8<!--/v--> percent of the guided power into other modes, <!--v:beam_third-->0.30<!--/v--> percent of it into LP₀₃ and <!--v:beam_fourth-->0.19<!--/v--> percent into LP₀₄. Their beat lengths are shorter, and the sums of their phases turn with the length of the fiber. The clock pair, which reaches <!--v:alone_clock-->0.016<!--/v--> in LP₀₁ alone, ends between <!--v:beams_clock_low-->0.024<!--/v--> and <!--v:beams_clock_high-->0.062<!--/v--> over the five lengths (Fig. 19.5b). The stretched pair ends between <!--v:beams_stretched_low-->0.0081<!--/v--> and <!--v:beams_stretched_high-->0.017<!--/v-->, against <!--v:alone_stretched-->0.0068<!--/v--> in LP₀₁ alone.
+
+Optics that image the end of the fiber on the mirror return every mode with its own phase. The sum is then twice the phase at the end, and the same span of values applies. A smaller share of the higher modes therefore helps in every case, and a beam with the profile of LP₀₁ would leave none.

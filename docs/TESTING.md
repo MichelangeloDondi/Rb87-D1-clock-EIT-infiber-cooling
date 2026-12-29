@@ -90,6 +90,7 @@ counts     percent in F = 2 after a sweep   red    blue    none
            at once                        2.72   28.5    0.41
            after a wait of 10 ms          8.13   31.3    0.41
 analysis   <n> = 0.053 +- 0.009 at the end of the cooling, from these counts
+corrected  <n> = 0.059 +- 0.01 with the factor 1.11 of the model for this light
 ```
 
 A quarter of the cooling light returns, the field scatters by 10 mG from run to run, and an atom shares its site with 1.4 others. The noise of the lattice phase adds 28 quanta per second, as measured in [a conveyor belt](../chapters/45_lattice_light/README.md#cooling-with-the-same-beam). Options change the extinction ratio, the partners, the heating and the scatter of the field.
@@ -106,9 +107,9 @@ for any share of the atoms that a sweep moves. The lattice heats the atoms until
 
 *__Fig. 3. The experiment with simulated atoms,__ <!--v:run_atoms-->18432<!--/v--> in each case. (a) ⟨n⟩ during the cooling for three extinction ratios. (b) The atoms counted in F = 2 after a sweep over each sideband, at once (filled) and after a wait of 10 ms (open). (c) ⟨n⟩ of Eq. (1) against that of the atoms, with 1.4 partners in a site (filled) and without (open). The colors are those of (a).*
 
-At 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the counts give <!--v:run_read_20-->0.039 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_n_15-->0.049 ± 0.001<!--/v--> and <!--v:run_read_15-->0.045 ± 0.002<!--/v-->, and at 10 dB <!--v:run_n_10-->0.086 ± 0.002<!--/v--> and <!--v:run_read_10-->0.068 ± 0.003<!--/v-->.
+At 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the counts give <!--v:run_read_20-->0.039 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_n_15-->0.049 ± 0.002<!--/v--> and <!--v:run_read_15-->0.045 ± 0.002<!--/v-->, and at 10 dB <!--v:run_n_10-->0.086 ± 0.002<!--/v--> and <!--v:run_read_10-->0.068 ± 0.003<!--/v-->.
 
-The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta only <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. [The measurement](MEASUREMENT.md#from-a-reading-to-a-claim) compares this ratio with two others that need no factor from a model.
+The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. With partners a model factor corrects them to <!--v:run_true_20-->0.043 ± 0.002<!--/v--> and <!--v:run_true_10-->0.085 ± 0.004<!--/v--> ([chapter 45](../chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run)). [The measurement](MEASUREMENT.md#from-a-reading-to-a-claim) compares this ratio with two that need no factor.
 
 ## One program to read from top to bottom
 
@@ -132,7 +133,7 @@ At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 �
 
 The second programs share only the measured constants with the study, or take one step in another way:
 
-- *Wave functions* describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit. For EIT cooling the ratio of the two values of ⟨n⟩ is <!--v:wave_ratio-->1.02 ± 0.08<!--/v--> over the atoms of <!--v:wave_cases-->26<!--/v--> configurations (chapters [14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function) and [39](../chapters/39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs)). [Chapter 36](../chapters/36_raman_cooling/README.md#tests-of-the-model) holds this test for the pulses.
+- *Wave functions* describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit. For EIT cooling the ratio of the two values of ⟨n⟩ is <!--v:wave_ratio-->0.99 ± 0.05<!--/v--> over <!--v:wave_cases-->39<!--/v--> sets of settings (chapters [14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function) and [39](../chapters/39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs)). [Chapter 36](../chapters/36_raman_cooling/README.md#tests-of-the-model) holds this test for the pulses.
 - *Product states* build the atom from its nuclear and electronic spins, without the matrix elements of the study (chapters [14](../chapters/14_polarization/VALIDATION.md#c-the-trajectories) and [34](../chapters/34_cooling_channels/VALIDATION.md#c-the-shifting-tone)).
 - The *density matrix* keeps every coherence that the pulses of [chapter 36](../chapters/36_raman_cooling/VALIDATION.md#b-one-atom-with-its-whole-density-matrix) leave out.
 - A *two-level atom* on its orbit repeats the sweeps of [chapter 45](../chapters/45_lattice_light/VALIDATION.md).

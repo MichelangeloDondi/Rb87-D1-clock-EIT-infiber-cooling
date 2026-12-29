@@ -16,7 +16,7 @@ When the lattice goes out at once, an atom in the level n of a site with the fre
 f_n(v) = \frac{H_n(v/v_0)^2 e^{-(v/v_0)^2}}{2^n n! \sqrt{\pi} v_0}, \qquad v_0 = \sqrt{\frac{\hbar\omega_z}{m}}. \qquad (\text{A}40.1)
 ```
 
-The cloud adds the levels with their populations and the sites with their frequencies across the core. For the cloud as loaded the populations are thermal at 30 µK in each site. For the cooled cloud they are the ground level of the final cloud of [chapter 13](../13_second_drive/README.md) and a geometric tail with its mean ⟨n⟩.
+The cloud adds the levels with their populations and the sites with their frequencies across the core. For the cloud as loaded the populations are thermal at 30 µK in each site. For the cooled cloud they are the ground level of the clock pair of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) with one EOM, in light of 20 dB, and a geometric tail with its mean ⟨n⟩.
 
 When the lattice is lowered slowly, the level n turns into the band n of a weak lattice. Its atoms end with the velocities of the Brillouin zone n + 1, between n and n + 1 recoils v_L = h/mλ of a lattice photon. For a thermal distribution with the Boltzmann factor b = ⟨n⟩/(1 + ⟨n⟩) the axial temperature is then
 
@@ -49,6 +49,14 @@ N = \frac{P (1 - P) (1 + \langle n\rangle)^4}{\delta^2} \qquad (\text{A}40.4)
 ```
 
 atoms for one standard deviation. A rate of heating follows from two readings, with and without the wait. Intensity noise heats by Eq. (1) of [Applications](../../docs/APPLICATIONS.md#motional-states-and-sensors-of-noise). A lattice that shakes with the spectral density S_x(ω) heats by πmω_z³S_x(ω_z)/2ħ quanta per second [2].
+
+In a shared site the collisions add h = <!--v:share_heat-->19<!--/v--> quanta per second for each partner, the product of their rate and of the quanta that each one gives an atom ([chapter 23](../23_density/README.md#the-collisions-between-the-atoms-of-a-site)). With N_p partners and the wait t the smallest rate of N atoms is
+
+```math
+\delta\dot{n} = \frac{1}{t} \left[\frac{s(\langle n\rangle) + s(\langle n\rangle + h N_\mathrm{p} t)}{N}\right]^{1/2}, \qquad s(n) = n (1 + n)^2, \qquad (\text{A}40.5)
+```
+
+which is Eq. (40.1) without partners. Fig. 40.3b takes the wait up to 100 ms that makes it smallest, and the partners of a cloud of 1.1 mm rms length.
 
 ## References
 

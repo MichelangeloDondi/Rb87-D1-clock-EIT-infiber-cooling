@@ -15,7 +15,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("shares", "optimized", "returned")
+d = plots.load("shares", "optimized", "launch")
 r = np.linspace(0.5, 24.0, 48)
 one, two = M.Two(), M.Two(0.01, 2.0)
 report("without the second mode the profile and its slope are those of core.trap and core.orbits",
@@ -36,11 +36,16 @@ for name, q in d["shares"]["clouds"].items():
     a, b = q["pure"], before[name]
     report("%s: the cloud in one mode agrees with that of its chapter within three standard errors" % plots.NAMES[name],
            abs(a["n_window"] - b["n_window"]) < 3 * np.hypot(a["sem_window"], b["sem_window"]), "%.4f and %.4f" % (a["n_window"], b["n_window"]))
-three = M.phases(run.BATCHES), M.back_phases(run.BATCHES)
-report("the phases of the returned light take every interval once and differ from those of the forward beam", np.allclose(sorted(three[1]), sorted(b for _, b in three[0])) and np.mean([abs(b - c) > 1e-9 for (_, b), c in zip(*three)]) > 0.7)
-if "returned" in d:
-    q = next(r for r in d["returned"]["clouds"]["D2 clock, EOM"] if not r["own"] and r["share"] == run.SEARCH_SHARE)
-    b = d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"]["held"]
-    report("with one phase in both cooling beams the clouds of the stages returned and optimized agree within three standard errors", abs(q["n_window"] - b["n_window"]) < 3 * np.hypot(q["sem_window"], b["sem_window"]), "%.4f and %.4f" % (q["n_window"], b["n_window"]))
+turns = np.array(M.launched_phases(run.BATCHES, 0.5 * np.pi))
+report("the phases of the two cooling beams have the same sum at every place, and those of each beam cover a whole turn evenly", np.allclose(turns[:, 1] + turns[:, 2], 0.5 * np.pi) and np.allclose(np.diff(np.sort(turns[:, 1])), 2 * np.pi / run.BATCHES))
+a, b = (M.Two(0.01, f) for f in (0.7, -0.7))
+report("two cooling beams whose phases add to zero have the same profile", np.allclose(a.profile(r), b.profile(r), rtol=1e-12))
+shares = M.shares_of_gaussian(run.GAUSSIAN_UM, 40)
+report("a Gaussian beam of the stage launch has no light in LP02, and its modes hold all the guided power", shares[1] < 2e-6 and abs(shares.sum() - 1) < 1e-9, "%.1e of the power in LP02, %.4f in LP01" % (shares[1], shares[0]))
+if "launch" in d:
+    q = d["launch"]["clouds"]["D2 clock, EOM"]["sums"]
+    a, b = next(r for r in q if r["share"] == run.SEARCH_SHARE and not r["sum_over_pi"]), d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"]["held"]
+    spread = np.std(a["by_phase"], ddof=1) / np.sqrt(len(a["by_phase"]))          # the atoms at each phase of the lattice are one part of the error
+    report("with equal profiles the clouds of the stages launch and optimized agree within three standard errors", abs(a["n_window"] - b["n_window"]) < 3 * np.hypot(max(a["sem_window"], spread), b["sem_window"]), "%.4f and %.4f" % (a["n_window"], b["n_window"]))
 chapter.refinement(HERE, plots.page_content())
 finish()

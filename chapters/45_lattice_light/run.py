@@ -16,6 +16,8 @@
     python run.py searched   results/searched.json the estimate of ⟨n⟩ of both pairs of the D2 line in this elliptical light, with the light of one EOM held and with every setting searched again
     python run.py quarter    results/quarter.json  the light of the clock pair in this elliptical light with a quarter of it returned, for the program experiment.py
     python run.py experiment results/experiment.json the whole experiment (experiment.py) with 18432 atoms in each case, for three extinction ratios and with and without partners
+    python run.py factor     results/factor.json   the factor that corrects the <n> of the counts, from results/calibration.json, which holds the axial levels of 24 cooled clouds, each in an apparatus of its own, at every distance from the
+                                                  axis, and the share of the atoms of a level that a sweep moves there
     python run.py moving     results/moving.json    <n> of an atom in the ground level after 10 ms in the pattern that the second beam forms with the lattice beam from above, against the difference of their frequencies
     python run.py limits     results/limits.json    the uncertainty of the share of the excited atoms against the number of atoms, beside that of the train of chapter 35
     python run.py route      results/route.json     the share of the atoms of n = 1 from an atom of two levels on classical orbits, for VALIDATION
@@ -493,7 +495,7 @@ def experiment():
     rows, order = [], [r for _, _, members in mine for r in members]
     for i, c in enumerate(CASES):
         pairs = [[[swept[2 * g + a][i][j][wait] for a in (0, 1)] for wait in (0, 1)] for g, (_, _, members) in enumerate(mine) for j in range(len(members))]
-        q = X.summary([runs[c, r] for r in order], [p[0] for p in pairs], [p[1] for p in pairs])
+        q = X.summary([runs[c, r] for r in order], [r % 2 for r in order], [p[0] for p in pairs], [p[1] for p in pairs])
         rows.append(dict(extinction_dB=c[0], partners=c[1], **q))
         print("%g dB, %g partners: <n> = %.4f +- %.4f, from the counts %.4f +- %.4f, ratio %.2f +- %.2f, excited over ground %.4f" % (*c, q["n"], q["sem"], q["reading"], q["reading_sem"], q["over"], q["over_sem"], q["odds"]), flush=True)
     mean = lambda key: float(np.mean([a[key] for a in atoms]))
@@ -511,6 +513,73 @@ def experiment():
     by_level = [float(up[levels == n].mean()) for n in range(5)]
     print("moved by the red sweep of n = 0 to 4:", np.round(by_level, 4).tolist(), flush=True)
     O.save(RESULTS, "experiment.json", dict(moved=by_level, rows=rows, level=float(np.mean(np.concatenate([a["level"] for a in atoms]))), **{key: mean(key) for key in ("captured", "carried", "time_ms", "across_uK", "along_uK")}))
+
+
+def collided(n, partners, heating=28.0):
+    """what the collisions between the end of the cooling and the counts do to a reading, for a thermal cloud with the mean n: the slope of the readings against the wait (quanta per s), and the <n> at the end of the cooling from their
+    straight line, over that without collisions. The program experiment.py leaves these collisions out. An atom that has collided gets a thermal distribution with the mean quanta of a collision (chapter 23)"""
+    from scipy.linalg import expm
+    from core.collisions import Partners
+    from core import trap, constants as C
+    k = np.arange(60)
+    moved = O.load(RESULTS, "experiment.json")["moved"]            # the share that the red sweep moves of each level
+    red = np.interp(k, np.arange(len(moved)), moved)
+    blue = np.append(red[1:], red[-1])
+    Q = np.diag(-(2.0 * k + 1)) + np.diag(k[1:].astype(float), -1) + np.diag(k[1:].astype(float), 1)
+    Q[-1, -1] = -float(len(k) - 1)
+    thermal = lambda m: (m / (1 + m)) ** k / (1 + m)
+    one = Partners(1, config.STARTS["default"][0])
+    z0 = 1e-3 * trap.gravity()["x0_nm"]                            # the zero-point amplitude (um)
+    rate, quanta = 1e6 * one.rate(z0), one.rate(z0, heat=True) * C.KHZ_PER_UK / trap.axial_frequency_kHz()
+    hot, first, out = thermal(quanta), 1e-6 * (X.COLLECT_US + 0.5 * X.SWEEP_US), []
+    for N in (0.0, partners):
+        y = []
+        for t in (first, first + 1e-3 * X.WAIT_MS):
+            hit = 1 - np.exp(-rate * N * t)
+            P = (1 - hit) * expm(heating * t * Q) @ thermal(n) + hit * expm(0.5 * heating * t * Q) @ hot
+            y.append(P @ red / (P @ blue - P @ red))
+        slope = (y[1] - y[0]) / (1e-3 * X.WAIT_MS)
+        out.append((slope, y[0] - slope * first))
+    return dict(partners=partners, n=n, slope_per_s=[float(s) for s, _ in out], ratio=float(out[1][1] / out[0][1]))
+
+
+def factor():
+    """<n> over its value from the counts for the 24 clouds of results/calibration.json, and a straight line against the impurity of the light, 10^(-dB/10). The counts are those of a sweep over each sideband at once and after a wait, less those
+    without a sweep. None of these clouds belongs to the stage experiment, so that its runs test the factor"""
+    from scipy.linalg import expm
+    q, k = O.load(RESULTS, "calibration.json"), np.arange(30)
+    Q = np.diag(-(2.0 * k + 1)) + np.diag(k[1:].astype(float), -1) + np.diag(k[1:].astype(float), 1)          # heating by one quantum per unit of time
+    Q[-1, -1] = -float(len(k) - 1)
+
+    def smooth(side, level):
+        """the share that a sweep moves against the distance from the axis: a polynomial of the fourth order through the clouds of the table"""
+        s = q["sweeps"]["%s %d" % (side, level)]
+        r, w, c = np.array(s["radii_um"]), np.array(s["weight"], float), np.array(s["counted"], float)
+        mean = np.nansum(np.where(np.isfinite(c), c * w, 0), 0) / np.maximum(np.sum(np.where(np.isfinite(c), w, 0), 0), 1e-30)
+        w = w.sum(0)
+        ok = (w > 1e-3 * w.max()) & np.isfinite(mean)
+        ok[0] = False
+        fit = np.poly1d(np.polyfit(r[ok], mean[ok], 4, w=np.sqrt(w[ok])))
+        return lambda x: np.clip(fit(np.minimum(x, r[ok].max())), 0.02, 0.98)
+    moved, waits, parts, out = {key: smooth(*key) for key in (("red", 1), ("red", 2), ("blue", 1), ("blue", 2))}, (0.0, X.WAIT_MS), np.array([0.75, 0.25]), []
+    times = np.array(waits) + 1e-3 * (X.COLLECT_US + 0.5 * X.SWEEP_US)
+    for row in q["rows"]:
+        P, y = np.array(row["table"]), []
+        P = np.pad(P, ((0, 0), (0, len(k) - P.shape[1])))
+        r = (np.arange(len(P)) + 0.5) * q["step_um"]
+        red = np.column_stack([np.full(len(r), q["false"]), moved["red", 1](r)] + [moved["red", 2](r)] * (len(k) - 2))
+        blue = np.column_stack([moved["blue", 1](r)] + [moved["blue", 2](r)] * (len(k) - 1))
+        for t in times:
+            here, none = P @ expm(1e-3 * row["heat_per_s"] * t * Q).T, row["in_2"] + X.CROSSED
+            a, b = float(np.sum(here * red)) + none, float(np.sum(here * blue)) + none
+            y.append((a - none) / (b - a))
+        slope = (y[1] - y[0]) / (times[1] - times[0])
+        out.append(dict(extinction_dB=row["extinction_dB"], n=row["n"], reading=float(y[0] - slope * times[0])))
+    b, a = np.polyfit([10 ** (-0.1 * r["extinction_dB"]) for r in out], [r["n"] / r["reading"] for r in out], 1)
+    O.save(RESULTS, "factor.json", dict(rows=out, line=[float(a), float(b)], factors={"%g" % dB: float(a + b * 10 ** (-0.1 * dB)) for dB in (20.0, 15.0, 10.0)}, spread=float(np.std([r["n"] / r["reading"] / (a + b * 10 ** (-0.1 * r["extinction_dB"])) for r in out], ddof=2)),
+                                       waited=collided(0.035, 1.4)))
+    print(O.load(RESULTS, "factor.json")["waited"], flush=True)
+    print("the factor is %.3f + %.2f times the impurity: " % (a, b) + ", ".join("%.3f at %g dB" % (a + b * 10 ** (-0.1 * dB), dB) for dB in (20.0, 15.0, 10.0)), flush=True)
 
 
 APART_MHZ = np.unique(np.concatenate([np.geomspace(0.2, 1.2, 110), np.geomspace(1.2, 7000.0, 26), [110.0]]))          # the differences of the two frequencies
@@ -618,7 +687,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=r["n_t"][k], sem=r["sem_t"][k], start="default", label="%s, sweeps", what="sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"))
 
 
-STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, quarter=quarter, experiment=experiment, moving=moving, limits=limits, route=route, headline=headline)
+STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, factor=factor, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, quarter=quarter, experiment=experiment, moving=moving, limits=limits, route=route, headline=headline)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

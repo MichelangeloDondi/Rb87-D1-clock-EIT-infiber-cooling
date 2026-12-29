@@ -20,6 +20,8 @@
     python run.py elsewhere_pulses results/elsewhere_pulses.json five configurations of the pulses in four cases, searched from settings anywhere in their range
     python run.py shared        results/shared.json    the configurations and the pulses in clouds of further sizes, whose atoms share their sites, and with every condition of the stage single changed at once for one atom in a
                                                        site and for 1e5 atoms
+    python run.py first         results/first.json     the clock pair in the light of one EOM near 4 G for other returned fractions in impure light, with every setting searched for each, and under a changed condition in the settings
+                                                       of the ideal ones
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
@@ -987,6 +989,48 @@ def drives(only=None):
         O.save(RESULTS, "drives.json", dict(dB=20.0, rows=[rows[k] for k in sorted(rows)], opened=dict(drive_MHz=worst["drive_MHz"], **dict(zip(("with", "without"), _without(worst["y"]))))))
 
 
+FIRST_LIGHT = "D2 clock, EOM"                                      # of the stage first, with its returned fractions and extinction ratios, and the conditions under which its ideal settings stay
+FIRST = ((0.25, 20.0), (0.25, 15.0), (0.25, 10.0), (0.25, 6.0), (0.1, 20.0), (0.1, 15.0), (0.1, 10.0))
+KEPT = ((0.5, None), (0.5, 20.0), (0.5, 10.0), (0.25, None), (0.15, None))
+
+
+def _returned(R):
+    """a process whose light returns the fraction R"""
+    from core import optima as OP
+    OP.R = float(np.log10(R))
+
+
+def _first_cloud(job):
+    from core import optima as OP
+    key, y, k, dB, phase = job
+    return OP.cloud(UNITS, "%s_%d_%d" % (key, phase, k), FIRST_LIGHT, y, k, dB, phase)
+
+
+def first():
+    from core import optima as OP
+    equal = {r["extinction_dB"]: r["y"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == FIRST_LIGHT}
+    said = lambda R, dB: "R = %g, %s" % (R, "pure light" if dB is None else "%g dB" % dB)
+
+    def clouds(key, y, R, dB, each, pool):
+        got = pool.map(_first_cloud, [(key, y, k, dB, phase) for phase in ((0,) if dB is None else (0, 1)) for k in range(each)], chunksize=1)
+        n = np.array([g["n_window"] for g in got])
+        return dict(R=R, extinction_dB=dB, n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=len(n)), got
+    rows, kept = [], []
+    for R, dB in FIRST:
+        _returned(R)
+        starts = [r["y"] for r in rows] + [y for d, y in sorted(((d, y) for d, y in equal.items() if d), key=lambda q: abs(q[0] - dB))]
+        with Pool(WORKERS, initializer=_returned, initargs=(R,)) as pool:
+            q = keep.unit(UNITS, "first_search_%g_%g" % (R, dB), [R, dB, starts], lambda: OP.search(FIRST_LIGHT, starts, pool, dB=dB))
+            r, got = clouds("first_%g_%g" % (R, dB), q["y"], R, dB, 8, pool)
+        rows.append(dict(r, y=q["y"], estimate=q["n"], **{k: float(np.mean([g[k] for g in got])) for k in ("lost_10ms", "P0", "photons", "home")}, times_us=got[0]["times_us"], n_t=np.mean([g["n_t"] for g in got], axis=0).tolist()))
+        print("%s: estimate %.4f, clouds %.4f +- %.4f" % (said(R, dB), q["n"], r["n_window"], r["sem_window"]), flush=True)
+    for R, dB in KEPT:
+        with Pool(WORKERS, initializer=_returned, initargs=(R,)) as pool:
+            kept.append(clouds("first_kept_%g_%s" % (R, dB), equal[None], R, dB, 4 if dB is None else 2, pool)[0])
+        print("%s, settings of the ideal conditions: %.4f +- %.4f" % (said(R, dB), kept[-1]["n_window"], kept[-1]["sem_window"]), flush=True)
+    O.save(RESULTS, "first.json", dict(name=FIRST_LIGHT, rows=rows, kept=kept))
+
+
 def headline():
     import plots
     q = O.load(RESULTS, "apparatus.json")
@@ -995,7 +1039,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=own, label="%s, median", start="default", what="D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them", clouds=out))
 
 
-STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, impure=impure, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, headline=headline)
+STAGES = dict(first=first, knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, impure=impure, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["draw_case"], ["optimized_case"], ["pulsed_case"], ["anywhere_part"]):

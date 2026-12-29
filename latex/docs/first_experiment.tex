@@ -1,0 +1,68 @@
+% written by tools/latex.py from docs/FIRST_EXPERIMENT.md
+
+\chapter{The first experiment}\label{docs:first_experiment}
+
+This page gathers what the study predicts for a first experiment. One laser at 780~nm with one EOM and one AOM cools the clock pair $|1,-1\rangle$, $|2,+1\rangle$ in a field near 4~G. A second EOM in one lattice beam makes the Raman pulses that read the axial motion. The page gives $\langle n\rangle$ for each condition of the apparatus. It then follows the atoms from the molasses to the counts, and orders the measurements by what they decide.
+
+\section{The conditions of the apparatus}\label{docs:first_experiment:the-conditions-of-the-apparatus}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/first.pdf}
+  \caption{\pagefig{1}{fig:docs:first_experiment:1}\textbf{The clock pair in the apparatus.} $\langle n\rangle$ with the light optimized for each condition (filled) and in the settings of the ideal conditions, where the tones follow the two resonances (open). The upper rows change one condition at a time. The bars span five lengths of the fiber around 100~mm, and all launches of the two cooling beams. The gray rows change several conditions at once. The whole runs also hold $10^{4}$ atoms, a lattice that heats and elliptical lattice light. The dashed line marks $\langle n\rangle = 0.1$.}
+\end{figure}
+
+In ideal conditions the atoms that stay trapped end at $\langle n\rangle = 0.016$. An interferometer has most of its gain at 0.1 (\hyperref[docs:applications:what-the-cooling-gives]{applications}), so that this value makes a first aim. Impure light needs its own settings. At an extinction ratio of 10~dB those of the ideal conditions leave 0.16, and the best ones reach 0.053.
+
+The launch of the two cooling beams matters as much. They run in opposite directions, and every higher mode of the core gives them different profiles. The light shifts that hold the two-photon resonance across the core then no longer fall together (\hyperref[chapters:19_guided_mode:the-launch-of-the-two-cooling-beams]{chapter 19}). With 1~percent of every beam in LP$_{02}$ $\langle n\rangle$ lies between 0.020 and 0.094. Centered Gaussian beams of 18.4~$\mu m$ put 0.8~percent of their power into higher modes. They give between 0.024 and 0.062 over the five lengths of the fiber.
+
+With a quarter of the light returned $\langle n\rangle$ is 0.029 at 20~dB and 0.063 at 10~dB. It reaches 0.11 at 6~dB. A field of 25~G lowers the values in impure light, to 0.028 at 10~dB with half of the light returned (\hyperref[chapters:14_polarization:the-field-as-a-remedy]{chapter 14}). It takes stronger coils.
+
+\section{From the molasses to the counts}\label{docs:first_experiment:from-the-molasses-to-the-counts}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/ledger.pdf}
+  \caption{\pagefig{2}{fig:docs:first_experiment:2}\textbf{The atoms of one run} of \hyperref[docs:testing:the-whole-experiment-in-one-command]{\texttt{experiment.\allowbreak{}py}} in light of 20~dB, with $10^{4}$ atoms in the core. (a) The share of the molasses that is left after each step. The numbers give the part of the step before. A sweep over one sideband moves atoms to $F = 2$, where they are counted. (b) $\langle n\rangle$ of the atoms after each step (filled), and from the counts before their correction (open).}
+\end{figure}
+
+The moving lattice captures 0.22~percent of the molasses. The later steps keep nearly all of these atoms, so that $10^{4}$ atoms in the core take $4.6\times10^{6}$ atoms above the fiber. They arrive in 24~ms, at 101~$\mu K$ across the core and with $\langle n\rangle = 1.0$. The clouds of the other chapters start warmer, at 200/30~$\mu K$. Those of chapters 8 to 10 also leave out the part of a thermal distribution that no trap holds (\hyperref[docs:limitations:cloud-selection-in-chapters-8-to-10]{which atoms}). That selection has no place in a run.
+
+After 10~ms of cooling $\langle n\rangle$ is 0.045 $\pm$ 0.002 at 20~dB and 0.086 $\pm$ 0.002 at 10~dB. The two sidebands read 0.039 $\pm$ 0.002 and 0.068 $\pm$ 0.003, since they favor cold atoms. The model corrects this with a factor from the clouds of 24 other apparatus, which scatters by 6~percent among them (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/45_lattice_light/VALIDATION.md\#e-the-sweeps-in-a-whole-run}{chapter 45}). It is 1.11 at 20~dB and 1.25 at 10~dB, and the readings become 0.043 $\pm$ 0.002 and 0.085 $\pm$ 0.004.
+
+Three kinds of uncertainty stay apart on these pages. The error after a value is the statistical error of the simulated atoms. The counts of an experiment add their own (\hyperref[chapters:45_lattice_light:the-reading]{chapter 45}). The unknown conditions of the apparatus weigh most: over 32 likely sets of them $\langle n\rangle$ lies between 0.041 and 0.085 in 68~percent of the cases, for the best launch.
+
+\section{The order of the measurements}\label{docs:first_experiment:the-order-of-the-measurements}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/steps.pdf}
+  \caption{\pagefig{3}{fig:docs:first_experiment:3}\textbf{The experimental steps} and where each of them stands.}
+\end{figure}
+
+Each step tests one part of the prediction and sets the light of the next one.
+
+\begin{enumerate}
+  \item The atoms that arrive in the core are counted against the speed of the lattice. At 0.7 m/$s$ 98~percent of them should arrive, also with a stray reflection of $10^{-4}$ (\hyperref[chapters:20_transport]{chapter 20}).
+  \item Near-field images at both ends of the fiber show the modes of the lattice and of the cooling beams, and a polarizer behind the fiber gives a first value of the extinction ratio. Both choose the row of Fig.~\ref{fig:docs:first_experiment:1} that applies.
+  \item The two Raman sidebands are read without cooling. Their distance gives the axial frequency and thus the depth of the lattice, and their ratio should give $\langle n\rangle = 1.0$.
+  \item The same reading after a wait in the dark gives the heating by the lattice. With 28 quanta per second $\langle n\rangle$ of the cooled atoms rises by 0.28 in 10~ms of darkness, and by 0.0035 under the cooling light. With $10^{4}$ atoms the collisions in shared sites raise the slope of the readings to 41 per second, which clouds with fewer atoms tell apart.
+  \item The cooling light is then set, first the frequency of the EOM and then the powers. $\langle n\rangle$ and the number of the atoms are read against the time. The model expects the cloud within 0.01 of its final $\langle n\rangle$ after 3~ms.
+  \item A weak further tone changes the light shift of the pair, and the probe follows it on the axis. The resonance then leaves the red sideband away from the axis. $\langle n\rangle$ of the moving atoms should rise fourfold with a few microwatts, while an atom at rest on the axis would stay cold (\hyperref[chapters:43_claims:the-motion-across-the-core]{chapter 43}).
+\end{enumerate}
+
+A reading near 0.045 $\pm$ 0.002 at 20~dB would agree with the model for these conditions. A value above 0.1 has three likely causes, and the steps before tell them apart. The launch of the beams calls for less light in the higher modes. For impure light a field of 25~G or independent tones help. Against the heating both lattice beams come from one laser over equal paths (\hyperref[chapters:42_noise]{chapter 42}). \hyperref[docs:implementations]{Implementations} names what each remedy adds to the setup.
+
+\section{The numbers of this page}\label{docs:first_experiment:the-numbers-of-this-page}
+
+One command prints the file that holds each number of a page, and the command that computes this file:
+
+\begin{pagecode}
+.venv/bin/python sources.py docs/FIRST_EXPERIMENT.md
+\end{pagecode}
+
+The whole run of Fig.~\ref{fig:docs:first_experiment:2} takes three to four minutes on a laptop with 960 atoms (\hyperref[docs:testing:the-whole-experiment-in-one-command]{\texttt{experiment.\allowbreak{}py}}), and a cloud under one changed condition about a minute (\hyperref[docs:testing]{\texttt{simulate.\allowbreak{}py}}):
+
+\begin{pagecode}
+.venv/bin/python experiment.py --purity 10
+\end{pagecode}

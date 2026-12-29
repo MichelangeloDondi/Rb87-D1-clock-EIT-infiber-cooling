@@ -2,7 +2,7 @@
 
     python run.py release    results/release.json    the axial velocities of the atoms after the lattice is switched off or lowered slowly, for the cloud as loaded and after the cooling, the share that a pulse of
                                                      two photons from both sides transfers against its duration, and the atoms that stay while one of the two beams is turned down
-    python run.py sensing    results/sensing.json    the atoms that a rate of heating needs to be seen, and the noise of the lattice that this rate stands for
+    python run.py sensing    results/sensing.json    the atoms that a rate of heating needs to be seen, the noise of the lattice that this rate stands for, and the smallest rate against the number of atoms with their collisions
     python run.py merit      results/merit.json      the figures of merit against the mean axial occupation of a thermal cloud: the share that a pulse transfers and the smallest rate of heating,
                                                      and the largest efficiency of a memory against the number of atoms
     python run.py headline   results/headline.json   the number that the first page quotes
@@ -25,12 +25,13 @@ RESULTS, OTHERS = os.path.join(HERE, "results"), os.path.dirname(HERE)
 ATOMS = 4000
 V_LATTICE = k.H / (k.MASS * config.TRAP_WAVELENGTH_NM * 1e-9)      # the recoil velocity of a photon of the lattice (m/s)
 G = 9.80665
+PURITY_DB = 20.0                                                   # the extinction ratio of the light that cooled the atoms
 PULSE_US, WAIT_MS, COUNTED = 20.0, 100.0, 1e4                      # of the stage merit: the pulse of the interferometer, the wait before the second reading, and the atoms of one run
 
 
-def cooled_levels():
-    """the populations of the axial levels of the design to build now after 10 ms: that of the ground level and a geometric tail with the mean <n> of the cloud"""
-    q = next(r for r in O.load(os.path.join(OTHERS, "13_second_drive", "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
+def cooled_levels(extinction_dB=PURITY_DB):
+    """the populations of the axial levels of the design to build now after 10 ms at the given extinction ratio of the light (chapter 14): that of the ground level and a geometric tail with the mean <n> of the cloud"""
+    q = next(r for r in O.load(os.path.join(OTHERS, "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] == extinction_dB)
     out, n = 1 - q["P0"], q["n_window"]
     r = max(1 - out / n, 0.0)                                      # sum_{j >= 1} j out (1 - r) r^(j - 1) = out / (1 - r)
     P = np.array([1 - out] + [out * (1 - r) * r ** (j - 1) for j in range(1, 12)])
@@ -115,8 +116,7 @@ def release():
 def sensing():
     """a rate of heating changes the share of the atoms above the ground level. A count of N atoms has the error (P (1 - P) / N)^(1/2) of the share P. For a thermal distribution with the mean n, P = n / (1 + n)"""
     P = cooled_levels()
-    n_cold, n_warm = float(P @ np.arange(len(P))), None
-    q = O.load(os.path.join(OTHERS, "13_second_drive", "results"), "final.json")["lines"]["D2"]["rows"][0]
+    n_cold = float(P @ np.arange(len(P)))
     n_warm = float(trap.thermal_occupation(par.STARTS["default"][1]))
     share = lambda n: n / (1 + n)
     atoms = lambda n, dn: share(n) * (1 - share(n)) / (dn / (1 + n) ** 2) ** 2          # for one standard deviation
@@ -134,7 +134,22 @@ def sensing():
         rows.append(dict(runs=m, rate_per_s=rate, intensity_dB=float(10 * np.log10(S)), shake_m=float(np.sqrt(Sx))))
         print("%g runs: %.4f quanta per s after the cooling, %.3f as loaded, intensity noise %.0f dB/Hz at %.0f kHz, shaking %.2g m/Hz^1/2" % (m, rate["cooled"], rate["as loaded"], rows[-1]["intensity_dB"], 2e-3 * nu, rows[-1]["shake_m"]), flush=True)
     O.save(RESULTS, "sensing.json", dict(n_cooled=n_cold, n_loaded=n_warm, grid=grid.tolist(), atoms=[float(atoms(n, 0.01)) for n in grid], ratio=float(atoms(n_warm, 0.01) / atoms(n_cold, 0.01)), wait_ms=wait_ms, counts=counts, rows=rows,
-                                         axial_kHz=1e-3 * nu))
+                                         axial_kHz=1e-3 * nu, shared=shared(n_cold, n_warm, wait_ms)))
+
+
+def shared(n_cold, n_warm, longest_ms):
+    """the smallest rate of heating that one run resolves against the number N of its atoms. Every partner in a site heats an atom at the rate per_partner (chapter 23), which adds to the occupation after the wait t and to the
+    counting error, Eq. (40.1). The wait is the best one up to longest_ms. alone holds the same for one atom in each site"""
+    m, N, t = density_plots(), np.geomspace(1e2, 1e5, 61), 1e-3 * np.geomspace(1.0, longest_ms, 400)
+    per_partner, square = float(m.pair_rate(200.0) * m.quanta(200.0)), lambda n: n * (1 + n) ** 2
+    rate = lambda n0, atoms, partners: np.sqrt((square(n0) + square(n0 + per_partner * partners * t)) / atoms) / t
+    partners = np.array([m.partners_of(a, m.LENGTHS_MM[0]) for a in N])
+    best = [rate(n_cold, a, p) for a, p in zip(N, partners)]
+    out = dict(length_mm=m.LENGTHS_MM[0], per_partner_per_s=per_partner, atoms=N.tolist(), partners=partners.tolist(), rate_per_s=[float(b.min()) for b in best], wait_ms=[float(1e3 * t[np.argmin(b)]) for b in best],
+               alone=[float(rate(n_cold, a, 0.0).min()) for a in N], loaded=[float(rate(n_warm, a, p).min()) for a, p in zip(N, partners)])
+    i = int(np.argmin(out["rate_per_s"]))
+    print("each partner heats by %.1f quanta per s. The best cloud of %.1f mm holds %.0f atoms and resolves %.2f quanta per s, 10^4 atoms %.2f" % (per_partner, out["length_mm"], N[i], out["rate_per_s"][i], np.interp(np.log(1e4), np.log(N), out["rate_per_s"])), flush=True)
+    return out
 
 
 def density_plots():

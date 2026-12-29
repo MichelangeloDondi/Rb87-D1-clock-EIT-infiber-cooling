@@ -26,6 +26,7 @@
     python run.py minima        results/minima.json    every configuration searched again far from its settings, from random ones and from other fields and pumps
     python run.py high_field    results/high_field.json the clock pair of the D2 line with one EOM against the field, with every other setting searched again at each field, and its clouds at 25 G
     python run.py waves         results/waves.json     two of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
+    python run.py waves_more    results/waves_more.json the same for the further settings that this file holds, among them the clock pair with a quarter of the light returned
     python run.py errors        results/errors.json    the estimate of these configurations in pure light when the field errs and every tone stays
 
 Every tone, the lines of the modulator included, has the same extinction ratio: the power of its circular component over that of the opposite one. The two components
@@ -44,6 +45,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+import config                                                      # noqa: E402
 from core import d1, ensemble as EN, free as F, keep, manifold as MF, optics as OP, optimize as O, parameters as par, pumping as PU    # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -803,6 +805,19 @@ def waves(only=None):
     O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={said_wave(*q): out.get(said_wave(*q), before.get(said_wave(*q))) for q in WAVES + WAVES_HIGH if said_wave(*q) in out or said_wave(*q) in before}))
 
 
+def waves_more():
+    """the same for the further settings that results/waves_more.json holds, among them the clock pair with a quarter of the light returned: every row again from its settings, its returned fraction and its isotope"""
+    from core import waves_and_orbits as WO
+    q = O.load(RESULTS, "waves_more.json")
+    for R in sorted({r["R"] for r in q["configurations"].values()}):
+        mine = {k: r for k, r in q["configurations"].items() if r["R"] == R and r["isotope"] == config.ISOTOPE}          # those of 85Rb take ISOTOPE = 85 in config.py
+        with Pool(WORKERS, initializer=_returning, initargs=(R,)) as pool:
+            for key, r in mine.items():                            # one by one, since the settings of a configuration name its parts
+                new = WO.compare(pool, os.path.join(UNITS, "more_" + key.replace(", ", "_").replace(" ", "_")), {key: (r["name"], r["y"], r["extinction_dB"], r["atoms"])})[key]
+                q["configurations"][key] = dict(new, name=r["name"], extinction_dB=r["extinction_dB"], R=R, isotope=r["isotope"])
+    O.save(RESULTS, "waves_more.json", q)
+
+
 def minima(only=None):
     """whether the settings of results/equal.json lie at the lowest minimum: every configuration of MINIMA searched again from random settings, and those of core.optima.OTHER_PUMPS also from other fields and pumps (core.optima.other_minima). The row holds the
     estimate at its settings and those at the ends of the searches. An end that lies lower is a further start of the stage across. minima:D2_stretched,_EOM_10 takes one of them"""
@@ -856,7 +871,7 @@ def errors():
     O.save(RESULTS, "errors.json", dict(errors_mG=ERRORS_MG, configurations=out))
 
 
-STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

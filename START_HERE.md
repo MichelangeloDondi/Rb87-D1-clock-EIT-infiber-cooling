@@ -44,7 +44,7 @@ On Windows the interpreter is `.venv\Scripts\python`. The docstrings write a bar
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
 3. The argument of the study runs through ten chapters, which [the map of the chapters](chapters/README.md) names. [Chapter 1](chapters/01_three_level/README.md) solves the theory numerically, [chapter 7](chapters/07_f1_interference/README.md) completes one atom, and [chapter 10](chapters/10_trajectories/README.md) lets a cloud move through the core.
 4. [The model](docs/MODEL.md) states every equation of the simulation on one page, with the function that computes it.
-5. [Design choices](docs/DESIGN.md) and [the modulators](docs/MODULATORS.md) explain why the apparatus is set up as it is, and [the measurement](docs/MEASUREMENT.md) how ⟨n⟩ is read.
+5. [Design choices](docs/DESIGN.md) and [the modulators](docs/MODULATORS.md) explain why the apparatus is set up as it is, and [the measurement](docs/MEASUREMENT.md) how ⟨n⟩ is read. [The first experiment](docs/FIRST_EXPERIMENT.md) turns them into a plan.
 6. [Limitations](docs/LIMITATIONS.md) weighs every assumption, and [the open questions](docs/OPEN_QUESTIONS.md) say where to go on.
 
 [Conventions and notation](docs/NOTATION.md) lists every symbol.

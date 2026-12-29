@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "latex")
 WEB = "https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/"
 THEORY = ("two_level_atom", "dark_states", "motion", "cooling_rates", "d1_line", "magnetic_field", "four_paths", "stretched_pairs", "two_probe_tones")
-DOCS = ("MODEL", "RESULTS", "MEASUREMENT", "LIMITATIONS", "TESTING", "DESIGN", "APPARATUS", "MODULATORS", "OPTICS", "IMPLEMENTATIONS", "APPLICATIONS", "OPEN_QUESTIONS", "NOTATION")
+DOCS = ("MODEL", "RESULTS", "FIRST_EXPERIMENT", "MEASUREMENT", "LIMITATIONS", "TESTING", "DESIGN", "APPARATUS", "MODULATORS", "OPTICS", "IMPLEMENTATIONS", "APPLICATIONS", "OPEN_QUESTIONS", "NOTATION")
 
 
 def pages():

@@ -327,7 +327,7 @@ def waves_figure(d):
     ax = axs[2]
     box = ax.get_position()
     ax.set_position([box.x0 + 0.205, box.y0, box.width - 0.205, box.height])          # room for the names
-    m, e, each = WO.together(list(have.values()))
+    m, e, each = WO.together(overview.every_wave(places.top(HERE)))          # the first of them are those of have
     ax.axvspan(m - e, m + e, color=style.LIGHT, alpha=0.8, lw=0, zorder=0)
     ax.axvline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
     for k, (name, r) in enumerate(have.items()):
@@ -338,7 +338,7 @@ def waves_figure(d):
     style.panel(ax, "c", x=-0.05, y=1.02)
     fig.legend(handles=[Line2D([], [], color=style.MUTED, lw=1.0, ls=style.DASHED, marker="o", ms=4.0, label="wave functions in three dimensions"), Line2D([], [], color=style.MUTED, lw=1.3, marker="s", mfc="white", ms=3.6, label="classical orbits across the core")],
                loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.6)
-    figures.save(fig, IMAGES, "figV3_waves", [os.path.join(RESULTS, "waves.json"), os.path.join(places.folder(places.top(HERE), "33_aom_light"), "results", "waves.json")])
+    figures.save(fig, IMAGES, "figV3_waves", [os.path.join(RESULTS, "waves.json"), os.path.join(RESULTS, "waves_more.json"), os.path.join(places.folder(places.top(HERE), "33_aom_light"), "results", "waves.json")])
 
 
 def minima_figure(d):

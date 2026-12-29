@@ -1,16 +1,15 @@
 {
  "fig1_uses": {
-  "../../13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
   "../../37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
   "../../39_circular_lattice/results/storage.json": "74b508c7a7516bd2bf836320bf3f933dde883a6586a6f13f63c9d42c4e1c3d01",
-  "../results/release.json": "af5dbcc4097ec42bb2ed09445ec99d20075b685d5e38ace6a4d9f5a353837381",
-  "../results/sensing.json": "cd62425c51853a28afea4ed6f742704c31ea07788e3cbf86aed22e70ef5b2398"
+  "../results/release.json": "3851244defb33fa71ff6b82576aebb22439c5f30466b90339bcee43485157053",
+  "../results/sensing.json": "a276522beceb259d3fc293a74be0b691122fe1fcb97f1e7ab2ba9d2247c2e641"
  },
  "fig2_release": {
-  "../results/release.json": "af5dbcc4097ec42bb2ed09445ec99d20075b685d5e38ace6a4d9f5a353837381"
+  "../results/release.json": "3851244defb33fa71ff6b82576aebb22439c5f30466b90339bcee43485157053"
  },
  "fig3_sensing": {
-  "../results/sensing.json": "cd62425c51853a28afea4ed6f742704c31ea07788e3cbf86aed22e70ef5b2398"
+  "../results/sensing.json": "a276522beceb259d3fc293a74be0b691122fe1fcb97f1e7ab2ba9d2247c2e641"
  },
  "fig4_merit": {
   "../../14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",

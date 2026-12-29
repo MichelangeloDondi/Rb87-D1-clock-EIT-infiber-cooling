@@ -108,6 +108,46 @@ class Several:
 
 
 @dataclass(frozen=True)
+class Crossed:
+    """the lattice of two beams with different profiles. The depth of a site and the square of its axial frequency follow the product of the two fields. Where the fields differ by a tenth, this depth is right within a percent"""
+    one: object
+    two: object
+
+    def profile(self, r_um):
+        return np.sqrt(self.one.profile(r_um) * self.two.profile(r_um))
+
+    def gradient(self, r_um):
+        p, q = self.one.profile(r_um), self.two.profile(r_um)
+        return (self.one.gradient(r_um) * q + p * self.two.gradient(r_um)) / (2 * np.sqrt(np.maximum(p * q, 1e-18)))
+
+    def curvature(self):
+        """the second derivative of the profile on the axis (1/um^2)"""
+        p, q = float(self.one.profile(0.0)), float(self.two.profile(0.0))
+        return (self.one.curvature() * q + p * self.two.curvature()) / (2 * np.sqrt(p * q))
+
+
+def of_gaussian(radius_um, modes):
+    """the fields on the axis of the modes LP0m, m = 1 to modes, that a centered Gaussian beam of the 1/e^2 radius radius_um excites at the end of the fiber, over that of the LP01 mode of the study at the same guided power.
+    Their phases are equal there"""
+    a, u = trap.core_radius_um(), jn_zeros(0, modes)
+    r = np.linspace(0.0, a, 20001)
+    g = np.exp(-(r / radius_um) ** 2)
+    c = np.array([2 / (a * j1(v)) ** 2 * trapezoid(g * j0(v * r / a) * r, r) for v in u])
+    return c / np.sqrt(np.sum((c * j1(u)) ** 2)) * abs(j1(u[0]))
+
+
+def shares_of_gaussian(radius_um, modes):
+    """the shares of the guided power of such a beam in its modes"""
+    return (of_gaussian(radius_um, modes) * j1(jn_zeros(0, modes)) / j1(trap.U01)) ** 2
+
+
+def inside(radius_um, modes, wavelength_nm, way_mm):
+    """the light of such a beam at the distance way_mm from the end where it enters. The modes run apart, each with its own propagation constant"""
+    a, u, k = 1e-6 * trap.core_radius_um(), jn_zeros(0, modes), 2 * np.pi / (1e-9 * wavelength_nm)
+    return Several(tuple(complex(v) for v in of_gaussian(radius_um, modes) * np.exp(-1j * (u ** 2 - u[0] ** 2) * 1e-3 * way_mm / (2 * k * a ** 2))))
+
+
+@dataclass(frozen=True)
 class Fundamental:
     """light in an LP01 mode whose field vanishes at the distance a_um from the axis, as intense on the axis as that of the study"""
     a_um: float
@@ -330,6 +370,14 @@ def back_phases(count, seed=0):
     return [float(v) for v in np.random.default_rng([19, count, seed]).permutation((np.arange(count) + 0.5) * np.pi / count)]
 
 
+def launched_phases(count, total, seed=0):
+    """count triples of phases (lattice, forward cooling light, returned cooling light) at places spread evenly over a beat length. The two cooling beams run in opposite directions, so that the phases of their two modes have the
+    same sum total at every atom. The launch of the light at the two ends of the fiber sets it. For total = 0 both beams have the same profile at every atom, and the mean over total is that of phases() with back_phases()"""
+    turn = 2 * np.pi * (np.arange(count) + 0.5) / count
+    lattice = np.random.default_rng([23, count, seed]).permutation((np.arange(count) + 0.5) * np.pi / count)
+    return [(float(a), float(b), float(total - b)) for a, b in zip(lattice, turn)]
+
+
 @lru_cache(maxsize=None)
 def paths(lattice, start="default", count=12, atoms=128, levels=16, time_us=3000.0, step_us=0.5):
     """what core.level_rates.orbits gives in the LP01 mode, for a lattice of two modes: (radii, weights of the atoms, share of its time that each atom spends at each radius), and the share of the thermal atoms that the
@@ -372,13 +420,17 @@ def _job(args):
         return kept, EN._job(job)
 
 
-def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False, order=0):
+def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False, order=0, total=None):
     """the summary of core.ensemble of each point (problem, coordinates, share of the lattice beams, share of the cooling beams, and that of the returned light where it is another one), averaged over batches pairs of phases with
-    count / batches atoms each. A share given as an object with the methods of Two is taken as it is, at every phase. All the points hold the same random numbers, and order gives the order of the phases of the returned light"""
+    count / batches atoms each. A share given as an object with the methods of Two is taken as it is, at every phase, and a function of the number of the batch gives the
+    light of each batch. All the points hold the same random numbers, and order gives the order of the phases of the returned light. total is the sum of the phases of the two
+    cooling beams for one launch (launched_phases)"""
     times, each, pairs = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]), count // batches, phases(batches)
-    light = lambda s, phase: s if hasattr(s, "profile") else Two(float(s), phase if s else 0.0)
+    light = lambda s, phase, k: s(k) if callable(s) else s if hasattr(s, "profile") else Two(float(s), phase if s else 0.0)
     back = back_phases(batches, order)
-    jobs = [(p, np.asarray(x, float), light(s, a), light(c, b), light(more[0], back[k]) if more else None, numerics, each, times, (k,), campaign, start, state) for p, x, s, c, *more in points for k, (a, b) in enumerate(pairs)]
+    if total is not None:
+        pairs, back = zip(*[((a, b), c) for a, b, c in launched_phases(batches, total, order)])
+    jobs = [(p, np.asarray(x, float), light(s, a, k), light(c, b, k), light(more[0], back[k], k) if more else None, numerics, each, times, (k,), campaign, start, state) for p, x, s, c, *more in points for k, (a, b) in enumerate(pairs)]
     parts, out = pool.map(_job, jobs, chunksize=1), []
     for i in range(len(points)):
         mine = parts[i * batches:(i + 1) * batches]

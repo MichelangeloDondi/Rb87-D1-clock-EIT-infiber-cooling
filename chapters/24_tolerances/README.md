@@ -85,7 +85,7 @@ A better coupling returns at least 35 percent of the light and puts at most 0.3 
 
 *__Fig. 24.5. Every configuration in the same 32 apparatus,__ with every setting of its light optimized for each of them. (a) The share of the apparatus whose ⟨n⟩ lies below a value. (b) The factor by which each property raises ⟨n⟩ between the two ends of its range, with its error from the 32 apparatus.*
 
-Fig. 24.5 optimizes every setting for each of the <!--v:draws-->32<!--/v--> apparatus. Their light has 10 to 35 dB, and the field scatters by 10 mG from run to run. Both cooling beams have one phase between LP₀₁ and LP₀₂ ([chapter 19](../19_guided_mode/README.md#the-returned-light) follows two).
+Fig. 24.5 optimizes every setting for each of the <!--v:draws-->32<!--/v--> apparatus. Their light has 10 to 35 dB, and the field scatters by 10 mG from run to run. Both cooling beams have the same profile, as for the best [launch](../19_guided_mode/README.md#the-launch-of-the-two-cooling-beams).
 
 With one EOM the clock pair has a median ⟨n⟩ of <!--v:opt_median_cn-->0.063<!--/v--> and the stretched pair <!--v:opt_median_sn-->0.029<!--/v-->. In 68 percent of the apparatus ⟨n⟩ lies between <!--v:opt_from_cn-->0.041<!--/v--> and <!--v:opt_to_cn-->0.085<!--/v--> for the clock pair, and between <!--v:opt_from_sn-->0.020<!--/v--> and <!--v:opt_to_sn-->0.041<!--/v--> for the stretched pair. Of the trapped atoms <!--v:opt_ground_cn-->95<!--/v--> and <!--v:opt_ground_sn-->98<!--/v--> percent are in the axial ground level. These medians have errors of up to <!--v:opt_choice_high-->11<!--/v--> percent ([validation](VALIDATION.md#the-apparatus)).
 
@@ -112,5 +112,7 @@ The clock pair is coldest with a drive of <!--v:eq_aom-->134<!--/v--> MHz. Over 
 The stretched pair is coldest at 206 MHz. The drive of the clock pair serves it as well. At 135 MHz it ends at <!--v:now_ideal-->0.0087<!--/v--> in pure light, in place of <!--v:eq_d2_stretched_eom_pure-->0.0068<!--/v-->. At 20 dB the two values are <!--v:now_dB20-->0.0093<!--/v--> and <!--v:eq_d2_stretched_eom_20-->0.0071<!--/v-->, and at 10 dB <!--v:now_dB10-->0.011<!--/v--> and <!--v:eq_d2_stretched_eom_10-->0.0085<!--/v-->.
 
 Its curve has a maximum near <!--v:drive_peak-->116<!--/v--> MHz. The first sideband of the forward beam is then close to |1,+1⟩ → |3′,+2⟩, a transition that the field of 50 G opens. Without this transition the estimate there is <!--v:drive_peak_off-->0.017<!--/v--> in place of <!--v:drive_peak_n-->0.025<!--/v-->. Below the maximum the pair has a second minimum near <!--v:drive_low-->97<!--/v--> MHz, with an estimate of <!--v:drive_low_n-->0.0091<!--/v-->.
+
+[The first experiment](../../docs/FIRST_EXPERIMENT.md#the-conditions-of-the-apparatus) sets these conditions side by side for the clock pair, with a quarter of the light returned in impure light (stage `first`).
 
 The [validation](VALIDATION.md) lists the ranges and the numerical parameters.

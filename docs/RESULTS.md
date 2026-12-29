@@ -58,7 +58,7 @@ Fig. 4 changes one condition of the apparatus at a time and optimizes every sett
 
 *__Fig. 4. One condition at a time.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The EOMs are those of the cooling light. The clouds of ⁸⁵Rb hold 2.6 times the atoms, as they come from the same vapor.*
 
-[Chapter 24](../chapters/24_tolerances/README.md#light-optimized-for-each-apparatus) draws all these conditions together, with light of 10 to 35 dB and a field that scatters by 10 mG. In light optimized for each set of conditions the medians are <!--v:fair_median_cn-->0.063<!--/v--> for the clock pair and <!--v:fair_median_sn-->0.029<!--/v--> for the stretched pair with one EOM, and <!--v:fair_median_ac-->0.037<!--/v--> and <!--v:fair_median_as-->0.025<!--/v--> with two EOMs. The clock pair needs no stable field and comes first.
+[Chapter 24](../chapters/24_tolerances/README.md#light-optimized-for-each-apparatus) draws all these conditions together, with light of 10 to 35 dB and a field that scatters by 10 mG. For the best launch and in light optimized for each set of conditions the medians are <!--v:fair_median_cn-->0.063<!--/v--> for the clock pair and <!--v:fair_median_sn-->0.029<!--/v--> for the stretched pair with one EOM, and <!--v:fair_median_ac-->0.037<!--/v--> and <!--v:fair_median_as-->0.025<!--/v--> with two EOMs. The clock pair needs no stable field and comes first.
 
 ## The lattice and the number of atoms
 
@@ -108,7 +108,7 @@ The field of the mains may reach <!--v:tol_mains-->16<!--/v--> mG for the stretc
 
 ## The guided mode
 
-One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->42<!--/v--> percent. My photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent, and a slightly larger beam at the entry of the fiber would avoid it ([chapter 19](../chapters/19_guided_mode/README.md)). The returned light has a phase of its own between the two modes, which makes this mode more harmful ([the returned light](../chapters/19_guided_mode/README.md#the-returned-light)). [Limitations](LIMITATIONS.md#main-assumptions) gives a test of each assumption.
+One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->42<!--/v--> percent. My photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent, and a slightly larger beam at the entry of the fiber would avoid it ([chapter 19](../chapters/19_guided_mode/README.md)). The two cooling beams enter at opposite ends. [Their launch](../chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) puts the clock pair with one EOM between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v--> at this share. [Limitations](LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
 ## EIT cooling and Raman pulses
 

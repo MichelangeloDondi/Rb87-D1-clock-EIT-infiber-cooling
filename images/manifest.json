@@ -51,7 +51,7 @@
   "../chapters/37_best_scheme/results/headline.json": "fd2fcb43c178347ef68218d1b37c7e12ec037fc250c2f58a03ad6e9536a05170",
   "../chapters/38_changing_light/results/headline.json": "14ac49844847a4ebb8e35f13ecec1e54775b97c76d3eba73dd45a69f138d8f84",
   "../chapters/39_circular_lattice/results/headline.json": "87d78a2977bba211b0f2c920cd7983445d086792d4b3dba0b61321c6dd6d556d",
-  "../chapters/40_uses/results/headline.json": "60bded052d358da74c8059c3d87c3a8feeb7645129e3d93ce37bfceb0c64fc2b",
+  "../chapters/40_uses/results/headline.json": "2843d6600d37985152f65b125a77489a408d12a66d811cd8866727fb957c9b2f",
   "../chapters/41_sequences/results/headline.json": "a6cf24e49ba71440f5bb45caa31d9dba361c963d1589191e433090733d9b4224",
   "../chapters/42_noise/results/headline.json": "f9aa612080969b5ae091954bcb927a13ed409e0b07ddcaa41caeb7d407c89c2e",
   "../chapters/43_claims/results/headline.json": "9605e21a76435d04b21f0db928afd7cdfd40b321d38c6dcb11b1f41a86a8d8ed",
@@ -102,11 +102,16 @@
   "examples.json": "5828d02e5a5d5659ab4bd5e631c6648cb8796d0746d94ab6ae3f0b909141e82a"
  },
  "experiment": {
-  "../chapters/45_lattice_light/results/experiment.json": "3f5a280b3098ac0ecb49a837fbf9306f20ac8121ab768130cab552a02c11dcc5"
+  "../chapters/45_lattice_light/results/experiment.json": "e187ca1851a3ee3e48718198eefeea1f0faa83216326ad173c394d8b68371aff"
  },
  "fiber": {
   "../config.py": "dac2e0cc4bde1723d43724f92545c36f87432956f6986f8c21668bdedc19489b",
   "../core/transport.py": "46701022cb273d093081b383efe99c92440533a6e72405f1de5035e7537bf0bc"
+ },
+ "first": {
+  "../chapters/19_guided_mode/results/launch.json": "859e3a68e7bf33bf56051d9118cd181b7ae20de938a78482e5b97d28cafbf7bc",
+  "../chapters/24_tolerances/results/first.json": "319f67b3ddf19aa674d33f732e0ee1de5bd3b10f14f0d13b9f0f4cc749f980dc",
+  "../chapters/45_lattice_light/results/experiment.json": "e187ca1851a3ee3e48718198eefeea1f0faa83216326ad173c394d8b68371aff"
  },
  "headline": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
@@ -138,6 +143,9 @@
  "isotopes": {},
  "lattice": {
   "../chapters/28_lattice_map/results/equal.json": "ac6b0608d50dead003b89f55dd992fae514d3f2c29ff2d6b19d77ae7232b50c1"
+ },
+ "ledger": {
+  "../chapters/45_lattice_light/results/experiment.json": "e187ca1851a3ee3e48718198eefeea1f0faa83216326ad173c394d8b68371aff"
  },
  "limits": {
   "../chapters/06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
@@ -217,10 +225,6 @@
   "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
   "estimates.json": "83b5c73f752cea12c9beb96aace56038fc1d05bd7d75c9cc5e4ee1e2102cab5f"
  },
- "registers": {
-  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
- },
  "results": {
   "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
   "../chapters/14_polarization/results/errors.json": "df4ccf3d7c4b8173155fdda5799c5eeb20be7c4c7accf862df82d45faa7091d9",
@@ -244,7 +248,8 @@
   "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
  },
  "steps": {
-  "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
+  "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
+  "../chapters/40_uses/results/sensing.json": "a276522beceb259d3fc293a74be0b691122fe1fcb97f1e7ab2ba9d2247c2e641"
  },
  "tests": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",

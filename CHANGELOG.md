@@ -2,6 +2,29 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.0.2
+
+One page now holds the numbers of a first experiment. The launch of the cooling beams takes the place of a phase drawn anew for each atom, and each use of the cold cloud states its trade-off.
+
+![The mean axial occupation of the clock pair when one condition of the apparatus changes and when several do](images/first.png)
+
+*The clock pair of the D2 line in the apparatus, with the light optimized for each condition (filled) and in the settings of the ideal conditions (open).*
+
+**New:**
+
+- [The first experiment](docs/FIRST_EXPERIMENT.md) gives ⟨n⟩ for each condition of the apparatus, follows the atoms from the molasses to the counts and orders the measurements by what they decide.
+- [Chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) follows the launch of the two cooling beams. Its phases have the same sum at every atom. With one percent of every beam in LP₀₂ the clock pair with one EOM ends between 0.020 and 0.094, depending on the launch. Centered Gaussian beams bring it to between 0.024 and 0.062. The stretched pair stays at or below 0.017.
+- [Chapter 24](chapters/24_tolerances/run.py) stores the clock pair with a quarter and a tenth of the light returned in impure light (stage `first`).
+- [Chapter 45](chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run) gives the factor that corrects ⟨n⟩ from the counts. The whole runs then read 0.043 ± 0.002 at 20 dB and 0.085 ± 0.004 at 10 dB, for 0.045 ± 0.002 and 0.086 ± 0.002.
+
+**Changed:**
+
+- [Applications](docs/APPLICATIONS.md) states what each use gains, takes and gives up. It no longer discusses registers of single atoms.
+- The atoms of a shared site heat each other by 19 quanta per second for each partner. [Chapter 40](chapters/40_uses/README.md#a-sensor-of-heating) had left this out for a sensor of heating. The best cloud of 1.1 mm holds about 600 atoms and resolves 0.21 quanta per second in one run. The former value of 0.022 holds for 10⁴ atoms with one in each site.
+- Chapter 40 takes the cloud in light of 20 dB, with ⟨n⟩ = 0.023 in place of 0.027.
+- Wave functions in three dimensions for 39 sets of settings give 0.99 ± 0.05 times the ⟨n⟩ of classical orbits, in place of 1.02 ± 0.08 for 26 sets ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).
+- The errors of the simulated runs come from whole runs drawn again. They change by less than a fifth.
+
 ## 3.0.1
 
 Searches from settings spread over the whole range found better light for the clock pairs near 25 G, for ⁸⁵Rb and for some of the 32 likely sets of conditions.
@@ -24,7 +47,7 @@ Searches from settings spread over the whole range found better light for the cl
 - `simulate.py --elsewhere` tests whether other settings cool better ([testing](docs/TESTING.md#whether-the-light-is-the-best-one)).
 - Wave functions in three dimensions for 26 configurations give 1.02 ± 0.08 times the ⟨n⟩ of classical orbits ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).
 
-![The mean axial occupation of the clock pair and of the stretched pair against the share of the light in the second guided mode, with one phase between the modes in both cooling beams and with a phase of its own in the returned light](chapters/19_guided_mode/images/fig5_returned.png)
+![The mean axial occupation of the clock pair and of the stretched pair against the share of the light in the second guided mode, with one phase between the modes in both cooling beams and with a phase of its own in the returned light](https://raw.githubusercontent.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/v3.0.1/chapters/19_guided_mode/images/fig5_returned.png)
 
 *Two configurations against the share of every beam in the mode LP₀₂. The returned light has the phase of the forward beam between the two modes, or one of its own.*
 
@@ -32,7 +55,7 @@ Searches from settings spread over the whole range found better light for the cl
 
 - [Chapter 34](chapters/34_cooling_channels/README.md#the-rate-across-the-core) finds the light that is best for an atom at rest on the axis. On the D1 line it cools this atom to 0.0013 and leaves the moving cloud at 0.45.
 - [Chapter 23](chapters/23_density/README.md#light-for-several-atoms-in-a-site) optimizes the light for clouds of 3 × 10³ to 10⁵ atoms. With 10⁵ atoms the clock pair with one EOM ends at 0.060 in place of 0.15.
-- [Chapter 19](chapters/19_guided_mode/README.md#the-returned-light) gives the returned light a phase of its own between LP₀₁ and LP₀₂. One percent in every beam then raises the clock pair from 0.016 to 0.057, and the radius of the beams avoids it. The 32 sets of conditions hold for one phase in both cooling beams.
+- [Chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) gives the returned light a phase of its own between LP₀₁ and LP₀₂. One percent in every beam then raises the clock pair from 0.016 to 0.057, and the radius of the beams avoids it. The 32 sets of conditions hold for one phase in both cooling beams.
 - [Chapter 40](chapters/40_uses/README.md#figures-of-merit) gives figures of merit against the occupation, and names published work on Rydberg excitation in place of an estimate.
 
 **Fixed:**

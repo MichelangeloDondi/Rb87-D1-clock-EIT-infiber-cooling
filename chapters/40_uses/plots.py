@@ -4,7 +4,7 @@
 
 Fig. 40.1 (images/fig1_uses.png): what the cooling and one further step gain for each use of the cloud, over the cloud as loaded.
 Fig. 40.2 (images/fig2_release.png): the axial velocities after the release, and the share of the atoms that a pulse of two photons moves.
-Fig. 40.3 (images/fig3_sensing.png): the atoms that a change of <n> needs to be seen, and the smallest rate of heating against the number of runs.
+Fig. 40.3 (images/fig3_sensing.png): the atoms that a change of <n> needs to be seen, and the smallest rate of heating against the number of atoms, with and without their collisions.
 Fig. 40.4 (images/fig4_merit.png): the figures of merit of three uses against the mean axial occupation or the number of atoms.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -25,7 +25,7 @@ CHAPTER, ROOT = 40, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
 FILES = ("release", "sensing", "merit")
-OTHER = {"storage": ("39_circular_lattice", "storage.json"), "final": ("13_second_drive", "final.json"), "after": ("37_best_scheme", "after.json"), "equal": ("14_polarization", "equal.json")}
+OTHER = {"storage": ("39_circular_lattice", "storage.json"), "after": ("37_best_scheme", "after.json"), "equal": ("14_polarization", "equal.json")}
 VERMILION, BLUE, GREEN, ORANGE, SKY = (style.OKABE_ITO[c] for c in ("vermilion", "blue", "bluish_green", "orange", "sky_blue"))
 INK = style.INK
 LOOK = {"as loaded, sudden": ("as loaded, switched off", BLUE, style.DASHED), "as loaded, lowered": ("as loaded, lowered slowly", SKY, style.DASHED), "cooled, sudden": ("cooled, switched off", ORANGE, "-"), "cooled, lowered": ("cooled, lowered slowly", VERMILION, "-"), "1.1 uK": ("thermal at 1.1 µK", GREEN, style.DOTTED)}
@@ -50,20 +50,19 @@ def moved(d, name, tau=PULSE_US):
 
 
 def uses(d):
-    """[(name, values of the cloud as loaded, cooled, cooled with the further step and as loaded with this step, larger is better, how to write a value, the further step, what limits it then)]"""
-    s = d["storage"]["cases"]
-    q = next(r_ for r_ in d["final"]["lines"]["D2"]["rows"] if r_["name"] == "second tone on the EOM")
+    """[(name, values of the cloud as loaded, cooled, cooled with the further step and as loaded with this step, larger is better, how to write a value, the further step, what the use gives up for it)]"""
+    s, w = d["storage"]["cases"], d["sensing"]["shared"]
     loaded = 1 - d["release"]["loaded"][0]
     a = next(x for x in d["after"]["rows"] if x["case"] == "modulators" and x["eit_us"] == 1e4)
     pulses = a["n"][a["times_us"].index(200.0)]
     ms = lambda v: "%s ms" % two(1e-3 * v)
-    ten = next(x for x in d["sensing"]["rows"] if x["runs"] == 10)["rate_per_s"]
+    one = next(x for x in d["sensing"]["rows"] if x["runs"] == 1)["rate_per_s"]          # with one atom in each site
     mean = lambda n, m: float(np.mean(s[n]["returned"][5:m]))
-    return [("memory, both beams from one end:\ntime with 90 percent returned", (s["as loaded, linear"]["useful_us"], s["linear"]["useful_us"], s["circular, still field"]["useful_us"], s["as loaded, circular"]["useful_us"]), True, ms, "circular lattice light", "field along the cloud"),
-            ("memory, beams from both ends:\npart returned", (mean("from both sides, as loaded", 25), mean("from both sides", 40), None, None), True, lambda v: "%.2f" % v, "", "zero-point motion"),
-            ("interferometer: atoms that a pulse\nof %.0f µs moves" % PULSE_US, (moved(d, "as loaded, sudden"), moved(d, "cooled, sudden"), moved(d, "cooled, lowered"), moved(d, "as loaded, lowered")), True, lambda v: "%.0f%%" % (100 * v), "lattice lowered slowly", "motion across the core"),
-            ("motional states: atoms outside\nthe ground level", (loaded, 1 - q["P0"], pulses, None), False, lambda v: "%s%%" % two(100 * v), "ten cycles of pulses", "atoms in one site"),
-            ("sensor of heating: smallest rate\nin ten runs", (ten["as loaded"], ten["cooled"], None, None), False, lambda v: "%s/s" % two(v), "", "number of atoms")]
+    return [("memory, both beams from one end:\ntime with 90 percent returned", (s["as loaded, linear"]["useful_us"], s["linear"]["useful_us"], s["circular, still field"]["useful_us"], s["as loaded, circular"]["useful_us"]), True, ms, "circular lattice light", "many atoms take a long\ncloud and an even field"),
+            ("memory, beams from both ends:\npart returned", (mean("from both sides, as loaded", 25), mean("from both sides", 40), None, None), True, lambda v: "%.2f" % v, "", "the zero-point motion\nloses a tenth of the light"),
+            ("interferometer: atoms that a pulse\nof %.0f µs moves" % PULSE_US, (moved(d, "as loaded, sudden"), moved(d, "cooled, sudden"), moved(d, "cooled, lowered"), moved(d, "as loaded, lowered")), True, lambda v: "%.0f%%" % (100 * v), "lattice lowered slowly", "the guide of one beam\nholds %.0f%% of the atoms" % (100 * next(g["kept"] for g in d["release"]["guide"] if (g["final"], g["ramp_ms"]) == (0.25, 5.0)))),
+            ("motional states: atoms outside\nthe ground level", (loaded, 1 - d["release"]["levels"][0], pulses, None), False, lambda v: "%s%%" % two(100 * v), "ten cycles of pulses", "more atoms in a site\ncollide more often"),
+            ("sensor of heating: smallest rate\nin one run", (min(w["loaded"]), min(w["rate_per_s"]), one["cooled"], one["as loaded"]), False, lambda v: "%s/s" % two(v), "one atom in each site", "fewer atoms or\na longer cloud")]
 
 
 def uses_figure(d):
@@ -71,7 +70,7 @@ def uses_figure(d):
     tall = 2.4 + 1.08 * len(rows)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
     style.setup()
-    ax = fig.add_axes([0.222, 1.1 / tall, 0.375, 1 - 2.35 / tall])
+    ax = fig.add_axes([0.222, 1.1 / tall, 0.355, 1 - 2.35 / tall])
     for y, (name, (a, b, c, e), larger, say, step, limit) in enumerate(rows):
         gain = [(v / a if larger else a / v) if v is not None else None for v in (a, b, c, e)]
         ax.axhspan(y - 0.5, y + 0.5, color=style.LIGHT, alpha=0.25 if y % 2 == 0 else 0.0, lw=0, zorder=0)
@@ -85,16 +84,16 @@ def uses_figure(d):
         text = "%s → %s" % (say(a), say(b)) + (" → %s" % say(c) if c is not None else "")
         ax.text(1.05, y - 0.2, text, ha="left", va="center", fontsize=style.TEXT_MIN_PT, zorder=5)
         ax.text(1.04, y, step or "–", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT)
-        ax.text(1.50, y, limit, transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+        ax.text(1.53, y, limit, linespacing=1.15, transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT)
     figures.row_names(ax, range(len(rows)), [r[0] for r in rows])
     ax.axvline(1, color=style.FRAME, lw=0.6)
     ax.set(xscale="log", xlim=(0.8, 700), ylim=(len(rows) - 0.5, -0.5), xlabel="gain over the cloud as loaded", xticks=[1, 10, 100], xticklabels=["1", "10", "100"])
     ax.spines["left"].set_visible(False)
     head = dict(transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 0.5, fontweight="bold")
     ax.text(1.04, -0.78, "further step", **head)
-    ax.text(1.50, -0.78, "what limits it then", **head)
+    ax.text(1.53, -0.78, "trade-off", **head)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.215, 1.005), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, handletextpad=0.3, columnspacing=1.0)
-    figures.save(fig, IMAGES, "fig1_uses", path("release", "sensing", "storage", "final", "after"))
+    figures.save(fig, IMAGES, "fig1_uses", path("release", "sensing", "storage", "after"))
 
 
 def release_figure(d):
@@ -125,13 +124,14 @@ def sensing_figure(d):
         ax.plot([n], [y], ls="none", marker="o", ms=5, color=color)
         ax.text(n * (1.25 if side == "left" else 0.75), y * (0.72 if side == "left" else 1.25), said, ha=side, va="center", fontsize=style.TICK_PT)
     ax.set(xscale="log", yscale="log", xlabel="⟨n⟩", ylabel="atoms counted to see 0.01 quanta", xlim=(1e-3, 4), ylim=(5, 3e5), xticks=[0.001, 0.01, 0.1, 1], xticklabels=["0.001", "0.01", "0.1", "1"])
-    runs = [r["runs"] for r in s["rows"]]
-    for name, color, ls, marker in (("as loaded", BLUE, style.DASHED, "s"), ("cooled", VERMILION, "-", "o")):
-        bx.plot(runs, [r["rate_per_s"][name] for r in s["rows"]], color=color, ls=ls, marker=marker, ms=4, lw=style.DATA_PT, label=name)
-    for r in s["rows"][:3]:
-        bx.text(r["runs"] * 1.15, r["rate_per_s"]["cooled"] * 1.12, "−%.0f dB/Hz" % abs(r["intensity_dB"]), ha="left", va="bottom", fontsize=style.TEXT_MIN_PT)
-    bx.set(xscale="log", yscale="log", xlabel="runs with %.0f ms of waiting" % s["wait_ms"], ylabel="smallest rate (quanta per s)", xlim=(0.8, 1500), ylim=(4e-4, 0.8), yticks=[1e-3, 1e-2, 1e-1], yticklabels=["0.001", "0.01", "0.1"], xticks=[1, 10, 100, 1000], xticklabels=["1", "10", "100", "1000"])
-    bx.legend(loc="upper right", frameon=False, fontsize=style.TICK_PT)
+    w = s["shared"]
+    for key, color, ls, said, at, side in (("loaded", BLUE, style.DASHED, "as loaded, %.1f mm long" % w["length_mm"], (150, 6.5), "left"), ("rate_per_s", VERMILION, "-", "cooled, %.1f mm long" % w["length_mm"], (1.3e4, 0.36), "left"),
+                                           ("alone", GREEN, style.DOTTED if hasattr(style, "DOTTED") else ":", "cooled, one atom\nin each site", (450, 0.024), "left")):
+        bx.plot(w["atoms"], w[key], color=color, ls=ls, lw=style.DATA_PT)
+        bx.text(*at, said, ha=side, va="center", fontsize=style.TEXT_MIN_PT, linespacing=1.15)
+    i = int(np.argmin(w["rate_per_s"]))
+    bx.plot([w["atoms"][i]], [w["rate_per_s"][i]], ls="none", marker="o", ms=5, color=VERMILION)
+    bx.set(xscale="log", yscale="log", xlabel="atoms in one run", ylabel="smallest rate (quanta per s)", xlim=(1e2, 1e5), ylim=(5e-3, 12), yticks=[0.01, 0.1, 1, 10], yticklabels=["0.01", "0.1", "1", "10"], xticks=[1e2, 1e3, 1e4, 1e5])
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1.02)
     figures.save(fig, IMAGES, "fig3_sensing", path("sensing"))
@@ -180,7 +180,13 @@ def page_values(d):
     guide = {(g["final"], g["ramp_ms"]): g for g in d["release"]["guide"]}
     v.update(recoil="%.1f" % d["release"]["recoil_mm_s"], chirp="%.0f" % d["release"]["chirp_kHz_per_ms"], across="%.0f" % (100 * d["release"]["across"]), stay_quarter="%.0f" % (100 * guide[0.25, 5.0]["kept"]), radial_quarter="%.1f" % guide[0.25, 5.0]["radial"])
     s = d["sensing"]
+    w = s["shared"]
+    i, per = int(np.argmin(w["rate_per_s"])), lambda key, n: float(np.exp(np.interp(np.log(n), np.log(w["atoms"]), np.log(w[key]))))
     rows = {int(r["runs"]): r for r in s["rows"]}
+    more = w["rate_per_s"][i] / rows[1]["rate_per_s"]["cooled"]          # of the best cloud with collisions over 10^4 atoms with one in each site: the noise power grows as the rate
+    v.update(noise_best="%.0f" % abs(rows[1]["intensity_dB"] + 10 * np.log10(more)), shake_best=pages.sci(rows[1]["shake_m"] * np.sqrt(more), 1))
+    v.update(share_heat="%.0f" % w["per_partner_per_s"], share_best="%d" % (100 * round(w["atoms"][i] / 100)), share_rate=two(w["rate_per_s"][i]), share_rate_1e4=two(per("rate_per_s", 1e4)), share_alone_1e4=two(per("alone", 1e4)), share_loaded=two(min(w["loaded"])),
+             gain_sensor=two(min(w["loaded"]) / min(w["rate_per_s"])), gain_memory="%d" % (10 * round(0.1 * d["storage"]["cases"]["circular, still field"]["useful_us"] / d["storage"]["cases"]["as loaded, linear"]["useful_us"])), P_cooled=two(100 * (1 - d["release"]["levels"][0])))
     v.update(ratio="%.0f" % (10 * round(s["ratio"] / 10)) if s["ratio"] < 1000 else "%.0f" % (100 * round(s["ratio"] / 100)), rate_10=two(rows[10]["rate_per_s"]["cooled"]), rate_10_loaded=two(rows[10]["rate_per_s"]["as loaded"]), noise_1="%.0f" % abs(rows[1]["intensity_dB"]),
              noise_100="%.0f" % abs(rows[100]["intensity_dB"]), shake="%.0f" % (1e15 * rows[1]["shake_m"]), twice="%.0f" % (2 * s["axial_kHz"]), axial="%.0f" % s["axial_kHz"], P_loaded="%.0f" % (100 * (1 - d["release"]["loaded"][0])))
     return v
@@ -194,7 +200,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"uses": (uses_figure, ("release", "sensing", "storage", "final", "after")), "release": (release_figure, ("release",)), "sensing": (sensing_figure, ("sensing",)), "merit": (merit_figure, ("merit", "equal"))}
+FIGURES = {"uses": (uses_figure, ("release", "sensing", "storage", "after")), "release": (release_figure, ("release",)), "sensing": (sensing_figure, ("sensing",)), "merit": (merit_figure, ("merit", "equal"))}
 
 if __name__ == "__main__":
     d = load()

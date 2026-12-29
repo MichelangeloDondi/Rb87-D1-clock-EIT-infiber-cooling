@@ -3,5 +3,7 @@
  "fig2_shares": {},
  "fig3_clouds": {},
  "fig4_test": {},
- "fig5_returned": {}
+ "fig5_launch": {
+  "../results/launch.json": "859e3a68e7bf33bf56051d9118cd181b7ae20de938a78482e5b97d28cafbf7bc"
+ }
 }

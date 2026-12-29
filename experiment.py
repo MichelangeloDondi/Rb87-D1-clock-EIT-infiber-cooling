@@ -7,8 +7,9 @@
     python experiment.py --atoms 3840                      four times the atoms, for half the error
 
 The clock pair is cooled on the D2 line with the light of one laser, one EOM and one AOM, a quarter of which returns. A modulator in one lattice beam then moves atoms from |1,-1> to F = 2 on the red or on the blue sideband, and the
-program counts them. It prints <n> of the atoms after each step and the <n> that the analysis reads from the counts. core/experiment.py holds the steps."""
+program counts them. It prints <n> of the atoms after each step and the <n> that the analysis reads from the counts, without and with the correction of the model. core/experiment.py holds the steps."""
 import argparse
+import json
 import os
 
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -69,12 +70,16 @@ def outputs(given):
         jobs = [(step, side, group, given.heating) for step, group in steps.items() for side in (1, -1)]
         swept = pool.map(_counted, jobs, chunksize=1)
     pairs = [list(zip(red[k], blue[k])) for red, blue in zip(swept[::2], swept[1::2]) for k in range(len(red))]          # for each run (red, blue) at once and after the wait
-    order = [state for group in steps.values() for _, state in group]
-    r = X.summary(order, [p[0] for p in pairs], [p[1] for p in pairs])
+    order = [(run % 2, state) for group in steps.values() for run, state in group]
+    r = X.summary([state for _, state in order], [turn for turn, _ in order], [p[0] for p in pairs], [p[1] for p in pairs])
     print("counts     percent in F = 2 after a sweep   red    blue    none")
     for text, key in (("at once", "at_once"), ("after a wait of %.0f ms" % X.WAIT_MS, "waited")):
         print("           %-29s %5.2f  %5.1f   %5.2f" % (text, *(100 * v for v in r[key])))
     print("analysis   <n> = %.2g +- %.1g at the end of the cooling, from these counts" % (r["reading"], r["reading_sem"]))
+    with open(os.path.join(os.path.dirname(X.SETTINGS), "factor.json"), encoding="utf-8") as f:
+        line = json.load(f)["line"]                                # of the reading against the impurity of the light, from other clouds (chapter 45, stage factor)
+    r["factor"] = line[0] + line[1] * 10 ** (-0.1 * given.purity)
+    print("corrected  <n> = %.2g +- %.1g with the factor %.2f of the model for this light" % (r["factor"] * r["reading"], r["factor"] * r["reading_sem"], r["factor"]))
     return r
 
 

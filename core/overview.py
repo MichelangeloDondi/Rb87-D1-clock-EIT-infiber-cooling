@@ -496,6 +496,91 @@ def conditions_figure(root):
     save(fig, os.path.join(root, "images"), "conditions", [path])
 
 
+def first_rows(root):
+    """the clock pair of the D2 line in the light of one EOM near 4 G when one condition of the apparatus changes, and when several do: [(what changes, <n> with the light optimized for it, <n> in the settings of the ideal conditions, in
+    which the tones follow the two resonances, or the lowest, the mean and the highest of several launches)], first one condition at a time and then several (chapters 14, 19, 23, 24 and 45)"""
+    own, first = both_methods(root)["87 D2 clock, EOM"], _load(root, "24_tolerances", "first.json")
+    launch, more = _load(root, "19_guided_mode", "launch.json")["clouds"]["D2 clock, EOM"], _load(root, "24_tolerances", "shared.json")["held"].get("87 D2 clock, EOM", {})
+    held = {(r["R"], r["extinction_dB"]): r["n_window"] for r in first["kept"]}
+    crowd = {{1.4: "1e4 atoms", 14.0: "1e5 atoms"}[r["partners"]]: r["held"] for r in _load(root, "14_polarization", "occupied.json")["rows"] if r["name"] == "D2 clock, EOM" and "held" in r}
+    crowd.update({k: r["n_window"] for k, r in more.items()})
+    warm = _load(root, "45_lattice_light", "heated.json")
+    cold = next(r for r in warm["rows"] if r["power_mW"] is None)          # EIT cooling in a lattice that heats
+    span = lambda values: (min(values), float(np.mean(values)), max(values))
+    sums, beams = [r["n_window"] for r in launch["sums"] if r["share"] == 0.01], launch["beams"]
+    ideal = own["ideal"][0]
+    one = [("a lattice that heats by %g quanta/s" % warm["quanta_per_s"], ideal + cold["heated"][0] - cold["still"][0], None), ("a quarter of the light returned", own["R 0.25"][0], held[0.25, None]), ("0.15 of the light returned", own["R 0.15"][0], held[0.15, None]), ("10⁴ atoms in the cloud", own["1e4 atoms"][0], crowd["1e4 atoms"]),
+           ("extinction ratio of 20 dB", own["20 dB"][0], held[0.5, 20.0]), ("extinction ratio of 10 dB", own["10 dB"][0], held[0.5, 10.0]), ("10⁵ atoms in the cloud", own["1e5 atoms"][0], crowd["1e5 atoms"]),
+           ("Gaussian beams, five fiber lengths", None, span([b["held"]["n_window"] for b in beams])),
+           ("1 percent in LP₀₂, all launches", None, span(sums))]
+    top = lambda q: max(np.max(v) for v in q[1:] if v is not None)
+    several = [("a quarter returned, %g dB" % r["extinction_dB"], r["n_window"], None) for r in first["rows"] if r["R"] == 0.25]
+    several += [("whole run, %g dB" % r["extinction_dB"], r["n"], None) for r in _load(root, "45_lattice_light", "experiment.json")["rows"] if r["partners"]]
+    return ideal, sorted(one, key=top), sorted(several, key=lambda q: q[1])
+
+
+def first_figure(root):
+    """what the conditions of the apparatus do to <n> of the clock pair in a first experiment, for docs/FIRST_EXPERIMENT.md"""
+    ideal, one, several = first_rows(root)
+    rows, tall, ink = [("ideal conditions", ideal, None)] + one + several, 9.6, style.OKABE_ITO["blue"]
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.285, 1.15 / tall, 0.70, 1 - 2.05 / tall])
+    for i, (_, best, stay) in enumerate(rows):
+        for shift, v, face in ((0.12 if stay is not None and best is not None else 0.0, stay, "white"), (-0.12 if stay is not None and best is not None else 0.0, best, ink)):
+            if v is None:
+                continue
+            if isinstance(v, tuple):
+                ax.plot(v[::2], [i + shift] * 2, color=ink, lw=1.0, marker="|", ms=5, zorder=2)
+                v = v[1]
+            ax.plot([v], [i + shift], ls="none", marker="o", ms=5, mfc=face, mec=ink, color=ink, zorder=3)
+    ax.axhspan(len(rows) - len(several) - 0.5, len(rows) - 0.5, color=style.LIGHT, alpha=0.35, lw=0, zorder=0)
+    ax.axvline(ideal, color=style.MUTED, lw=0.8, ls=style.DOTTED, zorder=1)
+    ax.axvline(0.1, color=style.INK, lw=0.9, ls=style.DASHED, zorder=1)
+    row_names(ax, np.arange(len(rows), dtype=float), [r[0] for r in rows])
+    ax.set(xscale="log", xlim=(0.011, 0.25), ylim=(len(rows) - 0.5, -0.5), xlabel="⟨n⟩ of the clock pair")
+    ax.set_xticks([0.02, 0.05, 0.1, 0.2], ["0.02", "0.05", "0.1", "0.2"])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    look = dict(ls="none", marker="o", ms=5, mec=ink)
+    fig.legend(handles=[Line2D([], [], mfc=ink, label="light optimized for the condition", **look), Line2D([], [], mfc="white", label="settings of the ideal conditions", **look)], loc="upper left", bbox_to_anchor=(0.275, 1.0), ncol=2, columnspacing=1.6, handletextpad=0.3, **SMALL)
+    save(fig, os.path.join(root, "images"), "first", [os.path.join(places.folder(root, c), "results", f) for c, f in (("24_tolerances", "first.json"), ("19_guided_mode", "launch.json"), ("45_lattice_light", "experiment.json"))])
+
+
+def ledger_figure(root):
+    """the atoms of the simulated experiment (experiment.py) from the molasses to the counts: (a) the share of the molasses after each step, with that of the step before, and (b) <n> after each step"""
+    q = _load(root, "45_lattice_light", "experiment.json")
+    r = next(v for v in q["rows"] if v["partners"] and v["extinction_dB"] == 20.0)
+    red, blue, none = r["at_once"]
+    steps = [("molasses", 1.0), ("in the moving lattice", q["captured"]), ("in the core", q["carried"]), ("after the cooling", r["trapped"]), ("collected in |1,−1⟩", r["home"]), ("in F = 2, blue sideband", blue - none), ("in F = 2, red sideband", red - none)]
+    share, y = [1.0], np.arange(len(steps), dtype=float)
+    for _, part in steps[1:5]:
+        share.append(share[-1] * part)
+    share += [share[3] * v for _, v in steps[5:]]                  # the sweep counts all the atoms that the light has collected
+    ink, tall = style.OKABE_ITO["blue"], 7.0
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
+    style.setup()
+    ax, bx = fig.add_axes([0.205, 1.2 / tall, 0.40, 1 - 1.85 / tall]), fig.add_axes([0.715, 1.2 / tall, 0.27, 1 - 1.85 / tall])
+    ax.barh(y, [100 * s for s in share], left=1e-3, height=0.62, color=[style.OKABE_ITO["sky_blue"] if k < 5 else style.OKABE_ITO["orange"] for k in range(len(steps))], lw=0, zorder=2)
+    for k, (s, (_, part)) in enumerate(zip(share, steps)):
+        if k:
+            ax.text((1e-3 + 100 * s) * 1.2, k, "%s%%" % pages.plain(100 * part), ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    row_names(ax, y, [n for n, _ in steps])
+    ax.set(xscale="log", xlim=(1e-3, 300), ylim=(len(steps) - 0.5, -0.6), xlabel="atoms of the molasses (percent)")
+    ax.set_xticks([0.001, 0.01, 0.1, 1, 10, 100], ["0.001", "0.01", "0.1", "1", "10", "100"])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    levels = [("in the core", q["level"], None), ("after the cooling", r["n"], r["sem"]), ("collected", r["after"], None), ("read from the counts", r["reading"], r["reading_sem"])]
+    for k, (name, n, e) in enumerate(levels):
+        bx.errorbar([k], [n], yerr=None if e is None else [e], ls="none", marker="o", ms=5, color=ink, mfc=ink if k < 3 else "white", elinewidth=0.9)
+        bx.annotate(pages.plain(n), (k, n), xytext=(0, 7), textcoords="offset points", ha="center", va="bottom", fontsize=style.TEXT_MIN_PT)
+    bx.set(yscale="log", ylim=(0.02, 2.2), xlim=(-0.6, 3.6), ylabel="⟨n⟩", xlabel="step of the run")
+    bx.set_yticks([0.03, 0.1, 0.3, 1], ["0.03", "0.1", "0.3", "1"])
+    bx.yaxis.set_minor_formatter(style.plt.NullFormatter())
+    bx.set_xticks(range(4), ["in the\ncore", "after the\ncooling", "collected", "from the\ncounts"], fontsize=style.TEXT_MIN_PT)
+    for a, letter, x in ((ax, "a", 0.0), (bx, "b", 0.0)):
+        style.panel(a, letter, x=x, y=1.02)
+    save(fig, os.path.join(root, "images"), "ledger", [os.path.join(places.folder(root, "45_lattice_light"), "results", "experiment.json")])
+
+
 LATTICE_NOISE_DB = -115                    # the relative intensity noise of the lattice light near twice the axial frequency (dB/Hz) of rates_figure and of docs/LIMITATIONS.md
 
 def rates_figure(root):
@@ -670,41 +755,13 @@ def approximations_figure(root):
         style.panel(ax, letter, x=-0.12, y=1.03)
     save(fig, os.path.join(root, "images"), "approximations", [os.path.join(places.folder(root, "07_f1_interference"), "results", O.filename("optimum", key)) for key in q])
 
-BENCHMARK_N = 0.25                          # <n> of Raman sideband cooling inside a hollow-core fiber, W. S. Leong et al., Nat. Commun. 11, 5295 (2020)
-
-def registers_figure(root):
-    """what the final occupation changes, for thermal distributions: (a) the probability that N atoms prepared independently all start in the axial ground level, at the start of the cooling,
-    at BENCHMARK_N and for the designs on the two lines, (b) the population of the ground level and the motional factor exp[-(2 eta)^2 (1 + 2 <n>)] of a spin wave of wave vector 2k"""
-    axis, final = _load(root, "10_trajectories", "optimum.json"), _load(root, "13_second_drive", "final.json")["lines"]["D2"]["rows"]
-    now = next(r for r in final if r["name"] == "second tone on the EOM" and r.get("start", "|1,-1>") == "|1,-1>")
-    cases = (("as loaded", axis["nbar_start"], style.MUTED, style.DOTTED), ("measured in a fiber [6]", BENCHMARK_N, style.INK, style.DASHED),
-             ("D2 line, chapter 13", now["n_10ms"], INK["D2"], "-"), ("D1 line, chapter 10", axis["n_10ms"], style.OKABE_ITO["blue"], "-"))
-    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.17, top=0.80, wspace=0.22)
-    N = np.geomspace(1, 1000, 200)
-    for name, n, color, ls in cases:
-        ax.plot(N, (1 + n) ** -N, color=color, ls=ls, lw=style.DATA_PT, label="⟨n⟩ = %s, %s" % ("%.1f" % n if n > 1 else "%.2g" % n, name))
-    ax.set(xscale="log", xlim=(1, 1000), ylim=(0, 1.02), xlabel="number of atoms N", ylabel="all N atoms in the ground level")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.53, 1.0), ncol=2, handlelength=2.4, columnspacing=2.4, **SMALL)
-    n = np.geomspace(0.01, 4, 200)
-    bx.plot(n, 1 / (1 + n), color=style.INK, lw=style.DATA_PT, label="population of the ground level")
-    bx.plot(n, np.exp(-(2 * trap.lamb_dicke()) ** 2 * (1 + 2 * n)), color=style.OKABE_ITO["vermilion"], lw=style.DATA_PT, ls=style.DASHED, label="motional factor of a spin wave")
-    for name, k, color, ls in cases:
-        bx.axvline(k, ymin=0.24, color=color, lw=style.FRAME_PT, ls=ls, zorder=0)
-    bx.set(xscale="log", xlim=(0.01, 4), ylim=(0, 1.02), xlabel="⟨n⟩ of a thermal distribution", ylabel="population, motional factor")
-    bx.legend(loc="lower left", handlelength=2.0, **SMALL)
-    for q, letter in ((ax, "a"), (bx, "b")):
-        style.panel(q, letter, y=1.02)
-    save(fig, os.path.join(root, "images"), "registers", [os.path.join(places.folder(root, "10_trajectories"), "results", "optimum.json"),
-                                                          os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
-
-STEPS = (("atoms in the\nlattice above\nthe fiber", "shown", ""), ("atoms carried\ninto the core", "test", ""), ("axial\nground level", "model", "⟨n⟩ = %.2g"), ("the whole\ncloud as cold\nas on the axis", "planned", "Parts VII, IX"),
-         ("radial\ncooling", "planned", "LP11, LP21 modes"), ("long-lived\nclock pair", "planned", "field ramp\nto %.2f G"), ("storage of\na photon", "planned", ""))
+STEPS = (("atoms in the\nlattice above\nthe fiber", "shown", ""), ("atoms carried\ninto the core", "test", ""), ("sidebands read\nwithout cooling", "model", ""), ("axial\nground level", "model", "⟨n⟩ = %.2g to %.2g,\n20 to 10 dB"),
+         ("heating of the\nlattice read", "model", "%.2g quanta/s\nin one run"), ("cooling across\nthe core", "planned", "LP11, LP21 modes"), ("interferometer,\nmemory", "planned", "more atoms"))
 
 def steps_figure(root):
-    """the experimental steps from the atoms above the fiber to the storage of a photon, each with where it stands"""
-    final = _load(root, "13_second_drive", "final.json")["lines"]["D2"]["rows"]
-    now = next(r for r in final if r["name"] == "second tone on the EOM" and r.get("start", "|1,-1>") == "|1,-1>")
+    """the experimental steps from the atoms above the fiber to an interferometer or a memory, each with where it stands"""
+    rows, heat = _load(root, "14_polarization", "equal.json")["rows"], _load(root, "40_uses", "sensing.json")["shared"]
+    cold = tuple(next(r["n_window"] for r in rows if r["name"] == "D2 clock, EOM" and r["extinction_dB"] == dB) for dB in (20.0, 10.0))
     fills = {"shown": (style.OKABE_ITO["blue"], "white", "-"), "test": (style.OKABE_ITO["sky_blue"], style.INK, "-"), "model": ("#DCE7F2", style.INK, "-"), "planned": ("white", style.INK, "--")}
     words = {"shown": "shown in our apparatus", "test": "under test", "model": "computed in this study", "planned": "later steps"}
     fig, ax = _canvas(3.4)
@@ -713,7 +770,7 @@ def steps_figure(root):
     for k, (text, state, note) in enumerate(STEPS):
         x, (fc, tc, ls) = x0 + k * (w + gap), fills[state]
         _box(ax, x, 1.35, w, 1.2, text, fc, tc, ls)
-        note = note % now["n_10ms"] if state == "model" else note % 3.23 if "%" in note else note
+        note = note % cold if "dB" in note else note % min(heat["rate_per_s"]) if "%" in note else note
         ax.text(x + w / 2, 1.18, note, ha="center", va="top", color=style.INK, linespacing=1.15, **SMALL)
         if k:
             _to(ax, (x - gap + 0.04, 1.95), (x - 0.04, 1.95))
@@ -722,7 +779,7 @@ def steps_figure(root):
         x = 1.2 + 4.1 * k
         ax.add_patch(Rectangle((x, 2.93), 0.42, 0.24, fc=fc, ec=style.OKABE_ITO["blue"], lw=0.8, ls=ls))
         ax.text(x + 0.55, 3.05, words[state], ha="left", va="center", **SMALL)
-    save(fig, os.path.join(root, "images"), "steps", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
+    save(fig, os.path.join(root, "images"), "steps", [os.path.join(places.folder(root, "14_polarization"), "results", "equal.json"), os.path.join(places.folder(root, "40_uses"), "results", "sensing.json")])
 
 def needs(root):
     """{chapter: the chapters whose results its run.py reads}, from the names of the folders in the file and from the clouds of core.clouds that it follows"""
@@ -1923,6 +1980,12 @@ def wave_rows(root):
     return out
 
 
+def every_wave(root):
+    """the rows of wave_rows and those of further settings, among them the light of the first experiment (stage waves_more of chapter 14), for the ratio over all the atoms"""
+    path = os.path.join(places.folder(root, "14_polarization"), "results", "waves_more.json")
+    return [*wave_rows(root).values(), *(_load(root, "14_polarization", "waves_more.json")["configurations"].values() if os.path.exists(path) else ())]
+
+
 def second_calculations(root):
     """{kind of the second calculation: [(its value, that of the study, their errors)]} of <n>, or of a share of the atoms, for the cases that a second program computed"""
     pairs = lambda x, y, dx=None, dy=None: [(a, b, da, db) for a, b, da, db in zip(x, y, dx or [0.0] * len(x), dy or [0.0] * len(y)) if a > 0 and b > 0]
@@ -2126,8 +2189,8 @@ def questions_figure(root):
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, results_figure, conditions_figure, implementations_figure, fiber_figure, clouds_figure, limits_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
-                 optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure, tests_figure, model_figure, cards_figure, examples_figure, experiment_figure, minimal_figure, questions_figure):
+    for draw in (designs_figure, results_figure, conditions_figure, implementations_figure, fiber_figure, clouds_figure, limits_figure, first_figure, ledger_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+                 optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, steps_figure, workflow_figure, cost_figure, tests_figure, model_figure, cards_figure, examples_figure, experiment_figure, minimal_figure, questions_figure):
         draw(root)
 
 
