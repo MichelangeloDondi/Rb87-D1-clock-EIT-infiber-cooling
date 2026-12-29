@@ -234,7 +234,7 @@ def impure_rows(d):
 
 
 # the configurations of the stages optimized and single: their key in the numbers of the pages, their label, color, marker and whether an EOM makes the light
-SEARCHED = {"87 D2 clock, EOM": ("cn", "⁸⁷Rb, one EOM, clock pair", "blue", "s", True), "87 D2 stretched, EOM": ("sn", "⁸⁷Rb, one EOM, stretched pair", "orange", "o", True),
+SEARCHED = {"87 D2 clock, EOM": ("cn", "⁸⁷Rb, one EOM, clock pair", "blue", "s", True), "87 D2 clock, EOM, 25 G": ("ch", "⁸⁷Rb, one EOM, clock pair at 25 G", "sky_blue", "v", True), "87 D2 stretched, EOM": ("sn", "⁸⁷Rb, one EOM, stretched pair", "orange", "o", True),
             "87 D2 clock, AOMs": ("ac", "⁸⁷Rb, two EOMs, clock pair", "blue", "s", False), "87 D2 stretched, AOMs": ("as", "⁸⁷Rb, two EOMs, stretched pair", "orange", "o", False),
             "85 D2 stretched, AOMs": ("hs", "⁸⁵Rb, AOMs alone, stretched pair", "bluish_green", "D", False)}
 
@@ -288,12 +288,14 @@ def optimized_figure(d):
                 low, high = np.quantile([f[k] for f, _ in again], (0.16, 0.84))
                 bx.errorbar([factor[k]], [i + 0.13 * (j - 0.5 * (len(shown) - 1))], xerr=[[max(factor[k] - low, 0)], [max(high - factor[k], 0)]], ls="none", marker=marker, ms=5, color=ink, mfc=ink if eom else "white", elinewidth=0.8)
     ax.set(xscale="log", xlabel="⟨n⟩ from 7 to 10 ms", ylabel="share of the apparatus below", ylim=(0, 1))
-    ax.set_xticks([0.01, 0.02, 0.05, 0.1, 0.2, 0.5], ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"])
+    every = [r["n_window"] for q in shown for r in searched_rows(d, q)]
+    ax.set_xticks([0.01, 0.02, 0.05, 0.1], ["0.01", "0.02", "0.05", "0.1"])
+    ax.set_xlim(min(0.0095, 0.95 * min(every)), 1.1 * max(every))
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.4)
     figures.row_names(bx, range(len(keys)), keys)
     bx.axvline(1, color=style.INK, lw=style.FRAME_PT)
     bx.set(xscale="log", ylim=(len(keys) - 0.4, -0.6), xlabel="factor of ⟨n⟩ over the range")
-    bx.set_xticks([1, 2, 5], ["1", "2", "5"])
+    bx.set_xticks([1, 2, 3], ["1", "2", "3"])
     for q in (ax, bx):
         q.xaxis.set_minor_formatter(style.plt.NullFormatter())
     style.panel(ax, "a", x=-0.10, y=1.03)
@@ -413,7 +415,7 @@ def page_values(d):
                 v.update({"imp_ratio_" + k: "%.1f" % np.median(clock / n), "imp_ratio_low_" + k: "%.1f" % np.median((clock / n)[low]), "imp_ratio_high_" + k: "%.1f" % np.median((clock / n)[high]), "imp_warmer_" + k: "%d" % np.sum(n > clock)})
         v["imp_count_low"] = "%d" % low.sum()
     if "87 D2 stretched, EOM" in d.get("optimized", {}).get("clouds", {}):          # the second minimum of the stretched pair in the light of one EOM, in a weaker field: its range (G), and in how many apparatus it is the lower one
-        low = [r for r in d["optimized"]["clouds"]["87 D2 stretched, EOM"].values() if abs(r["y"][5]) < 45]
+        low = [r for r in d["optimized"]["clouds"]["87 D2 stretched, EOM"].values() if r["y"][7] < 10]          # there the weak line of the EOM lies below its transition, at 50 G about 40 MHz above it
         v.update(low_count="%d" % len(low), low_weak="%d" % sum(r["R"] < 0.25 for r in low), low_from="%.0f" % min(abs(r["y"][5]) for r in low), low_to="%.0f" % max(abs(r["y"][5]) for r in low))
     if "optimized" in d:                                           # the errors of the medians below, from the least to the largest one of the configurations
         for key, e in zip(("choice", "atoms", "second"), median_errors(d)):
@@ -431,9 +433,22 @@ def page_values(d):
                 factor, part = searched_law(d, name)
                 again = picked_again(d, name)
                 v["opt_part_error_" + key] = "%.0f" % (100 * max(np.std([p[k] for _, p in again]) for k in part))
+                even = [100 * part[k] for k, _, _ in PROPERTIES[:4] if k in part]          # the shares of the returned light, the light in LP02, the partners and the impurity
+                v.update({"opt_even_lo_" + key: "%.0f" % min(even), "opt_even_hi_" + key: "%.0f" % max(even)})
                 for i, (k, _, _) in enumerate(PROPERTIES[:-1]):
                     if k in factor:
                         v.update({"opt_factor_%d_%s" % (i, key): "%.1f" % factor[k], "opt_part_%d_%s" % (i, key): "%.0f" % (100 * part[k])})
+        near, high = (d["optimized"]["clouds"].get(n, {}) for n in ("87 D2 clock, EOM", "87 D2 clock, EOM, 25 G"))
+        if high:                                                   # in how many apparatus the clock pair ends lower in the field of 25 G, and the median of the ratio
+            ratio = [near[k]["n_window"] / r["n_window"] for k, r in high.items()]
+            v.update(high_lower="%d" % sum(q > 1 for q in ratio), high_ratio="%.1f" % np.median(ratio))
+            for word, kept in (("impure", lambda dB: dB < 15.0), ("pure", lambda dB: dB > 22.0)):          # the same among the apparatus with impure and with nearly pure light
+                q = [near[k]["n_window"] / r["n_window"] for k, r in high.items() if kept(r["dB"])]
+                v.update({"high_%s" % word: "%d" % len(q), "high_%s_lower" % word: "%d" % sum(x > 1 for x in q), "high_%s_ratio" % word: "%.1f" % np.median(q)})
+            alone = {n: O.load(run.RESULTS, "single.json")["clouds"][n]["LP02 3 percent"]["n_window"] for n in (overview.NOW_PARTS, overview.NOW_HIGH)}          # the condition that this field does not help with
+            v.update(high_lp3="%.3f" % alone[overview.NOW_HIGH], near_lp3="%.3f" % alone[overview.NOW_PARTS])
+            alone = {n: d["single"]["clouds"][n]["1e5 atoms"]["n_window"] for n in ("87 D2 clock, EOM", "87 D2 clock, EOM, 25 G")}
+            v.update(high_many=two(alone["87 D2 clock, EOM, 25 G"]), near_many=two(alone["87 D2 clock, EOM"]))
         for r in d.get("now", {}).get("rows", []):                 # the stretched pair with the drive of the AOM that suits the clock pair: its clouds, and in pure light its estimate, the error and the atoms
             v["now_" + {None: "ideal", 20.0: "dB20", 10.0: "dB10"}[r["extinction_dB"]]] = two(r["n_window"])
             if r["extinction_dB"] is None:
@@ -451,6 +466,10 @@ def page_values(d):
     if "pulses" in d:                                             # the Raman pulses in the same apparatus
         rows = [r for part in d["pulses"].values() for q in part.values() for r in q.values()]
         v.update(pulses_atoms="1,100", pulses_finer="%.0f" % (100 * np.quantile([abs(r["finer"] / r["estimate"] - 1) for r in rows], 0.9)))
+    if "elsewhere_pulses" in d:                                   # searches of the pulses from random settings: their numbers, and how far the lowest end lies below the settings of the stage pulses
+        rows = d["elsewhere_pulses"]["rows"]
+        v.update(anywhere_look="%d" % d["elsewhere_pulses"]["look"], anywhere_cases="%d" % len(rows), anywhere_searches="%d" % sum(len(r["ends"]) for r in rows),
+                 anywhere_most="%.0f" % np.ceil(100 * max(1 - min(e["n"] for e in r["ends"]) / r["known"] for r in rows)))
     return v
 
 
@@ -465,7 +484,7 @@ def law_block(d):
 
 
 def page_content():
-    d = load("knobs", "tuning", "apparatus", "scatter", "impure", "optimized", "single", "now", "drives", "shielded", "pulses")
+    d = load("knobs", "tuning", "apparatus", "scatter", "impure", "optimized", "single", "now", "drives", "shielded", "pulses", "elsewhere_pulses")
     values = page_values(d)
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=pages.contents_block(os.path.join(HERE, "APPENDIX.md")), law=law_block(d)), values),
@@ -473,7 +492,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("knobs", "tuning", "apparatus", "scatter", "impure", "optimized", "single", "now", "drives", "shielded", "pulses")
+    d = load("knobs", "tuning", "apparatus", "scatter", "impure", "optimized", "single", "now", "drives", "shielded", "pulses", "elsewhere_pulses")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

@@ -46,13 +46,13 @@ The core sets the power of the lattice, the number of atoms and the optical dept
 
 A smaller mode gives each atom more optical depth, as 1/w². Its lattice also widens faster above the tip and captures fewer atoms, and the two nearly cancel. With the molasses 7 mm above the tip the present mode of 19 µm is at the maximum (Fig. 3c). A mode of 12 µm would reach 90 percent of it from a height of 3 mm, with 0.2 W per beam in place of 0.5 W. More optical depth therefore takes more atoms from the molasses, whatever the core. Whether a cloud in a smaller mode cools as well is [an open question](OPEN_QUESTIONS.md#8-another-core-or-a-flat-lattice).
 
-The polarization inside the core matters more for the cooling than the loss. With the light optimized for each extinction ratio ⟨n⟩ of the clock pair rises from <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> at 20 dB and to <!--v:eq_d2_clock_eom_10-->0.064<!--/v--> at 10 dB ([chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike)). The atoms can measure it ([measurements](MEASUREMENT.md#polarization-purity)). Fibers with a low birefringence, short and without bends, keep it best.
+The polarization inside the core matters more for the cooling than the loss. With optimized light ⟨n⟩ of the clock pair rises from <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> at 20 dB and to <!--v:eq_d2_clock_eom_10-->0.053<!--/v--> at 10 dB ([chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike)). In a field of 25 G it ends at <!--v:fair_dB20_ch-->0.015<!--/v--> and <!--v:fair_dB10_ch-->0.028<!--/v--> there. The atoms can measure it ([measurements](MEASUREMENT.md#polarization-purity)). Fibers with a low birefringence, short and without bends, keep it best.
 
-A second guided mode does as much harm. One percent of the light in LP₀₂ raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent ([chapter 19](../chapters/19_guided_mode/README.md)). Mode matching at the fiber face is therefore part of the design.
+A second guided mode does as much harm. One percent of the light in LP₀₂ raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent ([chapter 19](../chapters/19_guided_mode/README.md)).
 
 ## The field and its control
 
-The clock pair works at 2 to 5 G and tolerates an error of a gauss while it cools. The memory asks for more, a field that is even within a milligauss along the cloud. The stretched pair needs 29 to 50 G that repeat within 10 mG, from a supply that holds its current to 2 × 10⁻⁴ ([chapter 17](../chapters/17_stretched_pair/README.md#tolerances)).
+The clock pair works at 2 to 7 G and tolerates an error of a gauss. At 25 G impure light heats it less, and it tolerates <!--v:high_bears-->0.3<!--/v--> G ([chapter 14](../chapters/14_polarization/README.md#the-field-as-a-remedy)). The memory asks for a field that is even within a milligauss along the cloud. The stretched pair needs 29 to 50 G that repeat within 10 mG, from a supply that holds its current to 2 × 10⁻⁴ ([chapter 17](../chapters/17_stretched_pair/README.md#tolerances)).
 
 ## The control system
 

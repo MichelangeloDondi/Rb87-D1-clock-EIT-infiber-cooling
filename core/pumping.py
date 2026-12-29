@@ -83,6 +83,7 @@ class PumpProblem(OB.OrbitProblem):
         self.kind, self.pump_line, self.pump_return, self.follows, self.field_error_G = kind, pump_line, pump_return, follows, field_error_G
         self.secular = kind != "eom"                                  # the lines of two tones make near Raman pairs, which settings() weighs
         self.extinction_dB, self.angles_deg = extinction_dB, tuple(angles_deg)
+        self.impure = None                                            # the first letters of the names of the tones whose opposite component stays, for the weight of each of them
         if extinction_dB is not None:
             self.coherent, self._models = True, {}
         self.steps, self.tolerances = list(base.steps) + [6.0, 0.25], list(base.tolerances) + [0.5, 0.05]
@@ -104,7 +105,7 @@ class PumpProblem(OB.OrbitProblem):
         i, k = model.S.ge[d1.E0], model.S.g[d1.G2]
         for _ in range(4):                                            # the shifts depend weakly on the detuning of the probe itself
             tones, probe, control = s.tones(model, delta_kHz)
-            tones = elliptical(tones, self.extinction_dB, self.angles_deg)
+            tones = [t if self.impure is None or t.name.startswith(self.impure) else replace(t, opposite=0.0) for t in elliptical(tones, self.extinction_dB, self.angles_deg)]
             c = tones[control]
             scale = abs(model.S.L[c.q][i, k] / (model.S.L[c.q][i, k] + c.opposite * model.S.L[-c.q][i, k]))
             tones = [replace(t, rabi0_MHz=scale * t.rabi0_MHz) for t in tones]

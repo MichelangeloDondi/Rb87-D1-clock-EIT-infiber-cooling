@@ -8,14 +8,13 @@ import os
 import re
 import subprocess
 import sys
-import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 STORE = os.path.join(ROOT, "images", "examples.json")
 START = 0.617                                                      # <n> of the start at 100/15 uK
 # the options of each command, and the configuration and the extinction ratio of the study for the same case (None where the study has no such case)
-COMMANDS = (("", ("D2 clock, EOM", None)), ("--purity 10", ("D2 clock, EOM", 10.0)), ("--pair stretched", ("D2 stretched, EOM", None)),
+COMMANDS = (("", ("D2 clock, EOM", None)), ("--purity 10", ("D2 clock, EOM", 10.0)), ("--high-field", ("25 G", None)), ("--high-field --purity 10", ("25 G", 10.0)), ("--pair stretched", ("D2 stretched, EOM", None)),
             ("--pair stretched --purity 10", ("D2 stretched, EOM", 10.0)), ("--light aoms", ("D2 clock, AOMs", None)), ("--line D1", ("D1 clock, EOM", None)),
             ("--line D1 --pair stretched", ("D1 stretched, EOM", None)), ("--partners 1.4", ("D2 clock, EOM", 1.4)), ("--returned 0.25", None), ("--returned 0.25 --optimize", None), ("--aom 60 100 --optimize", None),
             ("--start 100 15", None), ("--power 1 --optimize", None), ("--field-error 200", None))
@@ -28,6 +27,8 @@ def study(case):
     folder = os.path.join(ROOT, "chapters", "14_polarization", "results")
     if dB == 1.4:
         r = next(r for r in O.load(folder, "occupied.json")["rows"] if r["name"] == name and r["partners"] == dB)
+    elif name == "25 G":
+        r = next(r for r in O.load(folder, "high_field.json")["rows"] if (r["tag"], r["R"], r["extinction_dB"]) == ("held", 0.5, dB))
     else:
         r = next(r for r in O.load(folder, "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] == dB)
     return r["n_window"], r["sem_window"]
@@ -54,10 +55,9 @@ def run():
     done["minimal"] = smallest()
     for options, _ in COMMANDS:
         if options not in done["commands"]:
-            t = time.time()
             said = subprocess.run([sys.executable, os.path.join(ROOT, "simulate.py")] + options.split(), capture_output=True, encoding="utf-8", check=True).stdout
             n, error, lost = re.search(r"cloud +<n> = (\S+) \+- (\S+) from.*\n +(\S+) percent", said).groups()
-            done["commands"][options] = dict(estimate=float(re.search(r"estimate +<n> = (\S+)", said).group(1)), n=float(n), error=float(error), lost_percent=float(lost), seconds=round(time.time() - t))
+            done["commands"][options] = dict(estimate=float(re.search(r"estimate +<n> = (\S+)", said).group(1)), n=float(n), error=float(error), lost_percent=float(lost))
             print("%-32s %s" % (options, done["commands"][options]), flush=True)
         with open(STORE, "w", encoding="utf-8", newline="\n") as f:
             json.dump(done, f, indent=1)

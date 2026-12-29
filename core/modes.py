@@ -10,7 +10,7 @@ The two modes have different propagation constants, so that the phase phi grows 
     L = 4 pi k a^2 / (u02^2 - u01^2),                                                                                                             (2)
 
 with k the wave number. A cloud longer than L holds sites at every phase. The two lattice beams are taken with the same |e|, so that the depth of a site is U |e(r, phi)|^2 and
-its axial frequency omega_z |e(r, phi)|. The Rabi frequencies of the cooling light follow the |e| of its own share and phase.
+its axial frequency omega_z |e(r, phi)|. The Rabi frequencies of the cooling light follow the |e| of its own share and phase. The returned light, whose tones run along -z, can have a share and a phase of its own.
 
 guided() gives this light to the model in one process: it stands in for the profile of core.trap, the radial potential of core.orbits and the sites of core.cloud. GuidedCloud
 holds the atoms: at every phase of the lattice they are thermal in its potential, and the population is that of core.cloud, the bound atoms whose orbits stay inside the
@@ -19,7 +19,7 @@ import json
 import os
 from contextlib import contextmanager
 from copy import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 import numpy as np
@@ -151,9 +151,23 @@ def cut_radius_um(light):
     return brentq(lambda x: float(light.profile(x)) - cloud.PROFILE_MIN, r[last], r[last + 1])
 
 
+class Against:
+    """the settings s with the amplitudes of the tones along -z multiplied by a factor"""
+
+    def __init__(self, s, factor):
+        self._s, self._factor = s, factor
+
+    def __getattr__(self, name):
+        return getattr(self._s, name)
+
+    def tones(self, *args, **more):
+        tones, probe, control = self._s.tones(*args, **more)
+        return [replace(t, rabi0_MHz=self._factor * t.rabi0_MHz) if t.direction < 0 else t for t in tones], probe, control
+
+
 @contextmanager
-def guided(lattice, cooling):
-    """the model of this process with the lattice beams and the cooling beams in the light of the two arguments"""
+def guided(lattice, cooling, returned=None):
+    """the model of this process with the lattice beams and the cooling beams in the light of the first two arguments, and the tones along -z in that of the third one where it is given"""
     U, r_cut = trap.depth_uK(), cut_radius_um(lattice)
     potential = (lambda r: U * (1 - lattice.profile(r)), lambda r: -U * lattice.gradient(r), -U * lattice.curvature(), r_cut, trap.core_radius_um())
 
@@ -161,11 +175,12 @@ def guided(lattice, cooling):
         def __init__(self, *args, **more):
             super().__init__(*args, **more)
             self.light = float(cooling.profile(self.r_um))         # for core.level_rates
+            self.back = 1.0 if returned is None else float(np.sqrt(returned.profile(self.r_um) / max(self.light, 1e-12)))
 
         def build(self, s, N=None, nodes=None):
             depth, self.p = self.p, float(cooling.profile(self.r_um))              # core.cloud.Site scales the tones with p, which is that of the lattice elsewhere
             try:
-                return super().build(s, N, nodes)
+                return super().build(s if returned is None else Against(s, self.back), N, nodes)
             finally:
                 self.p = depth
 
@@ -310,6 +325,11 @@ def phases(count):
     return [(float(mid[i]), float(mid[(i * step + step // 2) % count])) for i in range(count)]
 
 
+def back_phases(count, seed=0):
+    """count phases of the returned light, one for each pair of phases(): the midpoints of the same intervals in a random order, so that they do not follow those of the other beams"""
+    return [float(v) for v in np.random.default_rng([19, count, seed]).permutation((np.arange(count) + 0.5) * np.pi / count)]
+
+
 @lru_cache(maxsize=None)
 def paths(lattice, start="default", count=12, atoms=128, levels=16, time_us=3000.0, step_us=0.5):
     """what core.level_rates.orbits gives in the LP01 mode, for a lattice of two modes: (radii, weights of the atoms, share of its time that each atom spends at each radius), and the share of the thermal atoms that the
@@ -327,12 +347,12 @@ def paths(lattice, start="default", count=12, atoms=128, levels=16, time_us=3000
     return (radii, np.full(atoms, 1.0 / atoms), share), kept
 
 
-def estimate(p, x, share, pairs=5, start="default", levels=(1, 3, 8)):
-    """<n> of core.level_rates with this share of the power of every beam in the LP02 mode, over pairs of phases of the two modes"""
+def estimate(p, x, share, pairs=5, start="default", levels=(1, 3, 8), returned=None, order=0):
+    """<n> of core.level_rates with this share of the power of every beam in the LP02 mode, over pairs of phases of the two modes. The returned light has the share of the last argument where it is given"""
     out = []
-    for a, b in phases(pairs):
+    for (a, b), c in zip(phases(pairs), back_phases(pairs, order)):
         lattice, cooling = Two(share, a), Two(share, b)
-        with guided(lattice, cooling):
+        with guided(lattice, cooling, None if returned is None else Two(returned, c)):
             way, kept = paths(lattice, start)
             out.append((kept, LR.Estimate(p, x, start, pairs=levels, paths=way).mean()))
     w, n = np.array(out).T
@@ -340,8 +360,8 @@ def estimate(p, x, share, pairs=5, start="default", levels=(1, 3, 8)):
 
 
 def _job(args):
-    p, x, lattice, cooling, numerics, each, times, seed, campaign, start, state = args
-    with guided(lattice, cooling):
+    p, x, lattice, cooling, returned, numerics, each, times, seed, campaign, start, state = args
+    with guided(lattice, cooling, returned):
         if callable(getattr(p, "partners", None)):                 # the atoms that share a site (core.collisions.Partners), in the light of this lattice
             p = copy(p)
             p.partners = p.partners()
@@ -352,12 +372,13 @@ def _job(args):
         return kept, EN._job(job)
 
 
-def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False):
-    """the summary of core.ensemble of each point (problem, coordinates, share of the lattice beams, share of the cooling beams), averaged over batches pairs of phases with
-    count / batches atoms each. A share given as an object with the methods of Two is taken as it is, at every phase. All the points hold the same random numbers"""
+def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False, order=0):
+    """the summary of core.ensemble of each point (problem, coordinates, share of the lattice beams, share of the cooling beams, and that of the returned light where it is another one), averaged over batches pairs of phases with
+    count / batches atoms each. A share given as an object with the methods of Two is taken as it is, at every phase. All the points hold the same random numbers, and order gives the order of the phases of the returned light"""
     times, each, pairs = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]), count // batches, phases(batches)
     light = lambda s, phase: s if hasattr(s, "profile") else Two(float(s), phase if s else 0.0)
-    jobs = [(p, np.asarray(x, float), light(s, a), light(c, b), numerics, each, times, (k,), campaign, start, state) for p, x, s, c in points for k, (a, b) in enumerate(pairs)]
+    back = back_phases(batches, order)
+    jobs = [(p, np.asarray(x, float), light(s, a), light(c, b), light(more[0], back[k]) if more else None, numerics, each, times, (k,), campaign, start, state) for p, x, s, c, *more in points for k, (a, b) in enumerate(pairs)]
     parts, out = pool.map(_job, jobs, chunksize=1), []
     for i in range(len(points)):
         mine = parts[i * batches:(i + 1) * batches]

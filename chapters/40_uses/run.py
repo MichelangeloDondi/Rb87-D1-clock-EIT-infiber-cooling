@@ -3,10 +3,11 @@
     python run.py release    results/release.json    the axial velocities of the atoms after the lattice is switched off or lowered slowly, for the cloud as loaded and after the cooling, the share that a pulse of
                                                      two photons from both sides transfers against its duration, and the atoms that stay while one of the two beams is turned down
     python run.py sensing    results/sensing.json    the atoms that a rate of heating needs to be seen, and the noise of the lattice that this rate stands for
-    python run.py rydberg    results/rydberg.json    the coherence of a two-photon excitation to a Rydberg level against the time, the blockade radius, and the optical depth within its reach
+    python run.py merit      results/merit.json      the figures of merit against the mean axial occupation of a thermal cloud: the share that a pulse transfers and the smallest rate of heating,
+                                                     and the largest efficiency of a memory against the number of atoms
     python run.py headline   results/headline.json   the number that the first page quotes
 
-Every stage takes less than a minute."""
+Every stage takes about a minute or less."""
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -24,6 +25,7 @@ RESULTS, OTHERS = os.path.join(HERE, "results"), os.path.dirname(HERE)
 ATOMS = 4000
 V_LATTICE = k.H / (k.MASS * config.TRAP_WAVELENGTH_NM * 1e-9)      # the recoil velocity of a photon of the lattice (m/s)
 G = 9.80665
+PULSE_US, WAIT_MS, COUNTED = 20.0, 100.0, 1e4                      # of the stage merit: the pulse of the interferometer, the wait before the second reading, and the atoms of one run
 
 
 def cooled_levels():
@@ -135,27 +137,32 @@ def sensing():
                                          axial_kHz=1e-3 * nu))
 
 
-def rydberg():
+def density_plots():
+    """plots.py of chapter 23, which holds the optical depth of an atom and the efficiency of a memory"""
     import importlib.util
-    from core import rydberg as RY
-    r, t = O.load(RESULTS, "release.json"), np.geomspace(0.1, 1000.0, 121)
-    kick = 2 * np.pi * abs(1 / 480e-9 - 1 / 780.241e-9)
-    coherence = {}
-    for name, q in r["cases"].items():
-        v, f = 1e-3 * np.array(q["v_mm_s"]), np.array(q["density"])
-        c = np.array([abs(np.sum(f * np.exp(1j * kick * v * x * 1e-6)) / np.sum(f)) ** 2 for x in t])
-        coherence[name] = dict(kept=c.tolist(), fall_us=ST.falls_to(np.concatenate([[0.0], t]), np.concatenate([[1.0], c])))
-    levels = [40, 50, 60, 70, 80, 90, 100]
-    width_MHz = 1.0
-    c6 = [RY.c6_GHz_um6(n) for n in levels]
-    radius = [float((c * 1e3 / width_MHz) ** (1 / 6)) for c in c6]
     spec = importlib.util.spec_from_file_location("density_plots", os.path.join(OTHERS, "23_density", "plots.py"))
     m = importlib.util.module_from_spec(spec)
     sys.path.insert(0, os.path.join(OTHERS, "23_density"))
     spec.loader.exec_module(m)
-    one = float(m.depth_per_atom("D2 tone"))
-    O.save(RESULTS, "rydberg.json", dict(times_us=t.tolist(), coherence=coherence, levels=levels, c6_GHz_um6=c6, fit_GHz_um6=[RY.published_fit(n) for n in levels], polarizability=[RY.polarizability(n) for n in levels], polarizability_29=RY.polarizability(29), radius_um=radius, width_MHz=width_MHz, depth_per_atom=one))
-    print({n: round(q["fall_us"], 1) for n, q in coherence.items()}, dict(zip(levels, np.round(radius, 1).tolist())), "optical depth of one atom %.3g" % one, flush=True)
+    return m
+
+
+def merit():
+    """every value for a thermal distribution over the axial levels with the mean n, whose atoms are at the distances from the axis of the cloud, after the lattice is lowered slowly or switched off"""
+    pos, _, _ = ST.thermal_atoms("default", 200)
+    r, v = np.hypot(pos[:, 0], pos[:, 1]), np.linspace(-0.6, 0.6, 24001)
+    out = dict(n=np.geomspace(0.003, 3.0, 41).tolist(), pulse_us=PULSE_US, wait_ms=WAIT_MS, counts=COUNTED, rate_per_s=[], **{how: dict(transferred=[]) for how in ("lowered", "sudden")})
+    for n in out["n"]:
+        P = (n / (1 + n)) ** np.arange(60) / (1 + n)
+        out["rate_per_s"].append(float((1 + n) * np.sqrt(2 * n / COUNTED) / (1e-3 * WAIT_MS)))          # Eq. (40.1)
+        for how, f in (("lowered", zones(P, v)), ("sudden", velocities(np.tile(P[:20], (len(r), 1)), r, v))):
+            out[how]["transferred"].append(transferred(f, v, PULSE_US))
+    m, atoms = density_plots(), np.geomspace(1e3, 1e7, 81)
+    out["memory"] = dict(atoms=atoms.tolist(), efficiency={name: [m.storage(m.depth_per_atom(cloud) * a) for a in atoms] for name, cloud in (("clock pair", "D2 tone"), ("stretched pair", "D2 stretched"))})
+    O.save(RESULTS, "merit.json", out)
+    at = lambda q, n: float(np.interp(np.log(n), np.log(out["n"]), q))
+    for n in (0.01, 0.03, 0.1, 0.25, 2.4):
+        print("<n> = %.2f: a pulse transfers %.2f, %.3f quanta per s" % (n, at(out["lowered"]["transferred"], n), at(out["rate_per_s"], n)), flush=True)
 
 
 def headline():
@@ -163,7 +170,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["T_uK"], label="%s µK axial", start="default", what="the axial temperature after the lattice is lowered slowly, design to build now"))
 
 
-STAGES = dict(release=release, sensing=sensing, rydberg=rydberg, headline=headline)
+STAGES = dict(release=release, sensing=sensing, merit=merit, headline=headline)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

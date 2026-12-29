@@ -21,21 +21,21 @@ scheme     clock pair of the D2 line, one laser with an EOM and an AOM
 lattice    1064 nm, 0.5 W in each beam: depth 537 uK, axial frequency 301 kHz
 light      extinction ratio of 10 dB, a returned fraction of 0.5
 atoms      from 200 uK across and 30 uK along the fiber, 0 partners in a site
-estimate   <n> = 0.056 (5 s)
-cloud      <n> = 0.064 +- 0.002 from 440 atoms in 124 s
-           4.5 percent of them lost, 95 percent of the others in n = 0
+estimate   <n> = 0.048
+cloud      <n> = 0.055 +- 0.002 from 440 atoms
+           4.3 percent of them lost, 96 percent of the others in n = 0
 time (ms)     0.1     0.3       1       2       3       5       7      10
-<n>             2     1.5    0.78    0.34    0.18   0.085   0.062   0.064
-chapter 14 <n> = 0.064 +- 0.0008 for the same case, from 26400 atoms
+<n>             2     1.4    0.66    0.29    0.15    0.08   0.061   0.049
+chapter 14 <n> = 0.053 +- 0.0005 for the same case, from 17600 atoms
 ```
 
-The estimate takes seconds and comes from the rates between the axial levels, averaged over the orbits. The cloud follows each atom as a quantum trajectory, so that its error is statistical. Four times as many atoms halve it (`--atoms 1760`).
+The estimate takes seconds and comes from the rates between the axial levels, averaged over the orbits. On a laptop with eight processes the whole command takes one to three minutes. The cloud follows each atom as a quantum trajectory, so that its error is statistical. Four times as many atoms halve it (`--atoms 1760`).
 
-![The mean axial occupation of fourteen clouds from the estimate, from the program and from the study, with the time that each command takes](../images/examples.png)
+![The mean axial occupation of sixteen clouds from the estimate, from the program and from the study](../images/examples.png)
 
-*__Fig. 2. Fourteen commands__ and what they give on a laptop with eight processes. The estimate and the cloud are those of the program. The value of the study for the same case comes from [chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike).*
+*__Fig. 2. Sixteen commands__ and what they give. The estimate and the cloud are those of the program. The value of the study for the same case comes from [chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike).*
 
-Every option changes one condition of the light, of the apparatus or of the atoms, and `--help` lists them. With `--optimize` the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at <!--v:ex_held-->0.041 ± 0.002<!--/v--> with the light of the study and at <!--v:ex_again-->0.021 ± 0.001<!--/v--> after the search. [Chapter 16](../chapters/16_light_powers/README.md#the-returned-light) gives <!--v:ex_quarter-->0.023 ± 0.001<!--/v--> for this case, from other atoms.
+Every option changes one condition of the light, of the apparatus or of the atoms, and `--help` lists them. With `--optimize` the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at <!--v:ex_held-->0.037 ± 0.002<!--/v--> with the light of the study and at <!--v:ex_again-->0.019 ± 0.001<!--/v--> after the search. [Chapter 16](../chapters/16_light_powers/README.md#the-returned-light) gives <!--v:ex_quarter-->0.019 ± 0.001<!--/v--> for this case, from other atoms.
 
 An apparatus with other parts takes other light. This command searches it for an acousto-optic modulator that is driven between 60 and 100 MHz:
 
@@ -54,6 +54,25 @@ in the laboratory:
   the field                4.39 G along the fiber
 ```
 
+## Whether the light is the best one
+
+A search ends in the nearest minimum, so that its result depends on the settings that it starts from. This command tests the light of the study:
+
+```bash
+.venv/bin/python simulate.py --purity 10 --elsewhere
+```
+
+It tries 1024 other settings anywhere in their range and searches from the best three that lie apart:
+
+```text
+estimate   <n> = 0.048
+elsewhere  1024 other settings tried, of which 784 cool. Searches from the best 3 of them end at
+           <n> = 0.043, 0.043, 0.057
+           The lowest end lies 11 percent below the estimate above: --settings '[1.7992, -0.989, -10.9604, -54.484, -578.3775, 27.0843, -5.7601, -0.2927]'
+```
+
+The sixth of these settings is a field of 27 G. [Chapter 14](../chapters/14_polarization/README.md#the-field-as-a-remedy) follows this minimum to the light for 25 G, which `--high-field` takes. With `--high-field` the same test finds no lower end. The [validation of chapter 14](../chapters/14_polarization/VALIDATION.md#e-searches-from-other-settings) holds such searches for every configuration, and others that start from further fields and pumps.
+
 ## The whole experiment in one command
 
 ```bash
@@ -63,13 +82,13 @@ in the laboratory:
 The program follows the same atoms from the molasses to the counts, as in [one run of the experiment](MEASUREMENT.md#one-run-of-the-experiment). The moving lattice carries them into the core, where the light of one laser with an EOM and an AOM cools them for 10 ms. With one drive of the EOM off, this light collects them in |1,−1⟩. A [modulator in one lattice beam](../chapters/45_lattice_light/README.md#in-a-lattice-beam) then moves atoms to F = 2 on the red or on the blue sideband:
 
 ```text
-transport  the lattice captures 0.22 percent of the molasses, and 98 percent of these atoms are in the core after 24 ms
-           100 uK across and 18 uK along the fiber, <n> = 1.0   (23 s)
-cooling    <n> = 0.044 +- 0.007 after 10 ms, from 960 atoms   (106 s)
-           then 98 percent of them are collected in |1,-1>
-counts     percent of the atoms in F = 2, with the sweep over the red sideband, over the blue one and without a sweep   (216 s)
-           at once                 2.72   28.5   0.41
-           after a wait of 10 ms   8.13   31.3   0.41
+transport  0.22 percent of the molasses is captured, and 98 percent of these atoms arrive in 24 ms
+           at 100 uK across and 18 uK along the fiber, <n> = 1.0
+cooling    <n> = 0.044 +- 0.007 after 10 ms, from 960 atoms
+           98 percent of them are then collected in |1,-1>
+counts     percent in F = 2 after a sweep   red    blue    none
+           at once                        2.72   28.5    0.41
+           after a wait of 10 ms          8.13   31.3    0.41
 analysis   <n> = 0.053 +- 0.009 at the end of the cooling, from these counts
 ```
 
@@ -107,21 +126,21 @@ At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 �
 
 ## Second programs and published experiments
 
-![The values of second calculations against those of the study, and the model over the measured values of eight published quantities](../images/tests.png)
+![The values of second calculations against those of the study, and the model over the measured values of nine published quantities](../images/tests.png)
 
-*__Fig. 5. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
+*__Fig. 5. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for nine published quantities. The blue bars hold the range of the model where a parameter is open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
 
-The second programs share no more than the measured constants with the study, or take one step in another way:
+The second programs share only the measured constants with the study, or take one step in another way:
 
-- *Wave functions* describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit. For EIT cooling the ratio of the two values of ⟨n⟩ is <!--v:wave_ratio-->1.05 ± 0.08<!--/v--> for both pairs of the D2 line with one EOM (chapters [14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function) and [39](../chapters/39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs) for EIT cooling and [36](../chapters/36_raman_cooling/README.md#tests-of-the-model) for the pulses).
-- *Product states* build the atom from its nuclear and electronic spins, without the matrix elements of the study ([chapter 34](../chapters/34_cooling_channels/VALIDATION.md#c-the-shifting-tone)).
+- *Wave functions* describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit. For EIT cooling the ratio of the two values of ⟨n⟩ is <!--v:wave_ratio-->1.02 ± 0.08<!--/v--> over the atoms of <!--v:wave_cases-->26<!--/v--> configurations (chapters [14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function) and [39](../chapters/39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs)). [Chapter 36](../chapters/36_raman_cooling/README.md#tests-of-the-model) holds this test for the pulses.
+- *Product states* build the atom from its nuclear and electronic spins, without the matrix elements of the study (chapters [14](../chapters/14_polarization/VALIDATION.md#c-the-trajectories) and [34](../chapters/34_cooling_channels/VALIDATION.md#c-the-shifting-tone)).
 - The *density matrix* keeps every coherence that the pulses of [chapter 36](../chapters/36_raman_cooling/VALIDATION.md#b-one-atom-with-its-whole-density-matrix) leave out.
 - A *two-level atom* on its orbit repeats the sweeps of [chapter 45](../chapters/45_lattice_light/VALIDATION.md).
 - A master equation written *from scratch* repeats [chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results).
 
-The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms inside a fiber and with the cooling of one ion in time. For Raman cooling inside a fiber the paper leaves the frequency of the pulses open, and the range of the model holds the measured value. In a cubic lattice the model ends above the measured ⟨n⟩, with overlapping errors.
+The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the range of the model holds the measurement. In a cubic lattice the model ends above the measured ⟨n⟩, with overlapping errors. For one atom in a tweezer it ends below.
 
-Two values of ⟨n⟩ disagree. In a flat lattice in free space the model ends <!--v:ex_flat-->4 to 7<!--/v--> times above the measured ⟨n⟩. The experiment lowered its probe at the end, which the model leaves out, and quotes the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion ended well above the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are therefore the next step.
+Two values of ⟨n⟩ disagree. In a flat lattice in free space the model ends <!--v:ex_flat-->4 to 7<!--/v--> times above the measured ⟨n⟩. The experiment lowered its probe at the end, which the model leaves out, and quotes the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion ended well above the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are the next step.
 
 ## From a number to its source
 

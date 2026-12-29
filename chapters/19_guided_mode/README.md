@@ -69,3 +69,15 @@ The axial frequency follows the local depth. In one mode no atom oscillates abov
 The launch sets the share. A centered beam of <!--v:waist_best-->16.8<!--/v--> µm couples best into LP₀₁, with <!--v:power_best-->98<!--/v--> percent of its power, and leaves <!--v:share_best-->0.6<!--/v--> percent of the guided power in LP₀₂ (Fig. 19.4b). A beam of <!--v:waist_none-->18.4<!--/v--> µm excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent into LP₀₁. The photograph corresponds to a beam at least <!--v:waist_photo-->5<!--/v--> percent smaller than the best one.
 
 A beam off the axis also excites modes without this symmetry, which the model omits ([validation](VALIDATION.md#b-the-light)). The settings are in the [appendix](APPENDIX.md).
+
+## The returned light
+
+![The mean axial occupation of the clock pair and of the stretched pair against the share of the second mode, with one phase between the modes in both cooling beams and with a phase of its own in the returned light](images/fig5_returned.png)
+
+*__Fig. 19.5. A phase of its own in the returned light.__ ⟨n⟩ between 7 and 10 ms against the share of every beam in LP₀₂, (a) for the clock pair and (b) for the stretched pair of the D2 line in the light of one laser with the EOM. Every setting is that of one mode.*
+
+The sections above give all the cooling light one phase between its two modes. The returned light leaves the fiber at the tip and enters it anew. Its phase is then its own, and the two cooling beams have different profiles. The light shifts of the control and of the repumper no longer fall together along an orbit.
+
+This matters for the clock pair (Fig. 19.5). With one percent in every beam it ends at <!--v:same10_clock-->0.026<!--/v--> with one phase and at <!--v:own10_clock-->0.057<!--/v--> with two. The light that is optimized for one phase gives <!--v:light_clock-->0.058<!--/v-->. Ten percent in the returned light and one percent in the other beams give <!--v:much_clock-->0.19<!--/v-->. The stretched pair hardly feels the second phase at one percent, with <!--v:own10_stretched-->0.014<!--/v--> against <!--v:same10_stretched-->0.013<!--/v-->. At three percent it ends at <!--v:own30_stretched-->0.044<!--/v--> against <!--v:same30_stretched-->0.028<!--/v-->.
+
+The launch avoids this. A centered beam with a radius between <!--v:waist_from-->17.4<!--/v--> and <!--v:waist_to-->19.6<!--/v--> µm gives LP₀₂ less than 0.2 percent of the guided power. With 0.2 percent in every beam the clock pair ends at <!--v:own2_clock-->0.022<!--/v-->.

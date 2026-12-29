@@ -6,11 +6,17 @@ A focused beam overlaps with cold atoms over its Rayleigh length, a millimeter f
 
 ## What the cooling gives
 
-![The gain of six uses of the cloud over the cloud as loaded, after the cooling and with a further step, and what limits each use then](../chapters/40_uses/images/fig1_uses.png)
+![The gain of five uses of the cloud over the cloud as loaded, after the cooling and with a further step, and what limits each use then](../chapters/40_uses/images/fig1_uses.png)
 
-*__Fig. 1. Six uses of the cooled cloud.__ The gain over the cloud as loaded, after 10 ms of cooling with one laser and with one further step. An open diamond has this step without the cooling ([chapter 40](../chapters/40_uses/README.md)).*
+*__Fig. 1. Five uses of the cooled cloud.__ The gain over the cloud as loaded, after 10 ms of cooling with one laser and with one further step. An open diamond has this step without the cooling ([chapter 40](../chapters/40_uses/README.md)).*
 
-The axial cooling acts on one of the three motions. Uses that depend on the velocity or on the level along the fiber gain directly. These are motional states, sensors of heating, interferometers and Rydberg excitation. A memory with both beams from one end depends on the motion across the core, and gains from the polarization of the lattice instead.
+The axial cooling acts on one of the three motions. Uses that depend on the velocity or on the level along the fiber gain directly. These are motional states, sensors of heating and interferometers. A memory with both beams from one end depends on the motion across the core, and gains from the polarization of the lattice instead.
+
+![The part of the atoms that a pulse transfers and the smallest rate of heating against the mean axial occupation, and the light that a memory returns against the number of atoms](../chapters/40_uses/images/fig4_merit.png)
+
+*__Fig. 2. Three figures of merit.__ (a) The part of the atoms that a π pulse of 20 µs transfers in an interferometer. (b) The smallest rate of heating that 10⁴ atoms resolve with a wait of 100 ms. (c) The largest part of a stored pulse of light that comes back. The gray areas are the clock pair in the light of one laser from 20 to 10 dB, and the dotted lines the lowest ⟨n⟩ measured in a hollow-core fiber [6] ([chapter 40](../chapters/40_uses/README.md#figures-of-merit)).*
+
+The figures of merit respond to the occupation in different ways (Fig. 2). An interferometer has most of its gain at ⟨n⟩ ≈ 0.1. A sensor of heating and an experiment with motional states gain from every further cooling. A memory needs more atoms, and it holds the light longer in circular lattice light.
 
 Cold atoms inside hollow-core fibers have shown slow light and all-optical switching at low light levels [1]. They have given Lamb–Dicke spectroscopy toward a fiber-based lattice clock [2]. The sections below name the experiments closest to each use.
 
@@ -22,7 +28,7 @@ After the cooling <!--v:use_home-->98<!--/v--> percent of the atoms wait in |1,�
 
 ![The returned part of a stored light pulse against the storage time, for the clock pair in linear and in circular lattice light and for the stretched pair](../chapters/39_circular_lattice/images/fig2_storage.png)
 
-*__Fig. 2. The memory in the cooled cloud.__ The light that comes back into the guided mode after a storage time, over that of a pulse returned at once ([chapter 39](../chapters/39_circular_lattice/README.md)).*
+*__Fig. 3. The memory in the cooled cloud.__ The light that comes back into the guided mode after a storage time, over that of a pulse returned at once ([chapter 39](../chapters/39_circular_lattice/README.md)).*
 
 In linear lattice light the light that a pulse returns stays above 90 percent of its initial value up to <!--v:use_t_linear-->0.41<!--/v--> ms. Circular light and a field of <!--v:use_zero-->5.25<!--/v--> G extend this to <!--v:use_t_still-->87<!--/v--> ms without a further pulse, and a field <!--v:use_lower-->22<!--/v--> mG lower to <!--v:use_t_best-->142<!--/v--> ms. A field that differs by 1 mG along the cloud leaves <!--v:use_t_1mG-->26<!--/v--> ms ([chapter 39](../chapters/39_circular_lattice/README.md)). Two echo pulses do as much in linear light. Their errors leave atoms in the sublevel from which the light is read. A telecom fiber of 0.2 dB/km loses the same 10 percent within 11 µs.
 
@@ -36,7 +42,7 @@ An atom that falls inside the fiber measures the acceleration along it, close to
 
 ![The distribution of the axial velocities after the release of the atoms, and the part of the atoms that a pulse moves against its duration](../chapters/40_uses/images/fig2_release.png)
 
-*__Fig. 3. The atoms after the release.__ (a) The axial velocities when the lattice is switched off or lowered slowly, and those of a thermal cloud at 1.1 µK. (b) The part of the atoms on the axis that a π pulse of two photons moves ([chapter 40](../chapters/40_uses/README.md)).*
+*__Fig. 4. The atoms after the release.__ (a) The axial velocities when the lattice is switched off or lowered slowly, and those of a thermal cloud at 1.1 µK. (b) The part of the atoms on the axis that a π pulse of two photons moves ([chapter 40](../chapters/40_uses/README.md)).*
 
 Those methods cool all motions to about 1 µK. EIT cooling followed by a slow release leaves <!--v:use_T_low-->77<!--/v--> nK along the fiber, and a pulse of 20 µs then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis ([chapter 40](../chapters/40_uses/README.md#release-and-interferometers)). The two approaches complement each other, since one acts across the core and the other along it.
 
@@ -58,15 +64,9 @@ What is missing: nothing beyond the cooling and its thermometry. This use can th
 
 ## Interacting photons
 
-Photons interact when each of them excites an atom to a Rydberg level that blocks its neighbors. Rydberg levels of cold atoms have been excited inside a hollow-core fiber [8]. In a fiber the blocked spheres form a chain along one axis once they are as wide as the mode, near n = 100. Stray electric fields from the walls limit the level that can be used ([chapter 40](../chapters/40_uses/README.md#rydberg-excitation)).
+Photons interact when each of them excites an atom to a Rydberg level that blocks its neighbors. Rydberg levels of cold atoms have been excited inside a hollow-core fiber [8]. In a fiber with a core of 60 µm the shift of the level 29S corresponded to an electric field of 2.0 ± 1.3 V/cm at the atoms [8]. Higher levels interact over a longer range and move more in the same field.
 
-![The coherence of a Rydberg excitation against the time for three clouds, and the blockade radius against the Rydberg level](../chapters/40_uses/images/fig4_rydberg.png)
-
-*__Fig. 4. Rydberg levels in the fiber.__ (a) The coherence of an excitation with photons of 780 and 480 nm from opposite ends, with the lattice off. (b) The blockade radius of two atoms in the level nS ([chapter 40](../chapters/40_uses/README.md#rydberg-excitation)).*
-
-The axial motion blurs the excitation. With a slow release its coherence lasts <!--v:use_ryd_loaded-->13<!--/v--> µs in the cloud as loaded and <!--v:use_ryd_low-->73<!--/v--> µs after the cooling.
-
-What is missing: optical depth within one sphere, by a factor of several. It takes more atoms along the fiber, since a smaller mode alone does not raise it ([implementations](IMPLEMENTATIONS.md#the-fiber)).
+What is missing: a measurement of this field in the fiber of the design. The study holds no estimate for this use.
 
 ## Clocks and field sensors
 

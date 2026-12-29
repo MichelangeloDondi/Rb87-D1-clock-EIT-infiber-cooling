@@ -1,4 +1,4 @@
-"""The checks of chapter 40: the velocities after the release against closed forms, the pulse, the counting error against a simulation, C6 against a published fit, and the pages and figures.
+"""The checks of chapter 40: the velocities after the release against closed forms, the pulse, the counting error against a simulation, and the pages and figures.
 
     python checks.py
 """
@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                            # noqa: E402
-from core import chapter, constants as k, rydberg as RY, trap          # noqa: E402
+from core import chapter, constants as k, trap                # noqa: E402
 from core.checks import finish, report                        # noqa: E402
 import plots                                                  # noqa: E402
 import run                                                    # noqa: E402
@@ -29,9 +29,10 @@ rng, n, N = np.random.default_rng(40), 0.03, 20000
 counts = rng.binomial(N, n / (1 + n), 4000) / N
 spread = np.std(counts / (1 - counts))
 report("the counting error of <n> is that of Eq. (A40.4)", abs(spread / (np.sqrt(n / (1 + n) * (1 - n / (1 + n)) / N) * (1 + n) ** 2) - 1) < 0.05, "%.2e" % spread)
-ratio = [a / c for a, c in zip(d["rydberg"]["c6_GHz_um6"], d["rydberg"]["fit_GHz_um6"])]
-report("C6 of nS agrees with the published fit", max(abs(q - 1) for q in ratio) < 0.03, "ratios from %.3f to %.3f" % (min(ratio), max(ratio)))
-report("the polarizability of 29S is that of the literature, 1.14 MHz / (V/cm)^2 in reference 6 of the README", abs(d["rydberg"]["polarizability_29"] / 1.14 - 1) < 0.1, "%.2f MHz / (V/cm)^2" % d["rydberg"]["polarizability_29"])
-report("C6 does not change with a finer grid", abs(RY.overlap(60, "S1/2", 60, "P3/2", 0.005) / RY.overlap(60, "S1/2", 60, "P3/2") - 1) < 1e-3, "%.1f a0" % RY.overlap(60, "S1/2", 60, "P3/2"))
+cold = d["merit"]["lowered"]["transferred"][0]                # of the coldest cloud of Fig. 40.4, whose atoms fill the velocities up to one recoil evenly
+u = np.linspace(0, run.V_LATTICE, 20001)
+W, tau = np.hypot(np.pi / (1e-6 * run.PULSE_US), 4 * np.pi * u / 780.241e-9), 1e-6 * run.PULSE_US
+moved = float(np.mean((np.pi / tau / W * np.sin(W * tau / 2)) ** 2))
+report("a pulse transfers as many atoms of a cloud close to n = 0 as of velocities spread evenly over one recoil", abs(cold / moved - 1) < 0.01, "%.3f and %.3f of the atoms" % (cold, moved))
 chapter.refinement(plots.HERE, plots.page_content())
 finish()

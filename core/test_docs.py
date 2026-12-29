@@ -36,7 +36,7 @@ def files_on_disk():
 
 TRACKED = git_files()
 UNTRACKED = git_files("--others", "--exclude-standard") if TRACKED else []
-TRACKED = TRACKED or files_on_disk()
+TRACKED, UNTRACKED = ([f for f in files if "/_plant_" not in f] for files in (TRACKED or files_on_disk(), UNTRACKED))          # core/test_chapters.py writes chapters of its own while it runs
 pages = [os.path.join(ROOT, f) for f in TRACKED + UNTRACKED if f.endswith(".md")]
 report("the pages are listed, README.md and docs/MEASUREMENT.md among them (%d pages)" % len(pages),
        {"README.md", "docs/MEASUREMENT.md"} <= set(TRACKED))

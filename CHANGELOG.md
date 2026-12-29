@@ -2,6 +2,44 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.0.1
+
+Searches from settings spread over the whole range found better light for the clock pairs near 25 G, for ⁸⁵Rb and for some of the 32 likely sets of conditions.
+
+![The lowest estimate of the mean axial occupation of the clock pair against the magnetic field, and its clouds at 25 G](chapters/14_polarization/images/fig5_field.png)
+
+*The clock pair of the D2 line in the light of one EOM against the field, with every other setting searched again at each field, and its clouds at 25 G.*
+
+**Colder light:**
+
+- At 25 G and with the same light sources the clock pair ends at 0.015 at 20 dB and at 0.028 at 10 dB, against 0.023 and 0.053 near 4 G ([chapter 14](chapters/14_polarization/README.md#the-field-as-a-remedy)). The field may err by 0.3 G or 13°.
+- Near 4 G the clock pair ends at 0.053 in place of 0.064 at 10 dB. Its median over the 32 sets falls from 0.080 to 0.063, as at 25 G.
+- ⁸⁵Rb in the light of five AOMs ends at 0.017 in place of 0.023 in pure light and at 0.033 in place of 0.047 at 10 dB ([chapter 33](chapters/33_aom_light/README.md)). Its median falls from 0.063 to 0.040.
+- On the D1 line the clock pair with a pump laser ends at 0.018 and 0.031 at 20 and 10 dB, in place of 0.032 and 0.099.
+
+**Tests:**
+
+- [Chapter 37](chapters/37_best_scheme/VALIDATION.md#f-one-atom-in-an-optical-tweezer) computes the published EIT cooling of one atom in an optical tweezer. The model ends at 0.57 ± 0.01 and 1.07 ± 0.02 for two angles of the probe, against 1.18 ± 0.05 measured and 0.002 for three levels.
+- [Chapter 43](chapters/43_claims/README.md#the-motion-across-the-core) cancels the light shift of the clock pair and optimizes every other setting again. The pair ends at 0.020 in place of 0.013.
+- `simulate.py --elsewhere` tests whether other settings cool better ([testing](docs/TESTING.md#whether-the-light-is-the-best-one)).
+- Wave functions in three dimensions for 26 configurations give 1.02 ± 0.08 times the ⟨n⟩ of classical orbits ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).
+
+![The mean axial occupation of the clock pair and of the stretched pair against the share of the light in the second guided mode, with one phase between the modes in both cooling beams and with a phase of its own in the returned light](chapters/19_guided_mode/images/fig5_returned.png)
+
+*Two configurations against the share of every beam in the mode LP₀₂. The returned light has the phase of the forward beam between the two modes, or one of its own.*
+
+**New:**
+
+- [Chapter 34](chapters/34_cooling_channels/README.md#the-rate-across-the-core) finds the light that is best for an atom at rest on the axis. On the D1 line it cools this atom to 0.0013 and leaves the moving cloud at 0.45.
+- [Chapter 23](chapters/23_density/README.md#light-for-several-atoms-in-a-site) optimizes the light for clouds of 3 × 10³ to 10⁵ atoms. With 10⁵ atoms the clock pair with one EOM ends at 0.060 in place of 0.15.
+- [Chapter 19](chapters/19_guided_mode/README.md#the-returned-light) gives the returned light a phase of its own between LP₀₁ and LP₀₂. One percent in every beam then raises the clock pair from 0.016 to 0.057, and the radius of the beams avoids it. The 32 sets of conditions hold for one phase in both cooling beams.
+- [Chapter 40](chapters/40_uses/README.md#figures-of-merit) gives figures of merit against the occupation, and names published work on Rydberg excitation in place of an estimate.
+
+**Fixed:**
+
+- `python run.py` without a stage stopped in chapters 34 and 46.
+- The published Raman cooling in a fiber states the frequency of its pulses. [Chapter 36](chapters/36_raman_cooling/README.md#tests-of-the-model) said that it does not.
+
 ## 3.0.0
 
 Cesium joins the two isotopes of rubidium, and one command now follows the same atoms through a whole run of the experiment.

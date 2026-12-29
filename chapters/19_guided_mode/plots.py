@@ -6,6 +6,7 @@ Fig. 19.1 (images/fig1_modes.png): the depth of the lattice along the fiber with
 Fig. 19.2 (images/fig2_shares.png): <n> of four clouds against the share of the LP02 mode, in the lattice, in the cooling light and in both.
 Fig. 19.3 (images/fig3_clouds.png): the configurations of chapter 14 on the D2 line in one mode, in two modes, and in two modes with the settings optimized for them.
 Fig. 19.4 (images/fig4_test.png): what shows the second mode in the laboratory, the spread of the axial frequency, and the share that a launched beam gives.
+Fig. 19.5 (images/fig5_returned.png): two configurations against the share of every beam, when the returned light has the phase of the forward beam between its modes and when it has one of its own.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -179,7 +180,32 @@ def test_figure(d):
     figures.save(fig, IMAGES, "fig4_test", [])
 
 
-FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized",)), "fig4_test": (test_figure, ())}
+def returned_figure(d):
+    fig, axs = style.figure("two", 6.0, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.18, top=0.83, wspace=0.07)
+    zero = 0.07                                                    # the place of the light in one mode on the logarithmic axis
+    for ax, name in zip(axs, run.RETURNED):
+        rows, color = [r for r in d["returned"]["clouds"][name] if r["light"] == "one mode" and r["share"] == r["returned"]], style.COLOR["D2 line"] if "clock" in name else style.OKABE_ITO["vermilion"]
+        one = next(q for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if q["name"] == name and q["extinction_dB"] is None)
+        for own, look in ((False, dict(marker="o", mfc="white", ls=style.DASHED)), (True, dict(marker="s", ls="-"))):
+            q = [r for r in rows if r["own"] == own]
+            ax.errorbar([zero] + [100 * r["share"] for r in q], [one["n_window"]] + [r["n_window"] for r in q], yerr=[one["sem_window"]] + [r["sem_window"] for r in q], color=color, lw=1.2, ms=4.4, elinewidth=0.8, **look)
+        ax.set_xscale("log")
+        ax.set_xticks([zero] + [100 * s for s in run.EVERY], ["0"] + ["%g" % (100 * s) for s in run.EVERY])
+        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        ax.minorticks_off()
+        ax.set(xlim=(0.05, 4.2), xlabel="power of every beam in LP$_{02}$ (%)")
+        ax.set_title({"D2 clock, EOM": "clock pair", "D2 stretched, EOM": "stretched pair"}[name], fontsize=style.LABEL_PT, pad=5)
+    decimals(axs[0], 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
+    axs[0].set(ylabel="⟨n⟩ from 7 to 10 ms")
+    for ax, letter in zip(axs, "ab"):
+        style.panel(ax, letter, x=-0.03, y=1.03)
+    fig.legend(handles=[Line2D([], [], color=style.INK, lw=1.2, ms=4.4, label=label, **look) for label, look in (("one phase in both cooling beams", dict(marker="o", mfc="white", ls=style.DASHED)), ("a phase of its own in the returned light", dict(marker="s", ls="-")))],
+               loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.6)
+    figures.save(fig, IMAGES, "fig5_returned", [])
+
+
+FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized",)), "fig4_test": (test_figure, ()), "fig5_returned": (returned_figure, ("returned",))}
 
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
@@ -229,6 +255,13 @@ def page_values(d):
     if "optimized" in d:                                           # what the search gains in the estimate, over the settings of one mode
         v.update({"two_rise_" + name.lower().replace(", ", "_").replace(" ", "_"): "%.0f" % (100 * (q["estimates"]["searched"] / q["estimates"]["one"] - 1)) for name, q in d["optimized"]["clouds"].items()})
         v["two_gain"] = "%.0f" % max(100 * (1 - q["estimates"]["searched"] / q["estimates"]["held"]) for q in d["optimized"]["clouds"].values())
+    for name, rows in d.get("returned", dict(clouds={}))["clouds"].items():          # own_ and same_ with the share of every beam in tenths of a percent, much_ with more in the returned light, and light_ at the settings searched for two modes
+        t = {"D2 clock, EOM": "clock", "D2 stretched, EOM": "stretched"}[name]
+        for r in rows:
+            k = "light" if r["light"] == "two modes" else "much" if r["returned"] > r["share"] else "%s%g" % ("own" if r["own"] else "same", 1000 * r["share"])
+            v["%s_%s" % (k, t)] = two(r["n_window"])
+    wide = [w for w in np.linspace(best, 0.85 * a, 400) if share(w) < 0.002]          # the radii that give the LP02 mode less than 0.2 percent of the guided power
+    v.update(waist_from="%.1f" % min(wide), waist_to="%.1f" % max(wide))
     return v
 
 
@@ -255,7 +288,7 @@ def pure_block(d):
 
 
 def page_content():
-    d = load("shares", "optimized")
+    d = load("shares", "optimized", "returned")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -264,7 +297,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("shares", "optimized")
+    d = load("shares", "optimized", "returned")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

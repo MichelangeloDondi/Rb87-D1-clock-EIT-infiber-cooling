@@ -227,7 +227,8 @@ def local(problem, s, r_um, tones, pairs=PAIRS):
     pairs = tuple(k for k in pairs if k < N)
     model = site.model(s)
     amp = 1.0 if site.uniform else np.sqrt(getattr(site, "light", site.p))          # core.modes gives the cooling light a profile of its own
-    here = [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
+    back = amp * getattr(site, "back", 1.0)                        # the same for the returned light, which may have another profile
+    here = [replace(t, rabi0_MHz=(back if t.direction < 0 else amp) * t.rabi0_MHz) for t in tones]
     L = moving_frame(model, here, N, site.eta, round(float(site.p), 12))
     if getattr(problem, "beat_kHz", 0.0):
         L = dephased(L, problem.beat_kHz)

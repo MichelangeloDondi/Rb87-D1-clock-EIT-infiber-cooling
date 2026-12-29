@@ -40,6 +40,10 @@ if "asked" in d:
     report("every optimized light of the D2 line gives the shift of Eq. (34.2) within 0.12 of the axial frequency", gap["D2"] < 0.12, "%.2f, and %.2f on the D1 line" % (gap["D2"], gap["D1"]))
     deep = np.sqrt(np.mean(np.square([v for e in q["depths"] for v in off(e["rows"], "D2", e["edge"]["p"])])))
     report("the lights of the D2 line in the other depths have it with a standard deviation below 0.15", deep < 0.15, "%.2f" % deep)
+if "on_axis" in d:
+    rows = {r["name"]: r for r in d["on_axis"]["rows"]}
+    report("the light that is best for an atom at rest on the axis cools it below the light of the cloud", all(r["rest"] < r["rest_in_the_light_of_the_cloud"] for r in rows.values()), "%d configurations" % len(rows))
+    report("the moving cloud stays above this atom in the same light", all(r["n_window"] - 3 * r["sem_window"] > r["rest"] for r in rows.values()), ", ".join("%.3f over %.4f" % (r["n_window"], r["rest"]) for r in rows.values()))
 if "followed" in d and "terms" in d["followed"]["87"]["D1 F'2 one"]["shifting tone"]:
     g = d["followed"]["87"]["D1 F'2 one"]["shifting tone"]["terms"]
     report("with the shifting tone Eq. (34.1) gives the maximum of the spectrum within 5 kHz", np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max() < 5.0, "%.1f kHz" % np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max())

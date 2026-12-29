@@ -6,7 +6,7 @@
 
 Two powers were held fixed in the chapters before. The fraction R = 0.5 of the forward light returns to the atoms, and each lattice beam carries P = 0.5 W in the fiber. Neither has been measured with atoms in the core. This chapter changes R by a factor of six and P by a factor of sixteen.
 
-The design to build now needs its returned light. With its light held ⟨n⟩ rises from <!--v:n_d2_tone_R0.5-->0.028<!--/v--> at R = 0.5 to <!--v:held_d2_tone_R0.15-->0.075<!--/v--> at R = 0.15. Light optimized for R = 0.15 holds the clock pair at <!--v:again_d2_clock_0.15-->0.032<!--/v-->. The stretched pair of this line hardly depends on the returned light and stays at <!--v:again_d2_stretched_0.15-->0.0083<!--/v--> there. The power of the lattice matters little once the light is set for it, and a lattice lowered after the capture brings no gain.
+The design to build now needs its returned light. With its light held ⟨n⟩ rises from <!--v:n_d2_tone_R0.5-->0.028<!--/v--> at R = 0.5 to <!--v:held_d2_tone_R0.15-->0.075<!--/v--> at R = 0.15. Light optimized for R = 0.15 holds the clock pair at <!--v:again_d2_clock_0.15-->0.025<!--/v-->. The stretched pair of this line hardly depends on the returned light and stays at <!--v:again_d2_stretched_0.15-->0.0083<!--/v--> there. The power of the lattice matters little once the light is set for it, and a lattice lowered after the capture brings no gain.
 
 ## The two powers in the apparatus
 
@@ -32,9 +32,9 @@ The depth of the lattice grows as $`P`$ and the axial frequency as $`P^{1/2}`$ (
 
 With half of the returned light ⟨n⟩ of the design to build now rises by <!--v:rise_R25_held-->68 ± 6<!--/v--> percent at its settings. Its two repumpers both depend on the returned beam, as the cause below shows.
 
-With every setting optimized at each R the clock pair still loses (Fig. 16.2a). ⟨n⟩ goes from <!--v:again_d2_clock_0.5-->0.015<!--/v--> at R = 0.5 to <!--v:again_d2_clock_0.25-->0.023<!--/v--> at R = 0.25 and <!--v:again_d2_clock_0.08-->0.052<!--/v--> at R = 0.08. With the light of R = 0.5 held it would reach <!--v:kept_d2_clock_0.25-->0.039<!--/v--> and <!--v:kept_d2_clock_0.08-->0.14<!--/v-->.
+With every setting optimized at each R the clock pair still loses (Fig. 16.2a). ⟨n⟩ goes from <!--v:again_d2_clock_0.5-->0.015<!--/v--> at R = 0.5 to <!--v:again_d2_clock_0.25-->0.019<!--/v--> at R = 0.25 and <!--v:again_d2_clock_0.08-->0.038<!--/v--> at R = 0.08. With the light of R = 0.5 held it would reach <!--v:kept_d2_clock_0.25-->0.039<!--/v--> and <!--v:kept_d2_clock_0.08-->0.14<!--/v-->.
 
-The stretched pair of the same line hardly notices the change. It has <!--v:again_d2_stretched_0.5-->0.0067<!--/v--> at R = 0.5 and <!--v:again_d2_stretched_0.08-->0.0082<!--/v--> at R = 0.08. The clock pair of the D1 line lies between the two, with <!--v:again_d1_clock_0.5-->0.021<!--/v--> and <!--v:again_d1_clock_0.08-->0.031<!--/v-->. A fiber that returns little light therefore favors the stretched pair. It can also take an AOM for each tone, which needs no returned light ([chapter 32](../32_free_tones/README.md)).
+The stretched pair of the same line hardly notices the change. It has <!--v:again_d2_stretched_0.5-->0.0067<!--/v--> at R = 0.5 and <!--v:again_d2_stretched_0.08-->0.0082<!--/v--> at R = 0.08. The clock pair of the D1 line goes from <!--v:again_d1_clock_0.5-->0.021<!--/v--> to <!--v:again_d1_clock_0.08-->0.031<!--/v-->. A fiber that returns little light therefore favors the stretched pair. It can also take an AOM for each tone, which needs no returned light ([chapter 32](../32_free_tones/README.md)).
 
 ![The cloud of the design at low returned light, with one repumper at a time at its power for the design](images/fig3_cause.png)
 

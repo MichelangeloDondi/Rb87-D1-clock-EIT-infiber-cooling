@@ -59,5 +59,12 @@ if "tone" in d:
     over = [r["n_window"] / r["n"] for r in d["tone"]["rows"] if "n_window" in r]
     report("a step of the probe leaves the power of every tone as it is, and the clouds with the further tone end at 0.9 to 1.3 times the estimate", max(abs(a["rabi0_MHz"] - b["rabi0_MHz"]) for a, b in zip(still, probe)) < 1e-9
            and 0.9 < min(over) and max(over) < 1.3, "clouds over estimate %s" % np.round(over, 2).tolist())
+if "free" in d:
+    rows, p = d["free"]["rows"], plots.O.load(run.folder(34), "asked.json")["87"]["edge"]["p"]
+    left, tuned = [r["terms"]["others_kHz"] / r["terms"]["axial_kHz"] for r in rows], [r["terms"]["delta_eff_kHz"] / r["terms"]["axial_kHz"] for r in rows]
+    a = [p / (1 + r["terms"]["moved_MHz"] / r["terms"]["Delta_MHz"] * (1 - p)) for r in rows]
+    asked, held = [(x - np.sqrt(p)) / (1 - x) for x in a], {r["extinction_dB"]: r["n"] for r in d["tone"]["rows"] if r["target"] == 0.0 and not r["rest"]}
+    report("the light searched while the tone cancels S lies below that of the design with this tone, and its tones stand within 0.1 omega_z of the detuning that Eq. (34.2) gives for S = 0", max(map(abs, left)) < 0.01 and all(r["n"] < held[r["extinction_dB"]] for r in rows)
+           and all(abs(x - y) < 0.1 for x, y in zip(tuned, asked)), "S / omega_z %s, delta_eff / omega_z %s for %s" % (np.round(left, 4).tolist(), np.round(tuned, 2).tolist(), np.round(asked, 2).tolist()))
 chapter.refinement(HERE, plots.page_content())
 finish()

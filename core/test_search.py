@@ -60,4 +60,28 @@ with tempfile.TemporaryDirectory() as d:
     pool = Pool()
     MF.pattern_search(problem, x0 + 0.5, "default", pool, max_iterations=60, expand=4.0, state=state)
     report("a state written for another start is not used: the search evaluates its start again", pool.maps > 1, "%d maps" % pool.maps)
+
+# further searches far from the settings of an earlier one (core/optima.py), on a function with two minima in the place of the estimate
+from core import optima as OP                                       # noqa: E402
+
+NAME = "D2 clock, EOM"
+_, low, high, _ = OP.box(NAME)
+low, high = np.array(low, float), np.array(high, float)
+near, away = low + 0.25 * (high - low), low + 0.7 * (high - low)    # the higher minimum, in which the earlier search ended, and the lower one
+
+
+def two_minima(y):
+    distance = lambda a: np.sum(((np.asarray(y, float) - a) / (high - low)) ** 2)
+    return min(0.05 * np.exp(4 * distance(near)), 0.03 * np.exp(4 * distance(away)))
+
+
+class Direct:
+    def map(self, f, jobs, chunksize=1):
+        return [two_minima(job[1]) for job in jobs]
+
+
+OP.mean_estimates = lambda name, points, *_: np.array([two_minima(y) for y in points])
+q = OP.other_minima(NAME, near, Direct())
+report("searches from random settings leave the higher of two minima and find the lower one", abs(q["known"] / 0.05 - 1) < 1e-9 and abs(min(r["n"] for r in q["found"]) / 0.03 - 1) < 0.05,
+       "%d searches end at %s from %.3f" % (len(q["found"]), ", ".join("%.3f" % r["n"] for r in q["found"]), q["known"]))
 finish()

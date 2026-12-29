@@ -15,7 +15,7 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`dressed.py`](dressed.py), [`spectrum.py`](spectrum.py) and [`narrow.py`](narrow.py): the closed forms, the Fano profile and the narrow resonance across the core.
 - [`ground_shift.py`](ground_shift.py): the light shift of the ground sublevels in the lattice.
 - [`polarizability.py`](polarizability.py) and [`tube.py`](tube.py): polarizabilities and mode radii.
-- [`rydberg.py`](rydberg.py) and [`storage.py`](storage.py): Rydberg levels, and the coherence of stored light.
+- [`storage.py`](storage.py): the coherence of stored light.
 - [`parameters.py`](parameters.py): the parameters and their chapters.
 
 ![The five steps of the model, from the light to the mean axial occupation of the cloud, each with its equation and its files](../images/model.png)
@@ -42,7 +42,7 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): two further programs for the pulses.
 - [`quantum_3d.py`](quantum_3d.py) and [`eit_3d.py`](eit_3d.py): one atom whose whole motion is a wave function, for pulses and for EIT cooling.
 - [`waves_and_orbits.py`](waves_and_orbits.py): the same atoms as wave functions and on classical orbits.
-- [`lattice_eit.py`](lattice_eit.py): EIT cooling in the light of published experiments.
+- [`lattice_eit.py`](lattice_eit.py) and [`tweezer.py`](tweezer.py): EIT cooling in the light of published experiments, in lattices and in an optical tweezer.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the [optics on the fiber axis](../docs/OPTICS.md) and the Raman pulse.
 
 ## Numerical methods

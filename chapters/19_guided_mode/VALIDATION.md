@@ -27,7 +27,7 @@ With all the light in one mode the clouds return those of their chapters.
 
 ## B. The light
 
-The two lattice beams have the same profile at every place, the least favorable case. They enter from opposite ends, so that their patterns can also compensate each other. The control and the probe share one profile as well.
+The two lattice beams have the same profile at every place, the least favorable case. They enter from opposite ends, so that their patterns can also compensate each other. The control and the probe share one profile as well, except in the stage `returned`, where the returned light has a phase of its own.
 
 The two modes also have different wavefronts, which shift the antinodes of the lattice across the core by up to <!--v:bend-->56<!--/v--> nm for a share of 1 percent. The zero-point amplitude is <!--v:x0-->14<!--/v--> nm. An atom crosses the core in about a hundred axial periods, so that it follows this shift, and the model omits it.
 

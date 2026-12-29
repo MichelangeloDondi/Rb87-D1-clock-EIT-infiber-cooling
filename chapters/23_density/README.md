@@ -6,7 +6,7 @@
 
 The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
 
-The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth.
+The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth. Light with a stronger probe removes a part of this rise ([the last section](#light-for-several-atoms-in-a-site)).
 
 ## The number of atoms in a site
 
@@ -101,6 +101,16 @@ A collision takes the axial energy that it gives from the motion across the core
 This radial cooling needs a dark state that holds for two close atoms as well. Without it the probe would excite each atom about <!--v:events_dark-->5<!--/v--> times together with a partner in the 0.1 s of Fig. 23.5b, and such a pair can leave the trap. The other tones, from which no dark state protects, do so for <!--v:events_rest-->10<!--/v--> percent of the atoms of this pair. In the clock pair of this line they would excite each atom about <!--v:events_tone-->3<!--/v--> times ([validation](VALIDATION.md#what-the-model-leaves-out)).
 
 For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig. 23.1a).
+
+## Light for several atoms in a site
+
+![The mean axial occupation of EIT cooling and of the Raman pulses against the atoms in the cloud, with the light optimized for each number and with the light for one atom in a site](images/fig6_light.png)
+
+*__Fig. 23.6. Light optimized for the number of atoms.__ ⟨n⟩ from 200/30 µK in pure light, with every setting searched for each cloud ([chapter 24](../24_tolerances/README.md)). The upper axis gives the partners of an atom in its site. The dashed lines keep the light that is best for one atom in a site. (a) EIT cooling of ⁸⁷Rb with one EOM. (b) EIT cooling and Raman pulses of ⁸⁷Rb and (c) of ⁸⁵Rb with light of the 780 nm laser through AOMs. The same vapor gives 2.6 times more ⁸⁵Rb.*
+
+The light that is best for one atom in a site is too slow for several. A search that holds the collisions finds light that cools faster (Fig. 23.6a). The clock pair with one EOM then ends at <!--v:light_clock_1e4-->0.022<!--/v--> in a cloud of 10⁴ atoms and at <!--v:light_clock_1e5-->0.060<!--/v--> in one of 10⁵. With the light for one atom it would end at <!--v:light_held_clock_1e4-->0.037<!--/v--> and <!--v:light_held_clock_1e5-->0.146<!--/v-->. The detuning and the control hardly change. The probe takes <!--v:light_probe_1e4-->2.1<!--/v--> and <!--v:light_probe_1e5-->4.9<!--/v--> times the power, and the mean rate from n = 1 to n = 0 rises from <!--v:light_rate_one-->5<!--/v--> to <!--v:light_rate_1e4-->10<!--/v--> and <!--v:light_rate_1e5-->19<!--/v--> per millisecond.
+
+The collisions bring EIT cooling and the pulses closer together. With light of the 780 nm laser the pulses lead in ⁸⁷Rb by a factor of <!--v:light_lead_87_one-->2.4<!--/v--> for one atom in a site, <!--v:light_lead_87_1e4-->1.7<!--/v--> for 10⁴ atoms and <!--v:light_lead_87_1e5-->1.2<!--/v--> for 10⁵ (Fig. 23.6b). In ⁸⁵Rb the factor falls from <!--v:light_lead_85_one-->1.6<!--/v--> to <!--v:light_lead_85_1e5-->1.7<!--/v-->, since its atoms heat each other less ([chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor)).
 
 ## References
 

@@ -161,6 +161,23 @@ def names(vg, axis):
     return [(1 if i < LOWER else 2, int(round(q))) for i, q in enumerate(m)]
 
 
+def beside(p, x, r_um, state, levels, T_uK, times_us):
+    """<n> at times_us of an atom held at the distance r_um from the axis, in the light of the settings x of the problem p and from the sublevel state at the axial temperature T_uK: from the master equation of
+    core.d1 (core) and from this program (second)"""
+    from dataclasses import replace
+    from . import cloud, manifold as MF
+    s, site = p.settings(np.asarray(x, float)), cloud.Site(p, r_um)
+    every, probe, control = s.tones(p.model_at(s.B_G))
+    here, model = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in every], site.model(s)
+    L = model.build(here, probe, control, levels, eta=site.eta, nodes=4, secular=False)
+    rho, t0, one, along = model.start(L, T_uK, state=state), 0.0, [], np.array([0.0, 0.0, 1.0])
+    for t in times_us:
+        rho, t0 = L.evolve_quick(rho, t - t0, order=12, tol=1e-9), t
+        one.append(float(MF.occupation(L, rho)))
+    G, own, vg, n = generator(p.line, s.B_G * along, p.U_MHz * site.p, tones(here), probe, control, levels)
+    return dict(r_um=r_um, core=one, second=[cool(G, own, n, names(vg, along), state, T_uK, t)["n"] for t in times_us])
+
+
 def cool(L, site, n, labels, start, T_uK, t_us):
     """<n> and the populations of the ground sublevels after the time t_us, from the thermal axial levels at T_uK in the sublevel start"""
     N = len(site.E)

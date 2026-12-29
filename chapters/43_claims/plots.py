@@ -20,7 +20,7 @@ import run                                                         # noqa: E402
 
 STEP_RAD = 0.2                             # the step of the lattice in the measurement
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order", "tone", "again")
+FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order", "tone", "free", "again")
 LEVEL = ((style.INK, "-"), (style.OKABE_ITO["vermilion"], "-"), (style.OKABE_ITO["blue"], style.DASHED), (style.OKABE_ITO["bluish_green"], style.DOTTED))
 CLOUDS = {"design to build now": (style.OKABE_ITO["blue"], "o"), "later settings": (style.OKABE_ITO["bluish_green"], "^"), "stretched pair with a program": (style.OKABE_ITO["vermilion"], "s"), "after ten cycles of pulses": (style.OKABE_ITO["reddish_purple"], "D")}
 two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
@@ -265,6 +265,14 @@ def page_values(d):
         for word, target in (("red", 1.2), ("far", 1.6), ("blue", 0.0)):
             r = cloud[target]
             v.update({"tone_" + word: two(r["n_window"]), "tone_S_" + word: "%.1f" % shift(r) if target else "0", "tone_uW_" + word: "%.1f" % (1e6 * aom.power_W("D2", abs(r["rabi_MHz"])))})
+    if "free" in d:                                                    # the light without the shift of the pair, with every other setting searched again, beside the lowest light of chapter 14 with the same freedom, that at 25 G
+        free = {r["extinction_dB"]: r for r in d["free"]["rows"]}
+        own = {r["extinction_dB"]: r for r in O.load(run.folder(14), "high_field.json")["rows"] if r["name"] == run.DESIGN and r["R"] == 0.5 and r["tag"] == "held"}
+        q, p = free[None]["terms"], O.load(run.folder(34), "asked.json")["87"]["edge"]["p"]
+        at = p / (1 + q["moved_MHz"] / q["Delta_MHz"] * (1 - p))
+        v.update(free_none=two(free[None]["n_window"]), free_20=two(free[20.0]["n_window"]), free_own=two(own[None]["n_window"]), free_own_20=two(own[20.0]["n_window"]), free_delta="%.2f" % abs(q["delta_eff_kHz"] / q["axial_kHz"]),
+                 free_rule="%.2f" % ((np.sqrt(p) - at) / (1 - at)), free_field="%.0f" % free[None]["y"][5], free_photons="%.0f" % free[None]["photons"], free_photons_own="%.0f" % own[None]["photons"])
+        assert q["delta_eff_kHz"] < 0
     if "again" in d:                                                   # the largest difference (percent) of the two programs for an atom held at a distance from the axis
         edge = {r["target"]: r for r in d["again"]["rows"] if r["r_um"] == max(run.AGAIN_UM)}
         v.update(again_um="%.0f" % max(run.AGAIN_UM), again_none=two(edge[None]["core"]), again_far=two(edge[1.6]["core"]), again_none_second=two(edge[None]["second"]), again_far_second=two(edge[1.6]["second"]))

@@ -1,8 +1,8 @@
 {
  "fig1_against": {
-  "../../24_tolerances/results/optimized.json": "e521a1205661c90be367285d051a23158fa745bab52fbeac8821155e9315844c",
-  "../../24_tolerances/results/pulses.json": "46c14f468be28e67dbd924fe94c0280469dec40c66fa7e5254b686cd8c0d2894",
-  "../../24_tolerances/results/single.json": "34cb99e517dfa84166341c4e48845e43493d5f43f1c15c1d8e1dd085ba99df66"
+  "../../24_tolerances/results/optimized.json": "90ac59284b0456424e0d077ce34afa7149c557a2621b3061a050cda5728af882",
+  "../../24_tolerances/results/pulses.json": "0e41878ef14ce958a883734cc35501a270f6c7a0cffdf1cd977683f1cedd7592",
+  "../../24_tolerances/results/single.json": "06d7f92e2e1a150f083d894a61cbf8f2bd6e6738fc13a0f87290c3a7d80fe418"
  },
  "fig2_methods": {
   "../../36_raman_cooling/results/pairs.json": "7220a3b9a5a76cefd9e531da489ea31cdce277f6e22169c8e3833577a0a175ad",
@@ -11,8 +11,8 @@
   "../results/one_laser.json": "c4c7ad6ed55f05a4717e015e501a6a13e9c5a5a60a934891df57c3713e436208"
  },
  "fig3_schemes": {
-  "../../14_polarization/results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5",
-  "../../14_polarization/results/errors.json": "85c072a135fa803392e0ebfbc068cf3cbe51000fc698108a1c93491e8236fb35",
+  "../../14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
+  "../../14_polarization/results/errors.json": "df4ccf3d7c4b8173155fdda5799c5eeb20be7c4c7accf862df82d45faa7091d9",
   "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
   "../../34_cooling_channels/results/clouds.json": "cf11580bf6b332279794a22e76ba17b41409f315ca9d931bc0641e0c1fbf7235",
   "../../34_cooling_channels/results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
@@ -43,5 +43,8 @@
  },
  "figv2_experiments": {
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2"
+ },
+ "figv3_tweezer": {
+  "../results/tweezer.json": "79223261cbca8a4cc3e0bcc23c9ef32a1f28bc890f9e177b7b462f7580bcc52d"
  }
 }

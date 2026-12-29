@@ -7,7 +7,7 @@
     python run.py impure        results/impure.json    both pairs of the D2 line over the same draws with an extinction ratio down to 10 dB, with the settings that chapter 17 finds for each ratio
     python run.py optimized     results/optimized.json the configurations of the D2 line over the same draws, with every setting of the light and the field searched again for each apparatus: both pairs of 87Rb
                                                        in the light of one laser and in that of AOMs alone, and 85Rb in the light of AOMs
-    python run.py crossed       results/optimized.json the settings of every apparatus tested against those that the stage optimized found for the others, with a further search where one of them is better
+    python run.py crossed       results/optimized.json the settings of every apparatus tested against those that the stage optimized found for the others, with two further searches from the best of them
     python run.py shielded      results/shielded.json  the stretched pairs in the same apparatus with a field that repeats from run to run, and crossed_shielded and crossed_single the same test for them and for the cases of the stage single
     python run.py single        results/single.json    the same configurations with one property of the apparatus changed at a time
     python run.py finer         results/single.json    three further clouds for the cases that the first pages show from here, for their errors
@@ -17,6 +17,9 @@
     python run.py pulses        results/pulses.json    the Raman pulses of chapters 36 and 41 in the same draws and with the same properties changed one at a time, each with every setting optimized
     python run.py crossed_pulses results/pulses.json   every case of the stage pulses against the settings of all others, with a further search where one of them is better
     python run.py finer_pulses  results/pulses.json    three further clouds for the cases that change one condition, or all of them, and with finer_pulses:sets for the 32 apparatus
+    python run.py elsewhere_pulses results/elsewhere_pulses.json five configurations of the pulses in four cases, searched from settings anywhere in their range
+    python run.py shared        results/shared.json    the configurations and the pulses in clouds of further sizes, whose atoms share their sites, and with every condition of the stage single changed at once for one atom in a
+                                                       site and for 1e5 atoms
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
@@ -276,8 +279,8 @@ def impure(only=()):
 
 
 # light optimized for each apparatus -----------------------------------------------------------------------------------------------------------------------------
-OWN = ("87 D2 clock, EOM", "87 D2 stretched, EOM", "87 D2 clock, AOMs", "87 D2 stretched, AOMs", "85 D2 stretched, AOMs", "87 D1 clock, EOM", "87 D1 stretched, EOM", "87 D1 clock, toned", "87 D1 stretched, toned", "85 D1 stretched, toned", "87 D2 clock, EOM, AOM for 110 MHz", "87 D2 stretched, EOM, AOM for 110 MHz")
-# an isotope and a configuration of core.optima. The light of AOMs has no returned beam, so that R does not enter it. The third part of a name is the AOM of the returned beam, whose drive stays in its range. Without it the drive is free
+OWN = ("87 D2 clock, EOM", "87 D2 stretched, EOM", "87 D2 clock, AOMs", "87 D2 stretched, AOMs", "85 D2 stretched, AOMs", "87 D1 clock, EOM", "87 D1 stretched, EOM", "87 D1 clock, toned", "87 D1 stretched, toned", "85 D1 stretched, toned", "87 D2 clock, EOM, AOM for 110 MHz", "87 D2 stretched, EOM, AOM for 110 MHz", "87 D2 clock, EOM, 25 G")
+# an isotope and a configuration of core.optima. The light of AOMs has no returned beam, so that R does not enter it. The third part of a name is the AOM of the returned beam, whose drive stays in its range, or the field, which stays at this value. Without it both are free
 OWN_DRAWS, SCATTER_OWN_MG = 32, 10.0                               # the field scatters alike from run to run for every pair
 SCATTERED = ((-1.0, 0.5), (1.0, 0.5))                              # Gauss and Hermite, in units of the scatter
 MORE_ATOMS = 0.7217 / 0.2783                                       # of 85Rb than of 87Rb from the same vapor
@@ -287,11 +290,11 @@ BELOW_NEXT = {"87": 200.0, "85": 95.0}                             # MHz, the la
 GAIN = float(os.environ.get("SEARCH_GAIN", 5e-3))                  # a search ends when a round lowers the estimate by a smaller part than this. The apparatus with the AOM for 110 MHz took 0.02
 
 
-def modulator(name):
-    """the range of the drive (MHz) of the AOM of the returned beam that the third part of a name of OWN gives. The AOM is aligned for its drive, so that the returned fraction is the same over the whole range"""
+def held(name):
+    """what the third part of a name of OWN holds: the field in gauss, or the range of the drive (MHz) of the AOM of the returned beam. The AOM is aligned for its drive, so that the returned fraction is the same over the whole range"""
     from core.aom import CLASSES
     last = name.split(", ")[2:]
-    return dict(aom_range_MHz=list(CLASSES[last[0].split()[2]])) if last else {}
+    return {} if not last else dict(held_G=float(last[0].split()[0])) if last[0].endswith(" G") else dict(aom_range_MHz=list(CLASSES[last[0].split()[2]]))
 
 
 def own_problem(name, y, q, error_mG=0.0):
@@ -324,6 +327,8 @@ def optimized_case():
         lower[4] = upper[4] = -2 * q["aom_MHz"]
     if q.get("aom_range_MHz"):
         lower[4], upper[4] = (-2 * f for f in reversed(q["aom_range_MHz"]))
+    if q.get("held_G"):
+        lower[5] = upper[5] = q["held_G"]
     scatter = q["scatter_mG"]
     nodes = SCATTERED if scatter and OP.parts(name)[1] == "stretched" else ((0.0, 1.0),)          # the clock pair does not feel this field
     turns = q.get("ellipses", [q["angles"]])                       # the angles of the ellipse of both beams, or two of them whose mean stands for any
@@ -414,9 +419,14 @@ def neighbors(name, k, q, key):
         path = os.path.join(UNITS, "optimized_%s_%s.json" % (tag_of(name), k))
         found = rows("optimized.json")["clouds"].get(name, {}).get(str(k)) or (json.load(open(path, encoding="utf-8"))["value"] if os.path.exists(path) else None)
         return [found["y"]] if found else []
-    if not modulator(name):
+    if key == "shared":                                            # the settings of the cases of the stage single
+        return [r["y"] for r in rows("single.json")["clouds"][name].values()]
+    if not held(name):
         return []
-    low, high = modulator(name)["aom_range_MHz"]
+    if "held_G" in held(name):                                     # the settings of chapter 14 in this field, from the nearest returned fraction and extinction ratio on
+        rows = O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "high_field.json")["rows"]
+        return [r["y"] for r in sorted(rows, key=lambda r: (abs(np.log(r["R"] / q["R"])), abs((r["extinction_dB"] or 40.0) - (q["dB"] or 40.0)))) if r["tag"] == "held"]
+    low, high = held(name)["aom_range_MHz"]
     followed = sorted((r for r in rows("drives.json").get("rows", []) if r["pair"] == name.split()[2].rstrip(",") and low <= r["drive_MHz"] <= high), key=lambda r: r["estimate"])
     found = rows("single.json").get("clouds", {}).get(name, {})
     if key == "single":                                            # the settings of the other cases as well: with a quarter of the light returned a search from the first starts alone ended above that for 15 percent
@@ -429,9 +439,9 @@ def neighbors(name, k, q, key):
 def taken_over(name, k, key):
     """the row of the same configuration with an AOM of any frequency in the same apparatus, where its drive lies in the range of the AOM: the best light of the wider box is the best one in this box as well"""
     path = os.path.join(RESULTS, key + ".json")
-    if not modulator(name) or not os.path.exists(path):
+    if "aom_range_MHz" not in held(name) or not os.path.exists(path):
         return None
-    low, high = modulator(name)["aom_range_MHz"]
+    low, high = held(name)["aom_range_MHz"]
     r = O.load(RESULTS, key + ".json")["clouds"].get(", ".join(name.split(", ")[:2]), {}).get(str(k))
     return r if r and low <= -0.5 * r["y"][4] <= high else None
 
@@ -443,7 +453,7 @@ def _own(name, k, q, key):
     case = ", ".join(name[3:].split(", ")[:2])
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else q
     near = neighbors(name, k, q, key)
-    q = dict(q, isotope=name[:2], cloud=case, starts=near + own_starts(name[:3] + case, q)[:3 if key != "single" and len(near) > 2 else None], rounds=8, **({"known": True} if key != "single" and len(near) > 2 else {}), **modulator(name), **({"weak_line": True} if case == "D2 stretched, AOMs" else {}))
+    q = dict(q, isotope=name[:2], cloud=case, starts=near + own_starts(name[:3] + case, q)[:3 if key != "single" and len(near) > 2 else None], rounds=8, **({"known": True} if key != "single" and len(near) > 2 else {}), **held(name), **({"weak_line": True} if case == "D2 stretched, AOMs" else {}))
 
     def compute():
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "optimized_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(q)))
@@ -488,12 +498,12 @@ def shielded(only=None):
 
 
 def _crossed(name, k, q, found, key):
-    """the row of the apparatus k after a comparison of its settings with those of every other one: the search goes on from the best of them where its estimate lies more than 3 percent below the own one. The stretched pair in the
-    light of one EOM has minima in two fields, near 50 G and near 35 G, and that with independent tones at two detunings of its pump, near -55 MHz and near -10 MHz. No descent goes from one to the other, so that a second search
-    starts from the best settings at the other minimum. The settings that one apparatus gains here may help another one: the row counts how often it was compared"""
+    """the row of the apparatus k after a comparison of its settings with those of every other one: two searches start from the two best of them all that lie apart, the own ones included, since a search from settings of the same
+    estimate may end lower. The stretched pair in the light of one EOM has minima in two fields, near 50 G and near 35 G, and that with independent tones at two detunings of its pump, near -55 MHz and near -10 MHz. No descent goes
+    from one to the other, so that a further search starts from the best settings at the other minimum. The settings that one apparatus gains here may help another one: the row counts how often it was compared"""
     turn = int(found[k].get("crossed", 0)) + 1
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else q
-    q = dict(q, isotope=name[:2], cloud=", ".join(name[3:].split(", ")[:2]), **modulator(name))
+    q = dict(q, isotope=name[:2], cloud=", ".join(name[3:].split(", ")[:2]), **held(name))
     from core import optima as OP
     every = [found[k]["y"]] + [r["y"] for j, r in found.items() if j != k] + ([OP.whole(q["cloud"], y) for y in OP.KNOWN.get(q["cloud"], [])] if name.startswith("87") else [])
 
@@ -505,13 +515,15 @@ def _crossed(name, k, q, found, key):
 
     def compute():
         v = np.array(case(every, rounds=0, quick=True)["values"], float)
-        best = int(np.nanargmin(v))
-        ways = [best] if v[best] < 0.97 * v[0] else []
+        best, whole, steps, ways = int(np.nanargmin(v)), [np.array(OP.whole(q["cloud"], y), float) for y in every], np.array(OP.box(q["cloud"])[3], float), []
+        for i in np.argsort(np.where(np.isfinite(v), v, np.inf)):
+            if len(ways) < 2 and np.isfinite(v[i]) and all(np.max(np.abs(whole[i] - whole[j]) / steps) > 2 for j in ways):
+                ways.append(int(i))
         if name in OTHER_MINIMUM:
             place, far = OTHER_MINIMUM[name]
             there = [i for i, y in enumerate(every) if abs(y[place] - every[best][place]) > far and v[i] < 1.6 * v[best]]
             ways += [min(there, key=lambda i: v[i])] if there else []
-        ends = [case([every[i]], rounds=8, known=True, cloudless=True) for i in ways]
+        ends = [case([every[i]], rounds=16, known=True, cloudless=True) for i in dict.fromkeys(ways)]
         out, end = dict(own=float(v[0]), best=float(v[best]), ends=[[r["start"], r["estimate"], r["y"][5]] for r in ends]), min(ends, key=lambda r: r["estimate"], default=None)
         return dict(out, row=case([end["y"]], rounds=1, known=True)) if end and end["estimate"] < 0.98 * v[0] else out
     r = keep.unit(UNITS, "%s_%s_%s%s" % (key, tag_of(name), k, "_%d" % turn if turn > 1 else ""), [q, every, ATOMS], compute)
@@ -521,7 +533,8 @@ def _crossed(name, k, q, found, key):
 
 
 def crossed(only=None, file="optimized.json", scatter_mG=SCATTER_OWN_MG):
-    """the settings of every apparatus tested against those of the 31 others, for each configuration of the stage optimized, so that no optimum is a local one that another apparatus shows. crossed:NAME takes one of them"""
+    """the settings of every apparatus tested against those of the 31 others, for each configuration of the stage optimized, so that no optimum is a local one that another apparatus shows. crossed:NAME takes one of them. The stage
+    runs until no apparatus gains"""
     d = O.load(RESULTS, file)
     names = [n for n in d["clouds"] if only is None or tag_of(n) in only[0].split("+")]
     mine, parts = (int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
@@ -575,6 +588,8 @@ def shown_alone(name):
         return ()
     if name == "87 D2 stretched, EOM, AOM for 110 MHz":            # the other cases have more atoms in the stage now
         return ("10 mG", "R 0.25", "LP02 1 percent", "1e4 atoms", "1e5 atoms", "all")
+    if name == "87 D2 clock, EOM, 25 G":                           # no other chapter has this field in every condition
+        return tuple(SINGLE)
     if name.startswith("85"):                                      # the figure of both isotopes in chapter 33 as well
         return ("ideal", "20 dB", "10 dB", "10 mG", "LP02 1 percent", "1e4 atoms", "1e5 atoms", "all")
     return ("LP02 1 percent", "all") + (("10 mG",) if name == "87 D2 stretched, EOM" else ())
@@ -583,7 +598,7 @@ def shown_alone(name):
 def _again(name, k, q, row, i, key="again"):
     case = ", ".join(name[3:].split(", ")[:2])
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else q
-    q = dict(q, isotope=name[:2], cloud=case, y=row["y"], again=i, starts=[], rounds=0, **modulator(name))
+    q = dict(q, isotope=name[:2], cloud=case, y=row["y"], again=i, starts=[], rounds=0, **held(name))
 
     def compute():
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "optimized_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(q)))
@@ -726,7 +741,8 @@ def _pulsed(name, k, q, key, rounds=14):
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else dict(q)
     if q.pop("ellipses", None):
         q["turns"] = TURNS
-    q = dict(q, isotope=name[:2], cloud=name, starts=pulsed_starts(name, q), rounds=rounds)
+    others = [r["x"] for r in O.load(RESULTS, "pulses.json")["single"][name].values()] if key == "shared" else []
+    q = dict(q, isotope=name[:2], cloud=name, starts=others + pulsed_starts(name, q), rounds=rounds)
 
     def compute():
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "pulsed_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(q)))
@@ -829,6 +845,88 @@ def finer_pulses(only=None):
     O.save(RESULTS, "pulses.json", d)
 
 
+ANYWHERE_CASES, ANYWHERE_LOOK, ANYWHERE_ENDS = ("ideal", "20 dB", "10 dB", "LP02 3 percent"), 512, 3          # of the stage elsewhere_pulses: its cases, the random settings of each and the searches from the best of them
+
+
+def _anywhere(job):
+    """the estimate of the pulses PULSES[name] in the case k at the settings x, nan where the model refuses them"""
+    from core import raman_apparatus as RAP
+    name, k, x = job
+    q = dict(IDEAL, **SINGLE[k], **({"turns": TURNS} if SINGLE[k].get("dB") else {}))
+    try:
+        return float(RAP.estimate(*PULSES[name], np.array(x), q, RAP.struck(q)))
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def _from_anywhere(job):
+    """a search from the settings start"""
+    from core import raman_apparatus as RAP
+    from core.search import evolution
+    name, k, number, start = job
+    lower, upper = RAP.limits(*PULSES[name][:2])
+    x, n, record = evolution(lambda points: np.log([_anywhere((name, k, x)) for x in points]), np.array(start), lower, upper, population=12, rounds=16, width=0.1, patience=7, tol=0.01, seed=11 + number)
+    return dict(n=float(np.exp(n)), x=[float(v) for v in x], evaluations=record["evaluations"])
+
+
+def anywhere_part():
+    """the stage elsewhere_pulses for the isotope of this process"""
+    from core import raman_apparatus as RAP
+    rows, jobs, stored = [], [], O.load(RESULTS, "pulses.json")["single"]
+    with Pool(WORKERS) as pool:
+        for name in [n for n in PULSES if n[:2] == DRAW["isotope"] and n != "85 end, far"]:
+            lower, upper = RAP.limits(*PULSES[name][:2])
+            points = qmc.scale(qmc.Sobol(len(lower), seed=5).random(ANYWHERE_LOOK), lower, upper)
+            for k in ANYWHERE_CASES:
+                known, *v = pool.map(_anywhere, [(name, k, x) for x in [stored[name][k]["x"]] + points.tolist()], chunksize=1)
+                starts = []
+                for i in np.argsort(np.where(np.isfinite(v), v, 99.0)):
+                    if len(starts) < ANYWHERE_ENDS and all(np.max(np.abs(points[i] - s) / (upper - lower)) > 0.2 for s in starts):
+                        starts.append(points[i])
+                jobs += [(name, k, number, s.tolist()) for number, s in enumerate(starts)]
+                rows.append(dict(name=name, case=k, known=known, looked=int(np.isfinite(v).sum())))
+        ends = pool.map(_from_anywhere, jobs, chunksize=1)
+    for r in rows:
+        r["ends"] = [e for (name, k, _, _), e in zip(jobs, ends) if (name, k) == (r["name"], r["case"])]
+    print(json.dumps(rows))
+
+
+def elsewhere_pulses():
+    """the pulses of PULSES searched from random settings, those of a Sobol sequence over their whole range, as a test of the settings of the stage pulses. An isotope belongs to a process"""
+    rows = []
+    for isotope in ("87", "85"):
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "anywhere_part"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(isotope=isotope, power_W=0.5, radius_um=19.0, T_uK=200.0))))
+        if r.returncode:
+            raise RuntimeError("the searches of %sRb failed" % isotope)
+        rows += json.loads(r.stdout.strip().splitlines()[-1])
+    for r in rows:
+        print("%-16s %-15s %.5f, from random settings %s" % (r["name"], r["case"], r["known"], sorted(round(e["n"], 5) for e in r["ends"])), flush=True)
+    O.save(RESULTS, "elsewhere_pulses.json", dict(look=ANYWHERE_LOOK, rows=rows))
+
+
+SHARED = {"3e3 atoms": dict(partners=0.42), "3e4 atoms": dict(partners=4.2), "all, one atom": dict(R=0.25, dB=15.0, share=0.01, scatter_mG=10.0), "all, 1e5 atoms": dict(R=0.25, dB=15.0, share=0.01, partners=14.0, scatter_mG=10.0)}
+SHARED_NAMES = ("87 D2 clock, EOM", "87 D2 stretched, EOM", "87 D2 clock, AOMs", "87 D2 stretched, AOMs", "85 D2 stretched, AOMs")
+ONE_EOM, SHARED_AGAIN = SHARED_NAMES[:2], 4                        # whose clouds take the light for one atom as well, and the clouds at each setting
+
+
+def shared(only=None):
+    """the configurations of EIT cooling and the pulses in clouds of 3e3 and 3e4 atoms, and with every condition changed at once. Each search starts from the settings of the cases that single.json and pulses.json hold, and SHARED_AGAIN
+    clouds with atoms of their own give the value. held has the pairs with one EOM in the light that is best for one atom in a site, for the numbers of atoms that chapter 14 (occupied.json) does not hold"""
+    names = [n for n in SHARED_NAMES + tuple(PULSES) if n != "85 end, far" and (only is None or tag_of(n) in only[0].split("+"))]
+    cases = {k: dict(IDEAL, **q, **({"ellipses": [[0.0, 0.0], [90.0, 90.0]]} if q.get("dB") else {})) for k, q in SHARED.items()}
+    alone, many = O.load(RESULTS, "single.json")["clouds"], {k: dict(IDEAL, **q) for k, q in SHARED.items() if not k.startswith("all")}
+    with ThreadPoolExecutor(int(os.environ.get("OWN_WORKERS", WORKERS))) as pool:
+        jobs = [(n, k, cases[k], "shared") for k in cases for n in names]
+        found = list(pool.map(lambda job: (_pulsed if job[0] in PULSES else _own)(*job), jobs))
+        clouds = [(job, r, i) for job, r in zip(jobs, found) for i in range(1, SHARED_AGAIN + 1)] + [((n, k, many[k], "held"), alone[n]["ideal"], i) for n in ONE_EOM if n in names for k in many for i in range(1, SHARED_AGAIN + 1)]
+        got = list(pool.map(lambda c: _pulsed_cloud(c[0][0], "shared_" + c[0][1], c[1], c[2]) if c[0][0] in PULSES else _again(*c[0][:3], c[1], c[2], c[0][3]), clouds))
+    out = dict(clouds={}, held={})
+    for (n, k, key), r in {(job[0], job[1], job[3]): r for job, r, _ in clouds}.items():
+        x = [g["n_window"] for (job, _, _), g in zip(clouds, got) if (job[0], job[1], job[3]) == (n, k, key)]
+        out["held" if key == "held" else "clouds"].setdefault(n, {})[k] = dict({v: r[v] for v in ("x", "y") if v in r}, n_window=float(np.mean(x)), sem_window=float(np.std(x, ddof=1) / np.sqrt(len(x))), clouds=x)
+    O.save(RESULTS, "shared.json", dict(partners={k: q.get("partners", 0.0) for k, q in {**SINGLE, **SHARED}.items()}, **out))
+
+
 DRIVES_MHZ = {("clock", 1): (134.0, 126.0, 118.0, 110.0, 100.0, 90.0, 80.0), ("clock", -1): (134.0, 142.0, 155.0, 170.0, 190.0, 210.0),
               ("stretched", 1): (206.0, 190.0, 175.0, 160.0, 147.0, 135.0, 122.0, 110.0, 97.0, 85.0), ("stretched", -1): (206.0, 220.0)}          # of the AOM of the returned beam, from the best one of each pair to both sides
 BETWEEN_MHZ = {"stretched": (104.0, 116.0, 128.0, 141.0)}          # further drives, each from the settings of its two neighbors in DRIVES_MHZ, around the drive at which the forward copy of the probe is resonant with |1,+1> -> |3',+2>
@@ -897,11 +995,11 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=own, label="%s, median", start="default", what="D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them", clouds=out))
 
 
-STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, impure=impure, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, headline=headline)
+STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, impure=impure, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["draw_case"], ["optimized_case"], ["pulsed_case"]):
-        {"draw_case": draw_case, "optimized_case": optimized_case, "pulsed_case": pulsed_case}[sys.argv[1]]()
+    if sys.argv[1:] in (["draw_case"], ["optimized_case"], ["pulsed_case"], ["anywhere_part"]):
+        {"draw_case": draw_case, "optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part}[sys.argv[1]]()
         sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)

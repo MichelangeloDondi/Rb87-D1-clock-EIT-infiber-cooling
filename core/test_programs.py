@@ -1,5 +1,6 @@
 """Test of the programs at the top of the repository (docs/TESTING.md): minimal.py gives the stationary <n> of chapter 1, simulate.py gives <n> of chapter 14 with few atoms and prints the
 tones of its light and what the laboratory sets, experiment.py cools one run of atoms and counts them, sources.py finds the number of its example, and docs/sources.json, which it reads, holds every computed number of the pages with a file and a command that exist."""
+import ast
 import json
 import os
 import re
@@ -16,6 +17,28 @@ def said(program, *options):
     r = subprocess.run([sys.executable, os.path.join(ROOT, program), *options], capture_output=True, encoding="utf-8", errors="replace", cwd=ROOT)
     return r.stdout if r.returncode == 0 else r.stderr[-600:]
 
+
+def inner(path):
+    """the stages of a run.py that a run of every stage would start by mistake: those whose function needs arguments or reads the environment of a process that another stage starts, and that INNER does not name"""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    tree = ast.parse(text)
+    held = {t.id: n.value for n in tree.body if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)}
+    functions, stages = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}, held.get("STAGES")
+    if not isinstance(stages, ast.Call) or "list(STAGES)" not in text and "*STAGES" not in text and "in STAGES if" not in text and "or STAGES" not in text:
+        return []
+    named = {e.value for e in getattr(held.get("INNER"), "elts", ())}
+    reads = lambda f: any(isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Load) and ast.unparse(n.value) == "os.environ" or isinstance(n, ast.Call) and ast.unparse(n.func) == "lattices.case" for n in ast.walk(f))
+    wrong = []
+    for k in stages.keywords:
+        f = functions.get(k.value.id) if isinstance(k.value, ast.Name) else None
+        if f and k.arg not in named and (len(f.args.args) > len(f.args.defaults) or reads(f)):
+            wrong.append(k.arg)
+    return wrong
+
+
+found = {c: inner(os.path.join(ROOT, "chapters", c, "run.py")) for c in sorted(os.listdir(os.path.join(ROOT, "chapters"))) if os.path.exists(os.path.join(ROOT, "chapters", c, "run.py"))}
+report("python run.py without a stage starts no stage that another one calls", not any(found.values()), "%d chapters" % len(found) if not any(found.values()) else str({c: v for c, v in found.items() if v}))
 
 text = said("minimal.py")
 found = re.search(r"stationary <n> = (\S+), and (\S+) from the code of the study", text)

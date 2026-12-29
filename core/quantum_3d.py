@@ -207,6 +207,28 @@ def follow(site, cycle, pos, vel, level, times_us, seed):
         L = max(abs(L + (m if rng.random() < 0.5 else -m)), 1)
         return new / np.sqrt(size)
 
+    def beside():
+        """at the end of a pulse, at most one photon that the atom scatters from Raman beams close to the line, as in core.raman_cooling.follow: its recoil along the fiber and the sublevel in which it leaves the atom. False for a recoil above
+        the levels kept"""
+        nonlocal photons, middle
+        psi = real_times(B, c.reshape(len(e), -1)).reshape(-1, G, N)
+        beam = np.interp(site.r[rows()], core.radii, [q["beam"] for q in core.sites])
+        each = beam @ np.sum(np.abs(psi) ** 2, axis=2) * core.scattered.sum(axis=1)
+        if rng.random() >= each.sum():
+            return True
+        g = int(rng.choice(G, p=each / each.sum()))
+        f = int(rng.choice(G, p=core.scattered[g] / core.scattered[g].sum()))
+        a, s = min(int(np.searchsorted(core.directions[True], rng.random())), RC.DIRECTIONS - 1), int(rng.choice((1, -1)))
+        new = np.zeros_like(psi)
+        new[:, f] = np.sqrt(beam)[:, None] * site.apply(np.array([q["kick"][s, a].T for q in core.sites]), psi[:, g], first, last)
+        size = np.sum(np.abs(new) ** 2)
+        if rng.random() * float(beam @ np.sum(np.abs(psi[:, g]) ** 2, axis=1)) > size:
+            return False
+        middle, photons = float(np.sum(np.abs(c) ** 2 * e[:, None, None]) / np.sum(np.abs(c) ** 2)), photons + 1
+        expand(new / np.sqrt(size), 1)
+        return True
+
+    middle = 0.0
     while times:
         kind, what = cycle[k % len(cycle)]
         k += 1
@@ -254,5 +276,7 @@ def follow(site, cycle, pos, vel, level, times_us, seed):
                 return dict(n=out + [np.nan] * len(times), photons=photons, home=np.nan, cut=cut, L=L)
             if not times:
                 break
+        if kind == "pulse" and core.scattered is not None and times and not beside():
+            return dict(n=out + [np.nan] * len(times), photons=photons, home=np.nan, cut=cut, L=L)
     p = np.sum(np.abs(c) ** 2, axis=(0, 2))
     return dict(n=out, photons=photons, home=float(p[home] / p.sum()), cut=cut, L=L)

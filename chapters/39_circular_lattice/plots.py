@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
-from core import collisions, constants as k, curves, figures, ground_shift, optimize as O, pages, storage, structure, style, trap        # noqa: E402
+from core import collisions, constants as k, curves, figures, ground_shift, optimize as O, overview, pages, places, storage, structure, style, trap        # noqa: E402
 
 CHAPTER, ROOT = 39, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
@@ -422,7 +422,7 @@ def page_values(d):
         v.update(effect_near=two(near), effect_excited=("%.0f" % (excited - near)).replace("-", "−"), effect_elements=two(whole - excited), miss_806="%.0f" % (100 * without_change(806.0) / (100 - d["shifts"]["published"]["reduction_percent"])))
     if "shield" in d:                                              # the field without and with a shield
         h, f = d["shield"], d["shifts"]["free_space"]
-        v.update(bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], t_found=two(h["fiber_ms"]), t_held=two(h["free_space_ms"]), t_long=two(h["long_ms"]), free_gradient=two(float(np.mean(h["gradient"]["free space"]))),
+        v.update(high_bears="%.1f" % (1e-3 * overview.high_borne(places.top(HERE))), bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], t_found=two(h["fiber_ms"]), t_held=two(h["free_space_ms"]), t_long=two(h["long_ms"]), free_gradient=two(float(np.mean(h["gradient"]["free space"]))),
                  fields_percent="%.1f" % max([100 * abs(f["model_G"][n] / f["fields_G"][n][0] - 1) for n in f["model_G"]] + [100 * abs(d["shifts"]["published"]["model_zero_G"] / d["shifts"]["published"]["zero_G"] - 1)]), coil_10=two(h["coils_mG"]["10"]), coil_20=two(h["coils_mG"]["20"]),
                  **{"free_%s" % n.replace(" ", "").replace("=", ""): "%.2f" % G for n, G in f["model_G"].items()}, **{"measured_%s" % n.replace(" ", "").replace("=", ""): "%.2f ± %.2f" % tuple(G) for n, G in f["fields_G"].items()})
     if "echo" in d:

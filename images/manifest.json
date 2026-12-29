@@ -76,10 +76,10 @@
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../chapters/11_d2_line/results/cloud.json": "f334c94ca8b941007ea2b3c7932ec9019162d95bed4b3624f57d7ddfc2ad2d5e",
   "../chapters/12_pump_laser/results/final.json": "25842fe7ae8fd71581160c1cd95e5d1a646e5ea96be0cd4fae673d1a7403719c",
-  "../chapters/14_polarization/results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5"
+  "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a"
  },
  "conditions": {
-  "../chapters/24_tolerances/results/single.json": "34cb99e517dfa84166341c4e48845e43493d5f43f1c15c1d8e1dd085ba99df66"
+  "../chapters/24_tolerances/results/single.json": "06d7f92e2e1a150f083d894a61cbf8f2bd6e6738fc13a0f87290c3a7d80fe418"
  },
  "cost": {},
  "depth": {
@@ -96,9 +96,10 @@
   "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
  },
  "examples": {
-  "../chapters/14_polarization/results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5",
+  "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
+  "../chapters/14_polarization/results/high_field.json": "e48f1636273e081f1162b775d5ea3024caba1ed9befb2df2c68cd65df888bf1b",
   "../chapters/14_polarization/results/occupied.json": "1aea905ae2fc6daf99edbd2ad05ced68d87506f88b9a9a8b68d494b2cfc410e3",
-  "examples.json": "518818c494635f4c9d7b053806eb90ae0cfa397abea32a2e1955b22605cda55f"
+  "examples.json": "5828d02e5a5d5659ab4bd5e631c6648cb8796d0746d94ab6ae3f0b909141e82a"
  },
  "experiment": {
   "../chapters/45_lattice_light/results/experiment.json": "3f5a280b3098ac0ecb49a837fbf9306f20ac8121ab768130cab552a02c11dcc5"
@@ -129,7 +130,7 @@
   "../chapters/10_trajectories/results/previous.json": "cf11909a9171d654e713c14c054414bc62c00aba9e8d84283b87b14b2083101d"
  },
  "implementations": {
-  "../chapters/14_polarization/results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5",
+  "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
   "../chapters/34_cooling_channels/results/clouds.json": "cf11580bf6b332279794a22e76ba17b41409f315ca9d931bc0641e0c1fbf7235",
   "../chapters/37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
   "../chapters/39_circular_lattice/results/clouds.json": "5715a6ae0f54418209fc983c68257366eaaf79951a25bf400ec6be7878c1e312"
@@ -152,7 +153,7 @@
  },
  "loading": {},
  "minimal": {
-  "examples.json": "518818c494635f4c9d7b053806eb90ae0cfa397abea32a2e1955b22605cda55f"
+  "examples.json": "5828d02e5a5d5659ab4bd5e631c6648cb8796d0746d94ab6ae3f0b909141e82a"
  },
  "mode": {
   "apparatus/profiles/10W__3_widths.json": "98043df57686cd6575bc7ce5034cebc68aa53aecb8b88cfb2d225beb37a39c62",
@@ -221,13 +222,14 @@
   "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
  },
  "results": {
-  "../chapters/14_polarization/results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5",
-  "../chapters/14_polarization/results/errors.json": "85c072a135fa803392e0ebfbc068cf3cbe51000fc698108a1c93491e8236fb35",
+  "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
+  "../chapters/14_polarization/results/errors.json": "df4ccf3d7c4b8173155fdda5799c5eeb20be7c4c7accf862df82d45faa7091d9",
+  "../chapters/14_polarization/results/high_field.json": "e48f1636273e081f1162b775d5ea3024caba1ed9befb2df2c68cd65df888bf1b",
   "../chapters/14_polarization/results/occupied.json": "1aea905ae2fc6daf99edbd2ad05ced68d87506f88b9a9a8b68d494b2cfc410e3",
-  "../chapters/24_tolerances/results/optimized.json": "e521a1205661c90be367285d051a23158fa745bab52fbeac8821155e9315844c",
-  "../chapters/24_tolerances/results/shielded.json": "c6d2849cfd6df1bd2bf5e3ee9e5b3b8e642b10bb500d8869cf4ffa899ec12c48",
-  "../chapters/24_tolerances/results/single.json": "34cb99e517dfa84166341c4e48845e43493d5f43f1c15c1d8e1dd085ba99df66",
-  "../chapters/33_aom_light/results/fields.json": "239e402c6482d94da0881be8d50d6b9145ea3ff2d65b5c5c88da2460ad5ad3aa",
+  "../chapters/24_tolerances/results/optimized.json": "90ac59284b0456424e0d077ce34afa7149c557a2621b3061a050cda5728af882",
+  "../chapters/24_tolerances/results/shielded.json": "5ec97be4fe13b3a6785c8d57836ea1820263719f5bd48707ee0372150cbed32d",
+  "../chapters/24_tolerances/results/single.json": "06d7f92e2e1a150f083d894a61cbf8f2bd6e6738fc13a0f87290c3a7d80fe418",
+  "../chapters/33_aom_light/results/fields.json": "1a851edebc49dd91dc40791af0876d7729f6d1769e4721c4b7b2dcc802cda6ed",
   "../chapters/33_aom_light/results/vapors.json": "c5f4431a17c931123f1952ae91af8c160628059c31cdb824f36ef2f7325d2624",
   "../chapters/34_cooling_channels/results/occupied.json": "9e3c8f5d5fdfe8dac10c9aa61b78d03d6c6abb32a5a37f66fbec4169f87a89bb",
   "../chapters/34_cooling_channels/results/toned.json": "c771174a91d2a871eca24de2e3e8c30f6835ebb237a181e0da27b66ef21876ad",
@@ -247,12 +249,14 @@
  "tests": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
   "../chapters/01_three_level/results/published.json": "9af094c030a7ca9a27473317552ff8a545cf58a71496987feeeee7382d8417bf",
-  "../chapters/14_polarization/results/waves.json": "595e90d462dd0525dda69b0a5fe1ea7bc95329126b16f313865523b0e239fbf7",
+  "../chapters/14_polarization/results/waves.json": "6ba08ea34a5f707c4c1fbcdb7ac5d7da9cfa5b31112d469d652f7da9a1782090",
+  "../chapters/33_aom_light/results/waves.json": "192ae3188034283e643cf9bc47c44edd1f5a6689cccb69a7d28ffba7b665eb86",
   "../chapters/34_cooling_channels/results/again.json": "a33b40917f592cf2b3cbbd04badbed9823453f2e523e50ae5c443ed17f852b00",
   "../chapters/36_raman_cooling/results/motion.json": "da6856fea1389a39718df27a4a3fff7d83cfb767ed4bfba02f8b145ee4a0ed7d",
   "../chapters/36_raman_cooling/results/published.json": "22c0cb7ab2925c4dce4f9029631aa165f200063f0485a2b434e3eb7e048f886a",
   "../chapters/36_raman_cooling/results/whole.json": "90e17f78335638a7c787a089eb5c33e159d875327862867db4321ab6c1a41538",
   "../chapters/37_best_scheme/results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
+  "../chapters/37_best_scheme/results/tweezer.json": "79223261cbca8a4cc3e0bcc23c9ef32a1f28bc890f9e177b7b462f7580bcc52d",
   "../chapters/39_circular_lattice/results/published.json": "dadefa45e786bf51dcc702e98b3398dda1a5d6f262a7340663488ecc516de353",
   "../chapters/39_circular_lattice/results/second.json": "20371b0a10030f5c721609ad4f49eee01f026b980d77ffc81ab66f287706359f",
   "../chapters/39_circular_lattice/results/shifts.json": "d335da90dac3c8ed0b366d69138de7ac08a531a6d03ba1d1e1460c61d268ada8",

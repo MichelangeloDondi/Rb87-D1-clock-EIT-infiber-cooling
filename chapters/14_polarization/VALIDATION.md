@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [D. The motion across the core as a wave function](#d-the-motion-across-the-core-as-a-wave-function) · [Reproduction](#reproduction)
+**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [D. The motion across the core as a wave function](#d-the-motion-across-the-core-as-a-wave-function) · [E. Searches from other settings](#e-searches-from-other-settings) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. Two coherent components against an estimate
@@ -32,17 +32,33 @@ On the D2 line without a pump the angles matter most. ⟨n⟩ at 20 dB ranges fr
 
 With pure light the clouds of this chapter repeat those of chapters 11 to 13 in another model, and [`checks.py`](checks.py) compares them. For atoms at rest the trajectories with elliptical light follow the master equation on both lines, near zero field and at the clock field ([`core/test_ensemble.py`](../../core/test_ensemble.py)). On the D1 line the clouds hold 40 radii and 16 axial levels, against 48 and 20 in chapter 12.
 
+A second program, [`core/product_states.py`](../../core/product_states.py), shares only the measured constants with the study. For the clock pair with one EOM both follow an atom that is held 0, 6 or 12 µm from the axis. The light is that of 25 G, pure and at 10 dB, and that of 10 dB near 7 G. After 10 ms the two values of ⟨n⟩ differ by at most <!--v:held_gap-->12<!--/v--> percent.
+
+The clouds start in |1,−1⟩. At 25 G clouds of 448 atoms that start in each of the eight ground sublevels end between <!--v:start_lo-->0.012<!--/v--> and <!--v:start_hi-->0.014<!--/v--> in pure light, with errors of up to <!--v:start_error-->0.002<!--/v-->.
+
+In a field turned from the fiber the estimate takes the model of [chapter 17](../17_stretched_pair/README.md) with every tone held. Along the fiber the two models give the same value within 0.04 percent.
+
 ## D. The motion across the core as a wave function
 
 ![The mean axial occupation against the time of two clouds with their whole motion as a wave function and of the same atoms on classical orbits, and the ratio of the two values](images/figV3_waves.png)
 
-*__Fig. V14.3. Wave functions against classical orbits.__ (a) and (b) ⟨n⟩ of the same atoms from 200/30 µK in pure light. Their whole motion is a wave function in three dimensions (circles), or a classical orbit across the core with quantum states along the fiber (squares, eight orbits for each atom). (c) The ratio of the two values from 7 to 10 ms for both pairs, and their mean (gray).*
+*__Fig. V14.3. Wave functions against classical orbits.__ (a) and (b) ⟨n⟩ of the same atoms from 200/30 µK in pure light. Their whole motion is a wave function in three dimensions (circles), or a classical orbit across the core with quantum states along the fiber (squares, eight orbits for each atom). (c) The ratio of the two values from 7 to 10 ms for every configuration in pure light and at extinction ratios of 20 and 10 dB, and their mean (gray). R = 0.25 stands for a quarter of the light returned, and the last rows are the pair of ⁸⁵Rb ([chapter 33](../33_aom_light/README.md)).*
 
 Every cloud of the study moves its atoms across the core on classical orbits. [`core/eit_3d.py`](../../core/eit_3d.py) replaces the orbits by the stationary states of the potential across the core. The light then acts on a wave function that covers a range of radii, and each photon changes the angular momentum about the axis. The equations are those of [Appendix E of chapter 36](../36_raman_cooling/APPENDIX.md#e-the-motion-in-three-dimensions), with the light of EIT cooling in place of the pulses. A step of 4 µs holds the motion between two photons, and halving the step finds the moment of each photon within 0.03 µs.
 
 From 7 to 10 ms <!--v:wave_atoms-->300<!--/v--> atoms of the clock pair with one EOM on the D2 line end at ⟨n⟩ = <!--v:wave_d2_clock_eom-->0.0157 ± 0.0012<!--/v--> as wave functions and at <!--v:orbit_d2_clock_eom-->0.0144 ± 0.0005<!--/v--> on their orbits. For the stretched pair the two values are <!--v:wave_d2_stretched_eom-->0.0067 ± 0.0010<!--/v--> and <!--v:orbit_d2_stretched_eom-->0.0074 ± 0.0008<!--/v-->.
 
-Together the wave functions of both pairs end at <!--v:wave_ratio-->1.05 ± 0.08<!--/v--> times the value of the orbits, and each pair lies within <!--v:wave_far-->0.9<!--/v--> standard errors of this mean. The clouds of the study therefore keep their classical orbits. The error of this ratio belongs to every ⟨n⟩ of the study beside the statistical one. [Chapter 39](../39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs) holds the same test in circular lattice light.
+The other configurations of the figure hold <!--v:wave_fewer-->150<!--/v--> atoms each. A few hot atoms carry much of ⟨n⟩, and in some configurations none of the 150 is hot. The error of a ratio therefore follows from the scatter of the orbits in all configurations together. It lies between <!--v:wave_least-->25<!--/v--> and <!--v:wave_most-->94<!--/v--> percent for one of them. Over all the atoms of the <!--v:wave_cases-->26<!--/v--> configurations the wave functions end at <!--v:wave_ratio-->1.02 ± 0.08<!--/v--> times the value of the orbits. The farthest configuration lies <!--v:wave_far-->2.4<!--/v--> of its own errors from this ratio. The clouds of the study therefore keep their classical orbits. The error of this ratio belongs to every ⟨n⟩ of the study beside the statistical one. [Chapter 39](../39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs) holds the same test in circular lattice light.
+
+## E. Searches from other settings
+
+![The estimates at the ends of further searches over the estimate at the settings of the chapter, for searches from other fields and pumps and from random settings](images/figV4_minima.png)
+
+*__Fig. V14.4. Further searches.__ The estimate at the end of each search over that at the settings of Fig. 14.6. The searches start (a) from other fields and other light that empties the further sublevels, and (b) from random settings. Ratios above 9 stand at 9. Blue symbols are the clock pairs and red ones the stretched pairs.*
+
+A descent ends in the nearest minimum. The resonances of the light that empties the further sublevels part these minima. Every configuration is therefore searched again in two ways (`python run.py minima`). The first one tries a grid of the field and of this light and goes on from the four best places that lie apart. The second one tries 1024 settings spread evenly over the whole range of every setting and goes on from the best six that lie apart.
+
+The <!--v:minima_searches-->234<!--/v--> searches of the figure end at most <!--v:minima_most-->9<!--/v--> percent below the settings of Fig. 14.6, apart from those of the clock pair of the D2 line with one EOM. For this pair the searches from other settings found the minimum in the field of 25 G ([Fig. 14.5](README.md#the-field-as-a-remedy)). They also found the pump above |1,0⟩ → |1′,−1⟩ that Fig. 14.6 takes at 15 and 10 dB. On the D1 line the angle of the field for the stretched pair in impure light comes from this test as well, with <!--v:minima_angle-->17 to 19<!--/v--> degrees. Of the searches from random settings <!--v:minima_near-->14<!--/v--> percent end within 10 percent of the settings of the chapter.
 
 ## Reproduction
 

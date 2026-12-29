@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The axial velocities after the release](#a-the-axial-velocities-after-the-release) · [B. The pulse and the guide](#b-the-pulse-and-the-guide) · [C. The counting error](#c-the-counting-error) · [D. The Rydberg excitation](#d-the-rydberg-excitation) · [References](#references)
+**Contents:** [A. The axial velocities after the release](#a-the-axial-velocities-after-the-release) · [B. The pulse and the guide](#b-the-pulse-and-the-guide) · [C. The counting error](#c-the-counting-error) · [References](#references)
 <!-- end contents -->
 
 ## A. The axial velocities after the release
@@ -50,12 +50,7 @@ N = \frac{P (1 - P) (1 + \langle n\rangle)^4}{\delta^2} \qquad (\text{A}40.4)
 
 atoms for one standard deviation. A rate of heating follows from two readings, with and without the wait. Intensity noise heats by Eq. (1) of [Applications](../../docs/APPLICATIONS.md#motional-states-and-sensors-of-noise). A lattice that shakes with the spectral density S_x(ω) heats by πmω_z³S_x(ω_z)/2ħ quanta per second [2].
 
-## D. The Rydberg excitation
-
-The two photons leave the phase (k₂ − k₁)z in the coherence of an atom, with 480 and 780 nm from opposite ends. The coherence squared is |⟨exp[i(k₂ − k₁)vt]⟩|² over the velocities. The blockade radius is (C₆/hγ)^{1/6} for the linewidth γ. C₆ follows from second-order perturbation theory with the levels nP₁/₂ and nP₃/₂, whose energies come from the measured quantum defects [3] (`core/rydberg.py`).
-
 ## References
 
 1. C. Huang, S. Chai, and S.-Y. Lan, Phys. Rev. A **103**, 013305 (2021).
 2. M. E. Gehm, K. M. O'Hara, T. A. Savard, and J. E. Thomas, Phys. Rev. A **58**, 3914 (1998).
-3. W. Li, I. Mourachko, M. W. Noel, and T. F. Gallagher, Phys. Rev. A **67**, 052502 (2003).

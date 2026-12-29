@@ -31,7 +31,7 @@ if "tuning" in d:
         report("%s: the scans end within 40 percent of the design" % plots.NAMES[name], q["n"] < 1.4 * b["n_window"] + 3 * np.hypot(q["sem"], b["sem_window"]), "%.4f and %.4f" % (q["n"], b["n_window"]))
 from core import level_rates as LR, optima as OP                    # noqa: E402
 found = O.load(os.path.join(HERE, "results"), "single.json")["clouds"][run.NOW_STRETCHED]
-low, high = run.modulator(run.NOW_STRETCHED)["aom_range_MHz"]
+low, high = run.held(run.NOW_STRETCHED)["aom_range_MHz"]
 report("the light of the stretched pair keeps the drive of the AOM in its range", all(low - 1e-6 <= -0.5 * r["y"][4] <= high + 1e-6 for r in found.values()), "%g to %g MHz" % (low, high))
 r = next(r for r in O.load(os.path.join(HERE, "results"), "now.json")["rows"] if r["extinction_dB"] is None)
 again = LR.Estimate(*OP.point("D2 stretched, EOM", r["y"]), "default", **OP.FINE).mean()

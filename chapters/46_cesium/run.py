@@ -343,10 +343,11 @@ def headline():
 
 
 STAGES = dict(headline=headline, lines=lines, collisions=collisions, further=further, followed=followed, minima=minima, across=across, finer=finer, circles=circles, circle_part=circle_part, search=T.search, conditions=T.conditions, again=T.again, clouds=T.clouds)
+INNER = ("circle_part",)                                           # called by the stage circles in processes of their own, and left out of the run of every stage
 
 if __name__ == "__main__":
     os.makedirs(UNITS, exist_ok=True)
-    for name in sys.argv[1:] or list(STAGES):
+    for name in sys.argv[1:] or [s for s in STAGES if s not in INNER]:
         print(name, flush=True)
         name, _, only = name.partition(":")
         STAGES[name](*([only.replace("_", " ")] if only else []))

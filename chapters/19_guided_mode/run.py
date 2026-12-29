@@ -2,6 +2,7 @@
 
     python run.py shares        results/shares.json     four clouds against the share of the power in the LP02 mode, in the lattice beams, in the cooling light and in both
     python run.py optimized     results/optimized.json  the configurations of chapter 14 with one percent in the LP02 mode of every beam, at their settings and with every setting searched for this light
+    python run.py returned      results/returned.json   two configurations of chapter 14 with several shares, when the returned light has the phase between the two modes of the other beams and when it has one of its own
     python run.py headline      results/headline.json   the cloud of the design to build now with this light, for the first page
 
 A stage runs for one cloud as shares:D2_tone. The clouds are those of core.clouds, and the light that of core.modes. Every part is stored in units/ and read back by a run that
@@ -25,6 +26,7 @@ CAMPAIGN = "chapter 19"
 CLOUDS = ("D2 tone", "D1", "D2 stretched", "D1 stretched")
 SHARES = (0.003, 0.01, 0.03)                                       # of the power in the LP02 mode
 WHERE = {"lattice": lambda s: (s, 0.0), "cooling light": lambda s: (0.0, s), "both": lambda s: (s, s)}
+RETURNED, EVERY, FEW, MUCH = ("D2 clock, EOM", "D2 stretched, EOM"), (0.002, 0.01, 0.03), 0.01, 0.10          # of the stage returned: the configurations, the shares of every beam, and the share of the returned light beside that of the others
 SEARCH_SHARE = 0.01                                                # of every beam in the stage optimized
 COUNT, MANY, BATCHES = 2200, 6600, 10                              # atoms of a point, those of a cloud of the stage optimized, and the pairs of phases of the two modes that share them
 
@@ -102,12 +104,32 @@ def save(name, out):
     O.save(RESULTS, name, dict(count=COUNT, batches=BATCHES, clouds={**before, **out}))
 
 
+def returned(names=RETURNED):
+    """The light that cools leaves the fiber at the tip, passes the acousto-optic modulator and enters the core anew. The phase between its two modes is then not that of the forward beam. The clouds of some configurations at their
+    settings for one mode, with the shares of EVERY in all beams, with FEW in the lattice and in the forward beam and MUCH in the returned light, and at the settings of the stage optimized"""
+    found = {q["name"]: q["y"] for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if q["extinction_dB"] is None}
+    two, out = O.load(RESULTS, "optimized.json")["clouds"], {}
+    with Pool(WORKERS) as pool:
+        for name in (n.replace("_", " ") for n in ([names] if isinstance(names, str) else names)):
+            (p, x), key = OPT.point(name, found[name]), name.replace(", ", "_").replace(" ", "_")
+            rows = [dict(share=s, returned=s, own=own, light="one mode") for own in (False, True) for s in EVERY] + [dict(share=FEW, returned=MUCH, own=True, light="one mode")]
+            rows += [dict(share=SEARCH_SHARE, returned=SEARCH_SHARE, own=True, light="two modes")] if name in two else []
+            points = [(p, x if r["light"] == "one mode" else OPT.point(name, two[name]["y_two"])[1], r["share"], r["share"]) + ((r["returned"],) if r["own"] else ()) for r in rows]
+            got = keep.unit(UNITS, "returned_" + key, [[np.asarray(q[1]).tolist(), *q[2:]] for q in points] + [COUNT, BATCHES],
+                            lambda: [_brief(s, OPT.home(name)) for s in M.evaluate(points, COUNT, CAMPAIGN, pool, EN.FAST_TENSOR, BATCHES, OPT.home(name))])
+            out[name] = [dict(r, **q) for r, q in zip(rows, got)]
+            for r in out[name]:
+                print("%-18s %g and %g percent, %s phase, light for %s: %.4f +- %.4f, by phase %.3f to %.3f" % (name, 100 * r["share"], 100 * r["returned"], "own" if r["own"] else "one", r["light"], r["n_window"], r["sem_window"], min(r["by_phase"]), max(r["by_phase"])), flush=True)
+    before = O.load(RESULTS, "returned.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "returned.json")) else {}
+    O.save(RESULTS, "returned.json", dict(count=COUNT, batches=BATCHES, clouds={**before, **out}))
+
+
 def headline():
     q = O.load(RESULTS, "shares.json")["clouds"]["D2 tone"]["both"][SHARES.index(0.01)]
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s at 1 percent", start="default", what="D2 line, one percent of the light in the LP02 mode"))
 
 
-STAGES = dict(shares=shares, optimized=optimized, headline=headline)
+STAGES = dict(shares=shares, optimized=optimized, returned=returned, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

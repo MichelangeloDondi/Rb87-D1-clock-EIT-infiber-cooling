@@ -1,9 +1,5 @@
 {
 "README.md": {
-"best_tone": [
-"chapters/13_second_drive/results/final.json",
-"chapters/14_polarization/results/pump.json"
-],
 "cesium_d1s": [
 "chapters/46_cesium/results/further.json"
 ],
@@ -13,37 +9,19 @@
 ],
 "concept_sideband": [],
 "done_count": [],
-"eit_near_all": [
-"chapters/24_tolerances/results/single.json"
-],
-"eit_near_ideal": [
-"chapters/14_polarization/results/equal.json"
-],
 "eit_near_sets": [
 "chapters/24_tolerances/results/optimized.json"
 ],
-"eq_d2_clock_aoms_10": [
-"chapters/14_polarization/results/equal.json"
+"ex_flat": [
+"chapters/37_best_scheme/results/experiments.json"
 ],
-"eq_d2_clock_aoms_pure": [
-"chapters/14_polarization/results/equal.json"
-],
-"eq_d2_stretched_aoms_10": [
-"chapters/14_polarization/results/equal.json"
-],
-"eq_d2_stretched_aoms_pure": [
-"chapters/14_polarization/results/equal.json"
+"fair_dB10_ch": [
+"chapters/14_polarization/results/high_field.json"
 ],
 "fair_dB10_cn": [
 "chapters/14_polarization/results/equal.json"
 ],
-"fair_dB10_sn": [
-"chapters/14_polarization/results/equal.json"
-],
 "fair_drive_cn": [
-"chapters/14_polarization/results/equal.json"
-],
-"fair_drive_sn": [
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_field_cn": [
@@ -52,107 +30,31 @@
 "fair_from_cn": [
 "chapters/24_tolerances/results/optimized.json"
 ],
-"fair_gain_as": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/shielded.json"
-],
-"fair_gain_as_error": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/shielded.json"
-],
-"fair_gain_sn": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/shielded.json"
-],
-"fair_gain_sn_error": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/shielded.json"
-],
-"fair_held_cn": [
-"chapters/14_polarization/results/equal.json"
-],
 "fair_ideal_cn": [
-"chapters/14_polarization/results/equal.json"
-],
-"fair_ideal_sn": [
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_least_a5": [
 "chapters/37_best_scheme/results/together.json"
 ],
-"fair_lost_cn": [
-"chapters/14_polarization/results/equal.json"
-],
-"fair_median_ac": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"fair_median_as": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"fair_median_cn": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"fair_median_sn": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"fair_same_aom": [
-"chapters/24_tolerances/results/now.json"
-],
 "fair_to_cn": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "fair_worst_sn": [
+"chapters/24_tolerances/results/now.json",
 "chapters/24_tolerances/results/single.json"
 ],
-"free_d1_shifted": [
-"chapters/34_cooling_channels/results/shifting.json"
-],
-"pulses_far_ideal": [
-"chapters/36_raman_cooling/results/pairs.json"
-],
-"pulses_near_all": [
-"chapters/24_tolerances/results/pulses.json"
+"md_own1": [
+"chapters/19_guided_mode/results/returned.json"
 ],
 "pulses_near_sets": [
 "chapters/24_tolerances/results/pulses.json"
 ],
 "seq_run": [],
 "theme_count": [],
-"tone_far": [
-"chapters/43_claims/results/tone.json"
-],
-"tone_none": [
-"chapters/43_claims/results/tone.json"
-],
-"use_T_low": [
-"chapters/40_uses/results/release.json"
-],
-"use_circle_d1": [
-"chapters/39_circular_lattice/results/stretched.json"
-],
-"use_moved": [
-"chapters/40_uses/results/release.json"
-],
-"use_ryd_loaded": [
-"chapters/40_uses/results/rydberg.json"
-],
-"use_ryd_low": [
-"chapters/40_uses/results/rydberg.json"
-],
-"use_t_linear": [
-"chapters/39_circular_lattice/results/storage.json"
-],
-"use_t_still": [
-"chapters/39_circular_lattice/results/storage.json"
-],
-"vapor_85_D1_stretched_363": [
-"chapters/33_aom_light/results/vapors.json"
-],
-"vapor_87_D1_stretched_140": [
-"chapters/33_aom_light/results/vapors.json"
-],
+"wave_cases": [],
 "wave_ratio": [
-"chapters/14_polarization/results/waves.json"
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
 ]
 },
 "chapters/01_three_level/APPENDIX.md": {
@@ -2599,6 +2501,9 @@
 "alike_d1_clock_laser_10": [
 "chapters/14_polarization/results/equal.json"
 ],
+"alike_d1_clock_laser_pure": [
+"chapters/14_polarization/results/equal.json"
+],
 "alike_d1_stretched_eom_10": [
 "chapters/14_polarization/results/equal.json"
 ],
@@ -2641,6 +2546,9 @@
 "beam_returned": [
 "chapters/14_polarization/results/beams.json"
 ],
+"bears_high_20": [
+"chapters/14_polarization/results/high_field.json"
+],
 "component_both": [
 "chapters/14_polarization/results/component.json"
 ],
@@ -2655,18 +2563,6 @@
 ],
 "component_returned": [
 "chapters/14_polarization/results/component.json"
-],
-"f_d1_20": [
-"chapters/14_polarization/results/field.json"
-],
-"f_d1_3": [
-"chapters/14_polarization/results/field.json"
-],
-"f_d2_10": [
-"chapters/14_polarization/results/field.json"
-],
-"f_d2_3": [
-"chapters/14_polarization/results/field.json"
 ],
 "further_at_design": [
 "chapters/14_polarization/results/further.json"
@@ -2699,6 +2595,22 @@
 "gap_d2": [
 "chapters/13_second_drive/results/final.json"
 ],
+"high_10": [
+"chapters/14_polarization/results/high_field.json"
+],
+"high_20": [
+"chapters/14_polarization/results/high_field.json"
+],
+"high_aom": [
+"chapters/14_polarization/results/high_field.json"
+],
+"high_pump": [
+"chapters/14_polarization/results/high_field.json"
+],
+"high_pure": [
+"chapters/14_polarization/results/high_field.json"
+],
+"high_slope": [],
 "more": [
 "chapters/11_d2_line/results/cloud.json",
 "chapters/13_second_drive/results/final.json"
@@ -2711,6 +2623,33 @@
 ],
 "needed_d2_tone": [
 "chapters/14_polarization/results/pump.json"
+],
+"one_10": [
+"chapters/14_polarization/results/high_field.json"
+],
+"one_20": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_control_high": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_control_near": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_field_near": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_probe_high": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_probe_near": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_pump_high": [
+"chapters/14_polarization/results/high_field.json"
+],
+"opp_pump_near": [
+"chapters/14_polarization/results/high_field.json"
 ],
 "pol_full_d1_laser_20": [
 "chapters/14_polarization/results/pump.json"
@@ -2732,6 +2671,30 @@
 ],
 "pol_n_d2_tone_pure": [
 "chapters/14_polarization/results/pump.json"
+],
+"pump_above": [
+"chapters/14_polarization/results/equal.json"
+],
+"quarter_15": [
+"chapters/14_polarization/results/high_field.json"
+],
+"scan_best_10": [
+"chapters/14_polarization/results/high_field.json"
+],
+"scan_from": [
+"chapters/14_polarization/results/high_field.json"
+],
+"scan_near_10": [
+"chapters/14_polarization/results/high_field.json"
+],
+"scan_to": [
+"chapters/14_polarization/results/high_field.json"
+],
+"turned_high_pure": [
+"chapters/14_polarization/results/high_field.json"
+],
+"turned_near_pure": [
+"chapters/14_polarization/results/high_field.json"
 ]
 },
 "chapters/14_polarization/VALIDATION.md": {
@@ -2771,9 +2734,22 @@
 "guess_high_10": [
 "chapters/14_polarization/results/axis.json"
 ],
+"held_gap": [
+"chapters/14_polarization/results/high_field.json"
+],
 "mean_off": [
 "chapters/14_polarization/results/axis.json"
 ],
+"minima_angle": [
+"chapters/14_polarization/results/equal.json"
+],
+"minima_most": [
+"chapters/14_polarization/results/minima.json"
+],
+"minima_near": [
+"chapters/14_polarization/results/minima.json"
+],
+"minima_searches": [],
 "model_d1_low_20": [
 "chapters/14_polarization/results/axis.json"
 ],
@@ -2789,7 +2765,17 @@
 "orbit_d2_stretched_eom": [
 "chapters/14_polarization/results/waves.json"
 ],
+"start_error": [
+"chapters/14_polarization/results/high_field.json"
+],
+"start_hi": [
+"chapters/14_polarization/results/high_field.json"
+],
+"start_lo": [
+"chapters/14_polarization/results/high_field.json"
+],
 "wave_atoms": [],
+"wave_cases": [],
 "wave_d2_clock_eom": [
 "chapters/14_polarization/results/waves.json"
 ],
@@ -2797,10 +2783,21 @@
 "chapters/14_polarization/results/waves.json"
 ],
 "wave_far": [
-"chapters/14_polarization/results/waves.json"
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
+],
+"wave_fewer": [],
+"wave_least": [
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
+],
+"wave_most": [
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
 ],
 "wave_ratio": [
-"chapters/14_polarization/results/waves.json"
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
 ]
 },
 "chapters/15_raman_thermometry/APPENDIX.md": {
@@ -3626,7 +3623,25 @@
 "chapters/19_guided_mode/results/shares.json"
 ],
 "hi_1": [],
+"light_clock": [
+"chapters/19_guided_mode/results/returned.json"
+],
 "lo_1": [],
+"much_clock": [
+"chapters/19_guided_mode/results/returned.json"
+],
+"own10_clock": [
+"chapters/19_guided_mode/results/returned.json"
+],
+"own10_stretched": [
+"chapters/19_guided_mode/results/returned.json"
+],
+"own2_clock": [
+"chapters/19_guided_mode/results/returned.json"
+],
+"own30_stretched": [
+"chapters/19_guided_mode/results/returned.json"
+],
 "phase_other": [],
 "power_best": [],
 "power_none": [],
@@ -3660,6 +3675,15 @@
 "rms_other": [
 "images/apparatus/profiles/6.5W__20_widths.json"
 ],
+"same10_clock": [
+"chapters/19_guided_mode/results/returned.json"
+],
+"same10_stretched": [
+"chapters/19_guided_mode/results/returned.json"
+],
+"same30_stretched": [
+"chapters/19_guided_mode/results/returned.json"
+],
 "share_10": [
 "images/apparatus/profiles/10W__3_widths.json"
 ],
@@ -3689,10 +3713,12 @@
 "chapters/19_guided_mode/results/optimized.json"
 ],
 "waist_best": [],
+"waist_from": [],
 "waist_none": [],
 "waist_photo": [
 "images/apparatus/profiles/6.5W__20_widths.json"
 ],
+"waist_to": [],
 "wz": [],
 "wz_hi_1": []
 },
@@ -4097,6 +4123,53 @@
 "chapters/23_density/results/probe.json"
 ],
 "length": [],
+"light_clock_1e4": [
+"chapters/14_polarization/results/occupied.json"
+],
+"light_clock_1e5": [
+"chapters/14_polarization/results/occupied.json"
+],
+"light_held_clock_1e4": [
+"chapters/14_polarization/results/occupied.json"
+],
+"light_held_clock_1e5": [
+"chapters/14_polarization/results/occupied.json"
+],
+"light_lead_85_1e5": [
+"chapters/24_tolerances/results/pulses.json",
+"chapters/24_tolerances/results/single.json"
+],
+"light_lead_85_one": [
+"chapters/24_tolerances/results/single.json",
+"chapters/41_sequences/results/near_85.json"
+],
+"light_lead_87_1e4": [
+"chapters/24_tolerances/results/pulses.json",
+"chapters/37_best_scheme/results/together.json"
+],
+"light_lead_87_1e5": [
+"chapters/24_tolerances/results/pulses.json",
+"chapters/37_best_scheme/results/together.json"
+],
+"light_lead_87_one": [
+"chapters/14_polarization/results/equal.json",
+"chapters/41_sequences/results/near.json"
+],
+"light_probe_1e4": [
+"chapters/24_tolerances/results/single.json"
+],
+"light_probe_1e5": [
+"chapters/24_tolerances/results/single.json"
+],
+"light_rate_1e4": [
+"chapters/24_tolerances/results/single.json"
+],
+"light_rate_1e5": [
+"chapters/24_tolerances/results/single.json"
+],
+"light_rate_one": [
+"chapters/24_tolerances/results/single.json"
+],
 "long_n": [
 "chapters/23_density/results/long.json"
 ],
@@ -4283,6 +4356,24 @@
 "found_nu_tone": [
 "chapters/24_tolerances/results/tuning.json"
 ],
+"high_impure": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"high_impure_lower": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"high_impure_ratio": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"high_lp3": [
+"chapters/24_tolerances/results/single.json"
+],
+"high_pure": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"high_pure_lower": [
+"chapters/24_tolerances/results/optimized.json"
+],
 "high_set_again_stretched": [
 "chapters/24_tolerances/results/apparatus.json"
 ],
@@ -4305,9 +4396,6 @@
 "chapters/24_tolerances/results/apparatus.json"
 ],
 "low_to": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"low_weak": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "median_coupled_stretched": [
@@ -4340,6 +4428,9 @@
 "narrow_nu_tone": [
 "chapters/13_second_drive/results/final.json"
 ],
+"near_lp3": [
+"chapters/24_tolerances/results/single.json"
+],
 "now_dB10": [
 "chapters/24_tolerances/results/now.json"
 ],
@@ -4364,6 +4455,9 @@
 "opt_choice_high": [
 "chapters/24_tolerances/results/optimized.json"
 ],
+"opt_from_ch": [
+"chapters/24_tolerances/results/optimized.json"
+],
 "opt_from_cn": [
 "chapters/24_tolerances/results/optimized.json"
 ],
@@ -4379,8 +4473,7 @@
 "chapters/24_tolerances/results/shielded.json"
 ],
 "opt_gain_sn": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/shielded.json"
+"chapters/24_tolerances/results/optimized.json"
 ],
 "opt_gain_sn_error": [
 "chapters/24_tolerances/results/optimized.json",
@@ -4398,6 +4491,9 @@
 "opt_median_as": [
 "chapters/24_tolerances/results/optimized.json"
 ],
+"opt_median_ch": [
+"chapters/24_tolerances/results/optimized.json"
+],
 "opt_median_cn": [
 "chapters/24_tolerances/results/optimized.json"
 ],
@@ -4405,6 +4501,9 @@
 "chapters/24_tolerances/results/optimized.json"
 ],
 "opt_median_sn": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"opt_part_0_ch": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "opt_part_0_cn": [
@@ -4416,13 +4515,19 @@
 "opt_part_1_sn": [
 "chapters/24_tolerances/results/optimized.json"
 ],
-"opt_part_2_sn": [
+"opt_part_2_cn": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"opt_part_3_ch": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "opt_part_3_cn": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "opt_part_error_sn": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"opt_to_ch": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "opt_to_cn": [
@@ -4456,6 +4561,12 @@
 ]
 },
 "chapters/24_tolerances/VALIDATION.md": {
+"anywhere_cases": [],
+"anywhere_look": [],
+"anywhere_most": [
+"chapters/24_tolerances/results/elsewhere_pulses.json"
+],
+"anywhere_searches": [],
 "atoms": [],
 "count": [],
 "law_n0_stretched": [
@@ -4467,7 +4578,9 @@
 "median_error": [
 "chapters/24_tolerances/results/apparatus.json"
 ],
-"now_atoms": [],
+"now_atoms": [
+"chapters/24_tolerances/results/now.json"
+],
 "now_estimate_stretched": [
 "chapters/24_tolerances/results/now.json"
 ],
@@ -5936,6 +6049,15 @@
 "noise_87": [
 "chapters/33_aom_light/results/plan.json"
 ],
+"one_10": [
+"chapters/33_aom_light/results/one_aom.json"
+],
+"one_apart": [
+"chapters/33_aom_light/results/plan.json"
+],
+"one_pure": [
+"chapters/33_aom_light/results/one_aom.json"
+],
 "photons": [
 "chapters/32_free_tones/results/clouds.json"
 ],
@@ -5949,6 +6071,9 @@
 "chapters/33_aom_light/results/plan.json"
 ],
 "rise_cloud_clock_87": [
+"chapters/33_aom_light/results/clouds.json"
+],
+"rise_cloud_stretched_85": [
 "chapters/33_aom_light/results/clouds.json"
 ],
 "rise_cloud_stretched_87": [
@@ -6085,10 +6210,16 @@
 "rise_cloud_clock_87": [
 "chapters/33_aom_light/results/clouds.json"
 ],
+"rise_cloud_stretched_85": [
+"chapters/33_aom_light/results/clouds.json"
+],
 "rise_cloud_stretched_87": [
 "chapters/33_aom_light/results/clouds.json"
 ],
 "rise_estimate_clock_87": [
+"chapters/33_aom_light/results/clouds.json"
+],
+"rise_estimate_stretched_85": [
 "chapters/33_aom_light/results/clouds.json"
 ],
 "rise_estimate_stretched_87": [
@@ -6179,11 +6310,24 @@
 "S_d2": [
 "chapters/34_cooling_channels/results/paths.json"
 ],
+"asked_all": [],
 "asked_count": [],
 "asked_d1_hi": [
 "chapters/34_cooling_channels/results/asked.json"
 ],
 "asked_d1_lo": [
+"chapters/34_cooling_channels/results/asked.json"
+],
+"asked_high_hi": [
+"chapters/34_cooling_channels/results/asked.json"
+],
+"asked_high_lo": [
+"chapters/34_cooling_channels/results/asked.json"
+],
+"asked_near_hi": [
+"chapters/34_cooling_channels/results/asked.json"
+],
+"asked_near_lo": [
 "chapters/34_cooling_channels/results/asked.json"
 ],
 "asked_rms": [
@@ -6353,6 +6497,21 @@
 "res_most_d2": [
 "chapters/34_cooling_channels/results/across.json"
 ],
+"rest_d1_clock_aoms": [
+"chapters/34_cooling_channels/results/on_axis.json"
+],
+"rested_count": [
+"chapters/34_cooling_channels/results/on_axis.json"
+],
+"rested_d1_clock_aoms": [
+"chapters/34_cooling_channels/results/on_axis.json"
+],
+"rested_least": [
+"chapters/34_cooling_channels/results/on_axis.json"
+],
+"rested_most": [
+"chapters/34_cooling_channels/results/on_axis.json"
+],
 "rule_d1": [
 "chapters/34_cooling_channels/results/asked.json",
 "chapters/34_cooling_channels/results/paths.json"
@@ -6481,6 +6640,12 @@
 ],
 "ratio_low": [
 "chapters/34_cooling_channels/results/clouds.json"
+],
+"rest_est_d1_clock_aoms": [
+"chapters/34_cooling_channels/results/on_axis.json"
+],
+"rest_own_d1_clock_aoms": [
+"chapters/34_cooling_channels/results/on_axis.json"
 ],
 "tone_excited": [
 "chapters/34_cooling_channels/results/followed.json"
@@ -7206,6 +7371,12 @@
 "tried_six_sem": [
 "chapters/37_best_scheme/results/experiments.json"
 ],
+"tw_20": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_45": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
 "vapor_large": [
 "chapters/37_best_scheme/results/vapor.json"
 ],
@@ -7219,8 +7390,7 @@
 "chapters/24_tolerances/results/pulses.json"
 ],
 "vs_most": [
-"chapters/24_tolerances/results/pulses.json",
-"chapters/24_tolerances/results/single.json"
+"chapters/24_tolerances/results/pulses.json"
 ],
 "vs_near_10": [
 "chapters/24_tolerances/results/pulses.json",
@@ -7236,8 +7406,7 @@
 "chapters/24_tolerances/results/optimized.json"
 ],
 "wins_end": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/pulses.json"
+"chapters/24_tolerances/results/optimized.json"
 ],
 "yield_end": [
 "chapters/37_best_scheme/results/together.json"
@@ -7377,6 +7546,30 @@
 ],
 "try_six_low": [
 "chapters/37_best_scheme/results/experiments.json"
+],
+"tw_20": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_45": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_atoms": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_bright": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_dark": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_median": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_upper": [
+"chapters/37_best_scheme/results/tweezer.json"
+],
+"tw_without": [
+"chapters/37_best_scheme/results/tweezer.json"
 ]
 },
 "chapters/38_changing_light/APPENDIX.md": {
@@ -7862,6 +8055,9 @@
 "half_Hz": [
 "chapters/39_circular_lattice/results/storage.json"
 ],
+"high_bears": [
+"chapters/14_polarization/results/high_field.json"
+],
 "late_best": [
 "chapters/39_circular_lattice/results/storage.json"
 ],
@@ -8066,17 +8262,33 @@
 "across": [
 "chapters/40_uses/results/release.json"
 ],
-"alpha_100": [
-"chapters/40_uses/results/rydberg.json"
-],
 "axial": [
 "chapters/40_uses/results/sensing.json"
 ],
 "chirp": [
 "chapters/40_uses/results/release.json"
 ],
-"depth_reach": [
-"chapters/40_uses/results/rydberg.json"
+"merit_moved_10": [
+"chapters/14_polarization/results/equal.json",
+"chapters/40_uses/results/merit.json"
+],
+"merit_moved_20": [
+"chapters/14_polarization/results/equal.json",
+"chapters/40_uses/results/merit.json"
+],
+"merit_moved_measured": [
+"chapters/40_uses/results/merit.json"
+],
+"merit_rate_10": [
+"chapters/14_polarization/results/equal.json",
+"chapters/40_uses/results/merit.json"
+],
+"merit_rate_20": [
+"chapters/14_polarization/results/equal.json",
+"chapters/40_uses/results/merit.json"
+],
+"merit_rate_measured": [
+"chapters/40_uses/results/merit.json"
 ],
 "moved_loaded": [
 "chapters/40_uses/results/release.json"
@@ -8096,32 +8308,14 @@
 "noise_100": [
 "chapters/40_uses/results/sensing.json"
 ],
-"radius_100": [
-"chapters/40_uses/results/rydberg.json"
-],
 "ratio": [
 "chapters/40_uses/results/sensing.json"
 ],
 "recoil": [
 "chapters/40_uses/results/release.json"
 ],
-"ryd_cooled": [
-"chapters/40_uses/results/rydberg.json"
-],
-"ryd_loaded": [
-"chapters/40_uses/results/rydberg.json"
-],
-"ryd_loaded_low": [
-"chapters/40_uses/results/rydberg.json"
-],
-"ryd_low": [
-"chapters/40_uses/results/rydberg.json"
-],
 "shake": [
 "chapters/40_uses/results/sensing.json"
-],
-"stark_100": [
-"chapters/40_uses/results/rydberg.json"
 ],
 "stay_quarter": [
 "chapters/40_uses/results/release.json"
@@ -8452,6 +8646,28 @@
 ],
 "est_train_width_stretched": [
 "chapters/43_claims/results/estimators.json"
+],
+"free_20": [
+"chapters/43_claims/results/free.json"
+],
+"free_delta": [
+"chapters/43_claims/results/free.json"
+],
+"free_field": [
+"chapters/43_claims/results/free.json"
+],
+"free_none": [
+"chapters/43_claims/results/free.json"
+],
+"free_own": [
+"chapters/14_polarization/results/high_field.json"
+],
+"free_own_20": [
+"chapters/14_polarization/results/high_field.json"
+],
+"free_rule": [
+"chapters/43_claims/results/free.json",
+"chapters/34_cooling_channels/results/asked.json"
 ],
 "held": [
 "chapters/43_claims/results/held.json"
@@ -9059,7 +9275,12 @@
 "met": [
 "chapters/46_cesium/results/collisions.json"
 ],
-"met_87": [],
+"met_87": [
+"chapters/37_best_scheme/results/collisions.json",
+"chapters/37_best_scheme/results/removal.json",
+"chapters/37_best_scheme/results/together.json",
+"chapters/46_cesium/results/across.json"
+],
 "quanta": [
 "chapters/46_cesium/results/collisions.json"
 ],
@@ -9337,12 +9558,6 @@
 "use_noise": [
 "chapters/40_uses/results/sensing.json"
 ],
-"use_ryd_loaded": [
-"chapters/40_uses/results/rydberg.json"
-],
-"use_ryd_low": [
-"chapters/40_uses/results/rydberg.json"
-],
 "use_t_1mG": [
 "chapters/39_circular_lattice/results/storage.json"
 ],
@@ -9439,6 +9654,9 @@
 "chapters/14_polarization/results/equal.json"
 ],
 "eq_d1_clock_eom_pure": [
+"chapters/14_polarization/results/equal.json"
+],
+"eq_d1_clock_laser_pure": [
 "chapters/14_polarization/results/equal.json"
 ],
 "eq_d2_clock_aoms_pure": [
@@ -9635,11 +9853,20 @@
 "eq_d2_clock_eom_pure": [
 "chapters/14_polarization/results/equal.json"
 ],
+"fair_dB10_ch": [
+"chapters/14_polarization/results/high_field.json"
+],
+"fair_dB20_ch": [
+"chapters/14_polarization/results/high_field.json"
+],
 "free_d1_bare": [
 "chapters/14_polarization/results/equal.json"
 ],
 "free_d1_shifted": [
 "chapters/34_cooling_channels/results/shifting.json"
+],
+"high_bears": [
+"chapters/14_polarization/results/high_field.json"
 ],
 "lat_at_0.5_d2c": [
 "chapters/28_lattice_map/results/equal.json"
@@ -9729,6 +9956,9 @@
 "dn_tone": [
 "chapters/23_density/results/headline.json"
 ],
+"fair_ideal_cn": [
+"chapters/14_polarization/results/equal.json"
+],
 "guided_radius": [],
 "heat_delta": [
 "chapters/07_f1_interference/results/optimum.json"
@@ -9801,6 +10031,9 @@
 ],
 "md_n1": [
 "chapters/19_guided_mode/results/shares.json"
+],
+"md_own1": [
+"chapters/19_guided_mode/results/returned.json"
 ],
 "md_rise1": [
 "chapters/19_guided_mode/results/shares.json"
@@ -9894,8 +10127,10 @@
 "vector_mG": [
 "images/estimates.json"
 ],
+"wave_cases": [],
 "wave_ratio": [
-"chapters/14_polarization/results/waves.json"
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
 ]
 },
 "docs/MEASUREMENT.md": {
@@ -9964,6 +10199,9 @@
 "fair_R25_cn": [
 "chapters/16_light_powers/results/returned.json"
 ],
+"fair_dB10_ch": [
+"chapters/14_polarization/results/high_field.json"
+],
 "fair_dB10_cn": [
 "chapters/14_polarization/results/equal.json"
 ],
@@ -9978,6 +10216,9 @@
 ],
 "hot_ground0": [
 "chapters/18_initial_temperature/results/starts.json"
+],
+"md_own1": [
+"chapters/19_guided_mode/results/returned.json"
 ],
 "tr_followed": [
 "chapters/20_transport/results/cases.json"
@@ -10150,9 +10391,6 @@
 "chapters/12_pump_laser/results/final.json",
 "chapters/14_polarization/results/plain.json"
 ],
-"c9_kept": [
-"chapters/09_radial_motion/results/orbits.json"
-],
 "cesium_d1s": [
 "chapters/46_cesium/results/further.json"
 ],
@@ -10248,19 +10486,13 @@
 "chapters/16_light_powers/results/returned.json"
 ],
 "fair_R25_sn": [
-"chapters/16_light_powers/results/returned.json"
+"chapters/24_tolerances/results/single.json"
 ],
-"fair_aom_from": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"fair_aom_to": [
-"chapters/24_tolerances/results/optimized.json"
-],
-"fair_dB10_cn": [
-"chapters/14_polarization/results/equal.json"
+"fair_dB10_ch": [
+"chapters/14_polarization/results/high_field.json"
 ],
 "fair_dB10_sn": [
-"chapters/14_polarization/results/equal.json"
+"chapters/24_tolerances/results/now.json"
 ],
 "fair_dB20_cn": [
 "chapters/14_polarization/results/equal.json"
@@ -10269,7 +10501,7 @@
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_drive_sn": [
-"chapters/14_polarization/results/equal.json"
+"chapters/24_tolerances/results/now.json"
 ],
 "fair_g10_sn": [
 "chapters/24_tolerances/results/single.json"
@@ -10277,16 +10509,22 @@
 "fair_held_cn": [
 "chapters/14_polarization/results/equal.json"
 ],
+"fair_ideal_ch": [
+"chapters/14_polarization/results/high_field.json"
+],
 "fair_ideal_cn": [
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_ideal_sn": [
-"chapters/14_polarization/results/equal.json"
+"chapters/24_tolerances/results/now.json"
 ],
 "fair_median_ac": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "fair_median_as": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"fair_median_ch": [
 "chapters/24_tolerances/results/optimized.json"
 ],
 "fair_median_cn": [
@@ -10300,6 +10538,12 @@
 ],
 "free_d1_shifted": [
 "chapters/34_cooling_channels/results/shifting.json"
+],
+"high_bears": [
+"chapters/14_polarization/results/high_field.json"
+],
+"high_turned": [
+"chapters/14_polarization/results/high_field.json"
 ],
 "lat_at_0.125_end": [
 "chapters/28_lattice_map/results/pulses.json"
@@ -10399,8 +10643,7 @@
 "chapters/24_tolerances/results/pulses.json"
 ],
 "pulses_near_wins": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/pulses.json"
+"chapters/24_tolerances/results/optimized.json"
 ],
 "rt_factor": [
 "chapters/30_thermometry_claims/results/trials.json"
@@ -10537,8 +10780,10 @@
 "run_three": [
 "chapters/45_lattice_light/results/experiment.json"
 ],
+"wave_cases": [],
 "wave_ratio": [
-"chapters/14_polarization/results/waves.json"
+"chapters/14_polarization/results/waves.json",
+"chapters/33_aom_light/results/waves.json"
 ]
 },
 "theory/APPENDIX.md": {

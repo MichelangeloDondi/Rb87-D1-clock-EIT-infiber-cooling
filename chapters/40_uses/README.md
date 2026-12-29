@@ -4,13 +4,13 @@
 [← 39. A lattice of circular light](../39_circular_lattice/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [41. The sequences of the experiment →](../41_sequences/README.md)
 <!-- end nav -->
 
-Cold atoms in a hollow-core fiber store light, sense forces and make photons interact. This chapter takes the cloud of the design to build now and computes what the axial ground level is worth for each of these uses. It also names the further step that each use needs, and the property that limits it then.
+Cold atoms in a hollow-core fiber store light and sense forces. This chapter takes the cloud of the design to build now and computes what the axial ground level is worth for each of these uses. It also names the further step that each use needs, and the property that limits it then.
 
 The gain depends on the use (Fig. 40.1). Circular lattice light gives a memory with both beams from one end a factor of 160, with or without the cooling. A sensor of heating gains a factor of 19 from the cooling alone. The motion across the core, which this cooling leaves as it is, is the next limit of an interferometer.
 
-![The gain of six uses of the cloud over the cloud as loaded, after the cooling and with a further step, and what limits each use then](images/fig1_uses.png)
+![The gain of five uses of the cloud over the cloud as loaded, after the cooling and with a further step, and what limits each use then](images/fig1_uses.png)
 
-*__Fig. 40.1. Six uses of the cloud.__ The gain over the cloud as loaded, with the values themselves, after 10 ms of cooling with one laser (circles) and with one further step (filled diamonds). An open diamond has this step without the cooling.*
+*__Fig. 40.1. Five uses of the cloud.__ The gain over the cloud as loaded, with the values themselves, after 10 ms of cooling with one laser (circles) and with one further step (filled diamonds). An open diamond has this step without the cooling.*
 
 ## Release and interferometers
 
@@ -38,21 +38,27 @@ With 10⁴ atoms and a wait of 100 ms, one run resolves an intensity noise of �
 
 ## Rydberg excitation
 
-![The coherence of a Rydberg excitation against the time for three clouds, and the blockade radius against the Rydberg level](images/fig4_rydberg.png)
+Photons interact strongly in a gas when one of them excites an atom to a Rydberg level and blocks the excitation of its neighbors. Cold Rydberg atoms have been observed in a hollow-core fiber [5]. An electric field at the atoms moves the levels. In a fiber with a core of 60 µm the shift of the level 29S corresponds to a field of 2.0 ± 1.3 V/cm [5]. Higher levels interact over a longer range and move more in the same field. This field has to be measured first, with a low level, and the study holds no estimate for this use.
 
-*__Fig. 40.4. Rydberg levels in the fiber.__ (a) The coherence of an excitation with photons of 780 and 480 nm from opposite ends, with the lattice off. (b) The blockade radius of two atoms in the level nS for a linewidth of 1 MHz, from the quantum defects of rubidium [5].*
+## Figures of merit
 
-Photons interact strongly in a gas when one of them excites an atom to a Rydberg level and blocks the excitation of its neighbors. Cold Rydberg atoms have been observed in a hollow-core fiber [6]. The lattice is off during the excitation, since its light repels these levels. The axial velocities then blur the phase that the two photons leave in the atoms.
+![The part of the atoms that a pulse transfers and the smallest rate of heating against the mean axial occupation, and the light that a memory returns against the number of atoms](images/fig4_merit.png)
 
-The coherence lasts <!--v:ryd_loaded-->3.7<!--/v--> µs in the cloud as loaded and <!--v:ryd_cooled-->8.4<!--/v--> µs after the cooling, with the lattice switched off. A slow lowering takes these times to <!--v:ryd_loaded_low-->13<!--/v--> and <!--v:ryd_low-->73<!--/v--> µs. At n = 100 the blockade radius is <!--v:radius_100-->20<!--/v--> µm, as large as the mode. The blocked spheres then form a single chain along the fiber.
+*__Fig. 40.4. Three figures of merit.__ (a) The part of the atoms on the axis that a π pulse of 20 µs transfers. (b) The smallest rate of heating that 10⁴ atoms resolve with a wait of 100 ms, Eq. (40.1). (c) The largest part of a stored pulse of light that comes back, on the probe transition of each pair. In (a) and (b) the axial levels have thermal populations. The gray areas are the clock pair in the light of one laser from 20 to 10 dB, and the dotted lines the lowest value measured in a hollow-core fiber [6].*
 
-Stray electric fields from the walls limit the level. The polarizability of 100S is <!--v:alpha_100-->6.2<!--/v--> GHz/(V/cm)², so that a field of 10 mV/cm moves it by <!--v:stark_100-->0.3<!--/v--> MHz. In a fiber with a core of 60 µm the shift of the level 29S corresponds to a field of 2.0 ± 1.3 V/cm [6]. The same field would move 100S by more than the distance to its neighbors. This field therefore has to be measured first, with a low level.
+One number tells how useful the atoms are for each use, and the occupation changes these numbers in different ways (Fig. 40.4). The interferometer depends on the axial velocities, and its curve flattens below ⟨n⟩ ≈ 0.1. A pulse transfers <!--v:merit_moved_measured-->86<!--/v--> percent of the atoms at the lowest value measured in a fiber, and <!--v:merit_moved_10-->92<!--/v--> to <!--v:merit_moved_20-->93<!--/v--> percent after the cooling with one laser. A still lower occupation adds one percent.
 
-The optical depth within one sphere is still missing. A cloud of the optical depth 100 on a length of 1 cm has <!--v:depth_reach-->0.3<!--/v--> within the diameter of a sphere at n = 90, and an interaction between single photons takes more than 1. A smaller mode alone gives no more, since its lattice captures fewer atoms ([implementations](../../docs/IMPLEMENTATIONS.md#the-fiber)).
+The sensor of heating gains from every further cooling. With the levels of N atoms read without error before and after a wait t it resolves the rate
+
+```math
+\delta\dot{n} = \frac{1 + \langle n\rangle}{t} \left(\frac{2 \langle n\rangle}{N}\right)^{1/2}, \qquad (40.1)
+```
+
+which is <!--v:merit_rate_20-->0.022<!--/v--> to <!--v:merit_rate_10-->0.034<!--/v--> quanta per second with one laser and <!--v:merit_rate_measured-->0.089<!--/v--> at ⟨n⟩ = 0.25. The error of a motional state, ⟨n⟩ / (1 + ⟨n⟩), falls with the occupation as well. The light that a memory returns depends on the number of atoms, and the time that it holds the light on the polarization of the lattice ([chapter 39](../39_circular_lattice/README.md)).
 
 ## Motional states
 
-Schrödinger cat states of the axial motion have been prepared with 15000 atoms in a fiber at once [7]. Every atom outside the ground level is an error there, <!--v:P_loaded-->69<!--/v--> percent of the cloud as loaded and 2.4 percent after the cooling. Ten cycles of Raman pulses bring it to 0.20 percent ([chapter 37](../37_best_scheme/README.md)). The atoms that share a site limit it then, since their collisions heat ([chapter 23](../23_density/README.md)).
+Schrödinger cat states of the axial motion have been prepared with 15000 atoms in a fiber at once [6]. Every atom outside the ground level is an error there, <!--v:P_loaded-->69<!--/v--> percent of the cloud as loaded and 2.4 percent after the cooling. Ten cycles of Raman pulses bring it to 0.20 percent ([chapter 37](../37_best_scheme/README.md)). The atoms that share a site limit it then, since their collisions heat ([chapter 23](../23_density/README.md)).
 
 The [memory](../39_circular_lattice/README.md) has a chapter of its own. [Applications](../../docs/APPLICATIONS.md) sets these numbers beside published experiments, and [implementations](../../docs/IMPLEMENTATIONS.md) says what each way to build the setup takes.
 
@@ -62,6 +68,5 @@ The [memory](../39_circular_lattice/README.md) has a chapter of its own. [Applic
 2. Y. Wang, S. Chai, T. Billotte, Z. Chen, M. Xin, W. S. Leong, F. Amrani, B. Debord, F. Benabid, and S.-Y. Lan, Phys. Rev. Research **4**, L022058 (2022).
 3. C. Huang, S. Chai, and S.-Y. Lan, Phys. Rev. A **103**, 013305 (2021).
 4. M. E. Gehm, K. M. O'Hara, T. A. Savard, and J. E. Thomas, Phys. Rev. A **58**, 3914 (1998).
-5. W. Li, I. Mourachko, M. W. Noel, and T. F. Gallagher, Phys. Rev. A **67**, 052502 (2003).
-6. M. Langbecker, M. Noaman, N. Kjærgaard, F. Benabid, and P. Windpassinger, Phys. Rev. A **96**, 041402(R) (2017).
-7. W. S. Leong, M. Xin, Z. Chen, S. Chai, Y. Wang, and S.-Y. Lan, Nat. Commun. **11**, 5295 (2020).
+5. M. Langbecker, M. Noaman, N. Kjærgaard, F. Benabid, and P. Windpassinger, Phys. Rev. A **96**, 041402(R) (2017).
+6. W. S. Leong, M. Xin, Z. Chen, S. Chai, Y. Wang, and S.-Y. Lan, Nat. Commun. **11**, 5295 (2020).

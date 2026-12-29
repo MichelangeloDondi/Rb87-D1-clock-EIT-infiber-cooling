@@ -12,6 +12,7 @@
     python run.py toned_field  results/toned_field.json  the estimate of this pair with an error of the field, at the settings of one atom in pure light
     python run.py asked      results/asked.json    the shift S of Eq. (34.1) in every light that chapter 14 has optimized, and the terms that Eq. (34.2) needs
     python run.py one_laser  results/one_laser.json the narrow resonance of the clock pair across the core in the light of one laser with one EOM, at the settings of chapter 14 for pure light, and its rate of cooling
+    python run.py on_axis    results/on_axis.json  the light that is best for an atom at rest on the axis, on both lines, and the moving clouds in it
     python run.py wide       results/wide.json     the clock pair in cooling light much wider than the lattice, against the detuning of the control
     python run.py still      results/still.json    the same on the D1 line while the lattice leaves the line unshifted
     python run.py nearer     the same file, with the tone also searched from other detunings
@@ -23,14 +24,13 @@
     python run.py later      the clock pair of the D1 line with two controls near F' = 2 in searches.json, clouds.json and across.json, at the settings that the wide search of chapter 44 finds
     python run.py headline   results/headline.json  the cloud of the D1 line with a second probe, for the first page
 
-The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). A stage runs for some cases as search:D1, whose names begin so. Every part is stored in units/
+The results are those of 87Rb. The isotope is a value of config.py, set here before core is loaded, so that RUN_ISOTOPE=85 computes a stage for the other isotope. A stage runs for some cases as search:D1, whose names begin so. Every part is stored in units/
 and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 8)."""
 import json
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import subprocess
 import sys
 import time
 from dataclasses import replace
@@ -456,11 +456,12 @@ def followed(only=None):
 
 
 def asked():
-    """the terms of Eq. (34.1) for the lights that chapter 14 has optimized for each extinction ratio and chapter 28 for each depth of the lattice at 1064 nm. None of their searches holds Eq. (34.2). edge has p_e
-    in each lattice"""
+    """the terms of Eq. (34.1) for the lights that chapter 14 has optimized for each extinction ratio, those of the clock pair at 25 G among them, and chapter 28 for each depth of the lattice at 1064 nm. None of their
+    searches holds Eq. (34.2). edge has p_e in each lattice"""
     from core import narrow
-    here = narrow.edge()
-    rows = [dict(name=r["name"], extinction_dB=r["extinction_dB"], n_window=r["n_window"], terms=narrow.terms(r["name"], r["y"], r["extinction_dB"])) for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"]]
+    here, there = narrow.edge(), os.path.join(os.path.dirname(HERE), "14_polarization", "results")
+    lights = [(r["name"], r) for r in O.load(there, "equal.json")["rows"]] + [("D2 clock, EOM, 25 G", r) for r in O.load(there, "high_field.json")["rows"] if (r["tag"], r["R"]) == ("held", 0.5)]
+    rows = [dict(name=said, extinction_dB=r["extinction_dB"], n_window=r["n_window"], terms=narrow.terms(", ".join(said.split(", ")[:2]), r["y"], r["extinction_dB"])) for said, r in lights]
     for r in rows:
         print("%-20s %-5s S = %+.2f, asked %+.2f" % (r["name"], r["extinction_dB"], r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], narrow.asked(r["terms"], here["p"])), flush=True)
     lights = {}
@@ -614,6 +615,44 @@ def place():
 WIDE_MHZ, WIDE_CLOUDS = (16.0, 22.0, 31.0, 45.0, 63.0, 90.0, 130.0), 6          # of the stage wide: the detunings of the control, and the clouds at the best one
 
 
+ON_AXIS = ("D1 clock, AOMs", "D1 stretched, AOMs", "D2 clock, AOMs", "D2 stretched, AOMs", "D2 clock, EOM")          # of the stage on_axis, the names of core.optima
+
+
+def _in_that_light(job):
+    from core import optima
+    name, y, k = job
+    return optima.cloud(UNITS, "on_axis_%s_%d" % (name.replace(" ", "_").replace(",", ""), k), name, y, k)
+
+
+def _at_rest(job):
+    """<n> of an atom at rest on the axis after 10 ms, from the master equation of core.d1"""
+    from core import cloud, manifold, optima
+    name, y = job
+    p, x = optima.point(name, y)
+    p.every_path = True
+    s, site = p.settings(np.asarray(x, float)), cloud.Site(p, 0.0)
+    every, probe, control = s.tones(p.model_at(s.B_G))
+    model = site.model(s)
+    L = model.build(every, probe, control, 7, eta=site.eta, nodes=4, secular=False)
+    return float(manifold.occupation(L, L.evolve_quick(model.start(L, 8.0, state=optima.home(name)), 1e4, order=12, tol=1e-9)))
+
+
+def on_axis():
+    """the light that is best for an atom at rest on the axis, searched from the light of chapter 14 for the moving cloud and from 1024 settings spread over the whole range, and eight moving clouds in it"""
+    from core import optima
+    moving = {r["name"]: r["y"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["extinction_dB"] is None}
+    rows = []
+    with Pool(WORKERS) as pool:
+        for name in ON_AXIS:
+            ends = [optima.search(name, [moving[name]], pool, start="rest")] + optima.other_minima(name, moving[name], pool, start="rest")["found"]
+            best = min(ends, key=lambda r: r["n"])
+            n = [r["n_window"] for r in pool.map(_in_that_light, [(name, best["y"], k) for k in range(8)], chunksize=1)]
+            rest, other = pool.map(_at_rest, [(name, best["y"]), (name, moving[name])], chunksize=1)
+            rows.append(dict(name=name, y=best["y"], rest=rest, estimate=best["n"], ends=sorted(r["n"] for r in ends), n_window=float(np.mean(n)), sem_window=float(np.std(n, ddof=1) / np.sqrt(len(n))), rest_in_the_light_of_the_cloud=other))
+            print("%s: an atom at rest %.5f and the cloud %.4f +- %.4f in the light that is best for this atom, which has %.5f in the light of the cloud" % (name, rest, rows[-1]["n_window"], rows[-1]["sem_window"], other), flush=True)
+    O.save(RESULTS, "on_axis.json", dict(rows=rows))
+
+
 def _wide(job):
     """the lowest estimate of the clock pair at one detuning of the control with every other setting searched, in the light of the guided mode or in light as strong everywhere as on the axis (uniform)"""
     from core.level_rates import Estimate
@@ -708,20 +747,11 @@ AGAIN_UM, AGAIN_LEVELS, AGAIN_UK, AGAIN_US = (0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.
 
 def _held_there(job):
     """<n> of an atom held at a distance from the axis, from the master equation of core.d1 and from core.product_states, which shares only the measured constants with it"""
-    from core import cloud, manifold as MF, product_states as PS
+    from core import product_states as PS
     scheme, line, x, r_um = job
     p = F.FreeProblem(scheme, line)
     p.every_path = True                                            # the paths through the excited sublevels as amplitudes
-    s, site = p.settings(np.asarray(x, float)), cloud.Site(p, r_um)
-    tones, probe, control = s.tones(p.model_at(s.B_G))
-    here, model = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones], site.model(s)
-    L = model.build(here, probe, control, AGAIN_LEVELS, eta=site.eta, nodes=4, secular=False)
-    rho, t0, one, along, B = model.start(L, AGAIN_UK, state=scheme.probe), 0.0, [], np.array([0.0, 0.0, 1.0]), s.B_G
-    for t in AGAIN_US:
-        rho, t0 = L.evolve_quick(rho, t - t0, order=12, tol=1e-9), t
-        one.append(float(MF.occupation(L, rho)))
-    G, levels, vg, n = PS.generator(line, B * along, p.U_MHz * site.p, PS.tones(here), probe, control, AGAIN_LEVELS)
-    return dict(r_um=r_um, core=one, second=[PS.cool(G, levels, n, PS.names(vg, along), scheme.probe, AGAIN_UK, t)["n"] for t in AGAIN_US])
+    return PS.beside(p, x, r_um, scheme.probe, AGAIN_LEVELS, AGAIN_UK, AGAIN_US)
 
 
 def again():
@@ -852,16 +882,16 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(later=later, elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here, one_laser=one_laser, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, conditions=conditions, revalue=revalue, headline=headline)
+# in the order of a run of every stage
+STAGES = dict(search=search, clouds=clouds, conditions=conditions, across=across, later=later, elsewhere=elsewhere, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here,
+              one_laser=one_laser, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, revalue=revalue, headline=headline)
+INNER = ("asked_here", "still_here")                               # called by other stages in processes of their own, and left out of the run of every stage
 if ISOTOPE == "87":
-    STAGES["occupied"] = occupied                                  # the collisions of 85Rb, with other scattering lengths, are not in the model
+    STAGES.update(occupied=occupied, on_axis=on_axis)              # the collisions of 85Rb, with other scattering lengths, are not in the model, and core.optima holds the light of 87Rb
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1:                                         # both isotopes, each in processes of its own
-        for isotope in ("87", "85"):
-            subprocess.run([sys.executable, os.path.abspath(__file__), *STAGES], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
-    for name in " ".join(sys.argv[1:]).split():
+    for name in " ".join(sys.argv[1:]).split() or [s for s in STAGES if s not in INNER]:
         print(name, ISOTOPE, flush=True)
         name, _, arg = name.partition(":")
         STAGES[name](*([arg.replace("_", " ")] if arg else []))

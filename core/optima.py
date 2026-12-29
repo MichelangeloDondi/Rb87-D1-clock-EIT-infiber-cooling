@@ -22,6 +22,7 @@ from . import d1, ensemble as EN, free as F, keep, level_rates as LR, optimize a
 
 NAMES = ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs", "D1 clock, EOM", "D1 stretched, EOM", "D1 clock, laser", "D1 clock, AOMs", "D1 stretched, AOMs")
 FREE = ("AOMs", "toned")                                            # the light whose tones are independent: "D1 clock, toned" and "D1 stretched, toned" have the tone that shifts the two sublevels as well (chapters 33 and 34)
+HIGH_G, HIGH_FIELD = 25.0, [1.858, -1.027, -28.038, -21.491, -239.429, 25.0, -6.606, -0.237]          # a further minimum of "D2 clock, EOM", in a field of about 25 G (chapter 14, stage high_field). The searches from KNOWN stay below 10 G
 FINE = dict(count=12, pairs=(1, 3, 8))                             # the radii and the pairs of levels of the estimate. Twice the radii change it by at most four percent
 ANGLES, PHASES = ((0, 0), (90, 90)), (0.0, 180.0)                  # of the ellipse of impure light (degrees), whose mean is the value at an extinction ratio
 WEAK = {"D2": ((1, -1), (0, 0)), "D1": ((1, -1), (1, 0))}          # the transition from which the detuning of the weak line of the second drive counts
@@ -34,12 +35,14 @@ MODULATOR = "RETURNED_AOM"                                         # the variabl
 DRIVES_MHZ = tuple(float(v) for v in os.environ[MODULATOR].split()) if os.environ.get(MODULATOR) else ()
 # starts: the settings of the chapters that searched a configuration last (17, 32, 38), in the lattice of the study
 KNOWN = {"D2 clock, EOM": [[1.741, -1.088, 11.464, -14.563, -240.946, 3.082, -7.683, -0.128], [1.928, -1.138, -14.265, 87.288, -275.0, 4.219, -8.895, -0.073], [1.779, -1.066, 1.911, -10.386, -255.392, 2.782, -6.573, -0.264],
+                           [1.936, -1.008, -9.749, 39.203, -262.720, 5.867, 17.213, 0.037], [1.876, -1.014, -11.447, 71.954, -261.028, 6.792, 18.636, -0.047],          # for light of 15 dB or less, with the pump above its transition
+                           [2.007, -1.094, -20.727, 84.932, -265.295, 6.322, -14.645, 0.153],          # for a quarter or less of the light returned (chapter 16)
                            [1.719, -1.064, 24.612, 3.987, -198.247, 3.229, -4.0, -0.087]],
          "D2 stretched, EOM": [[1.556, -1.172, 37.814, -47.76, -400.0, -49.908, 9.345, 26.0, -0.4], [1.58, -1.07, 14.7, -6.1, -400.0, -50.0, 5.9, 26.0, -0.12], [1.629, -1.064, 20.065, 3.943, -400.0, -28.717, 10.539, -15.0, -0.398],
                                [1.729, -0.988, -1.635, 35.407, -267.135, -34.606, 0.481, -9.236, -0.394], [1.786, -1.025, -18.771, 58.858, -270.0, -36.243, 9.609, -7.434, -0.589]],          # the last two for little returned light (chapter 24)
          "D1 clock, EOM": [[1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -5.0, 0.258], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -5.0, 0.1]],
          "D1 stretched, EOM": [[1.732, -1.137, 31.10, -106.44, -400.0, -50.0, 11.52, -5.96, -0.498], [1.695, -0.919, 97.5, 4.143, -400.0, -47.0, 13.083, 0.0, -1.5]],
-         "D1 clock, laser": [[1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -4.0, -0.024], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -4.0, -0.1]],
+         "D1 clock, laser": [[1.837, -1.05, 5.75, -106.96, -1033.83, -24.31, -8.19, -0.05], [1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -4.0, -0.024], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -4.0, -0.1]],
          "D2 clock, AOMs": [[1.80, -1.09, 30.0, 13.0, 3.2, -5.2, -0.22, -43.0, 1.26], [1.80, -1.09, 30.0, 13.0, 23.0, -5.2, -0.22, -43.0, 1.26]],
          "D2 stretched, AOMs": [[1.70, -1.22, 43.0, 27.0, -30.6, -56.0, -0.64, -17.5, 0.52]],
          "D1 clock, AOMs": [[1.782, -0.86, 69.677, -15.339, 21.146, -4.793, 0.4, 14.326, 0.128]],
@@ -162,6 +165,14 @@ def struck(partners):
     return 1e-3 * partners * O.load(there, "collisions.json")["amplitude"][0], tuple(O.load(there, "removal.json")["collision"])
 
 
+def _fast(p, x, start, count, pairs):
+    """the fast estimate for a problem at its coordinates. The start "rest" stands for an atom at rest on the axis with the axial temperature of the study"""
+    if start == "rest":
+        return min(float(LR.Estimate(p, x, "default", pairs=pairs, rest_um=0.0).mean()), 5.0)
+    return min(float(LR.Estimate(p, x, start, count=count, pairs=pairs).mean()), 5.0)
+
+
+@np.errstate(invalid="ignore")                                     # light that cannot meet the cooling condition has no Rabi frequency: the square root and the estimate are nan
 def estimate(job):
     """the fast estimate for the job (name, y, extinction ratio, phase, error of the field in mG, start, partners in the site), or nan where the model refuses the settings"""
     name, y, dB, phase, error_mG, start, partners = tuple(job) + (0.0,) * (7 - len(job))
@@ -173,7 +184,7 @@ def estimate(job):
             p, x = point(name, y, dB, phase, error_mG)
         if partners:
             p.struck = struck(partners)
-        return min(float(LR.Estimate(p, x, start, **FINE).mean()), 5.0)
+        return _fast(p, x, start, **FINE)
     except (ValueError, np.linalg.LinAlgError):
         return np.nan
 
@@ -209,6 +220,65 @@ def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, know
     return dict(y=found[0], n=float(np.exp(found[1])), starts=[None if not np.isfinite(q) else float(q) for q in v], evaluations=count)
 
 
+FIELDS_G = (-50.0, -42.0, -35.0, -28.0, -20.0, -10.0, 10.0, 25.0, 40.0, 50.0)
+OTHER_PUMPS = {"D2 clock, EOM": {5: (2.2, 3.2, 4.2, 5.0, 5.9, 7.0, 9.0, 13.0), 6: (-50.0, -35.0, -25.0, -16.0, -9.0, -3.0, 3.0, 9.0, 18.0, 27.0, 40.0, 55.0), 7: (-0.4, -0.05, 0.3)},
+               "D2 stretched, EOM": {5: FIELDS_G, 6: (0.0, 6.0, 11.0, 17.0), 7: (-120.0, -60.0, -30.0, -12.0, 0.0, 12.0, 26.0, 39.0, 60.0, 110.0), 8: (-0.65, -0.3)},
+               "D2 clock, AOMs": {4: (2.2, 3.2, 5.0, 10.0, 16.0, 23.0, 30.0, 42.0), 5: (-60.0, -30.0, -14.0, -5.0, 3.0, 12.0, 25.0, 50.0), 6: (-0.3, 0.1), 7: (-90.0, -45.0, -15.0, 0.0, 15.0, 45.0, 90.0), 8: (0.6, 1.2)},
+               "D2 stretched, AOMs": {4: FIELDS_G, 5: (-60.0, -30.0, -12.0, 0.0, 12.0, 30.0), 6: (-0.7, -0.2), 7: (-90.0, -45.0, -17.0, 0.0, 17.0, 45.0), 8: (0.5, 1.1)},
+               "D1 clock, EOM": {4: (-1500.0, -1230.0, -960.0, -800.0, -640.0), 5: (3.4, 8.0, 15.0, 25.0, 35.0), 6: (-25.0, -8.0, 0.0, 8.0, 18.0, 35.0), 7: (0.05, 0.4)},
+               "D1 stretched, EOM": {5: FIELDS_G, 6: (0.0, 6.0, 11.0, 17.0), 7: (-120.0, -60.0, -30.0, -12.0, -5.0, 0.0, 12.0, 26.0, 60.0, 110.0), 8: (-0.5, -0.05)}}
+# of other_minima: for the settings of box(name) with these numbers, the values of a grid. They are the field and the light that empties the other sublevels, whose resonances part the minima
+
+
+@np.errstate(invalid="ignore")
+def _first_look(job):
+    """a coarser estimate than estimate() for the job (name, y, extinction ratio, start, partners in the site), at one phase of the ellipse"""
+    name, y, dB, start, partners = job
+    try:
+        p, x = point(name, y, dB, 0)
+        if hasattr(p, "accepts") and not p.accepts(x):
+            return np.nan
+        if partners:
+            p.struck = struck(partners)
+        return _fast(p, x, start, count=8, pairs=(1, 4))
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def other_minima(name, y0, pool, dB=None, how="random", searches=None, start="default", partners=0.0):
+    """further searches far from the settings y0 of an earlier one: dict(known, looked, found) with the estimate at y0, the number of settings tried first and the ends (y, n) of the searches. With how = "random" 1024 settings are
+    tried, spread evenly over the whole box. With how = "pumps" the settings of OTHER_PUMPS take every value of their grid while the others stay. The best of them get the full estimate, and the searches, six or
+    four, start from the lowest of these that lie apart"""
+    from concurrent.futures import ThreadPoolExecutor
+    from itertools import product
+    from scipy.stats import qmc
+    from .search import descent
+    _, lower, upper, steps = box(name)
+    lower, upper, steps = (np.array(v, float) for v in (lower, upper, steps))
+    y0 = np.clip(np.array(whole(name, y0), float), lower, upper)
+    searches, rounds = searches or {"random": 6, "pumps": 4}[how], {"random": 30, "pumps": 16}[how]
+    logs = lambda points: np.log(mean_estimates(name, points, pool, dB, start, partners))
+    if how == "random":
+        points, apart, starts = list(qmc.scale(qmc.Sobol(len(y0), seed=5).random(1024), lower, np.where(upper > lower, upper, lower + 1e-9))), (lambda a, b: np.max(np.abs(a - b) / steps) > 6), []
+    else:
+        places = sorted(OTHER_PUMPS[name])
+        apart, starts, points = lambda a, b: np.max(np.abs(a - b)[places] / steps[places]) > 3.5, [y0], []
+        for values in product(*(OTHER_PUMPS[name][i] for i in places)):
+            y = y0.copy()
+            y[places] = values
+            points.append(y)
+    points = [np.clip(y, lower, upper) for y in points]
+    v = np.array(pool.map(_first_look, [(name, y.tolist(), dB, start, partners) for y in points], chunksize=1))
+    best = [points[i] for i in np.argsort(np.where(np.isfinite(v), v, 99.0))[:80]]
+    w, first = logs(best), len(starts)
+    for i in np.argsort(np.where(np.isfinite(w), w, 99.0)):
+        if len(starts) < first + searches and all(apart(best[i], s) for s in starts):
+            starts.append(best[i])
+    with ThreadPoolExecutor(searches) as side_by_side:             # the searches share the processes of the pool
+        found = list(side_by_side.map(lambda s: descent(logs, s, lower, upper, steps, rounds=rounds)[:2], starts[first:]))
+    return dict(known=float(np.exp(logs([y0])[0])), looked=int(np.isfinite(v).sum()), found=[dict(y=y.tolist(), n=float(np.exp(f))) for y, f in found])
+
+
 def levels(start="default"):
     """the axial levels of a cloud in the lattice of this process, which hold all but one percent of the start"""
     kT = config.STARTS[start][1] * 0.0208366 / (1e-3 * trap.axial_frequency_kHz())
@@ -237,9 +307,9 @@ def cloud(units, key, name, y, k, dB=None, phase=0, error_mG=0.0, count=1100, to
     return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, error_mG, count, k, tones, start, photons, levels(start), config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, config.MODE_RADIUS_UM] + ([numerics] if numerics else []) + ([partners, kept] if partners else []), compute)
 
 
-def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, start="default", partners=0.0, nodes=28):
+def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, start="default", partners=0.0, nodes=28, state=None):
     """the moving cloud of count atoms at the settings y, dealt among the processes of a pool: the summary of core.ensemble.evaluate, with the 28 radii of chapter 24 in place of 40, since each process computes the light at
-    every radius"""
+    every radius. The atoms start in the ground sublevel state, by default in that of the configuration"""
     from .collisions import Partners
     p, x = point(name, y, dB, phase, error_mG)
     if error_mG:
@@ -247,7 +317,7 @@ def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, 
     if partners:
         p.partners = Partners(partners, config.STARTS[start][0])
     kept = max(levels(start), SHARED_LEVELS) if partners else levels(start)
-    return EN.evaluate(p, [x], count, "equal freedom 0", pool, state=home(name), start=start, numerics=dict(EN.FAST_TENSOR, nodes=nodes, batch=-(-count // processes), levels=kept))[0]
+    return EN.evaluate(p, [x], count, "equal freedom 0", pool, state=state or home(name), start=start, numerics=dict(EN.FAST_TENSOR, nodes=nodes, batch=-(-count // processes), levels=kept))[0]
 
 
 def frozen(name, y, dB=None, phase=0):

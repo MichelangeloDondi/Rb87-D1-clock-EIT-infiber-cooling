@@ -10,7 +10,6 @@ The clock pair is cooled on the D2 line with the light of one laser, one EOM and
 program counts them. It prints <n> of the atoms after each step and the <n> that the analysis reads from the counts. core/experiment.py holds the steps."""
 import argparse
 import os
-import time
 
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(variable, "1")                           # one thread of linear algebra for each process
@@ -50,21 +49,20 @@ def outputs(given):
     from multiprocessing import Pool
     import numpy as np
     from core import experiment as X
-    began, runs = time.time(), list(range(max(1, round(given.atoms / X.GROUP))))
+    runs = list(range(max(1, round(given.atoms / X.GROUP))))
     share = -(-len(runs) // given.processes)                       # of the runs, for each process
-    seconds = lambda: "(%.0f s)" % (time.time() - began)
     with Pool(given.processes) as pool:
         atoms = sum(pool.map(_loaded, [runs[k:k + share] for k in range(0, len(runs), share)], chunksize=1), [])
         mean = lambda key: float(np.mean([a[key] for a in atoms]))
         level = float(np.mean(np.concatenate([a["level"] for a in atoms])))
-        print("transport  the lattice captures %.2g percent of the molasses, and %.0f percent of these atoms are in the core after %.0f ms\n           %.0f uK across and %.0f uK along the fiber, <n> = %.1f   %s" %
-              (100 * mean("captured"), 100 * mean("carried"), mean("time_ms"), mean("across_uK"), mean("along_uK"), level, seconds()), flush=True)
+        print("transport  %.2g percent of the molasses is captured, and %.0f percent of these atoms arrive in %.0f ms\n           at %.0f uK across and %.0f uK along the fiber, <n> = %.1f" %
+              (100 * mean("captured"), 100 * mean("carried"), mean("time_ms"), mean("across_uK"), mean("along_uK"), level), flush=True)
         alike = [runs[turn::2][k:k + share] for turn in (0, 1) for k in range(0, len(runs[turn::2]), share)]          # the runs of even and of odd number see the light with two ellipses, and a process keeps the light of its last run
         done = pool.map(_cooled, [[(given.purity, run, atoms[run], given.partners, given.heating, given.field_spread) for run in part] for part in alike], chunksize=1)
         states = [state for _, state in sorted(zip(sum(alike, []), sum(done, [])), key=lambda q: q[0])]
         n, ok = (np.concatenate([q[k] for q in states]) for k in ("n", "trapped"))
-        print("cooling    <n> = %.2g +- %.1g after 10 ms, from %d atoms   %s\n           then %.0f percent of them are collected in |1,-1>" %
-              (n[ok].mean(), n[ok].std() / np.sqrt(ok.sum()), len(n), seconds(), 100 * np.mean([q["home"] for q in states])), flush=True)
+        print("cooling    <n> = %.2g +- %.1g after 10 ms, from %d atoms\n           %.0f percent of them are then collected in |1,-1>" %
+              (n[ok].mean(), n[ok].std() / np.sqrt(ok.sum()), len(n), 100 * np.mean([q["home"] for q in states])), flush=True)
         steps = {}
         for run, state in zip(runs, states):
             steps.setdefault(X.field_step(run, given.field_spread), []).append((run, state))
@@ -73,9 +71,9 @@ def outputs(given):
     pairs = [list(zip(red[k], blue[k])) for red, blue in zip(swept[::2], swept[1::2]) for k in range(len(red))]          # for each run (red, blue) at once and after the wait
     order = [state for group in steps.values() for _, state in group]
     r = X.summary(order, [p[0] for p in pairs], [p[1] for p in pairs])
-    print("counts     percent of the atoms in F = 2, with the sweep over the red sideband, over the blue one and without a sweep   %s" % seconds())
+    print("counts     percent in F = 2 after a sweep   red    blue    none")
     for text, key in (("at once", "at_once"), ("after a wait of %.0f ms" % X.WAIT_MS, "waited")):
-        print("           %-22s %5.2f  %5.1f  %5.2f" % (text, *(100 * v for v in r[key])))
+        print("           %-29s %5.2f  %5.1f   %5.2f" % (text, *(100 * v for v in r[key])))
     print("analysis   <n> = %.2g +- %.1g at the end of the cooling, from these counts" % (r["reading"], r["reading_sem"]))
     return r
 

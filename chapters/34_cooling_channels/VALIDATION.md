@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The further tones](#a-the-further-tones) · [B. The estimate](#b-the-estimate) · [C. The shifting tone](#c-the-shifting-tone) · [Reproduction](#reproduction)
+**Contents:** [A. The further tones](#a-the-further-tones) · [B. The estimate](#b-the-estimate) · [C. The shifting tone](#c-the-shifting-tone) · [D. The atom at rest on the axis](#d-the-atom-at-rest-on-the-axis) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The further tones
@@ -28,11 +28,15 @@ Without the tone ⟨n⟩ of the held atom has one minimum, at the distance where
 
 The tone enters the model by its rates and light shifts alone. Its detuning exceeds its Rabi frequency by a factor of about <!--v:tone_over-->24<!--/v-->. It therefore keeps at most <!--v:tone_excited-->0.045<!--/v--> percent of an atom in the excited level.
 
+## D. The atom at rest on the axis
+
+The search for this atom uses the estimate, which ends at <!--v:rest_est_d1_clock_aoms-->0.00097<!--/v--> on the D1 line. The text quotes ⟨n⟩ of the master equation of `core/d1.py` in the same light, with seven axial levels. In the light that is best for the cloud the same equation gives <!--v:rest_own_d1_clock_aoms-->0.043<!--/v-->.
+
 ## Reproduction
 
 ```bash
 cd chapters/34_cooling_channels
-python run.py                       # results/*.json, both isotopes, below 0.8 GB per process
+python run.py                       # results/*.json, below 0.8 GB per process
 python plots.py                     # images/ and the generated numbers of the pages
 python checks.py                    # one line PASS or FAIL per check
 ```

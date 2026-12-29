@@ -22,7 +22,7 @@ The absorption follows from the populations of all sublevels of both isotopes, w
 
 *__Fig. A33.1. The references__ for the cooling light of (a) ⁸⁵Rb and (b) both pairs of ⁸⁷Rb. A bar gives the height of the signal of the line from F to F′, or of the crossover resonance of two lines, relative to the strongest one. The numbers at the right are the AOMs of the best plan, with a star for a plan with an AOM in front of the cell. The dotted line is the demand on the signal, and the full bar is the choice.*
 
-For ⁸⁵Rb <!--v:found_85-->34<!--/v--> plans fulfill the demands and for both pairs of ⁸⁷Rb <!--v:found_87-->34<!--/v-->. In each case a single one takes the fewest AOMs, with the laser at the closed transition of the upper ground level (Fig. A33.1). It leaves the strong control on the arm without a gigahertz AOM. The strongest crossover resonances lie between the lines of the same level. A laser there needs one more AOM.
+For ⁸⁵Rb <!--v:found_85-->35<!--/v--> plans fulfill the demands and for both pairs of ⁸⁷Rb <!--v:found_87-->34<!--/v-->. In each case a single one takes the fewest AOMs, with the laser at the closed transition of the upper ground level (Fig. A33.1). It leaves the strong control on the arm without a gigahertz AOM. The strongest crossover resonances lie between the lines of the same level. A laser there needs one more AOM.
 
 Halfway between the two ground levels the vapor has no line. A crossover resonance of both would need atoms with a Doppler shift of half the ground splitting, which a cell at room temperature does not hold. A laser halfway with one arm locked, as in Raman beams for atom interferometry [1], reaches the same tones with both arms behind gigahertz AOMs.
 
@@ -35,7 +35,7 @@ The frequencies of the four tones are those of the clouds of [chapter 32](../32_
 <!-- begin tones_D2 -->
 | Pair | lock | lower arm | upper arm | control | repumper | probe | pump |
 |---|---|---|---|---|---|---|---|
-| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 3 → F′ = 4 | laser | +2 × 1506.0 | −85.4 | −2 × 83.6 | −106.4 | −190.3 |
+| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 3 → F′ = 4 | laser | +2 × 1502.0 | −89.2 | −80.4 | −110.0 | −199.8 |
 | ⁸⁷Rb, clock pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1562.0 | −183.5 | −2 × 202.2 | +2 × 201.6 | +2 × 79.0 |
 | ⁸⁷Rb, stretched pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1543.0 | −227.1 | −2 × 204.2 | +2 × 196.1 | +2 × 84.1 |
 <!-- end tones_D2 -->
@@ -91,15 +91,15 @@ The clouds of [Fig. 33.6](README.md#both-isotopes-from-the-same-vapor) come from
 <!-- begin settings -->
 | Setting | ⁸⁷Rb, D2, stretched | ⁸⁵Rb, D2, stretched | ⁸⁷Rb, D1, stretched | ⁸⁷Rb, D1, clock | ⁸⁵Rb, D1, stretched | ⁸⁵Rb, D1, end |
 |---|---|---|---|---|---|---|
-| magnetic field B (G) | −31.1 | −24.0 | 50.0 | 34.5 | 48.9 | −50.0 |
-| detuning of the pair Δ/2π (MHz) | 48 | 33 | 71 | 78 | 46 | 80 |
-| probe ratio Ω_p/Ω_c | 0.063 | 0.086 | 0.071 | 0.070 | 0.102 | 0.061 |
-| offset of the narrow resonance ε/2π (kHz) | +38 | −185 | +9 | +70 | +18 | +51 |
-| two-photon detuning δ_eff/2π (kHz) | +21 | −196 | −12 | +49 | −9 | +37 |
-| detuning of the pump (MHz) | −59 | −22 | −10 | −4 | −12 | −12 |
+| magnetic field B (G) | −31.1 | −28.3 | 50.0 | 34.5 | 48.9 | −50.0 |
+| detuning of the pair Δ/2π (MHz) | 48 | 30 | 71 | 78 | 46 | 80 |
+| probe ratio Ω_p/Ω_c | 0.063 | 0.098 | 0.071 | 0.070 | 0.102 | 0.061 |
+| offset of the narrow resonance ε/2π (kHz) | +38 | −140 | +9 | +70 | +18 | +51 |
+| two-photon detuning δ_eff/2π (kHz) | +21 | −153 | −12 | +49 | −9 | +37 |
+| detuning of the pump (MHz) | −59 | −31 | −10 | −4 | −12 | −12 |
 | its reduced Rabi frequency (MHz) | 0.2 | 0.1 | 1.9 | 1.7 | 1.7 | 2.7 |
-| detuning of the repumper (MHz) | −16 | −20 | −8 | +28 | −10 | −37 |
-| its reduced Rabi frequency  (MHz) | 4.5 | 3.0 | 1.3 | 2.4 | 1.1 | 0.9 |
+| detuning of the repumper (MHz) | −16 | +68 | −8 | +28 | −10 | −37 |
+| its reduced Rabi frequency  (MHz) | 4.5 | 2.5 | 1.3 | 2.4 | 1.1 | 0.9 |
 | detuning of the shifting tone (MHz) | off | off | −1001 | −582 | −1542 | −488 |
 | its reduced Rabi frequency   (MHz) | off | off | 37 | 41 | 46 | 4 |
 <!-- end settings -->

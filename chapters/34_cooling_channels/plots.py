@@ -24,7 +24,7 @@ from core import constants as C, curves, figures, free as F, motion as MO, narro
 CHAPTER, ROOT = 34, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied", "one_laser")
+FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied", "one_laser", "on_axis")
 INK = {"D1": style.INK, "D2": style.COLOR["D2 line"]}
 # the cases in the order of the figures: (name in the results, what it holds, number of channels, marker)
 SHOWN = (("F'2 one", "clock pair", 1), ("stretched one", "stretched pair", 1), ("F'2 second", "clock pair and stretched pair, |1,−1⟩", 2), ("stretched second", "stretched pair and clock pair, |1,+1⟩", 2),
@@ -195,7 +195,7 @@ def page_values(d):
             key = "%s_%s" % (case.split()[0].lower(), "clock" if "F'2" in case else "stretched")
             for word, name in (("bare", "no further tone"), ("tone", "shifting tone")):
                 v.update({"%s_%s" % (word, key): two(q["alone, " + name]["cloud"]["n_window"]), "%s_%s_20" % (word, key): two(q["impure, " + name]["n"]), "%s_%s_dense" % (word, key): two(q["dense, " + name]["n"]),
-                          "%s_%s_cooling" % (word, key): "%.0f" % q["alone, " + name]["rates"]["mean_cooling"], "%s_%s_heating" % (word, key): two(q["alone, " + name]["rates"]["mean_heating"])})
+                          "%s_%s_cooling" % (word, key): "%.1f" % q["alone, " + name]["rates"]["mean_cooling"], "%s_%s_heating" % (word, key): two(q["alone, " + name]["rates"]["mean_heating"])})
     if "toned" in d:                                                   # the clock pair with the tone under the conditions of the study: its purity, a field that scatters by 100 mG, the start and the partners in a site
         for r in d["toned"]["87"]["rows"]:
             key = "few" if r["partners"] and r["partners"] < 5 else "many" if r["partners"] else "100mG" if r["scatter_mG"] else r["start"] if r["start"] != "default" else "pure" if r["extinction_dB"] is None else "%g" % r["extinction_dB"]
@@ -226,7 +226,18 @@ def page_values(d):
         deep = d["asked"]["87"]["depths"]                              # the same in the other depths of the lattice, with p_e of each
         off = [shift(r["terms"]) - rule(r["terms"], q["edge"]["p"]) for q in deep for r in q["rows"] if r["name"].startswith("D2")]
         v.update(deep_count="%d" % len(off), deep_rms=rms(off), deep_lo="%.2f" % (1e-3 * deep[0]["depth_uK"]), deep_hi="%.1f" % (1e-3 * deep[-1]["depth_uK"]), deep_um_lo="%.0f" % deep[-1]["edge"]["r_um"], deep_um_hi="%.0f" % deep[0]["edge"]["r_um"])
-        v.update(asked_rms=rms(gap), asked_count="%d" % len(gap), asked_d1_lo=("%.2f" % min(S1)).replace("-", "−"), asked_d1_hi=("%.2f" % max(S1)).replace("-", "−"))
+        for key, name in (("near", "D2 clock, EOM"), ("high", "D2 clock, EOM, 25 G")):          # S of the clock pair with one EOM in its two fields
+            S2, S3 = ([f(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"] == name] for f in (shift, rule))
+            if S2:
+                v.update({"asked_%s_lo" % key: "%.2f" % min(S2), "asked_%s_hi" % key: "%.2f" % max(S2), "asked_%s_eq_lo" % key: "%.2f" % min(S3), "asked_%s_eq_hi" % key: "%.2f" % max(S3)})
+        v.update(asked_all="%d" % len(d["asked"]["87"]["rows"]), asked_rms=rms(gap), asked_count="%d" % len(gap), asked_d1_lo=("%.2f" % min(S1)).replace("-", "−"), asked_d1_hi=("%.2f" % max(S1)).replace("-", "−"))
+    if "on_axis" in d:                                                 # an atom at rest on the axis (rest_) and the moving clouds (rested_) in the light that is best for this atom
+        for r in d["on_axis"]["rows"]:
+            key = r["name"].lower().replace(",", "").replace(" ", "_")
+            low = lambda n: "%.2g" % n if n < 0.0095 else two(n)
+            v.update({"rest_" + key: low(r["rest"]), "rest_est_" + key: low(r["estimate"]), "rest_own_" + key: low(r["rest_in_the_light_of_the_cloud"]), "rested_" + key: two(r["n_window"])})
+        others = [r["n_window"] for r in d["on_axis"]["rows"] if r["name"] != "D1 clock, AOMs"]
+        v.update(rested_least=two(min(others)), rested_most=two(max(others)), rested_count=("no", "one", "two", "three", "four")[len(others)])
     if "wide" in d:                                                    # the clouds of the clock pair in light much wider than the lattice and in guided light, the detunings of the lowest estimate, the light shift of the line by the lattice and the detuning of Eq. (A34.4)
         for c in d["wide"]["87"]["clouds"]:
             key, q = "wide_%s_%s" % (c["line"].lower(), c["light"]), c["terms"]

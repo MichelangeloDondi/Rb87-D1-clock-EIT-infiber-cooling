@@ -118,17 +118,25 @@ def summary(mine, y):
     return row
 
 
-def ratio(waves, orbits, draws=4000):
-    """<n> of the wave functions over that of the orbits of the same atoms in the window of late times, with its error from atoms picked again at random, each with all its histories"""
-    pick = np.random.default_rng(39).integers(0, len(waves), (draws, len(waves)))
-    parts = [(np.nansum(v, axis=tuple(range(1, v.ndim))), np.isfinite(v).sum(axis=tuple(range(1, v.ndim)))) for v in (waves, orbits)]
-    of = lambda j: (parts[0][0][j].sum(-1) / parts[0][1][j].sum(-1)) / (parts[1][0][j].sum(-1) / parts[1][1][j].sum(-1))
-    return float(of(np.arange(len(waves)))), float(np.std(of(pick)))
+def ratio(waves, orbits):
+    """<n> of the wave functions over that of the orbits of the same atoms in the window of late times, with its error. The error comes from the scatter of the orbits of each atom, which are the histories that its wave function could
+    have had. The scatter among the wave functions themselves is too small where no hot atom is among them, and their <n> is then too low as well"""
+    mean, single = float(np.nanmean(orbits)), np.nanmean(orbits, axis=2)          # atoms x orbits
+    inside = float(np.nanmean(np.nanvar(single, axis=1, ddof=1)))
+    return float(np.nanmean(waves)) / mean, float(np.sqrt(inside * (1 + 1 / single.shape[1]) / len(waves))) / mean
 
 
 def together(rows):
-    """the mean of the ratios of several configurations, weighted by their errors, with its error, and how far the farthest one lies from it in its own error. The logarithms are averaged"""
-    r, e = np.array([[q["ratio"], q["ratio_error"] / q["ratio"]] for q in rows]).T
-    w = 1 / e ** 2
-    m = float(np.sum(w * np.log(r)) / w.sum())
-    return float(np.exp(m)), float(np.exp(m) / np.sqrt(w.sum())), float(np.max(np.abs(np.log(r) - m) / e))
+    """<n> of the wave functions of the atoms of several configurations over that of their orbits, its error, and the error of the ratio of each configuration alone.
+
+    A few hot atoms carry much of <n>. A configuration whose orbits hold none of them has a small error and a large ratio, so that weights from these errors would favor large ratios. Every atom therefore has the same weight here, and
+    the variance of a history over its mean <n> is that of all the configurations"""
+    atoms, waves, orbits, own = np.array([[q["atoms"], q["waves"]["n_window"], q["orbits"]["n_window"], q["ratio_error"]] for q in rows], float).T
+    spread = np.sum((atoms * own * orbits) ** 2) / np.sum(atoms * orbits)
+    return float(np.sum(atoms * waves) / np.sum(atoms * orbits)), float(np.sqrt(spread / np.sum(atoms * orbits))), np.sqrt(spread / (atoms * orbits))
+
+
+def farthest(rows):
+    """how far the ratio of the farthest configuration lies from that of all of them, in its own error"""
+    mean, _, each = together(rows)
+    return float(np.max(np.abs(np.array([q["ratio"] for q in rows]) - mean) / each))

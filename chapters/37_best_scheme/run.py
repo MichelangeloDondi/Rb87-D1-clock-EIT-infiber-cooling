@@ -13,6 +13,7 @@
     python run.py crossed    results/crossed.json    the two leading schemes with 5 partners, for two numbers of axial levels and two distributions of the partners' velocities
     python run.py vapor      results/vapor.json       the pulses on 85Rb in the clouds that the vapor of 1e4 and of 1e5 atoms of 87Rb gives
     python run.py experiments results/experiments.json  the model of EIT cooling with the light of two published experiments on 85Rb in free-space lattices (core.lattice_eit)
+    python run.py tweezer    results/tweezer.json    one 87Rb atom in an optical tweezer with the light of a third published experiment on EIT cooling, on the D2 line (core.tweezer)
     python run.py longer     results/longer.json     the schemes of the D2 line followed to 20 ms, twice the time of the study, in pure light and at 20 and 10 dB
     python run.py longer_own results/longer_own.json both pairs with settings searched for the last 3 of 20 ms, and their clouds
     python run.py rates      results/rates.json      <n> of both pairs against the time up to 50 ms in the rate model of the searches, on both lines in the light of one laser
@@ -46,8 +47,11 @@ if DRAW:
     config.TRAP_POWER_W, config.MODE_RADIUS_UM = config.TRAP_POWER_W * DRAW["lattice"], DRAW["radius_um"]
     config.STARTS = dict(config.STARTS, default=(DRAW["T_uK"], 0.15 * DRAW["T_uK"]))
 config.LATTICE_CIRCULAR = float(os.environ.get("RUN_CIRCULAR", "0"))          # of the stage errors_d1
-if sys.argv[1:] in (["experiments"], ["vapor"]):                   # stages of their own process, for the other isotope
+ALONE = ("experiments", "vapor", "tweezer")                        # stages of their own process, two for the other isotope and one for another trap
+if sys.argv[1:] in (["experiments"], ["vapor"]):
     config.ISOTOPE = 85
+if sys.argv[1:] == ["tweezer"]:
+    config.TRAP_WAVELENGTH_NM = 851.0                              # that of core.tweezer.TRAP_NM
 import numpy as np                                                 # noqa: E402
 from core import clouds as CL, ensemble as EN, free as F, keep, optimize as O, raman_cooling as RC, raman_schemes as RS, trap          # noqa: E402
 from core.lattices import Serial                                   # noqa: E402
@@ -580,6 +584,33 @@ def experiments():
             O.save(RESULTS, "experiments.json", dict(sites=SITES, runs=RUNS, fractions=(0.25, 0.5, 1.0, 2.5), cases=out))
 
 
+TWEEZER_ATOMS, TWEEZER_PART = 480, 12                              # the atoms of each case of the stage tweezer, and those of one process at a time
+TWEEZER_MS = (0.0, 0.125, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0)
+TWEEZER_CASES = [(angle, (0, 1, 2, 3)) for angle in (45.0, 20.0, 70.0)] + [(45.0, (0, 1, 2))]          # the angle between the probe and the mode, which the paper does not state, and the levels F' that couple. Two modes lie across the axis, 90 degrees apart
+
+
+def _in_the_tweezer(job):
+    from core import tweezer as TW
+    angle, levels, part = job
+    return keep.unit(UNITS, "tweezer_%g_%s_%d" % (angle, "".join(map(str, levels)), part), [angle, levels, TWEEZER_PART, TWEEZER_MS],
+                     lambda: TW.atoms((float(np.cos(np.radians(angle))), levels, TWEEZER_PART, 100 + part, [1e3 * t for t in TWEEZER_MS])))
+
+
+def tweezer():
+    from core import tweezer as TW
+    assert config.TRAP_WAVELENGTH_NM == TW.TRAP_NM
+    parts, rows = range(TWEEZER_ATOMS // TWEEZER_PART), []
+    with Pool(WORKERS) as pool:
+        got = pool.map(_in_the_tweezer, [(*case, k) for case in TWEEZER_CASES for k in parts], chunksize=1)
+    for i, (angle, levels) in enumerate(TWEEZER_CASES):
+        mine = got[i * len(parts):(i + 1) * len(parts)]
+        late = np.concatenate([g["late"] for g in mine])
+        rows.append(dict(angle_deg=angle, levels=levels, atoms=len(late), n=float(late.mean()), sem=float(late.std(ddof=1) / np.sqrt(len(late))), median=float(np.median(late)),
+                         **{k: np.mean([g[k] for g in mine], axis=0).tolist() for k in ("n_t", "axial_uK", "photons", "levels_share")}))
+        print("%g degrees, F' = %s: %.3f +- %.3f, median %.3f, %.0f photons" % (angle, levels, rows[-1]["n"], rows[-1]["sem"], rows[-1]["median"], rows[-1]["photons"][0]), flush=True)
+    O.save(RESULTS, "tweezer.json", dict(times_ms=TWEEZER_MS, start_n=TW.START_N, measured=TW.MEASURED, fall_ms=TW.FALL_MS, three_levels=TW.THREE_LEVELS, dark_per_ms=[1e3 * TW.pair(levels)[0][1] for levels in ((2,), (0, 1, 2, 3))], rows=rows))
+
+
 LABORATORIES, SIZES = 64, (1.0, 2.0)                               # the laboratories, and the factors of the errors SPREAD
 SPREAD = dict(power=0.05, lattice=0.05, field_mG=10.0, radius_um=0.8, T_uK=(120.0, 280.0), dB=(18.0, 35.0), depth_dB=(-120.0, -105.0), phase_dB=(-110.0, -90.0),
               shake_dB=(-145.0, -125.0), background=(0.05, 1.0))
@@ -864,7 +895,7 @@ def one_laser():
     O.save(RESULTS, "one_laser.json", dict(rows=rows))
 
 
-STAGES = dict(vapor=vapor, rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
+STAGES = dict(vapor=vapor, rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, tweezer=tweezer, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["one"], ["one_d1"]):
@@ -872,5 +903,8 @@ if __name__ == "__main__":
         sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
+        if name in ALONE and sys.argv[1:] != [name]:
+            subprocess.run([sys.executable, os.path.abspath(__file__), name], check=True)
+            continue
         name, _, arg = name.partition(":")
         STAGES[name](*([arg.replace("_", " ")] if arg else []))

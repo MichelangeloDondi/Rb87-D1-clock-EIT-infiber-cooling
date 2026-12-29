@@ -28,7 +28,7 @@ from core import aom, figures, optimize as O, overview, pages, style         # n
 CHAPTER, ROOT = 33, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 LASER_W, SYNTHESIZER_dBc, POOR_dBc = 20e-3, -130.0, -110.0          # the laser at 780 nm, and the noise of a good and of a poor synthesizer a few hundred kilohertz from its carrier (dBc/Hz)
-FILES = ("lines", "vapor", "layouts", "plan", "leftover", "two_modulators", "mirrored", "leak", "guarded", "clouds", "collisions", "alike", "vapors")
+FILES = ("lines", "vapor", "layouts", "plan", "leftover", "two_modulators", "mirrored", "leak", "guarded", "clouds", "collisions", "alike", "vapors", "one_aom")
 MORE = 0.7217 / 0.2783                                             # atoms of 85Rb for each atom of 87Rb from the same vapor
 LOADED = (0.0, 1.4, 14.0)                                          # the partners of an atom of 87Rb with one atom in a site, 1e4 and 1e5 atoms. An atom of 85Rb has MORE times as many
 INK = {"85": style.OKABE_ITO["vermilion"], "87": style.MUTED}
@@ -530,6 +530,9 @@ def page_values(d):
     pump, probe = (comb["D2 clock, AOMs", t] for t in ("dark-state pump", "probe"))
     v.update(two_pump="%.0f" % pump["drive_MHz"], two_probe="%.0f" % probe["drive_MHz"], two_index_pump="%.3f" % pump["index"], two_index_probe="%.2f" % probe["index"], two_apart="%.0f" % abs(pump["carrier_MHz"] - probe["carrier_MHz"]),
              two_parked="%.1f" % (1e-3 * comb["D2 stretched, AOMs", "probe"]["drive_MHz"]), two_change="%.1f" % (0.1 * np.ceil(1000 * max(abs(r["modulators"] / r["alone"] - 1) for r in rows))))
+    if "one_aom" in d:                                             # one AOM for the control and the repumper of 85Rb: how far apart they are in the plan, and the rise of the estimate
+        t, rise = d["plan"]["85"]["D2 stretched"]["tones"], {r["extinction_dB"]: "%.0f" % (100 * (r["n"] / r["free"] - 1)) for r in d["one_aom"]["rows"]}
+        v.update(one_apart="%.0f" % abs(t["control"]["MHz"] - t["F = 2 repumper"]["MHz"]), one_pure=rise[None], one_10=rise[10.0])
     return v
 
 

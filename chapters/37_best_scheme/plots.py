@@ -11,6 +11,7 @@ Fig. 37.6 (images/fig6_shared.png): the four schemes with several atoms in a sit
 Fig. A37.1 (images/figa1_after.png): Raman pulses that follow EIT cooling.
 Fig. V37.1 (images/figv1_crossed.png): the two leading schemes with five partners, for two numbers of axial levels and two distributions of the partners' velocities.
 Fig. V37.2 (images/figv2_experiments.png): the model of EIT cooling with the light of two published experiments.
+Fig. V37.3 (images/figv3_tweezer.png): the same for one atom in an optical tweezer.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -30,7 +31,7 @@ CHAPTER, ROOT = 37, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
 minus = lambda text: text.replace("-", "−")
-FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own", "vapor")
+FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own", "vapor", "tweezer")
 OTHERS = {"free": ("32_free_tones", "clouds.json"), "channels": ("34_cooling_channels", "clouds.json"), "channel_conditions": ("34_cooling_channels", "conditions.json"), "pulses": ("36_raman_cooling", "pairs.json"),
           "published": ("36_raman_cooling", "published.json"), "levels": ("32_free_tones", "levels.json")}
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
@@ -388,9 +389,9 @@ def of_the_model(d):
 
 
 # the cases of chapter 24 in which both methods were optimized alike, and the light of each panel with the configurations of EIT cooling and of the pulses that it allows
-CASES = (("ideal", "ideal"), ("20 dB", "20 dB"), ("10 dB", "10 dB"), ("LP02 1 percent", "1 percent in LP₀₂"), ("1e4 atoms", "10⁴ atoms"), ("1e5 atoms", "10⁵ atoms"), ("10 mG", "field ±10 mG"), ("all", "all of them"), ("sets", "32 apparatus"))
+CASES = (("ideal", "ideal"), ("20 dB", "20 dB"), ("10 dB", "10 dB"), ("LP02 1 percent", "1 percent in LP₀₂"), ("1e4 atoms", "10⁴ atoms"), ("1e5 atoms", "10⁵ atoms"), ("10 mG", "field ±10 mG"), ("all", "all of them"), ("sets", "32 sets"))
 SOURCES = (("⁸⁷Rb, the 780 nm laser with AOMs", ("87 D2 clock, AOMs", "87 D2 stretched, AOMs"), ("87 m = 0, near", "87 end, near")), ("⁸⁵Rb, the 780 nm laser with AOMs", ("85 D2 stretched, AOMs",), ("85 end, near",)),
-           ("⁸⁷Rb, one EOM or a further laser", ("87 D2 clock, EOM", "87 D2 stretched, EOM"), ("87 m = 0, far", "87 end, far")))
+           ("⁸⁷Rb, one EOM or a further laser", (overview.NOW_HIGH, "87 D2 stretched, EOM"), ("87 m = 0, far", "87 end, far")))
 PAIR = {"clock": ("o", "EIT, clock pair"), "stretched": ("D", "EIT, stretched pair"), "m = 0": ("s", "pulses on |1,0⟩"), "end": ("^", "pulses on |F,−F⟩")}
 pair_of = lambda name: next(k for k in PAIR if k in name)
 
@@ -412,7 +413,7 @@ def against_figure(d):
                 continue
             a, b = (q[n][case][0] for n in best)
             ax.plot([a, b], [i, i], color=colors[0] if a < b else colors[1], lw=1.0, alpha=0.5, zorder=1)
-            for n in methods[0]:                                  # the clock pair, which tolerates a field that errs by 1 G, where it is not the lowest
+            for n in methods[0]:                                  # the clock pair, which tolerates a field that errs by a few tenths of a gauss, where it is not the lowest
                 if "clock" in n and n != best[0] and case in q[n]:
                     ax.plot([q[n][case][0]], [i + 0.15 * (case == "sets")], ls="none", marker="o", ms=4.6, mfc="white", color=colors[0], mew=1.0, zorder=2)
             close = abs(np.log(a / b)) < 0.2                       # two markers that would cover each other stand one above the other
@@ -430,6 +431,13 @@ def against_figure(d):
     handles = [style.plt.Line2D([], [], ls="none", marker=m, ms=5, color=colors[0] if said.startswith("EIT") else colors[1], mfc="white" if m == "o" else None, label=said) for m, said in PAIR.values()]
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6)
     figures.save(fig, IMAGES, "fig1_against", [os.path.join(ROOT, "24_tolerances", "results", f) for f in ("single.json", "optimized.json", "pulses.json")])
+
+
+def in_the_tweezer(q, angle):
+    """(<n> at the times, its late mean, the error of this mean) of the atom in the tweezer, as the mean over both modes across its axis, for the angle (degrees) between the probe and one of them"""
+    rows = {r["angle_deg"]: r for r in q["rows"] if len(r["levels"]) == 4}
+    a, b = rows[angle], rows[90.0 - angle]
+    return 0.5 * (np.array(a["n_t"]) + b["n_t"]), 0.5 * (a["n"] + b["n"]), 0.5 * np.hypot(a["sem"], b["sem"]) if a is not b else a["sem"]
 
 
 def experiments_figure(d):
@@ -462,6 +470,30 @@ def experiments_figure(d):
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.05, y=1.09)
     figures.save(fig, IMAGES, "figv2_experiments", path("experiments"))
+
+
+def tweezer_figure(d):
+    """<n> of one atom in an optical tweezer against the time in the light of a published experiment: the model for two angles of the probe, the measurement and the theory of three levels"""
+    from scipy.optimize import curve_fit
+    q, x = d["tweezer"], np.linspace(0, 20, 600)
+    start, ms, (end, error), (three, three_ms) = q["start_n"], np.array(q["times_ms"]), q["measured"], q["three_levels"]
+    fall = lambda t, last, share, one, two: last + (start - last) * (share * np.exp(-t / one) + (1 - share) * np.exp(-t / two))
+    fig, ax = style.figure("one", 6.6)
+    fig.subplots_adjust(left=0.135, right=0.965, bottom=0.16, top=0.865)
+    for angle, marker, ls, color in ((45.0, "D", "-", style.OKABE_ITO["vermilion"]), (20.0, "o", "-.", style.OKABE_ITO["blue"])):
+        n, late, _ = in_the_tweezer(q, angle)
+        fit, _ = curve_fit(fall, ms, n, p0=(late, 0.8, 0.3, 1.5), sigma=0.15 * n, bounds=([0, 0, 0.05, 0.3], [3, 1, 2, 10]))
+        ax.plot(x, fall(x, *fit), color=color, lw=style.DATA_PT, ls=ls, zorder=4)
+        ax.plot(ms, n, ls="none", marker=marker, ms=3.4, mfc="white", mew=0.9, color=color, zorder=5)
+        ax.plot([], [], color=color, lw=style.DATA_PT, ls=ls, marker=marker, ms=3.4, mfc="white", mew=0.9, label="model, probe at %.0f°" % angle)
+    ax.plot(x, end + (start - end) * np.exp(-x / q["fall_ms"]), color=style.INK, lw=1.2, ls=style.DASHED, zorder=3, label="measured")
+    ax.errorbar([20], [end], [error], color=style.INK, marker="s", ms=4.4, mfc=style.INK, elinewidth=0.9, zorder=6, clip_on=False)
+    ax.plot(x, three + (start - three) * np.exp(-x / three_ms), color=style.MUTED, lw=1.2, ls=style.DOTTED, zorder=2, label="theory of three levels")
+    ax.set(yscale="log", xlim=(0, 20.4), ylim=(1e-3, 6), xlabel="cooling time (ms)", ylabel="⟨n⟩")
+    ax.set_yticks((0.001, 0.01, 0.1, 1), ["0.001", "0.01", "0.1", "1"])
+    ax.set_xticks(range(0, 21, 5))
+    fig.legend(loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handletextpad=0.5, labelspacing=0.3)
+    figures.save(fig, IMAGES, "figv3_tweezer", path("tweezer"))
 
 
 def crossed_figure(d):
@@ -557,7 +589,7 @@ def page_values(d):
         v.update(partners="%.1f" % each, **{"per_partner_" + k: two(b) for k, (a, b) in lines.items()}, **{"kept_" + k: two(a + b * each) for k, (a, b) in lines.items()})
         one = lambda name: table(d)[name]["default", None, 0.0]["n_window"]
         v.update(alone_ratio="%.0f" % (one("D2 stretched") / one("end")))
-    tags = {"87 D2 clock, AOMs": "clock_aoms", "87 D2 stretched, AOMs": "stretched_aoms", "85 D2 stretched, AOMs": "heavy_aoms", "87 D2 clock, EOM": "clock_eom", "87 D2 stretched, EOM": "stretched_eom", "87 m = 0, near": "zero_near",
+    tags = {"87 D2 clock, AOMs": "clock_aoms", "87 D2 stretched, AOMs": "stretched_aoms", "85 D2 stretched, AOMs": "heavy_aoms", "87 D2 clock, EOM": "clock_eom", overview.NOW_HIGH: "clock_high", "87 D2 stretched, EOM": "stretched_eom", "87 m = 0, near": "zero_near",
             "87 end, near": "end_near", "85 end, near": "heavy_near", "87 m = 0, far": "zero_far", "87 end, far": "end_far"}
     for name, q in d["methods"].items():                           # both methods in the same conditions (chapter 24)
         v.update({"vs_%s_%s" % (tags[name], k): two(q[case][0]) for k, case in (("ideal", "ideal"), ("20", "20 dB"), ("10", "10 dB"), ("lp02", "LP02 1 percent"), ("1e4", "1e4 atoms"), ("1e5", "1e5 atoms"), ("all", "all"), ("sets", "sets")) if case in q})
@@ -622,6 +654,14 @@ def page_values(d):
             v.update({"try_%s" % kind: "%.2f ± %.2f" % (best["n"][2], best["sem"][2]), "try_%s_later" % kind: "%.2f ± %.2f" % (best["n"][3], best["sem"][3]), "try_%s_MHz" % kind: "%.0f" % best["rabi_MHz"],
                       "try_%s_low" % kind: two(np.quantile(best["sites"], 0.1)), "try_%s_high" % kind: two(np.quantile(best["sites"], 0.9)), "try_%s_cold" % kind: two(np.mean(best["sites"][:len(best["sites"]) // 2]))})
         v["try_sites"], v["try_runs"] = "%d" % d["experiments"]["sites"], "%d" % d["experiments"]["runs"]
+    if "tweezer" in d:                                             # the atom in the tweezer: <n> for two angles of the probe, the photons from F' = 3 and the same atom without this level
+        rows = {(r["angle_deg"], len(r["levels"])): r for r in d["tweezer"]["rows"]}
+        for angle in (45.0, 20.0):
+            _, n, e = in_the_tweezer(d["tweezer"], angle)
+            v["tw_%.0f" % angle] = "%.2f ± %.2f" % (n, e)
+        two_alone, every = d["tweezer"]["dark_per_ms"]             # the photons of the dark state per ms with F' = 2 alone and with every level
+        v.update(tw_dark="%.2f" % two_alone, tw_bright="%.0f" % every)
+        v.update(tw_upper="%.0f" % (100 * rows[45.0, 4]["levels_share"][3]), tw_atoms="%d" % rows[45.0, 4]["atoms"], tw_median=two(rows[45.0, 4]["median"]), tw_without="%.3f" % rows[45.0, 3]["median"], tw_less="%.0f" % (rows[45.0, 4]["photons"][0] / rows[45.0, 3]["photons"][0]))
     if "Raman" in tried:
         v.update(tried_fiber="%.2f" % tried["Raman"][0], tried_fiber_low="%.2f" % tried["Raman"][1], tried_fiber_high="%.2f" % tried["Raman"][2])
     for r in d.get("after", {}).get("rows", []):
@@ -655,7 +695,7 @@ def page_content():
 
 
 FIGURES = {"methods": (methods_figure, ("map", "light", "pulses")), "schemes": (schemes_figure, ("free", "pulses")), "time": (time_figure, ("map", "light")), "after": (after_figure, ("after", "light")), "errors": (errors_figure, ("errors",)),
-           "shared": (shared_figure, ("shared", "together")), "against": (against_figure, ("methods",)), "experiments": (experiments_figure, ("experiments",)),
+           "shared": (shared_figure, ("shared", "together")), "against": (against_figure, ("methods",)), "experiments": (experiments_figure, ("experiments",)), "tweezer": (tweezer_figure, ("tweezer",)),
            "crossed": (crossed_figure, ("crossed",))}
 
 if __name__ == "__main__":

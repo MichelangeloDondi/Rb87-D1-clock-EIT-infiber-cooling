@@ -7,6 +7,7 @@ Fig. 23.2 (images/fig2_clouds.png): <n> of four clouds against the number of par
 Fig. 23.3 (images/fig3_probe.png): the photons that an atom scatters against time, and the power of the probe behind a cloud.
 Fig. 23.4 (images/fig4_depth.png): the best efficiency of a memory, and <n> of the cloud for three lengths, against the optical depth.
 Fig. 23.5 (images/fig5_radial.png): the radial temperature that the collisions leave while the light cools the axial motion.
+Fig. 23.6 (images/fig6_light.png): <n> of EIT cooling and of the Raman pulses against the atoms in the cloud, with the light optimized for each number (chapter 24, stage shared).
 Fig. V23.1 (images/figV1_half.png): the clouds at half the power of the probe against half the time.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -26,7 +27,7 @@ from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.interpolate import PchipInterpolator                    # noqa: E402
 from scipy.special import ive, j0, j1                              # noqa: E402
 import config                                                      # noqa: E402
-from core import clouds, collisions as CO, constants as C, curves, figures, optimize as O, orbits as OB, pages, style, trajectories as TR, trap          # noqa: E402
+from core import clouds, collisions as CO, constants as C, curves, figures, optimize as O, orbits as OB, overview, pages, style, trajectories as TR, trap          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
 import run                                                         # noqa: E402
 
@@ -37,11 +38,18 @@ NAMES = {"D2 tone": "D2 line, clock pair, second EOM tone", "D1": "D1 line, cloc
 LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], marker="s", mfc="white", ls=style.DASHED), "D1": dict(color=style.INK, marker="D", mfc="white", ls=style.DASHED),
         "D1 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="o"), "D2 stretched": dict(color=style.COLOR["D2 line"], marker="s")}
 LENGTHS_MM = (1.1, 3.0, 10.0)                                      # rms length of the atoms along the fiber: that of the atoms that the lattice captures (chapter 20), and two longer ones
+ATOMS_OF = {"ideal": 0.0, "3e3 atoms": 3e3, "1e4 atoms": 1e4, "3e4 atoms": 3e4, "1e5 atoms": 1e5}          # the cases of chapter 24 in Fig. 23.6: one atom in a site, and clouds of 87Rb
+LIGHT = (("⁸⁷Rb, one EOM", ("87 D2 clock, EOM", "87 D2 stretched, EOM")), ("⁸⁷Rb, light from AOMs", ("87 D2 clock, AOMs", "87 D2 stretched, AOMs", "87 m = 0, near", "87 end, near")), ("⁸⁵Rb, light from AOMs", ("85 D2 stretched, AOMs", "85 end, near")))
+PARTNERS_OF = (0.42, 1.4, 4.2, 14.0)                              # of an atom of 87Rb in these clouds, in the runs of chapter 24
+WINE, PAIR = "#882255", {"clock": ("o", "EIT, clock pair"), "stretched": ("D", "EIT, stretched pair"), "m = 0": ("s", "pulses on |1,0⟩"), "end": ("^", "pulses on |F,−F⟩")}
 CLOUDS_OF = (1e4, 1e5)                                             # the atoms of the clouds of Fig. 23.3b
 
 
 def load(*names):
-    return {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    out = {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    if os.path.exists(os.path.join(os.path.dirname(HERE), "24_tolerances", "results", "shared.json")):
+        out["light"] = with_light()
+    return out
 
 
 def per_site(atoms, length_mm):
@@ -336,8 +344,85 @@ def half_figure(d):
     figures.save(fig, IMAGES, "figV1_half", [])
 
 
+def with_light():
+    """{scheme: {case: (<n>, its standard error)}} of the cases of ATOMS_OF, with the light searched for each, and the same of the pairs with one EOM in the light for one atom, under held"""
+    root = os.path.dirname(HERE)
+    more = O.load(os.path.join(root, "24_tolerances", "results"), "shared.json")
+    row = lambda r: (r["n_window"], r["sem_window"])
+    out = {name: {**{k: v for k, v in q.items() if k in ATOMS_OF}, **{k: row(r) for k, r in more["clouds"].get(name, {}).items() if k in ATOMS_OF}} for name, q in overview.both_methods(os.path.dirname(root)).items()}
+    held = {name: {k: row(r) for k, r in q.items()} for name, q in more["held"].items()}
+    for r in O.load(os.path.join(root, "14_polarization", "results"), "occupied.json")["rows"]:          # clouds of 1e4 and 1e5 atoms in the light for one atom
+        if r["name"].endswith("EOM") and r["name"].startswith("D2") and "held" in r:
+            held.setdefault("87 " + r["name"], {})[{1.4: "1e4 atoms", 14.0: "1e5 atoms"}[r["partners"]]] = r["held"], r["held_sem"]
+    return out, held
+
+
+def light_figure(d):
+    q, held = with_light()
+    fig, axs = style.figure("two", 7.0, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.99, bottom=0.265, top=0.80, wspace=0.07)
+    cases = list(ATOMS_OF)
+    for ax, letter, (title, names) in zip(axs, "abc", LIGHT):
+        for name in names:
+            color = WINE if "D2" not in name else style.OKABE_ITO["blue"]
+            marker = next(m for key, (m, _) in PAIR.items() if key in name)
+            x = [k for k, c in enumerate(cases) if c in q[name]]
+            n, e = np.array([q[name][cases[k]] for k in x]).T
+            ax.plot(x, n, color=color, lw=1.2)
+            ax.errorbar(x, n, yerr=np.minimum(e, 0.9 * n), ls="none", marker=marker, ms=4.6, color=color, mfc="white" if marker == "o" else color, elinewidth=0.9, zorder=3)
+            if name in held:                                       # the light for one atom, from the same value on
+                x = [0] + [k for k, c in enumerate(cases) if c in held[name]]
+                ax.plot(x, [q[name]["ideal"][0]] + [held[name][cases[k]][0] for k in x[1:]], color=color, lw=1.0, ls=style.DASHED)
+        ax.set(yscale="log", ylim=(1.5e-3, 0.25), xlim=(-0.35, len(cases) - 0.65), xlabel="atoms of ⁸⁷Rb in the cloud")
+        ax.set_xticks(range(len(cases)), ["one in\na site", "3·10³", "10⁴", "3·10⁴", "10⁵"], fontsize=style.TEXT_MIN_PT)
+        ax.set_yticks([0.002, 0.01, 0.03, 0.1], ["0.002", "0.01", "0.03", "0.1"])
+        more = run_more_atoms() if "⁸⁵" in title else 1.0
+        top = ax.secondary_xaxis("top")
+        top.set_xticks(range(len(cases)), ["0"] + ["%.2g" % (more * v) for v in PARTNERS_OF], fontsize=style.TEXT_MIN_PT)
+        ax.text(0.5, 1.115, "partners", transform=ax.transAxes, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT)
+        ax.text(0.10, 1.21, title, transform=ax.transAxes, ha="left", va="bottom", fontsize=style.TICK_PT)
+        style.panel(ax, letter, x=0.085, y=1.21)
+    axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
+    handles = [Line2D([], [], marker=m, ms=4.6, lw=1.2, color=style.OKABE_ITO["blue"] if said.startswith("EIT") else WINE, mfc="white" if m == "o" else None, label=said) for m, said in PAIR.values()]
+    handles.append(Line2D([], [], color=style.OKABE_ITO["blue"], lw=1.0, ls=style.DASHED, label="light for one atom"))
+    fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handletextpad=0.5)
+    figures.save(fig, IMAGES, "fig6_light", [os.path.join(os.path.dirname(HERE), "24_tolerances", "results", f) for f in ("single.json", "pulses.json", "shared.json")])
+
+
+def light_change(name="87 D2 clock, EOM"):
+    """{case: (power of the probe over that for one atom in a site, mean rate from n = 1 to n = 0 over the atoms (1/ms))} of a configuration of chapter 24 at the settings searched for each case"""
+    from core import level_rates as LR, optima as OPT
+    rows, out = O.load(os.path.join(os.path.dirname(HERE), "24_tolerances", "results"), "single.json")["clouds"][name], {}
+    for case in ("ideal", "1e4 atoms", "1e5 atoms"):
+        p, x = OPT.point(name[3:], rows[case]["y"])
+        s, e = p.settings(x), LR.Estimate(p, x, "default", **OPT.FINE)
+        out[case] = next(t.rabi0_MHz for t in s.tones(p.model_at(s.B_G))[0] if t.name == "probe"), float(1e3 * e.weights @ e.cooling[:, 0] / e.weights.sum())
+    return {k: ((v / out["ideal"][0]) ** 2, rate) for k, (v, rate) in out.items()}
+
+
+def light_values(d):
+    """the numbers of the section on light for several atoms"""
+    q, held = d["light"]
+    v, change = {}, light_change()
+    for name, tag in (("87 D2 clock, EOM", "clock"), ("87 D2 stretched, EOM", "stretched")):
+        for case in ("1e4", "1e5"):
+            v["light_%s_%s" % (tag, case)] = two(q[name][case + " atoms"][0])
+            if case + " atoms" in held.get(name, {}):
+                v["light_held_%s_%s" % (tag, case)] = two(held[name][case + " atoms"][0])
+    for case, tag in (("ideal", "one"), ("1e4 atoms", "1e4"), ("1e5 atoms", "1e5")):
+        v.update({"light_probe_" + tag: "%.1f" % change[case][0], "light_rate_" + tag: "%.0f" % change[case][1]})
+        for (_, names), light in zip(LIGHT[1:], ("87", "85")):
+            v["light_lead_%s_%s" % (light, tag)] = "%.1f" % (min(q[n][case][0] for n in names if "D2" in n) / min(q[n][case][0] for n in names if "D2" not in n))
+    return v
+
+
+def run_more_atoms():
+    """the atoms of 85Rb for each of 87Rb from the same vapor"""
+    return 0.7217 / 0.2783
+
+
 FIGURES = {"fig1_sites": (sites_figure, ()), "fig2_clouds": (clouds_figure, ("clouds", "response")), "fig3_probe": (probe_figure, ("probe",)), "fig4_depth": (depth_figure, ("clouds",)), "fig5_radial": (radial_figure, ("long", "probe", "clouds")),
-           "figV1_half": (half_figure, ("probe",))}
+           "fig6_light": (light_figure, ("light",)), "figV1_half": (half_figure, ("probe",))}
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
@@ -442,6 +527,9 @@ def page_values(d):
         v.update(events_dark="%.0f" % dark, events_rest="%.0f" % (100 * rest), events_tone="%.0f" % events(d, "D2 tone")[1])
         v["delay_most"] = "%.0f" % np.ceil(max(10.0 - behind(d, name, 1e5, 10.0)[0] for name in TAG))
         v["second"] = "%.0f" % np.ceil(100 * max(second_atom(name) for name in TAG))
+    if "light" in d:
+        v.update(light_values(d))
+    if "probe" in d:
         slow, more = slowdown(d)
         v.update(slow_low="%.1f" % slow.min(), slow_high="%.1f" % slow.max(), more="%.0f" % (100 * (more.max() - 1)))
     return v

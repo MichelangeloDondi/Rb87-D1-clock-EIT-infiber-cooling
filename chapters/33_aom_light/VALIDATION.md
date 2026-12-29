@@ -41,6 +41,7 @@ The curves of [Fig. 33.4](README.md#light-of-the-laser-in-the-fiber) come from t
 |---|---|---|
 | ⁸⁷Rb, clock pair | <!--v:rise_cloud_clock_87-->29 ± 5<!--/v--> % | <!--v:rise_estimate_clock_87-->12<!--/v--> % |
 | ⁸⁷Rb, stretched pair | <!--v:rise_cloud_stretched_87-->38 ± 19<!--/v--> % | <!--v:rise_estimate_stretched_87-->40<!--/v--> % |
+| ⁸⁵Rb, stretched pair | <!--v:rise_cloud_stretched_85-->13 ± 7<!--/v--> % | <!--v:rise_estimate_stretched_85-->16<!--/v--> % |
 
 ## F. The collisions of both isotopes
 

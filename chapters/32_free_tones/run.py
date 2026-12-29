@@ -502,11 +502,12 @@ def headline():
 
 STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, steps=lambda: freedoms(True), powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)
 BOTH = ("search", "conditions", "again", "clouds")                          # the stages that run for both isotopes
+INNER = ("polish",)                                                # needs the name of a pair, and is left out of the run of every stage
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:                                         # both isotopes, each in processes of its own
         for isotope in ("87", "85"):
-            subprocess.run([sys.executable, os.path.abspath(__file__), *([s for s in STAGES if s != "polish"] if isotope == "87" else BOTH)], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
+            subprocess.run([sys.executable, os.path.abspath(__file__), *([s for s in STAGES if s not in INNER] if isotope == "87" else BOTH)], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
     for name in sys.argv[1:]:
         print(name, ISOTOPE, flush=True)
         name, _, arg = name.partition(":")

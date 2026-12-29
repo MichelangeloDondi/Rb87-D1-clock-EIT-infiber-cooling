@@ -2,101 +2,99 @@
  "commands": {
   "": {
    "estimate": 0.014,
-   "n": 0.017,
+   "n": 0.016,
    "error": 0.001,
-   "lost_percent": 2.4,
-   "seconds": 54
+   "lost_percent": 2.6
   },
   "--purity 10": {
-   "estimate": 0.056,
-   "n": 0.062,
+   "estimate": 0.048,
+   "n": 0.055,
    "error": 0.002,
-   "lost_percent": 4.3,
-   "seconds": 141
+   "lost_percent": 4.3
+  },
+  "--high-field": {
+   "estimate": 0.012,
+   "n": 0.011,
+   "error": 0.0006,
+   "lost_percent": 2.8
+  },
+  "--high-field --purity 10": {
+   "estimate": 0.025,
+   "n": 0.028,
+   "error": 0.002,
+   "lost_percent": 3.8
   },
   "--pair stretched": {
    "estimate": 0.0064,
-   "n": 0.0073,
-   "error": 0.0007,
-   "lost_percent": 1.3,
-   "seconds": 53
+   "n": 0.0056,
+   "error": 0.0005,
+   "lost_percent": 1.3
   },
   "--pair stretched --purity 10": {
    "estimate": 0.0079,
-   "n": 0.011,
-   "error": 0.002,
-   "lost_percent": 1.3,
-   "seconds": 118
+   "n": 0.008,
+   "error": 0.0005,
+   "lost_percent": 1.4
   },
   "--light aoms": {
    "estimate": 0.0097,
-   "n": 0.01,
+   "n": 0.011,
    "error": 0.001,
-   "lost_percent": 2.2,
-   "seconds": 46
+   "lost_percent": 2.3
   },
   "--line D1": {
    "estimate": 0.014,
-   "n": 0.022,
+   "n": 0.024,
    "error": 0.002,
-   "lost_percent": 3.0,
-   "seconds": 42
+   "lost_percent": 3.1
   },
   "--line D1 --pair stretched": {
    "estimate": 0.0051,
-   "n": 0.0082,
+   "n": 0.0081,
    "error": 0.002,
-   "lost_percent": 1.1,
-   "seconds": 30
+   "lost_percent": 1.1
   },
   "--partners 1.4": {
    "estimate": 0.026,
    "n": 0.024,
-   "error": 0.003,
-   "lost_percent": 3.3,
-   "seconds": 115
+   "error": 0.004,
+   "lost_percent": 3.5
   },
   "--returned 0.25": {
    "estimate": 0.035,
-   "n": 0.041,
+   "n": 0.037,
    "error": 0.002,
-   "lost_percent": 2.7,
-   "seconds": 44
+   "lost_percent": 2.7
   },
   "--returned 0.25 --optimize": {
-   "estimate": 0.02,
-   "n": 0.021,
-   "error": 0.0008,
-   "lost_percent": 3.2,
-   "seconds": 163
+   "estimate": 0.018,
+   "n": 0.019,
+   "error": 0.001,
+   "lost_percent": 2.4
+  },
+  "--aom 60 100 --optimize": {
+   "estimate": 0.022,
+   "n": 0.028,
+   "error": 0.002,
+   "lost_percent": 2.7
   },
   "--start 100 15": {
    "estimate": 0.013,
-   "n": 0.015,
+   "n": 0.014,
    "error": 0.0007,
-   "lost_percent": 0.4,
-   "seconds": 81
+   "lost_percent": 0.3
   },
   "--power 1 --optimize": {
-   "estimate": 0.015,
+   "estimate": 0.014,
    "n": 0.015,
    "error": 0.0007,
-   "lost_percent": 0.1,
-   "seconds": 230
+   "lost_percent": 0.1
   },
   "--field-error 200": {
    "estimate": 0.014,
    "n": 0.016,
    "error": 0.001,
-   "lost_percent": 2.2,
-   "seconds": 51
-  },
-  "--aom 60 100 --optimize": {
-   "estimate": 0.022,
-   "n": 0.029,
-   "error": 0.003,
-   "lost_percent": 2.6,
-   "seconds": 74
+   "lost_percent": 2.1
   }
  },
  "minimal": {

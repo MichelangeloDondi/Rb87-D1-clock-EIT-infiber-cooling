@@ -15,7 +15,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("shares", "optimized")
+d = plots.load("shares", "optimized", "returned")
 r = np.linspace(0.5, 24.0, 48)
 one, two = M.Two(), M.Two(0.01, 2.0)
 report("without the second mode the profile and its slope are those of core.trap and core.orbits",
@@ -36,5 +36,11 @@ for name, q in d["shares"]["clouds"].items():
     a, b = q["pure"], before[name]
     report("%s: the cloud in one mode agrees with that of its chapter within three standard errors" % plots.NAMES[name],
            abs(a["n_window"] - b["n_window"]) < 3 * np.hypot(a["sem_window"], b["sem_window"]), "%.4f and %.4f" % (a["n_window"], b["n_window"]))
+three = M.phases(run.BATCHES), M.back_phases(run.BATCHES)
+report("the phases of the returned light take every interval once and differ from those of the forward beam", np.allclose(sorted(three[1]), sorted(b for _, b in three[0])) and np.mean([abs(b - c) > 1e-9 for (_, b), c in zip(*three)]) > 0.7)
+if "returned" in d:
+    q = next(r for r in d["returned"]["clouds"]["D2 clock, EOM"] if not r["own"] and r["share"] == run.SEARCH_SHARE)
+    b = d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"]["held"]
+    report("with one phase in both cooling beams the clouds of the stages returned and optimized agree within three standard errors", abs(q["n_window"] - b["n_window"]) < 3 * np.hypot(q["sem_window"], b["sem_window"]), "%.4f and %.4f" % (q["n_window"], b["n_window"]))
 chapter.refinement(HERE, plots.page_content())
 finish()

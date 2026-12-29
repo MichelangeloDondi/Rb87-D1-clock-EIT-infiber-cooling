@@ -54,8 +54,8 @@ if "occupied" in d and "equal" in d:
     report("atoms that share a site raise the lowest estimate, and the light optimized for them cools no worse than that of one atom", grows and better < 2, "%d clouds, %.1f standard errors at most" % (len(more), better))
 if "waves" in d:
     from core import waves_and_orbits as WO
-    rows = d["waves"]["configurations"]
-    mean, error, far = WO.together(rows.values())
+    rows = list(d["waves"]["configurations"].values())
+    (mean, error, _), far = WO.together(rows), WO.farthest(rows)
     report("clouds whose whole motion is a wave function end as those on classical orbits: the mean ratio is one within three errors, and no configuration lies three errors from it", abs(mean - 1) < 3 * error and far < 3,
            "%.2f +- %.2f from %d configurations, the farthest %.1f errors away" % (mean, error, len(rows), far))
 chapter.refinement(HERE, plots.page_content())

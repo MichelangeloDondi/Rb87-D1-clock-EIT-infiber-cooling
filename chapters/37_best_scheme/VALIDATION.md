@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. A second program for the pulses](#a-a-second-program-for-the-pulses) · [B. The estimates](#b-the-estimates) · [C. The collisions](#c-the-collisions) · [D. The noise of the lattice](#d-the-noise-of-the-lattice) · [E. Published EIT cooling](#e-published-eit-cooling) · [Reproduction](#reproduction) · [References](#references)
+**Contents:** [A. A second program for the pulses](#a-a-second-program-for-the-pulses) · [B. The estimates](#b-the-estimates) · [C. The collisions](#c-the-collisions) · [D. The noise of the lattice](#d-the-noise-of-the-lattice) · [E. Published EIT cooling](#e-published-eit-cooling) · [F. One atom in an optical tweezer](#f-one-atom-in-an-optical-tweezer) · [Reproduction](#reproduction) · [References](#references)
 <!-- end contents -->
 
 ## A. A second program for the pulses
@@ -58,6 +58,18 @@ In the other experiment the control forms a standing wave in the plane of the la
 
 The three-level theory predicts 0.01 [2]. The returned control is not the reason for the higher values of the model. With the whole control in one beam against the probe every site sees the same light. The model then ends at <!--v:try_oneway-->1.44 ± 0.08<!--/v--> after 3.5 ms and at <!--v:try_oneway_later-->0.54 ± 0.04<!--/v--> after 2.5 times this time.
 
+## F. One atom in an optical tweezer
+
+![The mean occupation of one atom in an optical tweezer against the cooling time, in the model for two angles of the probe, in the measurement and in the theory of three levels](images/figv3_tweezer.png)
+
+*__Fig. V37.3. The model with the light of a third experiment.__ ⟨n⟩ of one atom in an optical tweezer [3], for two angles between the probe and a mode across the axis. The square and the dashed line are the measured end and time constant, and the dotted line is the theory of three levels as the paper states it.*
+
+The third experiment cooled one ⁸⁷Rb atom in an optical tweezer at 851 nm on the D2 line [3]. `core/tweezer.py` computes it with every sublevel of F = 2 and of 5P₃/₂, for <!--v:tw_atoms-->480<!--/v--> atoms at each angle. The atom ended at 1.18 ± 0.05 quanta, and the theory of three levels gives 0.002.
+
+With the probe at 45° to both modes across the axis the model ends at <!--v:tw_45-->0.57 ± 0.01<!--/v--> (Fig. V37.3). At 20° to one mode and 70° to the other the mean of the two is <!--v:tw_20-->1.07 ± 0.02<!--/v-->. The paper does not state this angle.
+
+The control drives the dark sublevel |2,−2⟩ to F′ = 3. The dark state therefore sends out <!--v:tw_bright-->47<!--/v--> photons per ms, against <!--v:tw_dark-->0.16<!--/v--> with F′ = 2 alone, and <!--v:tw_upper-->94<!--/v--> percent of all photons come from F′ = 3. Without this level half of the atoms end below <!--v:tw_without-->0.001<!--/v-->, as in the theory of three levels. With it their median is <!--v:tw_median-->0.54<!--/v-->. The dark sublevels of this study belong to F = 1, 6.8 GHz from the light of the control.
+
 ## Reproduction
 
 ```bash
@@ -73,3 +85,4 @@ Every search and every cloud is saved in `units/` when it ends, so that a stoppe
 
 1. M. Xin, W. S. Leong, Z. Chen, Y. Wang, and S.-Y. Lan, Nat. Phys. **21**, 63 (2025).
 2. C. Huang, S. Chai, and S.-Y. Lan, Phys. Rev. A **103**, 013305 (2021).
+3. C. H. Chow, B. L. Ng, V. Prakash, and C. Kurtsiefer, Phys. Rev. Research **6**, 023154 (2024).

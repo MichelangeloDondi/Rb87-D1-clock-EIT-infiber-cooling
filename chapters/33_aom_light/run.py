@@ -10,7 +10,9 @@
     python run.py two_modulators results/two_modulators.json the estimate for the pairs of the D2 line when two electro-optic modulators make the tones, one for each beam, with all their further lines
     python run.py mirrored   results/mirrored.json   for the same pairs the estimate when a surface sends a part of one tone back along the fiber at its own frequency
     python run.py leak       results/leak.json       for the same pairs the estimate when light of the laser itself, at its reference line, reaches the fiber
+    python run.py one_aom    results/one_aom.json    the stretched pair of 85Rb with one AOM for the control and the repumper, which then have the same frequency, beside free tones
     python run.py clouds     results/clouds.json     clouds with and without this light, which test the estimate
+    python run.py waves      results/waves.json      the stretched pair of 85Rb with the whole motion of every atom as a wave function, beside the classical orbits across the core
     python run.py guarded    results/guarded.json    the layout whose laser stands where this light hardly matters
     python run.py collisions results/collisions.json the collisions of an atom with one partner in its site for both isotopes, and the axial levels after one
     python run.py alike      results/alike.json      every pair of both isotopes on both lines with four free tones and the shifting tone of chapter 34, each searched from the same kinds of starts: in pure
@@ -20,7 +22,6 @@
     python run.py lined      the stretched pair of 85Rb on the D2 line in impure light with a weak line as its fifth tone
     python run.py fields     results/fields.json     the estimate of the same pairs when the field errs and every tone stays
     python run.py vapors     results/vapors.json     the moving clouds of the best pairs of alike.json
-    python run.py several    results/several.json    the stretched pair of 85Rb on the D2 line with its four tones alone, at four purities and in four scatters of the field, each with settings and moving clouds of its own
     python run.py weak       results/weak.json       the pairs of the D2 line with the same four tones in fields up to 5 G, at the same purities: the estimate of every pair, and the moving clouds of the best one of each isotope
     python run.py headline   results/headline.json   the cloud of chapter 32 that these tones cool, for the first page
 
@@ -189,6 +190,34 @@ def plan():
               {n: "%+d x %.1f" % (r["order"] * r["passes"], r["drive"]) for n, r in p["tones"].items()}, "noise %.1f dB" % p["noise_dB"], flush=True)
 
 
+def one_aom():
+    """the stretched pair of 85Rb with one AOM for the control and the repumper of F = 3. Both tones then have one frequency, so that the detuning of the repumper follows from the other settings. The estimate at the end of a search
+    with this tie stands beside that with free tones, in pure light and at 20 and 10 dB"""
+    from core import optima as OPT
+    from core.search import descent
+    if ISOTOPE != "85":
+        return
+    name, rows = "D2 stretched, AOMs", O.load(RESULTS, "alike_85_D2_stretched.json")["rows"]
+    _, lower, upper, steps = OPT.box(name)
+    lower, upper, steps, out = np.array(lower, float), np.array(upper, float), np.array(steps, float), []
+
+    def tied(y):
+        y = np.array(OPT.whole(name, y), float)
+        p, x = OPT.point(name, y)
+        f = {t.name: t.f_MHz for t in p.settings(x).fixed}
+        y[7] -= f["F = 2 repumper"] - f["control"]
+        return y.tolist()
+    with Pool(WORKERS) as pool:
+        for dB in (None, 20.0, 10.0):
+            free = next(r for r in rows if r["extinction_dB"] == dB and not r["partners"])
+            f = lambda points: np.log(OPT.mean_estimates(name, [tied(y) for y in points], pool, dB))
+            starts = [free["x"][:9] + OPT.NO_LINE] + [r["y"] for r in out]
+            y, n, _ = descent(f, np.array(starts[int(np.nanargmin(f(starts)))]), lower, upper, steps, rounds=20)
+            out.append(dict(extinction_dB=dB, n=float(np.exp(n)), free=free["n"], y=tied(y)))
+            print("85Rb, one AOM for the control and the repumper, %s dB: %.5f, with free tones %.5f" % (dB, out[-1]["n"], free["n"]), flush=True)
+    O.save(RESULTS, "one_aom.json", dict(rows=out))
+
+
 LEAKED = tuple(float("%.4g" % 10 ** (-6 + 0.5 * k)) for k in range(9))          # the power of the light of the laser in the fiber over that of the control
 SHARE, AROUND_MHZ = 1e-3, {"85": (-300, 201), "87": (-560, 201)}     # the share for the scan of the frequency of the laser, and its range from the closed line, in steps of 4 MHz
 
@@ -269,6 +298,23 @@ def clouds():
         q.update(rise=float(b.mean() / a.mean() - 1), rise_error=float(np.std(b - a, ddof=1) / np.sqrt(len(a)) / a.mean()))
         print("%sRb %s: %.5f alone and %.5f with the light of the laser, a rise by %.3f +- %.3f, %.3f in the estimate" % (ISOTOPE, case, a.mean(), b.mean(), q["rise"], q["rise_error"], q["estimate"][1] / q["estimate"][0] - 1), flush=True)
     save("clouds.json", out)
+
+
+def _heavy():
+    """a process for the levels of 85Rb, whose sublevels lie closer together"""
+    from core import d1, optima as OPT
+    d1.SECULAR_MIN_MHZ, OPT.home = 3.0, lambda name: OPT.scheme(name).probe
+
+
+def waves():
+    """the stretched pair of 85Rb in pure light, at 20 and at 10 dB with its whole motion as a wave function, beside the classical orbits across the core of the same atoms, at the settings of chapter 24"""
+    from core import waves_and_orbits as WO
+    if ISOTOPE != "85":
+        return
+    rows, name = O.load(os.path.join(os.path.dirname(HERE), "24_tolerances", "results"), "single.json")["clouds"]["85 D2 stretched, AOMs"], "85Rb D2 stretched, AOMs"
+    with Pool(WORKERS, initializer=_heavy) as pool:
+        out = WO.compare(pool, os.path.join(UNITS, "waves"), {name + ("" if dB is None else ", %g dB" % dB): (name[5:], rows[case]["y"], dB, 150) for case, dB in (("ideal", None), ("20 dB", 20.0), ("10 dB", 10.0))})
+    O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={k: dict(r, name=name) for k, r in out.items()}))
 
 
 HARMLESS = 1.02                                                    # the estimate with the light of the laser at SHARE of the control over that without it
@@ -694,86 +740,14 @@ def joined():
         O.save(RESULTS, stage + ".json", out)
 
 
-SEVERAL, SEVERAL_DB, SEVERAL_MG = "D2 stretched", (None, 20.0, 15.0, 10.0), (0.0, 10.0, 20.0, 50.0)          # the pair of the stage several, its extinction ratios and the scatters of the field (mG rms)
-THREE = ((-np.sqrt(3.0), 1 / 6), (0.0, 2 / 3), (np.sqrt(3.0), 1 / 6))          # the nodes of Gauss and Hermite and their weights for the searches in a field that scatters
-SEVERAL_CLOUDS = {0.0: 6, 10.0: 3, 20.0: 2, 50.0: 2}               # the clouds of each part of a condition, with the same atoms in every part
-
-
-def _parts(c, most=10.0):
-    """(phase of the impurity in degrees, error of the field in mG, weight) of the parts of a condition, with three nodes for a scatter up to most and the five of core.free above it"""
+def _parts(c):
+    """(phase of the impurity in degrees, error of the field in mG, weight) of the parts of a condition in a field that repeats"""
     phases = (0.0,) if c.extinction_dB is None else (0.0, 180.0)
-    return [(phase, k * c.scatter_mG, w / len(phases)) for phase in phases for k, w in ((0.0, 1.0),) * (not c.scatter_mG) or (THREE if c.scatter_mG <= most else F.NODES)]
+    return [(phase, 0.0, 1 / len(phases)) for phase in phases]
 
 
-def _several_cloud(job):
-    return _vapor(job, "several_cloud")
-
-
-def several(only=None):
-    """a pair with its four tones alone under every condition of SEVERAL_DB and SEVERAL_MG. The descents go through the ratios in the steady field first and then in each scatter, each from the best of all the settings known, and
-    again where those of another condition are lower by 2 percent. They take three nodes of the field, and the clouds five in the two larger scatters. several:searches stops before the clouds, and several:0+10 takes the scatters named alone"""
-    from core.search import descent
-    line, name = SEVERAL.split(" ", 1)
-    scheme, problem, tag = SCHEMES[name], F.FreeProblem(SCHEMES[name], line), "%s_%s" % (ISOTOPE, SEVERAL.replace(" ", "_"))
-    lower, upper, steps = (np.array(v, float)[:len(problem.names)] for v in (*box(SEVERAL)[2:], problem.steps))
-    known = [r["x"][:len(steps)] for r in O.load(RESULTS, "alike_%s.json" % tag)["rows"] if not r["partners"] and not r.get("line")]
-    asked = [float(v) for v in only.replace("searches", "").strip(":+").split("+") if v] if only else []
-    asked = asked or list(SEVERAL_MG)
-    conditions = [F.Condition(extinction_dB=dB, scatter_mG=mG) for mG in SEVERAL_MG if mG in asked for dB in SEVERAL_DB]
-    label = lambda c: "%s_%g" % ("pure" if c.extinction_dB is None else "%g" % c.extinction_dB, c.scatter_mG)
-    with Workers(WORKERS) as pool:
-        def f(c):
-            parts = _parts(c, np.inf)
-
-            def values(points):
-                v = pool.map(F.estimate, [(scheme, line, c, q, np.asarray(x, float).tolist()) for x in points for q in parts], chunksize=1)
-                return np.log(np.reshape(v, (len(points), len(parts))) @ np.array([w for *_, w in parts]))
-            return values
-
-        def down(key, c, starts):
-            def compute():
-                v = np.exp(f(c)(starts))
-                x, value, _ = descent(f(c), starts[int(np.nanargmin(v))], lower, upper, steps, rounds=15)
-                return dict(x=x.tolist(), n=float(np.exp(value)), first=float(np.nanmin(v)))
-            q = keep.unit(UNITS, "several_%s_%s" % (tag, key), [starts, repr(c)], compute)
-            print(ISOTOPE, SEVERAL, key, "%.5f from %.5f" % (q["n"], q["first"]), np.round(q["x"], 2).tolist(), flush=True)
-            return q
-        best = []
-        for c in conditions:
-            best.append(down(label(c), c, known + [q["x"] for q in best]))
-
-        def turned():
-            """the settings of one condition as the start of another"""
-            for turn in range(2):
-                moved = False
-                for k, c in enumerate(conditions):
-                    v = np.exp(f(c)([q["x"] for q in best]))
-                    j = int(np.nanargmin(v))
-                    if j != k and v[j] < 0.98 * best[k]["n"]:
-                        q = down("%s_turn%d" % (label(c), turn), c, [best[j]["x"]])
-                        if q["n"] < best[k]["n"]:
-                            best[k], moved = q, True
-                if not moved:
-                    break
-            return best
-        best = keep.unit(UNITS, "several_%s_best_%s" % (tag, "_".join("%g" % v for v in asked)), [[q["x"] for q in best]], turned)
-        rows = [dict(extinction_dB=c.extinction_dB, scatter_mG=c.scatter_mG, partners=0.0, x=q["x"], n=q["n"]) for c, q in zip(conditions, best)]
-        if only and only.startswith("searches"):
-            return
-        jobs = [(i, part, k) for i, c in enumerate(conditions) for k in range(SEVERAL_CLOUDS[c.scatter_mG]) for part in range(len(_parts(c)))]
-        mine, parts = (int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
-        got = pool.map(_several_cloud, [(SEVERAL, dict(rows[i], x=rows[i]["x"] + OFF), *_parts(conditions[i])[part][:2], k) for i, part, k in jobs][mine::parts])
-    if parts > 1:
-        return
-    found = dict(zip(jobs, got))
-    for i, c in enumerate(conditions):
-        q = F.mean_cloud(_parts(c), [[found[i, part, k] for k in range(SEVERAL_CLOUDS[c.scatter_mG])] for part in range(len(_parts(c)))])
-        rows[i].update({k: q[k] for k in ("n_window", "sem_window", "lost_10ms", "P0", "photons", "home", "times_us", "n_t")})
-        print(ISOTOPE, SEVERAL, label(c), "%.4f +- %.4f (estimate %.4f), lost %.3f" % (q["n_window"], q["sem_window"], rows[i]["n"], q["lost_10ms"]), flush=True)
-    O.save(RESULTS, "several.json", dict(isotope=ISOTOPE, pair=SEVERAL, rows=rows))
-
-
-WEAK_G, WEAK_PAIRS, WEAK_CLOUDS = 5.0, ("D2 stretched", "D2 clock 2", "D2 clock 1"), 6          # the largest field of the stage weak, its pairs, and the clouds for each phase of the impurity
+WEAK_G, WEAK_DB, WEAK_CLOUDS = 5.0, (None, 20.0, 15.0, 10.0), 6    # the largest field of the stage weak, its extinction ratios, and the clouds for each phase of the impurity
+WEAK_PAIRS = ("D2 stretched", "D2 clock 2", "D2 clock 1")
 
 
 def weak(only=None, pair=None):
@@ -781,7 +755,7 @@ def weak(only=None, pair=None):
     weak:D2_stretched searches one pair, and weak:clouds follows the moving clouds of the pair with the lowest estimate in pure light, or of the one named after it"""
     from core.search import descent
     file = lambda case: "weak_%s_%s.json" % (ISOTOPE, case.replace(" ", "_"))
-    conditions = [F.Condition(extinction_dB=dB) for dB in SEVERAL_DB]
+    conditions = [F.Condition(extinction_dB=dB) for dB in WEAK_DB]
     if only == "clouds":
         rows = {c: O.load(RESULTS, file(c))["rows"] for c in WEAK_PAIRS if os.path.exists(os.path.join(RESULTS, file(c)))}
         case = pair or min(rows, key=lambda c: rows[c][0]["n"])
@@ -854,7 +828,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(q, label="%s, from AOMs", what="D2 line, clock pair, with the tones of acousto-optic modulators alone, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, leftover=leftover, two_modulators=two_modulators, mirrored=mirrored, leak=leak, clouds=clouds, guarded=guarded, collisions=collisions, alike=alike, followed=followed, scattered=scattered, lined=lined, fields=fields, vapors=vapors, joined=joined, several=several, weak=weak, headline=headline)
+STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, one_aom=one_aom, leftover=leftover, two_modulators=two_modulators, mirrored=mirrored, leak=leak, clouds=clouds, waves=waves, guarded=guarded, collisions=collisions, alike=alike, followed=followed, scattered=scattered, lined=lined, fields=fields, vapors=vapors, joined=joined, weak=weak, headline=headline)
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:                                         # both isotopes, each in a process of its own

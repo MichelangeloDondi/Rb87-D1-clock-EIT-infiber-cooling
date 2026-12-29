@@ -22,13 +22,15 @@ For a constant Rabi frequency on resonance the program gives the Rabi oscillatio
 
 ## C. The step of the lattice
 
-The displaced states of the bands keep the norm within 10⁻⁶. On the axis a step of 0.1 rad excites 8.8 percent of the atoms of n = 0, and a displaced harmonic oscillator gives 8.9 percent. When each window counts one group of levels alone, Eq. (43.2) returns the share of the excited atoms of a cloud with levels up to n = 5 within 1 percent. With the simulated counts of the design to build now steps of 0.1, 0.2 and 0.3 rad give the same share within 2 percent.
+The displaced states of the bands keep the norm within 10⁻⁶. On the axis a step of 0.1 rad excites 8.8 percent of the atoms of n = 0, and a displaced harmonic oscillator gives 8.9 percent. When each window counts one group of levels alone, Eq. (43.2) returns the share of the excited atoms of a cloud with levels up to n = 5 within 1 percent. With the simulated counts of the design steps of 0.1, 0.2 and 0.3 rad give the same share within 2 percent.
 
-The uncertainty of the counting agrees with that of 20000 simulated measurements within 3 percent.
+The uncertainty of the counting is that of 20000 simulated measurements within 3 percent.
 
 ## D. The further tone
 
-The program changes two settings of the design together, so that the frequency of the probe moves and every power stays. The clouds with the tone end at <!--v:tone_over_low-->1.0<!--/v--> to <!--v:tone_over_high-->1.3<!--/v--> times the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). For an atom held on the axis and at 8.5 and 13 µm from it a second program gives the same ⟨n⟩ within <!--v:tone_again-->18<!--/v--> percent.
+The program moves the frequency of the probe and keeps every power. The clouds with the tone end at <!--v:tone_over_low-->1.0<!--/v--> to <!--v:tone_over_high-->1.3<!--/v--> times the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). For an atom held on the axis and at 8.5 and 13 µm from it a second program gives the same ⟨n⟩ within <!--v:tone_again-->18<!--/v--> percent.
+
+With S at zero 1030 settings are tried, and six searches follow.
 
 ## Reproduction
 

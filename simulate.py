@@ -2,10 +2,12 @@
 
     python simulate.py                                     the clock pair on the D2 line with one laser, one EOM and one AOM
     python simulate.py --pair stretched --purity 10        the stretched pair in light with an extinction ratio of 10 dB
+    python simulate.py --high-field --purity 10            the clock pair in a field of 25 G, where impure light heats the atoms less
     python simulate.py --returned 0.25 --optimize          a quarter of the light returned, with the light searched again for it
     python simulate.py --aom 60 100 --optimize             an AOM driven between 60 and 100 MHz in the returned beam, with light for it
     python simulate.py --start 400 60 --partners 1.4       a hotter cloud of 10^4 atoms, which share their sites
     python simulate.py --power 1 --optimize                1 W in each lattice beam, with light for this lattice
+    python simulate.py --purity 10 --elsewhere             whether other settings cool better: a thousand tried anywhere, and searches from the best three
     python simulate.py --tones                             the frequency, the power and the polarization of every tone, and what the laboratory sets
 
 It prints two numbers for <n> between 7 and 10 ms. The estimate comes from rates between the axial levels, averaged over the orbits of the atoms (core/level_rates.py). The cloud follows each atom as a quantum trajectory
@@ -15,7 +17,6 @@ import argparse
 import json
 import math
 import os
-import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -26,7 +27,9 @@ light = parser.add_argument_group("the scheme")
 light.add_argument("--line", choices=("D1", "D2"), default="D2", help="the line that cools (default %(default)s)")
 light.add_argument("--pair", choices=("clock", "stretched"), default="clock", help="|1,-1> and |2,+1>, or |1,+1> and |2,+1> in a field of 50 G (default %(default)s)")
 light.add_argument("--light", choices=("eom", "aoms", "laser"), default="eom", help="one laser with an EOM and an AOM, an AOM for each tone, or a second laser for the pump of the D1 clock pair (default %(default)s)")
+light.add_argument("--high-field", action="store_true", help="the clock pair of the D2 line with one EOM in a field of 25 G, with its light for this field (chapter 14)")
 light.add_argument("--settings", metavar="JSON", help="the settings of the light as a list of numbers, in the order that --tones prints")
+light.add_argument("--elsewhere", action="store_true", help="test the settings: try a thousand others anywhere in their range, search from the best three and print where the searches end (a quarter of an hour)")
 light.add_argument("--optimize", action="store_true", help="search every setting of the light again under the conditions below, with the estimate (some minutes)")
 apparatus = parser.add_argument_group("the apparatus")
 apparatus.add_argument("--purity", type=float, metavar="DB", help="the extinction ratio of every beam in dB (default: pure light)")
@@ -63,6 +66,11 @@ def outputs(given):
     if name not in OP.NAMES:
         parser.error("the study has no light of this kind for this pair. It has: " + "; ".join(OP.NAMES))
     rows = stored("14_polarization", "equal.json", name)
+    if given.high_field:
+        if name != "D2 clock, EOM" or given.optimize:
+            parser.error("--high-field takes the clock pair of the D2 line with one EOM and its stored light")
+        near = min((0.5, 0.25), key=lambda R: abs(R - given.returned))
+        rows = [r for r in stored("14_polarization", "high_field.json", name) if r["tag"] == "held" and r["R"] == near]
     if drives and not given.optimize and not all(drives[0] <= -0.5 * r["y"][4] <= drives[1] for r in rows):
         parser.error("the light of the study drives this AOM at %.0f MHz. With --optimize the program searches light for your range" % (-0.5 * rows[0]["y"][4]))
     asked = 1e3 if given.purity is None else given.purity
@@ -75,27 +83,33 @@ def outputs(given):
     initializer = dict(initializer=_prepare, initargs=(tuple(given.without), start, tuple(given.start), (given.power, given.wavelength, given.mode_radius)))
     with Pool(given.processes, **initializer) as pool:
         if given.optimize:
-            t = time.time()
             found = OP.search(name, [r["y"] for r in rows] + known_settings(name, OP), pool, given.purity, start, partners=given.partners)
             y = found["y"]
-            print("search     %d settings of the light tried in %.0f s: %s" % (found["evaluations"], time.time() - t, json.dumps([round(v, 3) for v in y])), flush=True)
+            print("search     %d settings of the light tried: %s" % (found["evaluations"], json.dumps([round(v, 3) for v in y])), flush=True)
         if given.tones:
             show_tones(name, y, given, OP, aom)
             return {}
-        t, phases = time.time(), (0,) if given.purity is None else (0, 1)
+        phases = (0,) if given.purity is None else (0, 1)
         estimate = sum(OP.estimate((name, y, given.purity, f, given.field_error, start, given.partners)) for f in phases) / len(phases)
-        print("estimate   <n> = %.2g (%.0f s)" % (estimate, time.time() - t) if estimate == estimate else "estimate   not computed", flush=True)
+        print("estimate   <n> = %.2g" % estimate if estimate == estimate else "estimate   not computed", flush=True)
+        if given.elsewhere:
+            q = OP.other_minima(name, y, pool, given.purity, searches=3, start=start, partners=given.partners)
+            ends = sorted(q["found"], key=lambda e: e["n"])
+            print("elsewhere  1024 other settings tried, of which %d cool. Searches from the best %d of them end at\n           <n> = %s" % (q["looked"], len(ends), ", ".join("%.2g" % e["n"] for e in ends)))
+            if ends[0]["n"] < 0.98 * q["known"]:
+                print("           The lowest end lies %.0f percent below the estimate above: --settings '%s'" % (100 * (1 - ends[0]["n"] / q["known"]), json.dumps([round(v, 4) for v in ends[0]["y"]])))
+            return dict(estimate=estimate, elsewhere=[e["n"] for e in ends])
         try:
-            t, clouds = time.time(), [OP.sample(pool, given.processes, name, y, given.purity, f, given.field_error, -(-given.atoms // len(phases)), start, given.partners) for f in phases]
+            clouds = [OP.sample(pool, given.processes, name, y, given.purity, f, given.field_error, -(-given.atoms // len(phases)), start, given.partners) for f in phases]
         except d1.SecularError as e:
             print("cloud      not computed: under these conditions two tones of this light come near a two-photon resonance that the model leaves out (%s).\n           --optimize finds light without one" % e)
             return dict(estimate=estimate)
     mean = lambda key: sum(c[key] for c in clouds) / len(clouds)
     error = sum(c["sem_window"] ** 2 for c in clouds) ** 0.5 / len(clouds)
-    print("cloud      <n> = %.2g +- %.1g from %d atoms in %.0f s\n           %.1f percent of them lost, %.0f percent of the others in n = 0" % (mean("n_window"), error, given.atoms, time.time() - t, 100 * mean("lost_10ms"), 100 * mean("P0")))
+    print("cloud      <n> = %.2g +- %.1g from %d atoms\n           %.1f percent of them lost, %.0f percent of the others in n = 0" % (mean("n_window"), error, given.atoms, 100 * mean("lost_10ms"), 100 * mean("P0")))
     curve = [sum(c["n_t"][i] for c in clouds) / len(clouds) for i in range(len(clouds[0]["n_t"]))]
     print("time (ms)  " + "  ".join("%6.4g" % (1e-3 * v) for v in clouds[0]["times_us"]) + "\n<n>        " + "  ".join("%6.2g" % v for v in curve))
-    study = (given.power, given.wavelength, given.mode_radius, given.returned, given.field_error, given.partners) == (0.5, 1064.0, 19.0, 0.5, 0.0, 0.0) and start == "default" and not given.without
+    study = (given.power, given.wavelength, given.mode_radius, given.returned, given.field_error, given.partners) == (0.5, 1064.0, 19.0, known.get("R", 0.5), 0.0, 0.0) and start == "default" and not given.without
     if study and known["extinction_dB"] == given.purity and not (given.settings or given.optimize or given.aom):
         print("chapter 14 <n> = %.2g +- %.1g for the same case, from %d atoms" % (known["n_window"], known["sem_window"], 1100 * (len(known["clouds"]) if isinstance(known["clouds"], list) else known["clouds"])))
     if given.plot:

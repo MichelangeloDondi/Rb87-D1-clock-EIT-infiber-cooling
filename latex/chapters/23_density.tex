@@ -4,7 +4,7 @@
 
 The chapters before follow one atom at a time. A cloud of $10^{4}$ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to $10^{5}$ atoms.
 
-The collisions raise $\langle n\rangle$ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of 1.1~mm rms length. With $10^{4}$ of them an atom has 1.4 partners in its site on average. With its settings for one atom in a site the design to build now then reaches 0.041 in place of 0.027, and the stretched pair on the same line 0.017 in place of 0.010. The hot atoms absorb a part of the probe, which delays the last atoms by at most 0.16~ms. A longer cloud has fewer collisions at the same optical depth.
+The collisions raise $\langle n\rangle$ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of 1.1~mm rms length. With $10^{4}$ of them an atom has 1.4 partners in its site on average. With its settings for one atom in a site the design to build now then reaches 0.041 in place of 0.027, and the stretched pair on the same line 0.017 in place of 0.010. The hot atoms absorb a part of the probe, which delays the last atoms by at most 0.16~ms. A longer cloud has fewer collisions at the same optical depth. Light with a stronger probe removes a part of this rise (\hyperref[chapters:23_density:light-for-several-atoms-in-a-site]{the last section}).
 
 \section{The number of atoms in a site}\label{chapters:23_density:the-number-of-atoms-in-a-site}
 
@@ -109,3 +109,15 @@ A collision takes the axial energy that it gives from the motion across the core
 This radial cooling needs a dark state that holds for two close atoms as well. Without it the probe would excite each atom about 5 times together with a partner in the 0.1~s of Fig.~\ref{fig:23.5}$b$, and such a pair can leave the trap. The other tones, from which no dark state protects, do so for 10~percent of the atoms of this pair. In the clock pair of this line they would excite each atom about 3 times (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/23_density/VALIDATION.md\#what-the-model-leaves-out}{validation}).
 
 For a cloud that must be cold along the fiber within 10~ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig.~\ref{fig:23.1}a).
+
+\section{Light for several atoms in a site}\label{chapters:23_density:light-for-several-atoms-in-a-site}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/23_density/images/fig6_light.pdf}
+  \caption{\pagefig{23.6}{fig:23.6}\textbf{Light optimized for the number of atoms.} $\langle n\rangle$ from 200/30~$\mu K$ in pure light, with every setting searched for each cloud (\hyperref[chapters:24_tolerances]{chapter 24}). The upper axis gives the partners of an atom in its site. The dashed lines keep the light that is best for one atom in a site. (a) EIT cooling of $^{87}$Rb with one EOM. (b) EIT cooling and Raman pulses of $^{87}$Rb and (c) of $^{85}$Rb with light of the 780~nm laser through AOMs. The same vapor gives 2.6 times more $^{85}$Rb.}
+\end{figure}
+
+The light that is best for one atom in a site is too slow for several. A search that holds the collisions finds light that cools faster (Fig.~\ref{fig:23.6}a). The clock pair with one EOM then ends at 0.022 in a cloud of $10^{4}$ atoms and at 0.060 in one of $10^{5}$. With the light for one atom it would end at 0.037 and 0.146. The detuning and the control hardly change. The probe takes 2.1 and 4.9 times the power, and the mean rate from $n = 1$ to $n = 0$ rises from 5 to 10 and 19 per millisecond.
+
+The collisions bring EIT cooling and the pulses closer together. With light of the 780~nm laser the pulses lead in $^{87}$Rb by a factor of 2.4 for one atom in a site, 1.7 for $10^{4}$ atoms and 1.2 for $10^{5}$ (Fig.~\ref{fig:23.6}$b$). In $^{85}$Rb the factor falls from 1.6 to 1.7, since its atoms heat each other less (\hyperref[chapters:33_aom_light:both-isotopes-from-the-same-vapor]{chapter 33}).

@@ -6,17 +6,17 @@
 
 ## The knobs
 
-Without errors the knobs return every tone of the two designs, within 1 Hz and one part in 10⁹ of its amplitude. The clouds without errors agree with those of [chapter 13](../13_second_drive/README.md) and of [chapter 17](../17_stretched_pair/README.md) within three standard errors.
+Without errors the knobs return every tone of the two designs, within 1 Hz and one part in 10⁹ of its amplitude. The clouds without errors agree with those of chapters [13](../13_second_drive/README.md) and [17](../17_stretched_pair/README.md) within three standard errors.
 
-Every cloud of Fig. 24.1 follows the same <!--v:count-->880<!--/v--> atoms with the same random numbers, so that the error bars are those of paired differences. The scans of Fig. 24.3 follow <!--v:tune_count-->660<!--/v--> atoms per point, which gives each ⟨n⟩ within about ten percent.
+The clouds of Fig. 24.1 follow the same <!--v:count-->880<!--/v--> atoms, and the error bars are those of paired differences. The scans of Fig. 24.3 follow <!--v:tune_count-->660<!--/v--> atoms per point, which gives ⟨n⟩ within ten percent.
 
 ## The apparatus
 
-Each draw follows <!--v:atoms-->440<!--/v--> atoms at two phases of the guided modes, with 28 radii and 16 axial levels. The statistical error of a single ⟨n⟩ is about ten percent in the clock pair and up to 25 percent in the stretched pair. The median over the draws has an error of about <!--v:median_error-->17<!--/v--> percent, from draws picked again at random. At the best end of every range the fit of Eq. (24.3) gives <!--v:law_n0_tone-->0.030<!--/v--> and <!--v:law_n0_stretched-->0.010<!--/v-->, close to the designs.
+Each draw follows <!--v:atoms-->440<!--/v--> atoms at two phases of the guided modes, with 28 radii and 16 axial levels. The statistical error of a single ⟨n⟩ is about ten percent in the clock pair and up to 25 percent in the stretched pair. The median over the draws has an error of about <!--v:median_error-->17<!--/v--> percent, from draws picked again at random. At the best end of every range Eq. (24.3) gives <!--v:law_n0_tone-->0.030<!--/v--> and <!--v:law_n0_stretched-->0.010<!--/v-->, close to the designs.
 
-The tones set again keep the settings of the design relative to the lines and to the axial frequency.
+Each search starts from the settings of all other apparatus. Further passes start from the two or three best settings that lie apart. The clock pair with one EOM below 10 G takes six of them, and the last one lowers 8 of its 32 estimates by more than 5 percent. The last pass of any other scheme lowers at most two. The light of one EOM, taken as independent tones, lowers 5 of the 32 estimates of the stretched pair. All conditions at once give at most 1.7 times the sum of their single changes.
 
-Each search starts from the settings of all other apparatus as well. A further one at the second minimum of the stretched pair with two EOMs lowers the estimates of eight apparatus by 4 to 11 percent, and the median by 2 percent. All conditions at once give at most twice the sum of their single changes. Three further clouds then give ⟨n⟩, since the lowest of several values with errors lies too low ([Eq. (14.4)](../14_polarization/APPENDIX.md#e-the-common-search)). For ⁸⁵Rb the cloud at the end of each search gives it. The medians of Fig. 24.5 have two errors. The choice of the 32 apparatus gives <!--v:opt_choice_low-->5<!--/v--> to <!--v:opt_choice_high-->10<!--/v--> percent, and the atoms of the clouds give <!--v:opt_atoms_low-->3<!--/v--> to <!--v:opt_atoms_high-->4<!--/v--> percent. A second route takes the estimates of the search, which have no statistical error, times the mean ratio of clouds and estimates. It returns every median within <!--v:opt_second_high-->11<!--/v--> percent.
+Three further clouds give ⟨n⟩, since the lowest of several values with errors lies too low ([Eq. (14.4)](../14_polarization/APPENDIX.md#e-the-common-search)). For ⁸⁵Rb one to three clouds give it. The choice of the 32 apparatus gives the medians of Fig. 24.5 an error of <!--v:opt_choice_low-->4<!--/v--> to <!--v:opt_choice_high-->11<!--/v--> percent, and the atoms give <!--v:opt_atoms_low-->1<!--/v--> to <!--v:opt_atoms_high-->4<!--/v--> percent. The estimates of the search times the mean ratio of clouds and estimates return every median within <!--v:opt_second_high-->18<!--/v--> percent.
 
 ## The Raman pulses in the same apparatus
 
@@ -28,9 +28,11 @@ Each search starts from the settings of all other apparatus as well. A further o
 
 with the angle θ drawn at random, and the second beam the same with x and y exchanged. Its circular part shifts |1,−1⟩ against |2,−1⟩, and the frequency of the beams follows a part of this shift.
 
-A search moves every setting of the pulse and of the pumping light by the estimate of [chapter 36](../36_raman_cooling/APPENDIX.md#c-the-search), at 12 distances from the axis and three pairs of phases of the two modes.
+A search moves every setting of the pulse and of the pumping light by the estimate of [chapter 36](../36_raman_cooling/APPENDIX.md#c-the-search), at 12 distances from the axis and three pairs of phases of the two modes. Every case then starts once more from the settings of all others.
 
-Four clouds of <!--v:pulses_atoms-->1,100<!--/v--> atoms, each at four pairs of phases, then give ⟨n⟩ and take no part in the choice of the settings. With 20 distances and five pairs of phases nine tenths of the estimates change by less than <!--v:pulses_finer-->5<!--/v--> percent. `core/test_raman_apparatus.py` compares the light of the pulses with a second calculation for both isotopes.
+Searches from random settings test the result (`python run.py elsewhere_pulses`). For each of <!--v:anywhere_cases-->20<!--/v--> cases they try <!--v:anywhere_look-->512<!--/v--> settings spread evenly over the whole range and go on from the best three that lie apart. None of these <!--v:anywhere_searches-->60<!--/v--> searches ends more than <!--v:anywhere_most-->1<!--/v--> percent below the settings of Fig. 37.1.
+
+Four clouds of <!--v:pulses_atoms-->1,100<!--/v--> atoms, each at four pairs of phases, then give ⟨n⟩ and take no part in the choice of the settings. With 20 distances and five pairs of phases nine tenths of the estimates change by less than <!--v:pulses_finer-->4<!--/v--> percent. `core/test_raman_apparatus.py` compares the light of the pulses with a second calculation for both isotopes.
 
 ## The AOM of the returned beam
 
