@@ -4,6 +4,7 @@
     python run.py optimized     results/optimized.json  the configurations of chapter 14 with one percent in the LP02 mode of every beam, at their settings and with every setting searched for this light
     python run.py launch        results/launch.json     two configurations of chapter 14 for the launch of the beams at the two ends of the fiber: several shares of LP02 against the sum of the phases of the two cooling beams, and Gaussian
                                                         beams with all their modes in fibers of five lengths, in the light for one mode
+    python run.py lengths       results/lengths.json    the estimate for these Gaussian beams in fibers of about 0.1, 1 and 1.5 m
     python run.py headline      results/headline.json   the cloud of the design to build now with this light, for the first page
 
 A stage runs for one cloud as shares:D2_tone. The clouds are those of core.clouds, and the light that of core.modes. Every part is stored in units/ and read back by a run that
@@ -113,7 +114,7 @@ def headline():
 
 
 SUMS = (0.0, 0.5, 1.0, 1.5)                                        # of the stage launch: the sum of the phases of the two cooling beams over pi
-GAUSSIAN_UM, MODES, LENGTHS_MM = 18.4, 8, (100.0, 100.9, 101.7, 102.6, 103.4)          # the radius of the beams at the ends of the fiber, the modes LP0m that they excite, and the lengths of the fiber
+GAUSSIAN_UM, MODES, LENGTHS_MM = 18.4, 8, (100.0, 100.9, 101.7, 102.6, 103.4)          # the radius of the beams at the ends of the fiber, the modes LP0m that they excite, and the lengths of the fiber, each a set of phases
 PLACES, BELOW_MM, RMS_MM = 16, 6.0, 1.1                            # the places of the atoms along the cloud, the distance of the cloud from the upper end, and its rms length (chapter 23)
 
 
@@ -165,7 +166,26 @@ def _stored(name, found):
     O.save(RESULTS, "launch.json", dict(radius_um=GAUSSIAN_UM, shares=M.shares_of_gaussian(GAUSSIAN_UM, MODES).tolist(), clouds={**before, name: found}))
 
 
-STAGES = dict(shares=shares, optimized=optimized, launch=launch, headline=headline)
+LONG_MM = tuple(base + more for base in (100.0, 1000.0, 1500.0) for more in (0.0, 0.9, 1.7, 2.6, 3.4))          # of the stage lengths. The fiber in the vacuum chamber is 1 to 1.5 m long
+
+
+def _at_length(job):
+    """the estimate at one place of a fiber of this length, for Gaussian beams from both ends"""
+    name, y, length, k = job
+    p, x = OPT.point(name, y)
+    return M.estimate_in(p, x, [tuple(Place(what, length)(k) for what in ("lattice", "forward", "returned"))])
+
+
+def lengths(name="D2 clock, EOM"):
+    """the estimate for the Gaussian beams of the stage launch in fibers of about 0.1, 1 and 1.5 m, without losses. The length enters through the phases of the modes alone"""
+    y = next(q["y"] for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if q["name"] == name and q["extinction_dB"] is None)
+    with Pool(WORKERS) as pool:
+        n = np.reshape(pool.map(_at_length, [(name, y, length, k) for length in LONG_MM for k in range(PLACES)], chunksize=2), (len(LONG_MM), PLACES)).mean(1)
+    O.save(RESULTS, "lengths.json", dict(name=name, places=PLACES, rows=[dict(length_mm=length, estimate=float(v)) for length, v in zip(LONG_MM, n)]))
+    print({length: round(float(v), 4) for length, v in zip(LONG_MM, n)}, flush=True)
+
+
+STAGES = dict(shares=shares, optimized=optimized, launch=launch, lengths=lengths, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

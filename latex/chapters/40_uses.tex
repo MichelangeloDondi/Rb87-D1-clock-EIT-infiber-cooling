@@ -4,7 +4,7 @@
 
 Cold atoms in a hollow-core fiber store light and sense forces. This chapter takes the cloud of the design to build now, in light with an extinction ratio of 20~dB, and computes what the axial ground level is worth for each of these uses. It also names the further step that each use needs, and what stands against the gain.
 
-The gain depends on the use (Fig.~\ref{fig:40.1}). Circular lattice light gives a memory with both beams from one end a factor of 220, with or without the cooling. An interferometer needs the cooling and a slow release together. A sensor of heating gains a factor of 4.9 from the cooling and most with one atom in each site, since the atoms of a shared site heat each other.
+The gain depends on the use (Fig.~\ref{fig:40.1}). Circular lattice light gives a memory with both beams from one end a factor of 220, with or without the cooling. An interferometer needs the cooling and a slow release together. A sensor of heating gains a factor of 8.1 from the cooling and most with one atom in each site, since the atoms of a shared site heat each other.
 
 \begin{figure}[tbp]
   \centering
@@ -33,30 +33,34 @@ The motion across the core limits the interferometer next. The two beams of the 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/40_uses/images/fig3_sensing.pdf}
-  \caption{\pagefig{40.3}{fig:40.3}\textbf{The cloud as a sensor.} (a) The atoms to count for a change of $\langle n\rangle$ by 0.01 equal to the counting error. (b) The smallest rate of heating that one run resolves with a wait of at most 100~ms, against its number of atoms. The dashed and the solid line hold the collisions in a cloud with the rms length of the molasses, and the dotted line stands for one atom in each site.}
+  \caption{\pagefig{40.3}{fig:40.3}\textbf{The cloud as a sensor.} (a) The atoms to count for a change of $\langle n\rangle$ by 0.01 equal to the counting error, in thermal clouds. (b) The smallest rate of heating that one run resolves with a wait of at most 100~ms, against its number of atoms. The lattice shakes along the fiber, or the intensity of its light fluctuates (dash-dotted). The dotted line stands for one atom in each site, the other lines for a cloud with the rms length of the molasses and its collisions.}
 \end{figure}
 
-After the cooling the atoms can wait in the lattice while its noise heats them. The heating shows as atoms above the ground level. In a cold cloud these are few, so that a small change stands out (Fig.~\ref{fig:40.3}a). The same change takes 460 times more atoms in the cloud as loaded.
+After the cooling the atoms can wait in the lattice while its noise heats them. In a cold cloud few atoms are above the ground level, so that a small change stands out (Fig.~\ref{fig:40.3}a). It takes 460 times more atoms in the cloud as loaded.
 
-The atoms of a shared site heat each other as well. Their collisions turn motion across the core into axial quanta, 19 per second for each partner (\hyperref[chapters:23_density:the-collisions-between-the-atoms-of-a-site]{chapter 23}). More atoms lower the counting error and raise this background (Fig.~\ref{fig:40.3}$b$). The best cloud of 1.1~mm holds about 600 atoms and resolves 0.21 quanta per second in one run. Atoms as loaded resolve 1.0 at best. Clouds of different density measure this background.
+The atoms of a shared site heat each other as well. Their collisions turn motion across the core into axial quanta, 19 per second for each partner (\hyperref[chapters:23_density:the-collisions-between-the-atoms-of-a-site]{chapter 23}). A collision leaves 45~percent of the atoms in the ground level. In 10~ms each partner therefore lifts 5~percent of the atoms above it.
 
-For intensity noise the rate of the best cloud stands for $-123$~dB/Hz at 602~kHz, twice the axial frequency \cite{Gehm1998_3914}. For a lattice that shakes along the fiber it stands for $9.5\times10^{-15}$ m/Hz1/2 at 301~kHz. With one atom in each site $10^{4}$ atoms would resolve 0.022 quanta per second and $-133$~dB/Hz. The atoms thus measure the noise where they sit, which no detector outside the fiber does. The \hyperref[chapters:35_repeated_pulses]{thermometry} that counts every atom above the ground level reads this change without a model.
+More atoms lower the counting error and raise this background (Fig.~\ref{fig:40.3}$b$). The best cloud of 1.1~mm holds about 2500 atoms, and 1000 to 6000 atoms come within a tenth of it. In one run it resolves 0.11 quanta per second of a lattice that shakes along the fiber, by $6.8\times10^{-15}$ m/Hz1/2 at 301~kHz. Clouds of other densities measure this background.
+
+Intensity noise at 602~kHz, twice the axial frequency, moves an atom by two levels at once \cite{Gehm1998_3914}. The same number of quanta then lifts half as many atoms. The cloud resolves 0.20 quanta per second, or $-123$~dB/Hz. With one atom in each site $10^{4}$ atoms would resolve $-130$~dB/Hz.
+
+No detector outside the fiber measures the noise where the atoms sit. The \hyperref[chapters:35_repeated_pulses]{thermometry} that counts every atom above the ground level reads this change without a model.
 
 \section{Rydberg excitation}\label{chapters:40_uses:rydberg-excitation}
 
-Photons interact strongly in a gas when one of them excites an atom to a Rydberg level and blocks the excitation of its neighbors. Cold Rydberg atoms have been observed in a hollow-core fiber \cite{Langbecker2017_R041402}. An electric field at the atoms moves the levels. In a fiber with a core of 60~$\mu m$ the shift of the level 29S corresponds to a field of 2.0 $\pm$ 1.3 V/cm \cite{Langbecker2017_R041402}. Higher levels interact over a longer range and move more in the same field. This field has to be measured first, with a low level, and the study holds no estimate for this use.
+Photons interact in a gas when one of them excites an atom to a Rydberg level that blocks its neighbors. In a fiber with a core of 60~$\mu m$ the shift of the level 29S corresponds to an electric field of 2.0 $\pm$ 1.3 V/cm \cite{Langbecker2017_R041402}. Higher levels move more in the same field, which has to be measured first. The study holds no estimate for this use.
 
 \section{Figures of merit}\label{chapters:40_uses:figures-of-merit}
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/40_uses/images/fig4_merit.pdf}
-  \caption{\pagefig{40.4}{fig:40.4}\textbf{Three figures of merit.} (a) The part of the atoms on the axis that a $\pi$ pulse of 20~$\mu s$ transfers. (b) The smallest rate of heating that $10^{4}$ atoms resolve with a wait of 100~ms, Eq.~\eqref{eq:40.1}, for one atom in each site. (c) The largest part of a stored pulse of light that comes back, on the probe transition of each pair. In (a) and (b) the axial levels have thermal populations. The gray areas are the clock pair in the light of one laser from 20 to 10~dB, and the dotted lines the lowest value measured in a hollow-core fiber \cite{Leong2020_5295}.}
+  \caption{\pagefig{40.4}{fig:40.4}\textbf{Three figures of merit.} (a) The part of the atoms on the axis that a $\pi$ pulse of 20~$\mu s$ transfers. (b) The smallest rate of heating that $10^{4}$ atoms resolve with a wait of 100~ms, Eq.~\eqref{eq:40.1}, for one atom in each site of a lattice that shakes. (c) The largest part of a stored pulse of light that comes back, on the probe transition of each pair. In (a) and (b) the axial levels have thermal populations. The gray areas are the clock pair in the light of one laser from 20 to 10~dB, and the dotted lines the lowest value measured in a hollow-core fiber \cite{Leong2020_5295}.}
 \end{figure}
 
 One number tells how useful the atoms are for each use, and the occupation changes these numbers in different ways (Fig.~\ref{fig:40.4}). The interferometer depends on the axial velocities, and its curve flattens below $\langle n\rangle$ $\approx$ 0.1. A pulse transfers 86~percent of the atoms at the lowest value measured in a fiber, and 92 to 93~percent after the cooling with one laser. A still lower occupation adds one percent.
 
-The sensor of heating gains from every further cooling. $N$ atoms with one in each site, whose levels are read without error before and after a wait $t$, resolve the rate
+The sensor of heating gains from every further cooling. $N$ atoms with one in each site of a lattice that shakes, whose levels are read without error before and after a wait $t$, resolve the rate
 \begin{equation}
 \delta\dot{n} = \frac{1 + \langle n\rangle}{t} \left(\frac{2 \langle n\rangle}{N}\right)^{1/2},
 \pageeq{40.1}{eq:40.1}

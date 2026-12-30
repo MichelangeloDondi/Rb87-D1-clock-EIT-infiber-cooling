@@ -2,6 +2,18 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.0.3
+
+Two corrections. A sensor of heating now follows the axial levels one by one, and the lengths of the fiber in the launch of the beams stand for sets of phases.
+
+**Fixed:**
+
+- [Chapter 40](chapters/40_uses/README.md#a-sensor-of-heating) had turned the count of atoms above the axial ground level into quanta as for thermal populations. A collision lifts an atom by several levels at once, and intensity noise lifts it by two. The populations of the levels are now followed for each kind of heating ([Eq. A40.5](chapters/40_uses/APPENDIX.md#c-the-counting-error)).
+- The best cloud of 1.1 mm then holds about 2500 atoms in place of 600. In one run it resolves 0.11 quanta per second of a lattice that shakes, in place of 0.21, and 0.20 quanta per second of intensity noise. With one atom in each site 10⁴ atoms resolve intensity noise of −130 dB/Hz in place of −133.
+- [Chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) follows the Gaussian beams through five fibers of about 100 mm. [The fiber in the vacuum chamber](docs/APPARATUS.md#the-guided-mode) is longer. The page now says that each length stands for one set of phases of the modes. For ten lengths near 1 m and 1.5 m the estimate lies between 0.027 and 0.052, within the span of the short fibers.
+
+No other value changes.
+
 ## 3.0.2
 
 One page now holds the numbers of a first experiment. The launch of the cooling beams takes the place of a phase drawn anew for each atom, and each use of the cold cloud states its trade-off.

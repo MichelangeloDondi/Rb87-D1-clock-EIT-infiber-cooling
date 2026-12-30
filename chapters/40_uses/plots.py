@@ -125,8 +125,8 @@ def sensing_figure(d):
         ax.text(n * (1.25 if side == "left" else 0.75), y * (0.72 if side == "left" else 1.25), said, ha=side, va="center", fontsize=style.TICK_PT)
     ax.set(xscale="log", yscale="log", xlabel="⟨n⟩", ylabel="atoms counted to see 0.01 quanta", xlim=(1e-3, 4), ylim=(5, 3e5), xticks=[0.001, 0.01, 0.1, 1], xticklabels=["0.001", "0.01", "0.1", "1"])
     w = s["shared"]
-    for key, color, ls, said, at, side in (("loaded", BLUE, style.DASHED, "as loaded, %.1f mm long" % w["length_mm"], (150, 6.5), "left"), ("rate_per_s", VERMILION, "-", "cooled, %.1f mm long" % w["length_mm"], (1.3e4, 0.36), "left"),
-                                           ("alone", GREEN, style.DOTTED if hasattr(style, "DOTTED") else ":", "cooled, one atom\nin each site", (450, 0.024), "left")):
+    for key, color, ls, said, at, side in (("loaded", BLUE, style.DASHED, "as loaded", (150, 6.5), "left"), ("rate_per_s", VERMILION, "-", "cooled", (1.6e4, 0.093), "left"),
+                                           ("intensity_per_s", ORANGE, (0, (4, 1.4, 1, 1.4)), "cooled, intensity noise", (125, 0.72), "left"), ("alone", GREEN, style.DOTTED if hasattr(style, "DOTTED") else ":", "cooled, one atom\nin each site", (450, 0.024), "left")):
         bx.plot(w["atoms"], w[key], color=color, ls=ls, lw=style.DATA_PT)
         bx.text(*at, said, ha=side, va="center", fontsize=style.TEXT_MIN_PT, linespacing=1.15)
     i = int(np.argmin(w["rate_per_s"]))
@@ -183,12 +183,13 @@ def page_values(d):
     w = s["shared"]
     i, per = int(np.argmin(w["rate_per_s"])), lambda key, n: float(np.exp(np.interp(np.log(n), np.log(w["atoms"]), np.log(w[key]))))
     rows = {int(r["runs"]): r for r in s["rows"]}
-    more = w["rate_per_s"][i] / rows[1]["rate_per_s"]["cooled"]          # of the best cloud with collisions over 10^4 atoms with one in each site: the noise power grows as the rate
-    v.update(noise_best="%.0f" % abs(rows[1]["intensity_dB"] + 10 * np.log10(more)), shake_best=pages.sci(rows[1]["shake_m"] * np.sqrt(more), 1))
+    wide = np.array(w["atoms"])[np.array(w["rate_per_s"]) < 1.1 * w["rate_per_s"][i]]          # the clouds within a tenth of the best one
+    v.update(noise_best="%.0f" % abs(w["noise_dB"]), shake_best=pages.sci(w["shake_m"], 1), share_low="%d" % (500 * round(wide[0] / 500)), share_high="%d" % (1000 * round(wide[-1] / 1000)), share_lift="%.0f" % (w["collisions_per_s"] * w["lifted"]),
+             share_stay="%.0f" % (100 * (1 - w["lifted"])), share_gives="%.1f" % (w["per_partner_per_s"] / w["collisions_per_s"]), share_noise=two(min(w["intensity_per_s"])), share_noise_alone=two(per("alone_intensity", 1e4)))
     v.update(share_heat="%.0f" % w["per_partner_per_s"], share_best="%d" % (100 * round(w["atoms"][i] / 100)), share_rate=two(w["rate_per_s"][i]), share_rate_1e4=two(per("rate_per_s", 1e4)), share_alone_1e4=two(per("alone", 1e4)), share_loaded=two(min(w["loaded"])),
              gain_sensor=two(min(w["loaded"]) / min(w["rate_per_s"])), gain_memory="%d" % (10 * round(0.1 * d["storage"]["cases"]["circular, still field"]["useful_us"] / d["storage"]["cases"]["as loaded, linear"]["useful_us"])), P_cooled=two(100 * (1 - d["release"]["levels"][0])))
-    v.update(ratio="%.0f" % (10 * round(s["ratio"] / 10)) if s["ratio"] < 1000 else "%.0f" % (100 * round(s["ratio"] / 100)), rate_10=two(rows[10]["rate_per_s"]["cooled"]), rate_10_loaded=two(rows[10]["rate_per_s"]["as loaded"]), noise_1="%.0f" % abs(rows[1]["intensity_dB"]),
-             noise_100="%.0f" % abs(rows[100]["intensity_dB"]), shake="%.0f" % (1e15 * rows[1]["shake_m"]), twice="%.0f" % (2 * s["axial_kHz"]), axial="%.0f" % s["axial_kHz"], P_loaded="%.0f" % (100 * (1 - d["release"]["loaded"][0])))
+    v.update(ratio="%.0f" % (10 * round(s["ratio"] / 10)) if s["ratio"] < 1000 else "%.0f" % (100 * round(s["ratio"] / 100)), rate_10=two(rows[10]["rate_per_s"]["cooled"]), rate_10_loaded=two(rows[10]["rate_per_s"]["as loaded"]), noise_1="%.0f" % abs(w["noise_alone_dB"]),
+             twice="%.0f" % (2 * s["axial_kHz"]), axial="%.0f" % s["axial_kHz"], P_loaded="%.0f" % (100 * (1 - d["release"]["loaded"][0])))
     return v
 
 

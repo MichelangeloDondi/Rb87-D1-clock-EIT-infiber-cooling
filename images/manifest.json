@@ -249,7 +249,7 @@
  },
  "steps": {
   "../chapters/14_polarization/results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
-  "../chapters/40_uses/results/sensing.json": "a276522beceb259d3fc293a74be0b691122fe1fcb97f1e7ab2ba9d2247c2e641"
+  "../chapters/40_uses/results/sensing.json": "9ee9dce5b53948262ef9409faa3f3ab7fb2533899afee4f073035574e8e27204"
  },
  "tests": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",

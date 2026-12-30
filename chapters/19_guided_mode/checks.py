@@ -15,7 +15,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("shares", "optimized", "launch")
+d = plots.load("shares", "optimized", "launch", "lengths")
 r = np.linspace(0.5, 24.0, 48)
 one, two = M.Two(), M.Two(0.01, 2.0)
 report("without the second mode the profile and its slope are those of core.trap and core.orbits",
@@ -47,5 +47,8 @@ if "launch" in d:
     a, b = next(r for r in q if r["share"] == run.SEARCH_SHARE and not r["sum_over_pi"]), d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"]["held"]
     spread = np.std(a["by_phase"], ddof=1) / np.sqrt(len(a["by_phase"]))          # the atoms at each phase of the lattice are one part of the error
     report("with equal profiles the clouds of the stages launch and optimized agree within three standard errors", abs(a["n_window"] - b["n_window"]) < 3 * np.hypot(max(a["sem_window"], spread), b["sem_window"]), "%.4f and %.4f" % (a["n_window"], b["n_window"]))
+short, launched = {r["length_mm"]: r["estimate"] for r in d["lengths"]["rows"]}, d["launch"]["clouds"][d["lengths"]["name"]]["beams"]          # the estimate of the stage lengths and the trajectories of the stage launch
+off = [short[b["length_mm"]] / b["held"]["n_window"] - 1 for b in launched]
+report("in five fibers of about 0.1 m the estimate follows the trajectories within a tenth", max(map(abs, off)) < 0.1, ", ".join("%+.0f %%" % (100 * v) for v in off))
 chapter.refinement(HERE, plots.page_content())
 finish()

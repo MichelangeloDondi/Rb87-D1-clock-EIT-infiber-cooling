@@ -799,11 +799,11 @@ def uses_content(root):
     below = next(r["n_window"] for r in read("28_lattice_map", "equal")["rows"] if r["name"] == "D2 clock, EOM" and r["wavelength_nm"] == 1064.0 and r["power_W"] == top["power_W"])
     w, light = n["shared"], overview.both_methods(root)["87 D2 clock, EOM"]          # the smallest rate of heating with the collisions, and the light searched for the number of atoms
     guide, best = next(g["kept"] for g in r["guide"] if (g["final"], g["ramp_ms"]) == (0.25, 5.0)), int(np.argmin(w["rate_per_s"]))
-    more = dict(use_heat="%.0f" % w["per_partner_per_s"], use_best_atoms="%d" % (100 * round(w["atoms"][best] / 100)), use_best_rate=plain(w["rate_per_s"][best]), use_guide="%.0f" % (100 * guide),
-                use_across="%.0f" % (100 * r["across"]), use_noise_best="%.0f" % abs(n["rows"][0]["intensity_dB"] + 10 * np.log10(w["rate_per_s"][best] / n["rows"][0]["rate_per_s"]["cooled"])), use_above=plain(100 * (1 - r["levels"][0])),
+    more = dict(use_best_atoms="%d" % (100 * round(w["atoms"][best] / 100)), use_best_rate=plain(w["rate_per_s"][best]), use_guide="%.0f" % (100 * guide),
+                use_across="%.0f" % (100 * r["across"]), use_noise_best="%.0f" % abs(w["noise_dB"]), use_best_noise=plain(min(w["intensity_per_s"])), use_lift="%.0f" % (w["collisions_per_s"] * w["lifted"]), use_above=plain(100 * (1 - r["levels"][0])),
                 **{"use_light_" + case.split()[0]: plain(light[case][0]) for case in ("ideal", "1e4 atoms", "1e5 atoms")})
     return dict(more, circular_eom=plain(min(circular)), circular_deep=plain(top["n_window"]), circular_deep_lin=plain(below), circular_deep_W="%g" % top["power_W"], use_wide=plain(even), use_circle_d1=plain(circled), use_circle_free=plain(freed), use_shift=plain(abs(1e3 * read("39_circular_lattice", "shifts")["others_kHz"]["clock"]["0"])), use_home="%.0f" % (100 * own["home"]), use_t_linear="%.2f" % ms("linear"), use_zero="%.2f" % s["zero_G"], use_t_still="%.0f" % ms("circular, still field"), use_t_held=plain(h["free_space_ms"]), use_t_long=plain(h["long_ms"]), use_free_gradient=plain(float(np.mean(h["gradient"]["free space"]))), use_bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], use_bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], use_t_best="%.0f" % ms("lower field, gradient 0 mG"), use_lower="%.0f" % abs(1e3 * s["lower_G"]), use_T_low="%.0f" % (1e3 * r["cases"]["cooled, lowered"]["T_uK"]),
-                use_moved="%.0f" % (100 * np.interp(20.0, r["taus_us"], r["cases"]["cooled, lowered"]["transferred"])), use_noise="%.0f" % abs(n["rows"][0]["intensity_dB"]), use_clock=sci(shot, 1))
+                use_moved="%.0f" % (100 * np.interp(20.0, r["taus_us"], r["cases"]["cooled, lowered"]["transferred"])), use_noise="%.0f" % abs(w["noise_alone_dB"]), use_clock=sci(shot, 1))
 
 
 def _with_kept(left):

@@ -31,12 +31,23 @@ spread = np.std(counts / (1 - counts))
 report("the counting error of <n> is that of Eq. (A40.4)", abs(spread / (np.sqrt(n / (1 + n) * (1 - n / (1 + n)) / N) * (1 + n) ** 2) - 1) < 0.05, "%.2e" % spread)
 w, n = d["sensing"]["shared"], d["sensing"]["n_cooled"]
 want = (1 + n) * np.sqrt(2 * n / np.array(w["atoms"])) / 0.1
-report("with one atom in each site the smallest rate of heating is that of Eq. (40.1)", np.allclose(w["alone"], want, rtol=1e-9), "%.4f per second for %.0f atoms" % (w["alone"][0], w["atoms"][0]))
-rng, N, partners, t = np.random.default_rng(41), 20000, 0.5, 0.05         # counts of two thermal clouds, before and after a wait with collisions
-later = n + w["per_partner_per_s"] * partners * t
-draw = lambda m: (lambda c: c / (1 - c))(rng.binomial(N, m / (1 + m), 4000) / N)
-got, want = np.std(draw(later) - draw(n)) / t, np.sqrt((n * (1 + n) ** 2 + later * (1 + later) ** 2) / N) / t
-report("with collisions it is that of Eq. (A40.5), from simulated counts", abs(got / want - 1) < 0.05, "%.4f and %.4f per second" % (got, want))
+report("with one atom in each site the smallest rate of heating is that of Eq. (40.1)", np.allclose(w["alone"], want, rtol=5e-3), "%.4f and %.4f per second for %.0f atoms" % (w["alone"][0], want[0], w["atoms"][0]))
+rng, count, rate, t = np.random.default_rng(41), 200000, 2.0, 0.05         # atoms that jump between the levels one by one, with half a partner in the site and intensity noise of two quanta per second
+kick = np.cumsum(run.CO.after(200.0, levels=run.LEVELS), axis=0)
+start = rng.geometric(1 / (1 + n), count) - 1
+def followed(level, noise, steps=100):
+    """the share of the atoms above the ground level after the time t"""
+    level, dt = level.copy(), t / steps
+    for _ in range(steps):
+        up, down = (level + 1.0) * (level + 2) / 4 * noise * dt, level * (level - 1.0) / 4 * noise * dt
+        u = rng.random(count)
+        level = np.where(u < up, level + 2, np.where(u < up + down, level - 2, level))
+        met = np.nonzero(rng.random(count) < 0.5 * w["collisions_per_s"] * dt)[0]
+        level[met] = np.minimum((rng.random(len(met))[None] > kick[:, np.minimum(level[met], run.LEVELS - 1)]).sum(0), run.LEVELS - 1)
+    return float(np.mean(level > 0))
+G, P = w["collisions_per_s"] * (np.diff(kick, axis=0, prepend=0) - np.eye(run.LEVELS)) * 0.5 + rate * run.heating("intensity"), (n / (1 + n)) ** np.arange(run.LEVELS) / (1 + n)
+got, want = followed(start, rate), 1 - (run.expm(G * t) @ P)[0]
+report("the levels of Eq. (A40.5) with intensity noise and collisions are those of atoms that jump one by one", abs(got - want) < 4 * np.sqrt(want / count), "%.4f and %.4f of the atoms above the ground level" % (got, want))
 cold = d["merit"]["lowered"]["transferred"][0]                # of the coldest cloud of Fig. 40.4, whose atoms fill the velocities up to one recoil evenly
 u = np.linspace(0, run.V_LATTICE, 20001)
 W, tau = np.hypot(np.pi / (1e-6 * run.PULSE_US), 4 * np.pi * u / 780.241e-9), 1e-6 * run.PULSE_US

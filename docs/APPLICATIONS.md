@@ -18,7 +18,7 @@ The axial cooling acts on one of the three motions. Uses that depend on the velo
 
 An interferometer has most of its gain at ⟨n⟩ ≈ 0.1 (Fig. 2a). Experiments with motional states gain from every further cooling, and so does a sensor of heating.
 
-The number of atoms is the trade-off that all these uses share. A memory takes several 10⁵ atoms (Fig. 2c). A sensor of heating works best with about <!--v:use_best_atoms-->600<!--/v-->, because the atoms of a shared site heat each other. Motional states stand between the two. With the light optimized for each cloud ⟨n⟩ is <!--v:use_light_ideal-->0.016<!--/v--> for one atom in a site, <!--v:use_light_1e4-->0.022<!--/v--> for 10⁴ atoms and <!--v:use_light_1e5-->0.060<!--/v--> for 10⁵ ([chapter 23](../chapters/23_density/README.md#light-for-several-atoms-in-a-site)).
+The number of atoms is the trade-off that all these uses share. A memory takes several 10⁵ atoms (Fig. 2c). A sensor of heating works best with about <!--v:use_best_atoms-->2500<!--/v-->, because the atoms of a shared site heat each other. Motional states stand between the two. With the light optimized for each cloud ⟨n⟩ is <!--v:use_light_ideal-->0.016<!--/v--> for one atom in a site, <!--v:use_light_1e4-->0.022<!--/v--> for 10⁴ atoms and <!--v:use_light_1e5-->0.060<!--/v--> for 10⁵ ([chapter 23](../chapters/23_density/README.md#light-for-several-atoms-in-a-site)).
 
 Cold atoms inside hollow-core fibers have shown slow light and all-optical switching at low light levels [1]. They have given Lamb–Dicke spectroscopy toward a fiber-based lattice clock [2]. The sections below name the experiments closest to each use.
 
@@ -70,7 +70,7 @@ and a lattice that shakes heats at ν_z. Such a measurement tells which part of 
 
 *__Fig. 5. The cloud as a sensor of heating.__ (a) The atoms to count for a change of ⟨n⟩ by 0.01 equal to the counting error. (b) The smallest rate of heating that one run resolves against its number of atoms, for a cloud of the length of the molasses and for one atom in each site ([chapter 40](../chapters/40_uses/README.md#a-sensor-of-heating)).*
 
-The trade-off is the number of atoms (Fig. 5b). More of them lower the counting error, but each partner in a site heats an atom by <!--v:use_heat-->19<!--/v--> quanta per second. The best cloud of 1.1 mm holds about <!--v:use_best_atoms-->600<!--/v--> atoms. One run with a wait of 100 ms then resolves <!--v:use_best_rate-->0.21<!--/v--> quanta per second, which an intensity noise of −<!--v:use_noise_best-->123<!--/v--> dB/Hz causes. One atom in each site would bring 10⁴ atoms to −<!--v:use_noise-->133<!--/v--> dB/Hz.
+The trade-off is the number of atoms (Fig. 5b). More of them lower the counting error, but in 10 ms each partner in a site lifts <!--v:use_lift-->5<!--/v--> percent of the atoms above the ground level. The best cloud of 1.1 mm holds about <!--v:use_best_atoms-->2500<!--/v--> atoms. One run with a wait of 100 ms then resolves <!--v:use_best_rate-->0.11<!--/v--> quanta per second of a lattice that shakes. Intensity noise moves an atom by two levels at once, and the limit is <!--v:use_best_noise-->0.20<!--/v--> quanta per second or −<!--v:use_noise_best-->123<!--/v--> dB/Hz. One atom in each site would bring 10⁴ atoms to −<!--v:use_noise-->130<!--/v--> dB/Hz.
 
 What is missing: nothing beyond the cooling and its thermometry. This use also takes the fewest atoms, and can therefore come first.
 

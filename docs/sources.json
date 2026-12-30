@@ -3693,7 +3693,19 @@
 "launch30_clock_high": [
 "chapters/19_guided_mode/results/launch.json"
 ],
+"lengths_high": [
+"chapters/19_guided_mode/results/lengths.json"
+],
+"lengths_low": [
+"chapters/19_guided_mode/results/lengths.json"
+],
 "lo_1": [],
+"near_high": [
+"chapters/19_guided_mode/results/lengths.json"
+],
+"near_low": [
+"chapters/19_guided_mode/results/lengths.json"
+],
 "phase_other": [],
 "power_best": [],
 "power_none": [],
@@ -8291,6 +8303,9 @@
 "share_heat": [
 "chapters/40_uses/results/sensing.json"
 ],
+"share_stay": [
+"chapters/40_uses/results/sensing.json"
+],
 "stay_quarter": [
 "chapters/40_uses/results/release.json"
 ]
@@ -8372,19 +8387,28 @@
 "shake_best": [
 "chapters/40_uses/results/sensing.json"
 ],
-"share_alone_1e4": [
-"chapters/40_uses/results/sensing.json"
-],
 "share_best": [
 "chapters/40_uses/results/sensing.json"
 ],
 "share_heat": [
 "chapters/40_uses/results/sensing.json"
 ],
-"share_loaded": [
+"share_high": [
+"chapters/40_uses/results/sensing.json"
+],
+"share_lift": [
+"chapters/40_uses/results/sensing.json"
+],
+"share_low": [
+"chapters/40_uses/results/sensing.json"
+],
+"share_noise": [
 "chapters/40_uses/results/sensing.json"
 ],
 "share_rate": [
+"chapters/40_uses/results/sensing.json"
+],
+"share_stay": [
 "chapters/40_uses/results/sensing.json"
 ],
 "stay_quarter": [
@@ -9637,6 +9661,9 @@
 "use_best_atoms": [
 "chapters/40_uses/results/sensing.json"
 ],
+"use_best_noise": [
+"chapters/40_uses/results/sensing.json"
+],
 "use_best_rate": [
 "chapters/40_uses/results/sensing.json"
 ],
@@ -9647,11 +9674,11 @@
 "use_guide": [
 "chapters/40_uses/results/release.json"
 ],
-"use_heat": [
-"chapters/40_uses/results/sensing.json"
-],
 "use_home": [
 "chapters/17_stretched_pair/results/own.json"
+],
+"use_lift": [
+"chapters/40_uses/results/sensing.json"
 ],
 "use_light_1e4": [
 "chapters/14_polarization/results/occupied.json"

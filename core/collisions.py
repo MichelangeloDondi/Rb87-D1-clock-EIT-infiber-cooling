@@ -25,7 +25,7 @@ from functools import lru_cache
 
 import numpy as np
 from scipy.optimize import brentq
-from scipy.special import spherical_jn, spherical_yn
+from scipy.special import eval_genlaguerre, gammaln, spherical_jn, spherical_yn
 
 import config
 from . import constants as C, trap
@@ -110,9 +110,8 @@ def deflect(v, w, c, turn):
     return 0.5 * (v + w) + half, 0.5 * (v + w) - half, 0.5 * speed * along
 
 
-def quanta(T_uK=config.STARTS["default"][0], z0_um=None, count=20000, levels=40):
-    """the probability that a collision leaves an atom of the axial ground level in each axial level of a harmonic site with the zero-point amplitude z0_um (that of a site on the axis by default), when
-    both atoms have the temperature T_uK across the core: the mean over drawn collisions of the Poisson distribution of the kick"""
+def _kicks(T_uK, z0_um, count):
+    """the squares of the axial kicks of drawn collisions, in units of hbar / z0_um: the quanta that each one gives an atom of the ground level on average"""
     from . import motion as MO
     from .orbits import KIN
     z0 = z0_um or MO.LATTICE.eta_t / (2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-3))
@@ -124,9 +123,26 @@ def quanta(T_uK=config.STARTS["default"][0], z0_um=None, count=20000, levels=40)
     drawn = rng.choice(len(E), size=count, p=p / p.sum())
     c = np.array([np.interp(q, table()[1][np.argmin(np.abs(ENERGIES_UK - E[i]))], COSINES) for q, i in zip(rng.random(count), drawn)])
     kick = np.array([deflect(v[i], w[i], x, q)[2] for i, x, q in zip(drawn, c, rng.random(count))])
-    eta2 = (C.MASS * kick / C.HBAR * 1e-6 * z0)[:, None] ** 2
+    return (C.MASS * kick / C.HBAR * 1e-6 * z0) ** 2
+
+
+def quanta(T_uK=config.STARTS["default"][0], z0_um=None, count=20000, levels=40):
+    """the probability that a collision leaves an atom of the axial ground level in each axial level of a harmonic site with the zero-point amplitude z0_um (that of a site on the axis by default), when
+    both atoms have the temperature T_uK across the core: the mean over drawn collisions of the Poisson distribution of the kick"""
+    eta2 = _kicks(T_uK, z0_um, count)[:, None]
     each = np.exp(-eta2) * np.cumprod(np.hstack([np.ones((count, 1)), eta2 / np.arange(1, levels)]), axis=1)
     return each.mean(axis=0)
+
+
+def after(T_uK=config.STARTS["default"][0], z0_um=None, count=4000, levels=60):
+    """the matrix of the probabilities that a collision takes an atom from each axial level (column) to each one (row): |<m| exp(i k z) |n>|^2 of a harmonic site, the mean over drawn collisions. Its first column is quanta(). The
+    highest level collects what goes beyond"""
+    eta2, out = np.maximum(_kicks(T_uK, z0_um, count), 1e-300), np.zeros((levels, levels))
+    for m in range(levels):
+        for n in range(m + 1):
+            out[m, n] = out[n, m] = np.mean(np.exp(-eta2 + (m - n) * np.log(eta2) + gammaln(n + 1) - gammaln(m + 1)) * eval_genlaguerre(n, m - n, eta2) ** 2)
+    out[-1] += 1 - out.sum(axis=0)
+    return out
 
 
 def met(count=4000, rounds=200, start="default", atoms=None):

@@ -83,7 +83,7 @@ A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap, 10 ms 
 
 *__Fig. 7. Five uses gain from the cooling, each with a trade-off.__ The gain over the cloud as loaded, with the values themselves, after 10 ms of cooling with one laser at 20 dB and with one further step.*
 
-A sensor of heating can come first, since it works best with about <!--v:use_best_atoms-->600<!--/v--> atoms. An atom interferometer has most of its gain at ⟨n⟩ = 0.1 and then needs cooling across the core. Experiments with motional states gain from every further cooling. A memory for light takes several 10⁵ atoms and a lattice of circular light ([chapter 39](chapters/39_circular_lattice/README.md)). [Applications](docs/APPLICATIONS.md) sets each use and its trade-off beside published work, and [implementations](docs/IMPLEMENTATIONS.md) says what each way to build the setup adds.
+A sensor of heating can come first, since it works best with about <!--v:use_best_atoms-->2500<!--/v--> atoms. An atom interferometer has most of its gain at ⟨n⟩ = 0.1 and then needs cooling across the core. Experiments with motional states gain from every further cooling. A memory for light takes several 10⁵ atoms and a lattice of circular light ([chapter 39](chapters/39_circular_lattice/README.md)). [Applications](docs/APPLICATIONS.md) sets each use and its trade-off beside published work, and [implementations](docs/IMPLEMENTATIONS.md) says what each way to build the setup adds.
 
 ## Chapters
 
@@ -109,7 +109,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.0.2 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.0.3 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

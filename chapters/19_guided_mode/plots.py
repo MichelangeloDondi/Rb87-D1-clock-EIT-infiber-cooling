@@ -279,6 +279,9 @@ def page_values(d):
                 v["alone_" + ("clock" if "clock" in r["name"] else "stretched")] = pages.plain(r["n_window"])
         s = 100 * np.array(d["launch"]["shares"])
         v.update(beam_other="%.1f" % (100 - s[0]), beam_third=two(s[2]), beam_fourth=two(s[3]), beam_radius="%.1f" % d["launch"]["radius_um"])
+    if "lengths" in d:                                             # the estimates for the beams of the stage launch: in the five short fibers, and near 1 m and 1.5 m
+        for key, n in (("near", [r["estimate"] for r in d["lengths"]["rows"] if r["length_mm"] < 500]), ("lengths", [r["estimate"] for r in d["lengths"]["rows"] if r["length_mm"] > 500])):
+            v.update({key + "_low": pages.plain(min(n)), key + "_high": pages.plain(max(n))})
     wide = [w for w in np.linspace(best, 0.85 * a, 400) if share(w) < 0.002]          # the radii that give the LP02 mode less than 0.2 percent of the guided power
     v.update(waist_from="%.1f" % min(wide), waist_to="%.1f" % max(wide))
     return v
@@ -307,7 +310,7 @@ def pure_block(d):
 
 
 def page_content():
-    d = load("shares", "optimized", "launch")
+    d = load("shares", "optimized", "launch", "lengths")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -316,7 +319,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("shares", "optimized", "launch")
+    d = load("shares", "optimized", "launch", "lengths")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

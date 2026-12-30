@@ -42,12 +42,22 @@ N = \frac{P (1 - P) (1 + \langle n\rangle)^4}{\delta^2}
 \pageeq{A40.4}{eq:A40.4}
 \end{equation}
 
-\noindent atoms for one standard deviation. A rate of heating follows from two readings, with and without the wait. Intensity noise heats by Eq.~(1) of \hyperref[docs:applications:motional-states-and-sensors-of-noise]{Applications}. A lattice that shakes with the spectral density $S_x$($\omega$) heats by $\pi m \omega_z^{3} S_x$($\omega_z$)/$2\hbar$ quanta per second \cite{Gehm1998_3914}.
-
-In a shared site the collisions add $h = 19$ quanta per second for each partner, the product of their rate and of the quanta that each one gives an atom (\hyperref[chapters:23_density:the-collisions-between-the-atoms-of-a-site]{chapter 23}). With $N_p$ partners and the wait $t$ the smallest rate of $N$ atoms is
+\noindent atoms for one standard deviation. A rate of heating follows from two readings, with and without the wait. The count finds the share of the atoms above the ground level, so that each kind of heating enters with its own steps. The populations $P_n$ of the levels obey
 \begin{equation}
-\delta\dot{n} = \frac{1}{t} \left[\frac{s(\langle n\rangle) + s(\langle n\rangle + h N_\mathrm{p} t)}{N}\right]^{1/2}, \qquad s(n) = n (1 + n)^2,
+\frac{d P_n}{dt} = \sum_m \left(W_{nm} P_m - W_{mn} P_n\right).
 \pageeq{A40.5}{eq:A40.5}
 \end{equation}
 
-\noindent which is Eq.~\eqref{eq:40.1} without partners. Fig.~\ref{fig:40.3}$b$ takes the wait up to 100~ms that makes it smallest, and the partners of a cloud of 1.1~mm rms length.
+A lattice that shakes along the fiber moves an atom by one level. The rates are $W_{n+1,n} = (n + 1) \dot{n}$ upward and $W_{n-1,n} = n \dot{n}$ downward. The mean grows by $\dot{n}$ quanta per second, and thermal populations stay thermal. With the spectral density $S_x$($\omega$) this rate is $\pi m \omega_z^{3} S_x$($\omega_z$)/$2\hbar$ \cite{Gehm1998_3914}.
+
+Intensity noise moves an atom by two levels. The rates are $W_{n+2,n} = (n + 1)(n + 2) \dot{n}/4$ upward and $W_{n-2,n} = n (n - 1) \dot{n}/4$ downward. Here $\dot{n}$ is the rate at which the mean grows out of the ground level, Eq.~(1) of \hyperref[docs:applications:motional-states-and-sensors-of-noise]{Applications} with $\langle n\rangle = 0$. The share above the ground level grows at half this rate.
+
+The $N_p$ partners of an atom add $N_p$ $\Gamma_1$ $K_{nm}$, with $\Gamma_1$ the collision rate for one partner and $K_{nm}$ the probability that a collision takes the atom from the level $m$ to $n$. This probability is the mean of |$\langle n| \exp(ikz) |m\rangle$|$^{2}$ over the kicks $\hbar k$ of \hyperref[chapters:23_density:the-collisions-between-the-atoms-of-a-site]{chapter 23}. Each partner gives 19 quanta per second, and 45~percent of the collisions leave an atom in the ground level.
+
+With $P$ the share of the atoms above the ground level before the wait and $P'$ the share after it, $N$ atoms resolve
+\begin{equation}
+\delta\dot{n} = \left(\frac{\partial P'}{\partial \dot{n}}\right)^{-1} \left[\frac{P (1 - P) + P' (1 - P')}{N}\right]^{1/2},
+\pageeq{A40.6}{eq:A40.6}
+\end{equation}
+
+\noindent which is Eq.~\eqref{eq:40.1} for a lattice that shakes and one atom in each site. Fig.~\ref{fig:40.3}$b$ takes the wait up to 100~ms that makes it smallest, and the partners of a cloud of 1.1~mm rms length.

@@ -395,16 +395,20 @@ def paths(lattice, start="default", count=12, atoms=128, levels=16, time_us=3000
     return (radii, np.full(atoms, 1.0 / atoms), share), kept
 
 
-def estimate(p, x, share, pairs=5, start="default", levels=(1, 3, 8), returned=None, order=0):
-    """<n> of core.level_rates with this share of the power of every beam in the LP02 mode, over pairs of phases of the two modes. The returned light has the share of the last argument where it is given"""
+def estimate_in(p, x, lights, start="default", levels=(1, 3, 8)):
+    """<n> of core.level_rates averaged over the lights, a list of (lattice, forward cooling light, returned cooling light)"""
     out = []
-    for (a, b), c in zip(phases(pairs), back_phases(pairs, order)):
-        lattice, cooling = Two(share, a), Two(share, b)
-        with guided(lattice, cooling, None if returned is None else Two(returned, c)):
+    for lattice, cooling, returned in lights:
+        with guided(lattice, cooling, returned):
             way, kept = paths(lattice, start)
             out.append((kept, LR.Estimate(p, x, start, pairs=levels, paths=way).mean()))
     w, n = np.array(out).T
     return float(w @ n / w.sum())
+
+
+def estimate(p, x, share, pairs=5, start="default", levels=(1, 3, 8), returned=None, order=0):
+    """<n> of core.level_rates with this share of the power of every beam in the LP02 mode, over pairs of phases of the two modes. The returned light has the share of the last argument where it is given"""
+    return estimate_in(p, x, [(Two(share, a), Two(share, b), None if returned is None else Two(returned, c)) for (a, b), c in zip(phases(pairs), back_phases(pairs, order))], start, levels)
 
 
 def _job(args):
