@@ -12,6 +12,7 @@ Fig. V14.1 (images/figV1_axis.png): <n> of one atom on the axis with the two com
 Fig. V14.2 (images/figV2_angles.png): <n> of the same atom over the angles of the two ellipses.
 Fig. V14.3 (images/figV3_waves.png): <n> against the time of clouds whose whole motion is a wave function, and on classical orbits across the core.
 Fig. V14.4 (images/figV4_minima.png): the ends of searches from other settings over the estimate at the settings of the chapter.
+Fig. V14.5 (images/figV5_hot.png): <n> of the clouds, whose sites keep 16 axial levels, and with the atoms of the levels above them.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -42,7 +43,7 @@ PURE_AT = 35.0                                                     # where a fig
 DASHES = ("-", (0, (5, 1.5)), (0, (3, 1.2)), (0, (1.5, 1.2)), (0, (0.8, 1.4)))
 MARKERS = "osD^v"
 minus = lambda text: str(text).replace("-", "−")
-sci, two_figures = pages.sci, pages.two_figures
+sci, two_figures, plain = pages.sci, pages.two_figures, pages.plain
 pm = lambda v, e: "%.2f ± %.2f" % (v, e) if v >= 0.1 else "(%.1f ± %.1f) × 10⁻²" % (100 * v, 100 * e)
 
 
@@ -364,6 +365,40 @@ def minima_figure(d):
     figures.save(fig, IMAGES, "figV4_minima", [os.path.join(RESULTS, "minima.json")])
 
 
+HOT_SHOWN = [("D2 clock, EOM", "D2, clock pair, one EOM"), ("D2 clock, EOM, 25 G", "D2, clock pair, one EOM, 25 G"), ("D2 clock, AOMs", "D2, clock pair, AOMs"), ("D2 stretched, EOM", "D2, stretched pair, one EOM"), ("D2 stretched, AOMs", "D2, stretched pair, AOMs"),
+             ("D1 clock, EOM", "D1, clock pair, one EOM"), ("D1 clock, laser", "D1, clock pair, pump laser"), ("D1 clock, AOMs", "D1, clock pair, AOMs"), ("D1 clock, toned", "D1, clock pair, AOMs, shifting tone"),
+             ("D1 stretched, EOM", "D1, stretched pair, one EOM"), ("D1 stretched, AOMs", "D1, stretched pair, AOMs"), ("D1 stretched, toned", "D1, stretched pair, AOMs, shifting tone"),
+             ("87 end, far", "pulses on |1,−1⟩, further laser"), ("87 m = 0, far", "pulses on |1,0⟩, further laser"), ("87 end, near", "pulses on |1,−1⟩, AOMs"), ("87 m = 0, near", "pulses on |1,0⟩, AOMs")]          # the rows of Fig. V14.5
+
+
+def with_levels(r):
+    """<n> of a row of results/hot.json with the atoms of the further axial levels, and its error"""
+    return r["n_window"] + r["adds"], float(np.hypot(r["sem_window"], r["sem"]))
+
+
+def hot_figure(d):
+    """<n> of the configurations in pure light for clouds whose sites keep 16 axial levels, and with the atoms of the levels above them"""
+    found, inks = {r["name"]: r for r in d["hot"]["rows"] if r["extinction_dB"] is None}, {"D2": INK["D2"], "D1": INK["D1"], "87": style.OKABE_ITO["vermilion"]}
+    rows = [(name, said) for name, said in HOT_SHOWN if name in found]
+    tall = 0.46 * len(rows) + 2.1
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.345, 1.15 / tall, 0.63, 1 - 1.95 / tall])
+    for k, (name, _) in enumerate(rows):
+        r, ink = found[name], inks[name[:2]]
+        if k % 2:
+            ax.axhspan(k - 0.5, k + 0.5, color=style.LIGHT, alpha=0.25, lw=0, zorder=0)
+        for (n, e), face, shift in (((r["n_window"], r["sem_window"]), ink, -0.15), (with_levels(r), "white", 0.15)):
+            ax.errorbar([n], [k + shift], xerr=[[e], [e]], ls="none", marker="o", ms=4.2, mfc=face, mec=ink, color=ink, elinewidth=0.9, zorder=3)
+    ax.set(xscale="log", xlim=(3.5e-4, 0.05), ylim=(len(rows) - 0.5, -0.5), xlabel="⟨n⟩ from 7 to 10 ms")
+    ax.set_xticks([0.0005, 0.001, 0.002, 0.005, 0.01, 0.02], ["0.0005", "0.001", "0.002", "0.005", "0.01", "0.02"])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    figures.row_names(ax, range(len(rows)), [said for _, said in rows])
+    look = dict(ls="none", marker="o", ms=4.2, mec=style.INK, color=style.INK)
+    fig.legend(handles=[Line2D([], [], mfc=style.INK, label="16 axial levels", **look), Line2D([], [], mfc="white", label="with the atoms of the levels above", **look)], loc="upper center", bbox_to_anchor=(0.66, 1.0), ncol=2, frameon=False, fontsize=style.TICK_PT, handletextpad=0.3, columnspacing=1.6)
+    figures.save(fig, IMAGES, "figV5_hot", [os.path.join(RESULTS, "hot.json")])
+
+
 def _axis_names():
     short = {"no pump, near zero field": "no pump, low field", "no pump, high field": "no pump, high field", "second tone, clock field": "second EOM tone"}
     return [(name, line, "%s line, %s" % (line, short[name])) for name, line, _ in run.AXIS]
@@ -549,11 +584,24 @@ def page_values(d):
         above = [r["y"][6] for r in d["equal"]["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] in (15.0, 10.0)]
         v["pump_above"] = "%.0f to %.0f" % (min(above), max(above))
         v["minima_angle"] = "%.0f to %.0f" % (min(tilt), max(tilt))
+    if "hot" in d:                                                 # the atoms of the axial levels that the clouds leave out
+        q = {(r["name"], r["extinction_dB"]): r for r in d["hot"]["rows"]}
+        part = lambda r: next(g for g in r["parts"] if g["low"] == 16)
+        said = lambda n, e: "%.4f ± %.4f" % (n, e)
+        clock, pulses = q["D2 clock, EOM", None], [q[name, None] for name in run.HOT_PULSES]
+        near = [r["adds"] for (name, _), r in q.items() if name.startswith("D2") and name != run.HOT_MORE[0][0]]          # the four pairs of the D2 line, without the clock pair at 25 G
+        def lower(pair):
+            """the change in the group of lower starting levels, the mean over the clouds of one pair of sublevels"""
+            n, e = np.array([(r["lower"], r["lower_sem"]) for (name, _), r in q.items() if "lower" in r and pair in name]).T
+            return float((n / e ** 2).sum() / (1 / e ** 2).sum()), float((1 / e ** 2).sum() ** -0.5)
+        v.update(pages.hot_content(d["hot"]["rows"]))
+        v.update(hot_radius="%.0f" % part(clock)["radius_um"], hot_trapped="%.0f" % (100 * part(clock)["trapped"]), hot_n="%.2f" % part(clock)["n"], hot_atoms="{:,}".format(d["hot"]["atoms"]), hot_clock=said(clock["adds"], clock["sem"]),
+                 hot_lower_clock=said(*lower("clock")), hot_near_low="%.4f" % min(near), hot_near_high="%.4f" % max(near), hot_pulses="%.4f" % max(r["adds"] for r in pulses))
     return v
 
 
 def page_content():
-    d = load("axis", "beams", "further", "followed", "pump", "plain", "high_field", "search", "final", "equal", "waves", "minima", "component")
+    d = load("axis", "beams", "further", "followed", "pump", "plain", "high_field", "search", "final", "equal", "waves", "minima", "component", "hot")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -562,7 +610,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    data = load("axis", "further", "pump", "plain", "high_field", "final", "equal", "waves", "minima")
+    data = load("axis", "further", "pump", "plain", "high_field", "final", "equal", "waves", "minima", "hot")
     paths_figure()
     pump_figure(data)
     configurations_figure(data)
@@ -575,6 +623,8 @@ if __name__ == "__main__":
         waves_figure(data)
     if "minima" in data:
         minima_figure(data)
+    if "hot" in data:
+        hot_figure(data)
     axis_figure(data)
     angles_figure(data)
     pages.sync_all(HERE, page_content())

@@ -8,6 +8,8 @@ The chapters before this one take every tone as purely σ⁺ or σ⁻ about the 
 
 With the light of the design to build now ⟨n⟩ rises from <!--v:pol_n_d2_tone_pure-->0.026<!--/v--> with pure light to <!--v:pol_n_d2_tone_20-->0.041<!--/v--> at 20 dB and <!--v:pol_n_d2_tone_10-->0.14<!--/v--> at 10 dB. With every setting optimized the three values are <!--v:alike_d2_clock_eom_pure-->0.016<!--/v-->, <!--v:alike_d2_clock_eom_20-->0.023<!--/v--> and <!--v:alike_d2_clock_eom_10-->0.053<!--/v-->. The clock pair therefore needs about 20 dB at the atoms. The stretched pair of the same line reaches <!--v:alike_d2_stretched_eom_10-->0.0085<!--/v--> at 10 dB.
 
+The clouds leave out the <!--v:hot_share-->0.8<!--/v--> percent of the atoms that start above the axial level 15. Most lights cool them as well, and they add at most <!--v:hot_others-->0.002<!--/v--> to ⟨n⟩. Three lights hardly cool them. With these atoms the clock pair of the D2 line at 25 G ends at <!--v:hot_field_all-->0.018<!--/v--> in pure light. On the D1 line the stretched pair with one EOM ends at <!--v:hot_d1s_all-->0.015<!--/v-->, and the clock pair with the pump laser at <!--v:hot_laser_all-->0.034<!--/v--> ([validation](VALIDATION.md#f-the-axial-levels)).
+
 ## The exposure of the dark state
 
 ![The opposite components of the five tones on the D2 line, and the rate at which they excite the dark state in every cloud](images/fig1_paths.png)

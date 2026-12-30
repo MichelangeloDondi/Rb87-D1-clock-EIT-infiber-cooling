@@ -404,8 +404,10 @@ def light_values(d):
     """the numbers of the section on light for several atoms"""
     q, held = d["light"]
     v, change = {}, light_change()
-    count, mean, sem, clock = few_partners()
-    v.update(few_cases={8: "eight"}[count], few_mean="%.4f ± %.4f" % (mean, sem), few_clock="%.1f" % clock)
+    if os.path.exists(os.path.join(RESULTS, "few.json")):
+        few, many, one, line = few_partners()
+        said = lambda q: "%.4f ± %.4f" % q if q[0] < 0.1 else "%.3f ± %.3f" % q
+        v.update(few_clouds="%d" % few[0], few_n=said(few[1:]), many_clouds="%d" % many[0], many_n=said(many[1:]), few_none=said(one), few_line=said(line), few_over="%.0f" % (100 * (few[1] / line[0] - 1)), few_sigma="%.1f" % (abs(few[1] - line[0]) / np.hypot(few[2], line[1])))
     for name, tag in (("87 D2 clock, EOM", "clock"), ("87 D2 stretched, EOM", "stretched")):
         for case in ("1e4", "1e5"):
             v["light_%s_%s" % (tag, case)] = two(q[name][case + " atoms"][0])
@@ -418,20 +420,21 @@ def light_values(d):
     return v
 
 
+CLOUDS14 = 4                                                       # the clouds of chapter 14 in the light for one atom, OCCUPIED_HELD of its run.py
+
+
 def few_partners():
-    """clouds with few partners against the straight line between those without partners and with many, in the light for one atom, over the configurations of chapter 14: (their number, the mean difference and its standard error for
-    independent clouds, and the difference of the clock pair with one EOM in standard errors)"""
+    """whether <n> of the clock pair with one EOM on the D2 line rises in proportion to the partners, in the light for one atom: (the clouds with few partners, <n> and its error), the same with many, <n> without partners in sites
+    that keep as many axial levels (chapter 14, hot.json), and the straight line between the first and the last at the few partners, each with its error"""
     read = lambda f: O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), f)["rows"]
-    rows, alone_ = read("occupied.json"), {r["name"]: r for r in read("equal.json") if r["extinction_dB"] is None}
-    few, many = sorted({r["partners"] for r in rows} - {0.0})
-    out = {}
-    for name in dict.fromkeys(r["name"] for r in rows):
-        q = {r["partners"]: r for r in rows if r["name"] == name}
-        of = lambda r: np.array([r.get("held", r["n_window"]), r.get("held_sem", r["sem_window"])])
-        one, a, b, share = of(q[0.0] if 0.0 in q else {k: alone_[name][k] for k in ("n_window", "sem_window")}), of(q[few]), of(q[many]), few / many
-        out[name] = a[0] - (1 - share) * one[0] - share * b[0], np.sqrt(a[1] ** 2 + ((1 - share) * one[1]) ** 2 + (share * b[1]) ** 2)
-    d, e = np.array(list(out.values())).T
-    return len(d), float((d / e ** 2).sum() / (1 / e ** 2).sum()), float((1 / e ** 2).sum() ** -0.5), float(out["D2 clock, EOM"][0] / out["D2 clock, EOM"][1])
+    name, mine = run.FEW, lambda rows, **more: next(r for r in rows if r["name"] == run.FEW and all(r[k] == v for k, v in more.items()))
+    hot, out = mine(read("hot.json"), extinction_dB=None), []
+    for r in O.load(RESULTS, "few.json")["rows"]:                  # with the clouds of chapter 14 at the same settings
+        q, new, old = mine(read("occupied.json"), partners=r["partners"]), len(r["clouds"]), CLOUDS14
+        out.append((new + old, (new * r["n_window"] + old * q["held"]) / (new + old), float(np.hypot(new * r["sem_window"], old * q["held_sem"])) / (new + old), r["partners"]))
+    one, one_sem = hot["n_window"] + hot["adds"], float(np.hypot(hot["sem_window"], hot["sem"]))
+    share = out[0][3] / out[1][3]
+    return out[0][:3], out[1][:3], (one, one_sem), ((1 - share) * one + share * out[1][1], float(np.hypot((1 - share) * one_sem, share * out[1][2])))
 
 
 def run_more_atoms():

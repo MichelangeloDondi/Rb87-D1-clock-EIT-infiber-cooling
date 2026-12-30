@@ -2,6 +2,21 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.1.1
+
+The hottest atoms of the start. The clouds keep 16 axial levels, and the atoms that start above them now have a test of their own.
+
+![The mean axial occupation of sixteen configurations for clouds whose sites keep sixteen axial levels, and with the atoms of the levels above them](chapters/14_polarization/images/figV5_hot.png)
+
+**Fixed:**
+
+- The clouds leave out the 0.8 percent of the atoms that start above the axial level 15. [Chapter 14](chapters/14_polarization/VALIDATION.md#f-the-axial-levels) follows them on their own. With them the clock pair with one EOM ends at 0.0174 ± 0.0004 in pure light, where the clouds give 0.016.
+- Three lights hardly cool these atoms. In pure light the stretched pair of the D1 line with one EOM goes from 0.0064 to 0.015. The clock pair of this line with the pump laser goes from 0.016 to 0.034, and the clock pair at 25 G from 0.013 to 0.018. At 10 dB the last one goes from 0.028 to 0.029. The other 17 cases of the test rise by at most 0.002, and the Raman pulses cool these atoms.
+- With 1.4 partners in a site 20 clouds in place of 4 lie 13 percent above the straight line between 0 and 14 partners ([chapter 23](chapters/23_density/VALIDATION.md#the-collisions)).
+- `python sources.py` names the right file for six numbers of [chapter 47](chapters/47_launch/README.md). This page also gives the span of Gaussian beams in fibers near 100 mm beside its own.
+
+The other pages keep the values of the clouds.
+
 ## 3.1.0
 
 The launch of the light into the fiber. A new chapter follows each cooling beam from the launch lens to the atoms, on the axis of the core and beside it.

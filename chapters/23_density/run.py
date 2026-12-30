@@ -7,6 +7,7 @@
     python run.py probe         results/probe.json     the photons that an atom of the same clouds scatters against time, at the power of the probe and at half of it
     python run.py long          results/long.json      the stretched pair on the D2 line with 10 partners over 100 ms, while the collisions cool the motion across the core and the
                                                          partners follow the radial temperature of Eq. (A4)
+    python run.py few           results/few.json       the clock pair with one EOM on the D2 line, in the light for one atom, with 1.4 and with 14 partners, in clouds with random numbers of their own
     python run.py headline      results/headline.json  <n> of the four clouds with 10^4 atoms and what a partner adds, for the first page and the pages of docs/
 
 The clouds are those of core.clouds, in the model with every coherence and with 24 axial levels, since a collision gives several quanta. Every cloud is stored in units/ and read back by
@@ -170,6 +171,29 @@ def long():
     print("long", ["%g ms: %.3f, %.0f uK" % (a, b, c) for a, b, c in zip(q["times_ms"], q["n_t"], q["E_t"])], flush=True)
 
 
+FEW, FEW_CLOUDS, FEW_FIRST = "D2 clock, EOM", {1.4: 16, 14.0: 8}, 200          # the configuration, the clouds of 1,100 atoms for each number of partners, and the first of their numbers, which no other stage of the study uses
+
+
+def _few(job):
+    from core import optima as OPT
+    partners, y, k = job
+    return OPT.cloud(UNITS, "few_%g_%d" % (partners, k), FEW, y, k, partners=partners)
+
+
+def few():
+    """whether <n> rises in proportion to the partners: clouds with few and with many of them in the light that is best for one atom (chapter 14)"""
+    y = next(r["y"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == FEW and r["extinction_dB"] is None)
+    jobs = [(partners, y, FEW_FIRST + k) for partners, clouds in FEW_CLOUDS.items() for k in range(clouds)]
+    with Pool(WORKERS) as pool:
+        got = pool.map(_few, jobs, chunksize=1)
+    rows = []
+    for partners in FEW_CLOUDS:
+        n = np.array([g["n_window"] for g, j in zip(got, jobs) if j[0] == partners])
+        rows.append(dict(partners=partners, clouds=n.tolist(), n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n)))))
+        print("%s, %g partners, %d clouds: %.4f +- %.4f" % (FEW, partners, len(n), rows[-1]["n_window"], rows[-1]["sem_window"]), flush=True)
+    O.save(RESULTS, "few.json", dict(name=FEW, atoms=1100, rows=rows))
+
+
 def headline():
     import plots
     q, each = O.load(RESULTS, "clouds.json")["clouds"], plots.partners_of(1e4, plots.LENGTHS_MM[0])
@@ -179,7 +203,7 @@ def headline():
                                           atoms=1e4, partners=each, clouds=n, slopes=slopes))
 
 
-STAGES = dict(clouds=clouds, response=response, probe=probe, long=long, headline=headline)
+STAGES = dict(clouds=clouds, response=response, probe=probe, long=long, few=few, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

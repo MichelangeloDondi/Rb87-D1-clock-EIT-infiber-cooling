@@ -295,6 +295,8 @@ def page_values(d):
         n = [r["n_window"] for r in c["Gaussian"]]
         P0 = {kind: [100 * r["P0"] for r in c[kind]] for kind in ("iris", "Gaussian")}
         v.update(iris_above="%.1f" % (100 - np.mean(P0["iris"])), gauss_above_low="%.1f" % (100 - max(P0["Gaussian"])), gauss_above_high="%.1f" % (100 - min(P0["Gaussian"])), gauss_low=plain(min(n)), gauss_high=plain(max(n)), gauss_mean="%.3f ± %.3f" % average(c["Gaussian"]))
+        near = [r["held"]["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "19_guided_mode", "results"), "launch.json")["clouds"][run.NAME]["beams"]]          # Gaussian beams in fibers near 100 mm
+        v.update(near_low=plain(min(near)), near_high=plain(max(near)))
         n = np.array(c["estimates"])
         rise = np.array(c["more_modes"]) / n[c["sizes"].index(1.0)] - 1
         v.update(size3_small=plain(float(np.max(c["more_sizes"][0]))), size3_large=plain(float(np.max(c["more_sizes"][1]))), without_large=plain(float(np.max(c["without_02"][1]))), more_low=percent(rise.min(), 0), more_high=percent(rise.max(), 0), same_distances="%.4f ± %.4f" % average(c["iris"]), hot_mm="%g" % c["iris"][-1]["length_mm"], hot_cloud="%.3f ± %.3f" % (c["iris"][-1]["n_window"], c["iris"][-1]["sem_window"]))
@@ -310,8 +312,7 @@ def page_values(d):
         n, b = s["tests"], next(r["estimates"] for r in s["rows"] if (r["um"], r["image"]) == (s["tests"]["um"], run.IMAGES[0]))
         v.update(equal_low=plain(min(n["equal"])), equal_high=plain(max(n["equal"])), deeper_mm="%.1f" % n["deeper_mm"], deeper_gain=percent(1 - np.mean(n["deeper"]) / np.mean(b), 0))
         alike = n["equal_cloud"]                                      # both cooling beams with the profile of the forward one, in trajectories
-        v.update(alike_mm="%g" % alike["length_mm"], alike_cloud="%.4f ± %.4f" % (alike["n_window"], alike["sem_window"]),
-                 alike_own=plain(next(r["n_window"] for r in s["clouds"] if (r["um"], r["length_mm"]) == (n["um"], alike["length_mm"]))))
+        v.update(alike_mm="%g" % alike["length_mm"], alike_cloud="%.4f ± %.4f" % (alike["n_window"], alike["sem_window"]), alike_own=plain(s["clouds"][-1]["n_window"]))          # the last cloud has the same length and displacement
     return v
 
 

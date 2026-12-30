@@ -307,6 +307,38 @@ def cloud(units, key, name, y, k, dB=None, phase=0, error_mG=0.0, count=1100, to
     return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, error_mG, count, k, tones, start, photons, levels(start), config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, config.MODE_RADIUS_UM] + ([numerics] if numerics else []) + ([partners, kept] if partners else []), compute)
 
 
+@lru_cache(maxsize=None)
+def starts(start, kept):
+    """the positions and the velocities of the orbits of the thermal cloud, and the probability of each orbit (rows) with each axial level below kept at the start"""
+    from . import orbits as OB, trajectories as TR
+    rows = TR.atoms(start)[1]
+    w, P = np.array([r[1] for r in rows]), OB.start_levels(start, kept).reshape(len(rows), kept)
+    return np.array([r[2] for r in rows], float), np.array([r[3] for r in rows], float), (w / w.sum())[:, None] * P / P.sum(axis=1, keepdims=True)
+
+
+def between(start, kept, low, high, count, k):
+    """(count atoms, number k, of the thermal cloud that start in the axial levels from low to below high, where the sites keep the levels below kept, and the share of the cloud that starts there)"""
+    from .lowering import Atoms
+    pos, vel, P = starts(start, kept)
+    q, wide = P[:, low:high], high - low
+    i = np.random.default_rng((301, low, k)).choice(q.size, size=count, p=q.ravel() / q.sum())
+    return Atoms(pos[i // wide], vel[i // wide], low + i % wide), float(q.sum())
+
+
+def drawn(units, key, name, y, k, low, high, kept, dB=None, phase=0, count=1100, start="default"):
+    """the moving atoms of the cloud that start in the axial levels from low to below high, where the sites keep the levels below kept: their share of the cloud, the part of them that is trapped until 10 ms, their mean <n> from 7
+    to 10 ms with its standard error, and their median distance from the axis at the start (between)"""
+    from .lattices import Serial
+
+    def compute():
+        atoms, share = between(start, kept, low, high, count, k)
+        p, x = point(name, y, dB, phase)
+        _, r = EN.evaluate(p, [x], count, "by level %d %d" % (low, k), Serial(), state=home(name), start=start, numerics=dict(EN.FAST_TENSOR, batch=10 * count, levels=kept), keep=True, atoms=atoms)[0]
+        n = r["window"][np.isfinite(r["window"])]
+        return dict(share=share, trapped=len(n) / count, n=float(n.mean()), sem=float(n.std(ddof=1) / np.sqrt(len(n))), radius_um=float(np.median(np.hypot(*atoms.pos.T))))
+    return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, k, low, high, kept, count, start, config.TRAP_POWER_W], compute)
+
+
 def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, start="default", partners=0.0, nodes=28, state=None):
     """the moving cloud of count atoms at the settings y, dealt among the processes of a pool: the summary of core.ensemble.evaluate, with the 28 radii of chapter 24 in place of 40, since each process computes the light at
     every radius. The atoms start in the ground sublevel state, by default in that of the configuration"""

@@ -43,6 +43,12 @@
 "chapters/24_tolerances/results/now.json",
 "chapters/24_tolerances/results/single.json"
 ],
+"hot_clock_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_share": [
+"chapters/14_polarization/results/hot.json"
+],
 "launch_iris_mean": [
 "chapters/47_launch/results/displaced.json"
 ],
@@ -2628,6 +2634,21 @@
 "chapters/14_polarization/results/high_field.json"
 ],
 "high_slope": [],
+"hot_d1s_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_laser_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_others": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_share": [
+"chapters/14_polarization/results/hot.json"
+],
 "more": [
 "chapters/11_d2_line/results/cloud.json",
 "chapters/13_second_drive/results/final.json"
@@ -2753,6 +2774,71 @@
 ],
 "held_gap": [
 "chapters/14_polarization/results/high_field.json"
+],
+"hot_atoms": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_clock": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_clock_all": [
+"chapters/14_polarization/results/equal.json",
+"chapters/14_polarization/results/hot.json"
+],
+"hot_cold": [],
+"hot_d1s_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_d1s_from": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_10_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_10_from": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_20_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_20_from": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_from": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_laser_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_laser_from": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_lower_clock": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_n": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_near_high": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_near_low": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_pulses": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_radius": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_share": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_trapped": [
+"chapters/14_polarization/results/hot.json"
 ],
 "mean_off": [
 "chapters/14_polarization/results/axis.json"
@@ -4295,21 +4381,45 @@
 ],
 "count": [],
 "elastic": [],
-"few_cases": [
-"chapters/14_polarization/results/occupied.json"
+"few_clouds": [
+"chapters/23_density/results/few.json"
 ],
-"few_clock": [
+"few_line": [
 "chapters/14_polarization/results/equal.json",
-"chapters/14_polarization/results/occupied.json"
+"chapters/14_polarization/results/hot.json",
+"chapters/14_polarization/results/occupied.json",
+"chapters/23_density/results/few.json"
 ],
-"few_mean": [
+"few_n": [
+"chapters/14_polarization/results/occupied.json",
+"chapters/23_density/results/few.json"
+],
+"few_none": [
 "chapters/14_polarization/results/equal.json",
-"chapters/14_polarization/results/occupied.json"
+"chapters/14_polarization/results/hot.json"
+],
+"few_over": [
+"chapters/14_polarization/results/hot.json",
+"chapters/14_polarization/results/occupied.json",
+"chapters/23_density/results/few.json"
+],
+"few_sigma": [
+"chapters/14_polarization/results/equal.json",
+"chapters/14_polarization/results/hot.json",
+"chapters/14_polarization/results/occupied.json",
+"chapters/23_density/results/few.json"
 ],
 "heat_check": [],
 "levels": [],
 "lost_20": [
 "chapters/23_density/results/clouds.json"
+],
+"many_clouds": [
+"chapters/23_density/results/few.json"
+],
+"many_n": [
+"chapters/14_polarization/results/occupied.json",
+"chapters/23_density/results/few.json"
 ],
 "more": [
 "chapters/23_density/results/probe.json"
@@ -9563,13 +9673,13 @@
 "Theta": [],
 "X": [],
 "alike_cloud": [
-"chapters/47_launch/results/optics.json"
+"chapters/47_launch/results/displaced.json"
 ],
 "alike_mm": [
-"chapters/47_launch/results/optics.json"
+"chapters/47_launch/results/displaced.json"
 ],
 "alike_own": [
-"chapters/47_launch/results/optics.json"
+"chapters/47_launch/results/displaced.json"
 ],
 "all_um": [
 "chapters/47_launch/results/optics.json"
@@ -9608,10 +9718,10 @@
 "chapters/47_launch/results/optics.json"
 ],
 "gauss_above_high": [
-"chapters/47_launch/results/optics.json"
+"chapters/47_launch/results/centered.json"
 ],
 "gauss_above_low": [
-"chapters/47_launch/results/optics.json"
+"chapters/47_launch/results/centered.json"
 ],
 "gauss_high": [
 "chapters/47_launch/results/centered.json"
@@ -9637,7 +9747,7 @@
 "chapters/47_launch/results/optics.json"
 ],
 "iris_above": [
-"chapters/47_launch/results/optics.json"
+"chapters/47_launch/results/centered.json"
 ],
 "iris_inscribed": [
 "chapters/47_launch/results/optics.json"
@@ -9690,6 +9800,12 @@
 ],
 "near1": [
 "chapters/47_launch/results/optics.json"
+],
+"near_high": [
+"chapters/19_guided_mode/results/launch.json"
+],
+"near_low": [
+"chapters/19_guided_mode/results/launch.json"
 ],
 "offset_same": [
 "chapters/47_launch/results/optics.json"
@@ -10465,6 +10581,9 @@
 "dn_tone": [
 "chapters/23_density/results/headline.json"
 ],
+"fair_dB20_ch": [
+"chapters/14_polarization/results/high_field.json"
+],
 "guided_radius": [],
 "heat_delta": [
 "chapters/07_f1_interference/results/optimum.json"
@@ -10503,6 +10622,16 @@
 ],
 "hf_factor": [
 "chapters/07_f1_interference/results/optimum.json"
+],
+"hot_clock_all": [
+"chapters/14_polarization/results/equal.json",
+"chapters/14_polarization/results/hot.json"
+],
+"hot_d1s_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_d1s_from": [
+"chapters/14_polarization/results/hot.json"
 ],
 "hot_ground": [
 "chapters/18_initial_temperature/results/starts.json"
@@ -11063,6 +11192,22 @@
 ],
 "high_turned": [
 "chapters/14_polarization/results/high_field.json"
+],
+"hot_cold": [],
+"hot_d1s_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_field_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_laser_all": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_others": [
+"chapters/14_polarization/results/hot.json"
+],
+"hot_share": [
+"chapters/14_polarization/results/hot.json"
 ],
 "lat_at_0.125_end": [
 "chapters/28_lattice_map/results/pulses.json"

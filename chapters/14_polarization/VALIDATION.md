@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [D. The motion across the core as a wave function](#d-the-motion-across-the-core-as-a-wave-function) · [E. Searches from other settings](#e-searches-from-other-settings) · [Reproduction](#reproduction)
+**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [D. The motion across the core as a wave function](#d-the-motion-across-the-core-as-a-wave-function) · [E. Searches from other settings](#e-searches-from-other-settings) · [F. The axial levels](#f-the-axial-levels) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. Two coherent components against an estimate
@@ -59,6 +59,20 @@ The other configurations of the figure hold <!--v:wave_fewer-->150<!--/v--> atom
 A descent ends in the nearest minimum. The resonances of the light that empties the further sublevels part these minima. Every configuration is therefore searched again in two ways (`python run.py minima`). The first one tries a grid of the field and of this light and goes on from the four best places that lie apart. The second one tries 1024 settings spread evenly over the whole range of every setting and goes on from the best six that lie apart.
 
 The <!--v:minima_searches-->234<!--/v--> searches of the figure end at most <!--v:minima_most-->9<!--/v--> percent below the settings of Fig. 14.6, apart from those of the clock pair of the D2 line with one EOM. For this pair the searches from other settings found the minimum in the field of 25 G ([Fig. 14.5](README.md#the-field-as-a-remedy)). They also found the pump above |1,0⟩ → |1′,−1⟩ that Fig. 14.6 takes at 15 and 10 dB. On the D1 line the angle of the field for the stretched pair in impure light comes from this test as well, with <!--v:minima_angle-->17 to 19<!--/v--> degrees. Of the searches from random settings <!--v:minima_near-->14<!--/v--> percent end within 10 percent of the settings of the chapter.
+
+## F. The axial levels
+
+![The mean axial occupation of sixteen configurations for clouds whose sites keep sixteen axial levels, and with the atoms of the levels above them](images/figV5_hot.png)
+
+*__Fig. V14.5. The atoms of the highest axial levels.__ ⟨n⟩ in pure light of clouds whose sites keep 16 axial levels (filled), and with the atoms of the levels 16 to 23 (open). The colors stand for the D2 line (brown), the D1 line (black) and the Raman pulses (vermilion). The shifting tone is that of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels).*
+
+A site on the axis binds 48 axial levels, and the clouds keep the lowest 16. Of the thermal atoms <!--v:hot_share-->0.8<!--/v--> percent start above them, half of these more than <!--v:hot_radius-->15<!--/v--> µm from the axis. The stage `hot` of `run.py` draws atoms by their starting level. It follows those of the levels 12 to 15 and 16 to 23 in groups of <!--v:hot_atoms-->2,200<!--/v--> and in sites that keep 24 levels. The first group also runs in sites that keep 16. The levels 8 to 11 change ⟨n⟩ by <!--v:hot_lower_clock-->0.0004 ± 0.0002<!--/v--> in the clock pairs and less in the stretched ones, and stay out of the sums.
+
+In the clock pair with one EOM <!--v:hot_trapped-->42<!--/v--> percent of the atoms from the levels 16 to 23 are still trapped after 10 ms, at ⟨n⟩ = <!--v:hot_n-->0.32<!--/v-->. The further levels add <!--v:hot_clock-->0.0017 ± 0.0004<!--/v--> to ⟨n⟩ of this pair in pure light, which then ends at <!--v:hot_clock_all-->0.0174 ± 0.0004<!--/v-->. The pairs of the D2 line gain <!--v:hot_near_low-->0.0008<!--/v--> to <!--v:hot_near_high-->0.0019<!--/v--> in pure light and at 10 dB. The Raman pulses gain <!--v:hot_pulses-->0.0002<!--/v--> at most.
+
+Three lights hardly cool these atoms. The stretched pair of the D1 line with one EOM goes from <!--v:hot_d1s_from-->0.0064<!--/v--> to <!--v:hot_d1s_all-->0.015<!--/v-->, and the clock pair of this line with the pump laser from <!--v:hot_laser_from-->0.016<!--/v--> to <!--v:hot_laser_all-->0.034<!--/v-->. At 25 G the clock pair of the D2 line goes from <!--v:hot_field_from-->0.013<!--/v--> to <!--v:hot_field_all-->0.018<!--/v--> in pure light, from <!--v:hot_field_20_from-->0.015<!--/v--> to <!--v:hot_field_20_all-->0.019<!--/v--> at 20 dB and from <!--v:hot_field_10_from-->0.028<!--/v--> to <!--v:hot_field_10_all-->0.029<!--/v--> at 10 dB. The settings of these lights were searched without the atoms of the highest levels.
+
+These atoms belong to the thermal tail of the start at 200/30 µK. From 100/15 µK <!--v:hot_cold-->0.01<!--/v--> percent start above level 15. The other pages give ⟨n⟩ without them.
 
 ## Reproduction
 

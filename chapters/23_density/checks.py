@@ -11,7 +11,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
-from core import chapter, collisions as CO, constants as C          # noqa: E402
+from core import chapter, collisions as CO, constants as C, optimize as O          # noqa: E402
 from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
@@ -42,5 +42,8 @@ for name, rows in d["clouds"]["clouds"].items():
     b, q = plots.before()[name], rows[0]
     report("%s: with one atom in a site the cloud agrees with that of its chapter within three standard errors" % plots.NAMES[name],
            abs(q["n_window"] - b["n_window"]) < 3 * np.hypot(q["sem_window"], b["sem_window"]), "%.4f and %.4f" % (q["n_window"], b["n_window"]))
+held = {r["partners"]: (r["held"], r["held_sem"]) for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "occupied.json")["rows"] if r["name"] == run.FEW}
+gap = [abs(r["n_window"] - held[r["partners"]][0]) / np.hypot(r["sem_window"], held[r["partners"]][1]) for r in O.load(plots.RESULTS, "few.json")["rows"]]
+report("clouds with few and with many partners agree with those of chapter 14, whose random numbers differ, within three standard errors", max(gap) < 3, ", ".join("%.1f" % g for g in gap))
 chapter.refinement(HERE, plots.page_content())
 finish()

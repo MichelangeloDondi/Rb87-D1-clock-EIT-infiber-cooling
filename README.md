@@ -53,7 +53,7 @@ The same laser and EOM cool the stretched pair |1,+1⟩, |2,+1⟩ to a lower val
 
 *__Fig. 5. Impure light and collisions raise ⟨n⟩ most.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The EOMs are those of the cooling light. The clouds of ⁸⁵Rb hold 2.6 times the atoms, as they come from the same vapor.*
 
-Impure light raises ⟨n⟩ of the clock pair most (Fig. 5). The stretched pair with one EOM stays at or below <!--v:fair_worst_sn-->0.011<!--/v--> under each condition of the light and of the field. In a cloud of 10⁵ atoms the atoms of a site collide often, which warms every one of these configurations to <!--v:fair_least_a5-->0.032<!--/v--> or more. The rows for the next guided mode, LP₀₂, hold for the best launch of the two cooling beams. In the settings for one mode other launches bring the clock pair to as much as <!--v:launch_sums_cn_high-->0.094<!--/v-->, and the stretched pair stays at or below <!--v:launch_sums_sn_high-->0.012<!--/v--> ([chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams)). An iris in front of each launch lens keeps the clock pair at <!--v:launch_iris_mean-->0.019<!--/v--> on average over five sets of phases of the modes ([chapter 47](chapters/47_launch/README.md)). [Limitations](docs/LIMITATIONS.md) gives every assumption, its weight and a test for it.
+Impure light raises ⟨n⟩ of the clock pair most (Fig. 5). The stretched pair with one EOM stays at or below <!--v:fair_worst_sn-->0.011<!--/v--> under each condition of the light and of the field. In a cloud of 10⁵ atoms the atoms of a site collide often, which warms every one of these configurations to <!--v:fair_least_a5-->0.032<!--/v--> or more. The rows for the next guided mode, LP₀₂, hold for the best launch of the two cooling beams. In the settings for one mode other launches bring the clock pair to as much as <!--v:launch_sums_cn_high-->0.094<!--/v-->, and the stretched pair stays at or below <!--v:launch_sums_sn_high-->0.012<!--/v--> ([chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams)). An iris in front of each launch lens keeps the clock pair at <!--v:launch_iris_mean-->0.019<!--/v--> on average over five sets of phases of the modes ([chapter 47](chapters/47_launch/README.md)). The clouds leave out the hottest <!--v:hot_share-->0.8<!--/v--> percent of the atoms, with which the clock pair ends at <!--v:hot_clock_all-->0.0174 ± 0.0004<!--/v--> in pure light ([chapter 14](chapters/14_polarization/VALIDATION.md#f-the-axial-levels)). [Limitations](docs/LIMITATIONS.md) gives every assumption, its weight and a test for it.
 
 ## Tests of the model
 
@@ -109,7 +109,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.1.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.1.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

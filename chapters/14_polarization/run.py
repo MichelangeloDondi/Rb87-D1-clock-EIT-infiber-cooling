@@ -28,6 +28,7 @@
     python run.py waves         results/waves.json     two of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
     python run.py waves_more    results/waves_more.json the same for the further settings that this file holds, among them the clock pair with a quarter of the light returned
     python run.py errors        results/errors.json    the estimate of these configurations in pure light when the field errs and every tone stays
+    python run.py hot           results/hot.json       what the atoms that start in high axial levels add to <n>, in sites that keep 24 levels and in sites that keep 16 as those of the clouds
 
 Every tone, the lines of the modulator included, has the same extinction ratio: the power of its circular component over that of the opposite one. The two components
 are coherent (core.pumping.elliptical, core.d1.CoherentModel). The other settings are those of the clouds of chapters 11 and 13. The maps rank their points by the mean
@@ -46,7 +47,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import config                                                      # noqa: E402
-from core import d1, ensemble as EN, free as F, keep, manifold as MF, optics as OP, optimize as O, parameters as par, pumping as PU    # noqa: E402
+from core import d1, ensemble as EN, free as F, keep, manifold as MF, optics as OP, optimize as O, parameters as par, places, pumping as PU    # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(HERE, "results")
@@ -871,7 +872,78 @@ def errors():
     O.save(RESULTS, "errors.json", dict(errors_mG=ERRORS_MG, configurations=out))
 
 
-STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+HOT = [(n, dB) for dB in (None, 10.0) for n in ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs")] + [("D1 clock, EOM", None), ("D1 stretched, EOM", None)]          # of the stage hot, with the group HOT_LOWER
+HOT_MORE = [(WAVES_HIGH[0][0], dB) for dB in (None, 20.0, 10.0)] + [(n, None) for n in ("D1 clock, laser", "D1 clock, AOMs", "D1 stretched, AOMs", "D1 clock, toned", "D1 stretched, toned")]          # toned: with the tone that shifts the two sublevels (chapters 33 and 34)
+HOT_PULSES = ("87 end, far", "87 m = 0, far", "87 end, near", "87 m = 0, near")          # the Raman pulses of chapters 36 and 41, with the names of core.overview.both_methods: on |1,-1> or on |1,0>, with a further laser or with the cooling laser through AOMs
+HOT_KEPT, HOT_LOWER, HOT_PARTS = (16, 24), (8, 12), ((12, 16), (16, 24))          # the axial levels that a site keeps, a group of starting levels that no further level should change, and the groups that they do
+
+
+def hot_rows():
+    """{(name, extinction ratio)}: the row of the results with the settings of each configuration of the stage hot and its cloud"""
+    there = lambda chapter, file: O.load(os.path.join(places.folder(os.path.dirname(ROOT), chapter), "results"), file)
+    out = {(r["name"], r["extinction_dB"]): r for r in O.load(RESULTS, "equal.json")["rows"] if (r["name"], r["extinction_dB"]) in HOT + HOT_MORE}
+    out.update({(HOT_MORE[0][0], r["extinction_dB"]): r for r in O.load(RESULTS, "high_field.json")["rows"] if r["tag"] == "held" and r["R"] == 0.5 and (HOT_MORE[0][0], r["extinction_dB"]) in HOT_MORE})
+    plain = lambda rows: next(r for r in rows if r["extinction_dB"] is None and not r["partners"] and not r["scatter_mG"] and r.get("start", "default") == "default")
+    for name, row in (("D1 clock, toned", plain(there("34_cooling_channels", "toned.json")["87"]["rows"])), ("D1 stretched, toned", plain(there("33_aom_light", "vapors.json")["87"]["D1 stretched"]["rows"]))):
+        out[name, None] = dict(row, y=row["x"])
+    pure = lambda rows, **more: next(r for r in rows if r["extinction_dB"] is None and all(r[k] == v for k, v in more.items()))
+    near = there("41_sequences", "near.json")["rows"]
+    for name, row in zip(HOT_PULSES, (pure(there("36_raman_cooling", "pairs.json")["87"]["end"], start="default", scatter_mG=0.0), pure(there("41_sequences", "second_laser.json")["rows"]), pure(near, scheme="end", below_GHz=3.417), pure(near, scheme="m = 0", below_GHz=3.417))):
+        out[name, None] = dict(row, y=row["x"])
+    return out
+
+
+def _hot(job):
+    from core import optima as OPT
+    name, y, dB, kept, low, high, k = job
+    key = "hot_%s_%s_%d_%d_%d" % (name.replace(", ", "_").replace(" ", "_"), "pure" if dB is None else "%g" % dB, kept, low, k)
+    if name not in HOT_PULSES:
+        return OPT.drawn(UNITS, key, SCANNED if name == HOT_MORE[0][0] else name, y, k, low, high, kept, dB, k % 2 if dB is not None else 0)
+
+    def compute():
+        from core import one_laser as ONE, raman_cooling as RC, raman_schemes as RS
+        scheme, light = name[3:].split(", ")
+        atoms, share = OPT.between("default", kept, low, high, 1100, k)
+        if light == "near":
+            pumps, pulse, photons, _, _ = ONE._near((scheme, y, None, 1, 3.417))
+            beside = dict(scattered=photons)
+        elif scheme == "end":
+            pumps, pulse = RS.light(scheme, y, F.Condition("default")), RS.pulse(scheme, y, F.Condition("default"), 0.0)
+            beside = RS.beams(pulse)
+        else:
+            pulse, beside = ONE._pulsed(y, None, ONE.far(0))
+            pumps = ONE.pumping(y)
+        core = RC.Core(RS.FIELD_G, pumps, (pulse,), *RS.SCHEMES[scheme]["pair"], levels=kept, **beside)
+        s = RC.evaluate(core, [("pulse", 0), ("pump", y[3])], 1100, "", "default", seed=300 + k, cld=atoms)
+        return dict(share=share, trapped=1 - s["lost_10ms"], n=s["n_window"], sem=s["sem_window"], radius_um=float(np.median(np.hypot(*atoms.pos.T))))
+    return keep.unit(UNITS, key, [name, [float(q) for q in y], k, low, high, kept, 1100], compute)
+
+
+def hot():
+    """what the axial levels above those that the clouds keep add to <n>. Atoms that start in the levels 12 to 15 and 16 to 23 are drawn as groups of their own, in sites that keep 24 levels, and the first group also in sites that keep 16
+    as those of the clouds. The levels 8 to 11 test that lower levels feel no difference"""
+    found = hot_rows()
+    cases = HOT + HOT_MORE + [(name, None) for name in HOT_PULSES]
+    groups = lambda case, kept: [g for g in ((HOT_LOWER,) if case in HOT else ()) + HOT_PARTS if g[1] <= kept]
+    jobs = [(name, found[name, dB]["y"], dB, kept, low, high, k) for name, dB in cases for kept in HOT_KEPT for low, high in groups((name, dB), kept) for k in range(2)]
+    with Pool(WORKERS) as pool:
+        got, rows = pool.map(_hot, jobs, chunksize=1), []
+    for name, dB in cases:
+        row, parts = found[name, dB], []
+        for kept in HOT_KEPT:
+            for low, high in groups((name, dB), kept):
+                c = [g for g, j in zip(got, jobs) if (j[0], j[2], j[3], j[4]) == (name, dB, kept, low)]
+                adds, error = (np.array([g["share"] * g["trapped"] * g[key] / (1 - row["lost_10ms"]) for g in c]) for key in ("n", "sem"))
+                parts.append(dict(kept=kept, low=low, high=high, share=c[0]["share"], trapped=float(np.mean([g["trapped"] for g in c])), n=float(np.mean([g["n"] for g in c])), radius_um=float(np.mean([g["radius_um"] for g in c])),
+                                  adds=float(adds.mean()), sem=float(np.sqrt(np.sum(error ** 2)) / len(c))))
+        change = lambda which: (float(sum(q["adds"] * (1 if q["kept"] == HOT_KEPT[1] else -1) for q in which)), float(np.sqrt(sum(q["sem"] ** 2 for q in which))))
+        adds, sem = change([q for q in parts if (q["low"], q["high"]) in HOT_PARTS])
+        rows.append(dict(name=name, extinction_dB=dB, n_window=row["n_window"], sem_window=row["sem_window"], parts=parts, adds=adds, sem=sem, **(dict(zip(("lower", "lower_sem"), change([q for q in parts if (q["low"], q["high"]) == HOT_LOWER]))) if (name, dB) in HOT else {})))
+        print("%-22s %-5s %.5f +- %.5f, the further levels add %.5f +- %.5f" % (name, dB, row["n_window"], row["sem_window"], adds, sem), flush=True)
+    O.save(RESULTS, "hot.json", dict(atoms=2200, rows=rows))
+
+
+STAGES = dict(hot=hot, equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

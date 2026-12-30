@@ -16,7 +16,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final", "equal", "occupied", "waves")
+d = plots.load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final", "equal", "occupied", "waves", "hot")
 far = lambda a, b: abs(a["n_window"] - b["n_window"]) / np.hypot(a["sem_window"], b["sem_window"])                  # the distance of two clouds in standard errors
 before = {k: q["cloud"] for k, q in O.load(run.CLOUDS11, "cloud.json")["points"].items()}
 before.update({"%s tone" % l: next(r for r in O.load(run.CLOUDS13, "final.json")["lines"][l]["rows"] if r["name"].startswith("second tone")) for l in run.LINES})
@@ -58,5 +58,9 @@ if "waves" in d:
     (mean, error, _), far = WO.together(rows), WO.farthest(rows)
     report("clouds whose whole motion is a wave function end as those on classical orbits: the mean ratio is one within three errors, and no configuration lies three errors from it", abs(mean - 1) < 3 * error and far < 3,
            "%.2f +- %.2f from %d configurations, the farthest %.1f errors away" % (mean, error, len(rows), far))
+if "hot" in d:
+    gap = [(r["lower"] / r["lower_sem"], r["name"]) for r in d["hot"]["rows"] if "lower" in r]
+    least = min(r["adds"] / r["sem"] for r in d["hot"]["rows"])
+    report("atoms that start in the levels 8 to 11 end alike in sites with 16 and with 24 levels within three standard errors, and the levels above 15 lower no value", max(abs(g) for g, _ in gap) < 3 and least > -3, "%.1f standard errors at most over %d clouds" % (max(abs(g) for g, _ in gap), len(gap)))
 chapter.refinement(HERE, plots.page_content())
 finish()

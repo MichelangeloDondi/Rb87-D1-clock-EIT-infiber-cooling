@@ -542,6 +542,25 @@ def best_content(root):
     return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d1="%.3f" % n["D1"])
 
 
+HOT_ATOMS = {"D2 clock, EOM": "clock", "D2 clock, EOM, 25 G": "field", "D1 stretched, EOM": "d1s", "D1 clock, laser": "laser"}          # the first pair of the study, and the three whose light hardly cools the atoms of the highest axial levels
+
+
+def hot_content(rows):
+    """what the atoms of the axial levels that the clouds leave out do to <n> (chapter 14, results/hot.json): their share of the cloud (hot_share, percent), and from 100/15 uK (hot_cold); for each pair of HOT_ATOMS <n> without them
+    (hot_NAME_from) and with them (hot_NAME_all), with _20 and _10 at these extinction ratios (dB); and the most that they add to any other pair or to the pulses (hot_others)"""
+    from . import optima as OPT
+    v, whole = {}, lambda r: (r["n_window"] + r["adds"], (r["sem_window"] ** 2 + r["sem"] ** 2) ** 0.5)
+    for r in rows:
+        if r["name"] in HOT_ATOMS:
+            key = "hot_" + HOT_ATOMS[r["name"]]
+            dB = "" if r["extinction_dB"] is None else "_%g" % r["extinction_dB"]
+            v.update({key + dB + "_from": plain(r["n_window"]), key + dB + "_all": "%.4f ± %.4f" % whole(r) if (key, dB) == ("hot_clock", "") else plain(whole(r)[0])})
+    clock = next(r for r in rows if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None)
+    v.update(hot_share="%.1f" % (100 * next(g["share"] for g in clock["parts"] if g["low"] == 16)), hot_cold="%.2f" % (100 * OPT.starts("colder", 24)[2][:, 16:].sum()),
+             hot_others="%.3f" % max(r["adds"] for r in rows if HOT_ATOMS.get(r["name"], "clock") == "clock"))
+    return v
+
+
 def alike_content(root):
     """<n> of the configurations of core.optima with every setting optimized at each extinction ratio (chapter 14): eq_LINE_PAIR_LIGHT_RATIO, such as eq_d2_clock_eom_pure, with the frequency of the acousto-optic modulator of the
     clock pair of the D2 line (MHz) and the field of its stretched pair (G) in the light of one EOM"""
@@ -563,6 +582,8 @@ def alike_content(root):
     if os.path.exists(os.path.join(path, "occupied.json")):       # in pure light with 1.4 and 14 partners in a site, of optimized light: oc_LINE_PAIR_LIGHT_PARTNERS, and oc_now_PARTNERS of the design to build now
         for name, rows in overview.occupied(root).items():
             v.update({"oc_%s_%g" % ("now" if name.startswith("design") else name.replace(", ", "_").replace(" ", "_").replace("'", "").lower(), n): plain(r["n_window"]) for n, r in rows.items()})
+    if os.path.exists(os.path.join(path, "hot.json")):            # <n> in pure light with the atoms of the axial levels that the clouds leave out
+        v.update(hot_content(O.load(path, "hot.json")["rows"]))
     v.update(wave_content(root))
     return v
 
@@ -1185,7 +1206,7 @@ def root_content(root):
     return out
 
 
-OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_", "run_", "first_", "launch_")           # the values of chapters 14, 19, 24, 28, 32 and 45 for every scheme and case, of which the pages quote a few
+OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_", "run_", "first_", "launch_", "hot_")           # the values of chapters 14, 19, 24, 28, 32 and 45 for every scheme and case, of which the pages quote a few
 
 
 def root_missing(root):

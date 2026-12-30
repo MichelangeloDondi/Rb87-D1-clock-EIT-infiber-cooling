@@ -36,7 +36,7 @@ The atoms of a site collide in the model, and the cloud absorbs the probe along 
 p \simeq \frac{N\sigma_0}{(2\pi)^{3/2}\ell_r\ell_z}, \qquad \sigma_0 = \frac{3\lambda^2}{2\pi}, \qquad (1)
 ```
 
-for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across the core and a length of 1.1 mm this is 3 percent for 10⁴ atoms and a quarter for 10⁵. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of [`core/collisions.py`](../core/collisions.py). How fast ⟨n⟩ rises with the first partners is open as well ([validation](../chapters/23_density/VALIDATION.md#the-collisions)).
+for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across the core and a length of 1.1 mm this is 3 percent for 10⁴ atoms and a quarter for 10⁵. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of [`core/collisions.py`](../core/collisions.py).
 
 ### 5. The probe and the control swapped
 
