@@ -16,7 +16,7 @@ Each question below says what the study already knows, what is missing and where
 
 ### 1. The atoms in the core
 
-The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Neither their temperature nor their number has been measured there. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that the shape of the line should give their radial extent.
+The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Their temperature and their number there are not measured. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that its shape should give their radial extent.
 
 ### 2. The returned light and its purity
 
@@ -24,7 +24,7 @@ With a quarter of the light returned in place of a half ⟨n⟩ of the clock pai
 
 ### 3. The second guided mode
 
-One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.022<!--/v--> even with its light optimized again, when both cooling beams have the same profile. Their launch at the two ends of the fiber decides this. In unchanged light it puts the pair between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
+One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.020<!--/v--> in light optimized again, when both cooling beams have the same profile. In unchanged light their launch at the two ends of the fiber puts the pair between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). In the model an iris in front of each launch lens brings the pair to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). Two radii of the iris show whether the modes of the fiber follow the model.
 
 ## In the model
 
@@ -36,7 +36,7 @@ The atoms of a site collide in the model, and the cloud absorbs the probe along 
 p \simeq \frac{N\sigma_0}{(2\pi)^{3/2}\ell_r\ell_z}, \qquad \sigma_0 = \frac{3\lambda^2}{2\pi}, \qquad (1)
 ```
 
-for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across the core and a length of 1.1 mm this is 3 percent for 10⁴ atoms and a quarter for 10⁵. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of [`core/collisions.py`](../core/collisions.py).
+for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across the core and a length of 1.1 mm this is 3 percent for 10⁴ atoms and a quarter for 10⁵. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of [`core/collisions.py`](../core/collisions.py). How fast ⟨n⟩ rises with the first partners is open as well ([validation](../chapters/23_density/VALIDATION.md#the-collisions)).
 
 ### 5. The probe and the control swapped
 

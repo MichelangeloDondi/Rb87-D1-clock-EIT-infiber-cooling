@@ -37,7 +37,7 @@ In a 50 cm test fiber outside vacuum 96 percent of the light sent to the fiber c
 
 The design to build now is made for the clock pair |1,−1⟩, |2,+1⟩. It takes the 780 nm laser of the laboratory, one electro-optic modulator (EOM) and an acousto-optic modulator (AOM) driven at <!--v:fair_drive_cn-->134<!--/v--> MHz. In ideal conditions the atoms still trapped have a calculated **⟨n⟩ = <!--v:fair_ideal_cn-->0.016<!--/v-->** after 10 ms. The returned light, the purity and the modes of the guided light are not measured yet. The temperature and the number of the atoms will be measured once they are in the core. Over 32 likely sets of conditions, with the best launch and the light optimized for each, ⟨n⟩ lies between <!--v:fair_from_cn-->0.041<!--/v--> and <!--v:fair_to_cn-->0.085<!--/v--> in 68 percent of them.
 
-The level F′ = 3 lies close to this light. Its light shifts keep the resonance that cools on the red sideband from the axis to 14 µm, where the atoms spend most of their time ([chapter 34](chapters/34_cooling_channels/README.md#the-rate-across-the-core)). The field of <!--v:fair_field_cn-->4.4<!--/v--> G may err by a gauss, so that the clock pair needs no magnetic shield. In a field of 25 G impure light heats the atoms less. At an extinction ratio of 10 dB the same light sources then bring the pair to <!--v:fair_dB10_ch-->0.028<!--/v-->, against <!--v:fair_dB10_cn-->0.053<!--/v--> near 4 G ([chapter 14](chapters/14_polarization/README.md#the-field-as-a-remedy)). A second EOM, in one of the two lattice beams, makes the Raman pulses that read ⟨n⟩ ([chapter 45](chapters/45_lattice_light/README.md)).
+The level F′ = 3 lies close to this light. Its light shifts keep the resonance that cools on the red sideband from the axis to 14 µm, where the atoms spend most of their time ([chapter 34](chapters/34_cooling_channels/README.md#the-rate-across-the-core)). The field of <!--v:fair_field_cn-->4.4<!--/v--> G may err by a gauss, so that the cooling needs no magnetic shield. In a field of 25 G impure light heats the atoms less. At an extinction ratio of 10 dB the same light sources then bring the pair to <!--v:fair_dB10_ch-->0.028<!--/v-->, against <!--v:fair_dB10_cn-->0.053<!--/v--> near 4 G ([chapter 14](chapters/14_polarization/README.md#the-field-as-a-remedy)). A second EOM, in one of the two lattice beams, makes the Raman pulses that read ⟨n⟩. For them the field has to repeat within about 30 mG ([chapter 45](chapters/45_lattice_light/README.md)).
 
 ![The mean axial occupation of the configurations with one EOM, with two and with AOMs alone, for one and for several atoms in a site, and what each configuration takes](images/results.png)
 
@@ -53,7 +53,7 @@ The same laser and EOM cool the stretched pair |1,+1⟩, |2,+1⟩ to a lower val
 
 *__Fig. 5. Impure light and collisions raise ⟨n⟩ most.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The EOMs are those of the cooling light. The clouds of ⁸⁵Rb hold 2.6 times the atoms, as they come from the same vapor.*
 
-Impure light raises ⟨n⟩ of the clock pair most (Fig. 5). The stretched pair with one EOM stays at or below <!--v:fair_worst_sn-->0.011<!--/v--> under each condition of the light and of the field. In a cloud of 10⁵ atoms the atoms of a site collide often, which warms every one of these configurations to <!--v:fair_least_a5-->0.032<!--/v--> or more. The rows for the next guided mode, LP₀₂, hold for the best launch of the two cooling beams. In the settings for one mode other launches bring the clock pair to as much as <!--v:launch_sums_cn_high-->0.094<!--/v-->, and the stretched pair stays at or below <!--v:launch_sums_sn_high-->0.012<!--/v--> ([chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams)). [Limitations](docs/LIMITATIONS.md) gives every assumption, its weight and a test for it.
+Impure light raises ⟨n⟩ of the clock pair most (Fig. 5). The stretched pair with one EOM stays at or below <!--v:fair_worst_sn-->0.011<!--/v--> under each condition of the light and of the field. In a cloud of 10⁵ atoms the atoms of a site collide often, which warms every one of these configurations to <!--v:fair_least_a5-->0.032<!--/v--> or more. The rows for the next guided mode, LP₀₂, hold for the best launch of the two cooling beams. In the settings for one mode other launches bring the clock pair to as much as <!--v:launch_sums_cn_high-->0.094<!--/v-->, and the stretched pair stays at or below <!--v:launch_sums_sn_high-->0.012<!--/v--> ([chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams)). An iris in front of each launch lens keeps the clock pair at <!--v:launch_iris_mean-->0.019<!--/v--> on average over five sets of phases of the modes ([chapter 47](chapters/47_launch/README.md)). [Limitations](docs/LIMITATIONS.md) gives every assumption, its weight and a test for it.
 
 ## Tests of the model
 
@@ -77,7 +77,7 @@ Raman pulses cool as well, and in ideal conditions they end lower. They take a t
 
 ## The first experiment and the uses
 
-A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap, 10 ms of it with the cooling light ([chapter 41](chapters/41_sequences/README.md)). Two Raman sidebands read ⟨n⟩, and a train of sixteen pulses gives the share of the excited atoms within a few percent ([the measurement](docs/MEASUREMENT.md)). In a whole simulated run at 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the corrected counts read <!--v:run_true_20-->0.043 ± 0.002<!--/v-->. [The first experiment](docs/FIRST_EXPERIMENT.md) gives ⟨n⟩ for each condition of the apparatus, follows the atoms from the molasses to the counts and orders the measurements by what they decide.
+A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap, 10 ms of it with the cooling light ([chapter 41](chapters/41_sequences/README.md)). Two Raman sidebands read ⟨n⟩, and a train of sixteen pulses gives the share of the excited atoms within a few percent ([the measurement](docs/MEASUREMENT.md)). In a whole simulated run at 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the corrected counts read <!--v:run_true_20-->0.043 ± 0.002<!--/v-->. The correction itself is uncertain by about 15 percent. [The first experiment](docs/FIRST_EXPERIMENT.md) gives ⟨n⟩ for each condition of the apparatus, follows the atoms from the molasses to the counts and orders the measurements by what they decide.
 
 ![The gain of five uses of the cloud over the cloud as loaded, after the cooling and with a further step, and the trade-off of each use](chapters/40_uses/images/fig1_uses.png)
 
@@ -87,7 +87,7 @@ A sensor of heating can come first, since it works best with about <!--v:use_bes
 
 ## Chapters
 
-The [theory](theory/README.md) derives EIT cooling from the two-level atom to the D1 line of ⁸⁷Rb. Then <!--v:done_count-->forty-six<!--/v--> chapters add one effect each and optimize the settings again. [The map of the chapters](chapters/README.md) orders them by <!--v:theme_count-->eight<!--/v--> themes:
+The [theory](theory/README.md) derives EIT cooling from the two-level atom to the D1 line of ⁸⁷Rb. Then <!--v:done_count-->forty-seven<!--/v--> chapters add one effect each and optimize the settings again. [The map of the chapters](chapters/README.md) orders them by <!--v:theme_count-->eight<!--/v--> themes:
 
 [One atom on the fiber axis](chapters/README.md#one-atom-on-the-fiber-axis) · [The cloud in the core](chapters/README.md#the-cloud-in-the-core) · [The cooling light](chapters/README.md#the-cooling-light) · [Free tones and further couplings](chapters/README.md#free-tones-and-further-couplings) · [The lattice and the guided mode](chapters/README.md#the-lattice-and-the-guided-mode) · [Raman pulses](chapters/README.md#raman-pulses) · [The experiment](chapters/README.md#the-experiment) · [Uses and other atoms](chapters/README.md#uses-and-other-atoms)
 
@@ -109,7 +109,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.0.3 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.1.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 
@@ -119,7 +119,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881) · [Teaching materials](https://github.com/MichelangeloDondi/Geometria_dal_piano_allo_spazio) · [Research profile](https://github.com/MichelangeloDondi)
 
-I co-developed the all-fiber 780 nm laser system of the experiment and obtained the first magneto-optical trap in Bologna (October 2024). I designed and built a 1064 nm optical conveyor belt to carry the atoms into a hollow-core fiber. This repository was developed with the assistance of Claude Code and ChatGPT for coding, documentation and workflow support. The model, the analysis and the scientific decisions are my own.
+I co-developed the all-fiber 780 nm laser system of the experiment and obtained its first magneto-optical trap (October 2024). I designed and built a 1064 nm optical conveyor belt to carry the atoms into a hollow-core fiber. This repository was developed with the assistance of Claude Code and ChatGPT for coding, documentation and workflow support. The model, the analysis and the scientific decisions are my own.
 
 ## Acknowledgments
 

@@ -404,6 +404,8 @@ def light_values(d):
     """the numbers of the section on light for several atoms"""
     q, held = d["light"]
     v, change = {}, light_change()
+    count, mean, sem, clock = few_partners()
+    v.update(few_cases={8: "eight"}[count], few_mean="%.4f ± %.4f" % (mean, sem), few_clock="%.1f" % clock)
     for name, tag in (("87 D2 clock, EOM", "clock"), ("87 D2 stretched, EOM", "stretched")):
         for case in ("1e4", "1e5"):
             v["light_%s_%s" % (tag, case)] = two(q[name][case + " atoms"][0])
@@ -414,6 +416,22 @@ def light_values(d):
         for (_, names), light in zip(LIGHT[1:], ("87", "85")):
             v["light_lead_%s_%s" % (light, tag)] = "%.1f" % (min(q[n][case][0] for n in names if "D2" in n) / min(q[n][case][0] for n in names if "D2" not in n))
     return v
+
+
+def few_partners():
+    """clouds with few partners against the straight line between those without partners and with many, in the light for one atom, over the configurations of chapter 14: (their number, the mean difference and its standard error for
+    independent clouds, and the difference of the clock pair with one EOM in standard errors)"""
+    read = lambda f: O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), f)["rows"]
+    rows, alone_ = read("occupied.json"), {r["name"]: r for r in read("equal.json") if r["extinction_dB"] is None}
+    few, many = sorted({r["partners"] for r in rows} - {0.0})
+    out = {}
+    for name in dict.fromkeys(r["name"] for r in rows):
+        q = {r["partners"]: r for r in rows if r["name"] == name}
+        of = lambda r: np.array([r.get("held", r["n_window"]), r.get("held_sem", r["sem_window"])])
+        one, a, b, share = of(q[0.0] if 0.0 in q else {k: alone_[name][k] for k in ("n_window", "sem_window")}), of(q[few]), of(q[many]), few / many
+        out[name] = a[0] - (1 - share) * one[0] - share * b[0], np.sqrt(a[1] ** 2 + ((1 - share) * one[1]) ** 2 + (share * b[1]) ** 2)
+    d, e = np.array(list(out.values())).T
+    return len(d), float((d / e ** 2).sum() / (1 / e ** 2).sum()), float((1 / e ** 2).sum() ** -0.5), float(out["D2 clock, EOM"][0] / out["D2 clock, EOM"][1])
 
 
 def run_more_atoms():

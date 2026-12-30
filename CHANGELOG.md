@@ -2,6 +2,30 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.1.0
+
+The launch of the light into the fiber. A new chapter follows each cooling beam from the launch lens to the atoms, on the axis of the core and beside it.
+
+![A beam that passes an iris and a lens into the core, the field of three beams at the end of the fiber, and the light outside the first mode against the radius of the iris](chapters/47_launch/images/fig1_iris.png)
+
+**New:**
+
+- [Chapter 47](chapters/47_launch/README.md): a round iris of the radius 0.61 λf/a in front of each launch lens, with a = 26.1 µm for the mode of this study, lowers the light outside LP₀₁ from 1.1 to 0.16 percent of the guided power. The clock pair on the D2 line then ends at 0.0189 ± 0.0008 on average over five sets of phases of the modes. With Gaussian beams it ends between 0.027 and 0.048.
+- The same chapter follows beams beside the axis, whose light fills the mode LP₁₁. With the focus of the cooling light 1 µm from the axis the pair ends between 0.019 and 0.024, and at 2 µm between 0.024 and 0.039. The transmitted power hardly shows such an error. Two scans, of the focus across the core and of the tilt, find the axis.
+- [`core/launch.py`](core/launch.py) holds the modes of displaced and tilted beams and quantum trajectories in light that depends on the angle around the axis.
+- [Chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) shows which of the returned tones the launch acts on.
+
+![The center of the forward beam and of the returned beam along the fiber near the atoms, and the mean axial occupation against the displacement of the focus](chapters/47_launch/images/fig4_cooling.png)
+
+**Fixed:**
+
+- ⟨n⟩ rises with the number of atoms in a site nearly in proportion. [Chapter 23](chapters/23_density/VALIDATION.md#the-collisions) gives the difference from a straight line.
+- The correction of ⟨n⟩ from the counts is uncertain by about 15 percent. In runs with one atom in a site the corrected readings are 16 ± 7 and 10 ± 5 percent too high at 20 and 10 dB. The pages had given the scatter of 6 percent among the clouds that calibrate it ([chapter 45](chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run)).
+- The clock pair with one percent of the light in LP₀₂ has one value on every page, 0.020.
+- The cooling of the clock pair needs no magnetic shield. For the Raman pulses that read ⟨n⟩ the field has to repeat within about 30 mG.
+- Cooling with a modulated lattice beam takes more drive power than a common crystal modulator is rated for ([chapter 45](chapters/45_lattice_light/README.md#cooling-with-the-same-beam)).
+- The LaTeX pages set µm, µs and µK upright and keep every index.
+
 ## 3.0.3
 
 Two corrections. A sensor of heating now follows the axial levels one by one, and the lengths of the fiber in the launch of the beams stand for sets of phases.

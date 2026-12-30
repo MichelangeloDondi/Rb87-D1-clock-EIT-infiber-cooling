@@ -43,6 +43,9 @@
 "chapters/24_tolerances/results/now.json",
 "chapters/24_tolerances/results/single.json"
 ],
+"launch_iris_mean": [
+"chapters/47_launch/results/displaced.json"
+],
 "launch_sums_cn_high": [
 "chapters/19_guided_mode/results/launch.json"
 ],
@@ -3752,11 +3755,20 @@
 "strong_d2_stretched": [
 "chapters/17_stretched_pair/results/lattice.json"
 ],
+"tone_all": [
+"chapters/19_guided_mode/results/tones.json"
+],
+"tone_probe": [
+"chapters/19_guided_mode/results/tones.json"
+],
+"tone_repumper": [
+"chapters/19_guided_mode/results/tones.json"
+],
 "two_d2_clock_eom_one": [
-"chapters/19_guided_mode/results/optimized.json"
+"chapters/14_polarization/results/equal.json"
 ],
 "two_d2_clock_eom_searched": [
-"chapters/19_guided_mode/results/optimized.json"
+"chapters/24_tolerances/results/single.json"
 ],
 "two_d2_stretched_aoms_one": [
 "chapters/19_guided_mode/results/optimized.json"
@@ -4283,6 +4295,17 @@
 ],
 "count": [],
 "elastic": [],
+"few_cases": [
+"chapters/14_polarization/results/occupied.json"
+],
+"few_clock": [
+"chapters/14_polarization/results/equal.json",
+"chapters/14_polarization/results/occupied.json"
+],
+"few_mean": [
+"chapters/14_polarization/results/equal.json",
+"chapters/14_polarization/results/occupied.json"
+],
 "heat_check": [],
 "levels": [],
 "lost_20": [
@@ -4291,6 +4314,8 @@
 "more": [
 "chapters/23_density/results/probe.json"
 ],
+"partners_1e4": [],
+"partners_1e5": [],
 "rate_check": [],
 "response_count": [],
 "rest_d2_stretched": [
@@ -9290,6 +9315,14 @@
 "run_n_20": [
 "chapters/45_lattice_light/results/experiment.json"
 ],
+"run_off_10": [
+"chapters/45_lattice_light/results/experiment.json",
+"chapters/45_lattice_light/results/factor.json"
+],
+"run_off_20": [
+"chapters/45_lattice_light/results/experiment.json",
+"chapters/45_lattice_light/results/factor.json"
+],
 "run_partners": [
 "chapters/45_lattice_light/results/factor.json"
 ],
@@ -9514,6 +9547,228 @@
 "finer_rise": [
 "chapters/46_cesium/results/finer.json"
 ]
+},
+"chapters/47_launch/APPENDIX.md": {
+"Theta": [],
+"X": [],
+"beat_11": [],
+"loss_02": [],
+"loss_08": [],
+"loss_11": [],
+"width_0": [
+"chapters/47_launch/results/optics.json"
+]
+},
+"chapters/47_launch/README.md": {
+"Theta": [],
+"X": [],
+"alike_cloud": [
+"chapters/47_launch/results/optics.json"
+],
+"alike_mm": [
+"chapters/47_launch/results/optics.json"
+],
+"alike_own": [
+"chapters/47_launch/results/optics.json"
+],
+"all_um": [
+"chapters/47_launch/results/optics.json"
+],
+"alone": [
+"chapters/14_polarization/results/equal.json"
+],
+"beam_mm": [
+"chapters/47_launch/results/optics.json"
+],
+"beat_11": [],
+"blind_um": [
+"chapters/47_launch/results/optics.json"
+],
+"core_um": [],
+"deeper_gain": [
+"chapters/47_launch/results/displaced.json"
+],
+"deeper_mm": [
+"chapters/47_launch/results/displaced.json"
+],
+"equal_high": [
+"chapters/47_launch/results/displaced.json"
+],
+"est3_same_high": [
+"chapters/47_launch/results/displaced.json"
+],
+"far1": [
+"chapters/47_launch/results/optics.json"
+],
+"focal": [],
+"focus1_11": [
+"chapters/47_launch/results/optics.json"
+],
+"focus1_lost": [
+"chapters/47_launch/results/optics.json"
+],
+"gauss_above_high": [
+"chapters/47_launch/results/optics.json"
+],
+"gauss_above_low": [
+"chapters/47_launch/results/optics.json"
+],
+"gauss_high": [
+"chapters/47_launch/results/centered.json"
+],
+"gauss_low": [
+"chapters/47_launch/results/centered.json"
+],
+"gauss_mean": [
+"chapters/47_launch/results/centered.json"
+],
+"gauss_other": [
+"chapters/47_launch/results/optics.json"
+],
+"gauss_power": [
+"chapters/47_launch/results/optics.json"
+],
+"gauss_um": [],
+"half_11": [],
+"half_error": [
+"chapters/47_launch/results/optics.json"
+],
+"half_um": [
+"chapters/47_launch/results/optics.json"
+],
+"iris_above": [
+"chapters/47_launch/results/optics.json"
+],
+"iris_inscribed": [
+"chapters/47_launch/results/optics.json"
+],
+"iris_mean": [
+"chapters/47_launch/results/displaced.json"
+],
+"iris_mm": [
+"chapters/47_launch/results/optics.json"
+],
+"iris_other": [
+"chapters/47_launch/results/optics.json"
+],
+"iris_power": [
+"chapters/47_launch/results/optics.json"
+],
+"large_02": [
+"chapters/47_launch/results/optics.json"
+],
+"lattice_beam_mm": [
+"chapters/47_launch/results/optics.json"
+],
+"lattice_iris_mm": [
+"chapters/47_launch/results/optics.json"
+],
+"lattice_other": [
+"chapters/47_launch/results/optics.json"
+],
+"lattice_power": [
+"chapters/47_launch/results/optics.json"
+],
+"left_11": [
+"chapters/47_launch/results/optics.json"
+],
+"mode3_other": [
+"chapters/47_launch/results/optics.json"
+],
+"mode6_other": [
+"chapters/47_launch/results/optics.json"
+],
+"mode_um": [],
+"more_high": [
+"chapters/47_launch/results/centered.json"
+],
+"more_low": [
+"chapters/47_launch/results/centered.json"
+],
+"narrow_02": [
+"chapters/47_launch/results/optics.json"
+],
+"near1": [
+"chapters/47_launch/results/optics.json"
+],
+"offset_same": [
+"chapters/47_launch/results/optics.json"
+],
+"one_high": [
+"chapters/47_launch/results/displaced.json"
+],
+"one_low": [
+"chapters/47_launch/results/displaced.json"
+],
+"over_02": [
+"chapters/47_launch/results/optics.json"
+],
+"shown": [],
+"size3_large": [
+"chapters/47_launch/results/centered.json"
+],
+"size3_small": [
+"chapters/47_launch/results/centered.json"
+],
+"tilt_same": [
+"chapters/47_launch/results/optics.json"
+],
+"two_high": [
+"chapters/47_launch/results/displaced.json"
+],
+"two_low": [
+"chapters/47_launch/results/displaced.json"
+],
+"width_0": [
+"chapters/47_launch/results/optics.json"
+],
+"width_1": [
+"chapters/47_launch/results/optics.json"
+],
+"width_error": [
+"chapters/47_launch/results/optics.json"
+],
+"width_tilt": [
+"chapters/47_launch/results/optics.json"
+],
+"without_large": [
+"chapters/47_launch/results/centered.json"
+]
+},
+"chapters/47_launch/VALIDATION.md": {
+"gauss_8": [
+"chapters/47_launch/results/optics.json"
+],
+"gauss_other": [
+"chapters/47_launch/results/optics.json"
+],
+"hot_cloud": [
+"chapters/47_launch/results/centered.json"
+],
+"hot_mm": [
+"chapters/47_launch/results/centered.json"
+],
+"iris_8": [
+"chapters/47_launch/results/optics.json"
+],
+"iris_other": [
+"chapters/47_launch/results/optics.json"
+],
+"more_high": [
+"chapters/47_launch/results/centered.json"
+],
+"more_low": [
+"chapters/47_launch/results/centered.json"
+],
+"most_modes": [],
+"rings": [],
+"same_distances": [
+"chapters/47_launch/results/centered.json"
+],
+"same_places": [
+"chapters/47_launch/results/displaced.json"
+],
+"sectors": []
 },
 "chapters/README.md": {
 "R_max": [],
@@ -10008,14 +10263,26 @@
 "first_kept_10": [
 "chapters/24_tolerances/results/first.json"
 ],
-"launch_beams_cn_high": [
-"chapters/19_guided_mode/results/launch.json"
+"launch_beside_high": [
+"chapters/47_launch/results/displaced.json"
 ],
-"launch_beams_cn_low": [
-"chapters/19_guided_mode/results/launch.json"
+"launch_beside_low": [
+"chapters/47_launch/results/displaced.json"
 ],
-"launch_other": [
-"chapters/19_guided_mode/results/launch.json"
+"launch_gauss_high": [
+"chapters/47_launch/results/centered.json"
+],
+"launch_gauss_low": [
+"chapters/47_launch/results/centered.json"
+],
+"launch_gauss_other": [
+"chapters/47_launch/results/optics.json"
+],
+"launch_iris_mean": [
+"chapters/47_launch/results/displaced.json"
+],
+"launch_iris_other": [
+"chapters/47_launch/results/optics.json"
 ],
 "launch_sums_cn_high": [
 "chapters/19_guided_mode/results/launch.json"
@@ -10052,6 +10319,14 @@
 ],
 "run_n_20": [
 "chapters/45_lattice_light/results/experiment.json"
+],
+"run_off_10": [
+"chapters/45_lattice_light/results/experiment.json",
+"chapters/45_lattice_light/results/factor.json"
+],
+"run_off_20": [
+"chapters/45_lattice_light/results/experiment.json",
+"chapters/45_lattice_light/results/factor.json"
 ],
 "run_read_10": [
 "chapters/45_lattice_light/results/experiment.json"
@@ -10444,13 +10719,16 @@
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_lp1_cn": [
-"chapters/19_guided_mode/results/optimized.json"
+"chapters/24_tolerances/results/single.json"
 ],
 "hot_ground": [
 "chapters/18_initial_temperature/results/starts.json"
 ],
 "hot_ground0": [
 "chapters/18_initial_temperature/results/starts.json"
+],
+"launch_iris_mean": [
+"chapters/47_launch/results/displaced.json"
 ],
 "launch_sums_cn_high": [
 "chapters/19_guided_mode/results/launch.json"
@@ -10730,6 +11008,7 @@
 "chapters/14_polarization/results/high_field.json"
 ],
 "fair_dB10_sn": [
+"chapters/14_polarization/results/equal.json",
 "chapters/24_tolerances/results/now.json"
 ],
 "fair_dB20_cn": [
@@ -10739,6 +11018,7 @@
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_drive_sn": [
+"chapters/14_polarization/results/equal.json",
 "chapters/24_tolerances/results/now.json"
 ],
 "fair_g10_sn": [
@@ -10754,6 +11034,7 @@
 "chapters/14_polarization/results/equal.json"
 ],
 "fair_ideal_sn": [
+"chapters/14_polarization/results/equal.json",
 "chapters/24_tolerances/results/now.json"
 ],
 "fair_median_ac": [

@@ -57,7 +57,8 @@
   "../chapters/43_claims/results/headline.json": "9605e21a76435d04b21f0db928afd7cdfd40b321d38c6dcb11b1f41a86a8d8ed",
   "../chapters/44_tripods/results/headline.json": "19d2baa90088c3f495ee5568c8d7ba8cedb157d0ea980faf394f38964588d477",
   "../chapters/45_lattice_light/results/headline.json": "6f8dfdf1e6dbe8d8a46a13c3fadf54ddaa53fc25b30873219ff4c1111a2a52a7",
-  "../chapters/46_cesium/results/headline.json": "e0bfb179240409dd6d41316bd57e05ec81bac9ea3f6d9a157ec98e165d31d4c1"
+  "../chapters/46_cesium/results/headline.json": "e0bfb179240409dd6d41316bd57e05ec81bac9ea3f6d9a157ec98e165d31d4c1",
+  "../chapters/47_launch/results/headline.json": "97d91d4a3bd6d219bff354e219d8a2109b1ab3ea761389393e2acbb37a06c3b0"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
@@ -111,7 +112,9 @@
  "first": {
   "../chapters/19_guided_mode/results/launch.json": "859e3a68e7bf33bf56051d9118cd181b7ae20de938a78482e5b97d28cafbf7bc",
   "../chapters/24_tolerances/results/first.json": "319f67b3ddf19aa674d33f732e0ee1de5bd3b10f14f0d13b9f0f4cc749f980dc",
-  "../chapters/45_lattice_light/results/experiment.json": "e187ca1851a3ee3e48718198eefeea1f0faa83216326ad173c394d8b68371aff"
+  "../chapters/45_lattice_light/results/experiment.json": "e187ca1851a3ee3e48718198eefeea1f0faa83216326ad173c394d8b68371aff",
+  "../chapters/47_launch/results/centered.json": "4bc7fe9c2f3fdb6c8c1328e62cb448ab3780c7407ae5afef69212e20255a7e2a",
+  "../chapters/47_launch/results/displaced.json": "eb398783e010224ca424ae8ac031a0de7486f7c95372938b47e3ea1c12c81c2d"
  },
  "headline": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",

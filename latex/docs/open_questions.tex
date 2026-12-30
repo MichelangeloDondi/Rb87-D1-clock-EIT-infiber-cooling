@@ -15,12 +15,12 @@ Each question below says what the study already knows, what is missing and where
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/conditions.pdf}
-  \caption{\pagefig{2}{fig:docs:open_questions:2}\textbf{What the unknown conditions can change.} $\langle n\rangle$ of the moving cloud from 200/30~$\mu K$ (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The clouds of $^{85}$Rb hold 2.6 times the atoms, as they come from the same vapor.}
+  \caption{\pagefig{2}{fig:docs:open_questions:2}\textbf{What the unknown conditions can change.} $\langle n\rangle$ of the moving cloud from 200/30~$\mu$K (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The clouds of $^{85}$Rb hold 2.6 times the atoms, as they come from the same vapor.}
 \end{figure}
 
 \subsection{The atoms in the core}\label{docs:open_questions:1-the-atoms-in-the-core}
 
-The transport should bring the atoms into the core at about 100/17~$\mu K$, with 98~percent of them on bound orbits (\hyperref[chapters:20_transport]{chapter 20}). Neither their temperature nor their number has been measured there. A start at 400/60~$\mu K$ leaves 27~percent of the atoms trapped in the axial ground level, against 49~percent from 200/30~$\mu K$. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that the shape of the line should give their radial extent.
+The transport should bring the atoms into the core at about 100/17~$\mu$K, with 98~percent of them on bound orbits (\hyperref[chapters:20_transport]{chapter 20}). Their temperature and their number there are not measured. A start at 400/60~$\mu$K leaves 27~percent of the atoms trapped in the axial ground level, against 49~percent from 200/30~$\mu$K. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that its shape should give their radial extent.
 
 \subsection{The returned light and its purity}\label{docs:open_questions:2-the-returned-light-and-its-purity}
 
@@ -28,7 +28,7 @@ With a quarter of the light returned in place of a half $\langle n\rangle$ of th
 
 \subsection{The second guided mode}\label{docs:open_questions:3-the-second-guided-mode}
 
-One percent of the light in the LP$_{02}$ mode brings this pair to 0.022 even with its light optimized again, when both cooling beams have the same profile. Their launch at the two ends of the fiber decides this. In unchanged light it puts the pair between 0.020 and 0.094. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms (\hyperref[chapters:19_guided_mode:tests-of-the-second-mode]{chapter 19}). Two settings of the coupling show whether a better launch removes it.
+One percent of the light in the LP$_{02}$ mode brings this pair to 0.020 in light optimized again, when both cooling beams have the same profile. In unchanged light their launch at the two ends of the fiber puts the pair between 0.020 and 0.094. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms (\hyperref[chapters:19_guided_mode:tests-of-the-second-mode]{chapter 19}). In the model an iris in front of each launch lens brings the pair to 0.019 on average (\hyperref[chapters:47_launch]{chapter 47}). Two radii of the iris show whether the modes of the fiber follow the model.
 
 \section{In the model}\label{docs:open_questions:in-the-model}
 
@@ -40,7 +40,7 @@ p \simeq \frac{N\sigma_0}{(2\pi)^{3/2}\ell_r\ell_z}, \qquad \sigma_0 = \frac{3\l
 \pageeq{1}{eq:docs:open_questions:1}
 \end{equation}
 
-\noindent for $N$ atoms in a cloud of rms radius $\ell_r$ and length $\ell_z$. At 200~$\mu K$ across the core and a length of 1.1~mm this is 3~percent for $10^{4}$ atoms and a quarter for $10^{5}$. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/collisions.py}{\texttt{core/\allowbreak{}collisions.\allowbreak{}py}}.
+\noindent for $N$ atoms in a cloud of rms radius $\ell_r$ and length $\ell_z$. At 200~$\mu$K across the core and a length of 1.1~mm this is 3~percent for $10^{4}$ atoms and a quarter for $10^{5}$. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/collisions.py}{\texttt{core/\allowbreak{}collisions.\allowbreak{}py}}. How fast $\langle n\rangle$ rises with the first partners is open as well (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/23_density/VALIDATION.md\#the-collisions}{validation}).
 
 \subsection{The probe and the control swapped}\label{docs:open_questions:5-the-probe-and-the-control-swapped}
 
@@ -70,7 +70,7 @@ U \propto \frac{P}{w^2}, \qquad \omega_z \propto \frac{P^{1/2}}{w}, \qquad \omeg
 \pageeq{3}{eq:docs:open_questions:3}
 \end{equation}
 
-A mode of 10~$\mu m$ binds the atoms more tightly and captures fewer of them from the molasses (\hyperref[docs:implementations:the-fiber]{the fiber}). A flat lattice holds every atom at the same depth, in a shallower trap. Neither has been followed through the cooling. The first step for a smaller core is one command, \texttt{simulate.\allowbreak{}py -{}-mode-radius 10 -{}-optimize}. For a flat lattice \texttt{profile} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trap.py}{\texttt{core/\allowbreak{}trap.\allowbreak{}py}} takes the new shape.
+A mode of 10~$\mu$m binds the atoms more tightly and captures fewer of them from the molasses (\hyperref[docs:implementations:the-fiber]{the fiber}). A flat lattice holds every atom at the same depth, in a shallower trap. Neither has been followed through the cooling. The first step for a smaller core is one command, \texttt{simulate.\allowbreak{}py -{}-mode-radius 10 -{}-optimize}. For a flat lattice \texttt{profile} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trap.py}{\texttt{core/\allowbreak{}trap.\allowbreak{}py}} takes the new shape.
 
 \section{Beyond the axial motion}\label{docs:open_questions:beyond-the-axial-motion}
 

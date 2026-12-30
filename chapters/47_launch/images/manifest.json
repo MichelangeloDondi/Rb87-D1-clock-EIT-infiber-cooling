@@ -1,0 +1,21 @@
+{
+ "fig1_iris": {
+  "../results/optics.json": "c513163059dbb0f5fc09ed7d3360e035d3cd0e005830ac46e84fa21c3cf32c63"
+ },
+ "fig2_centered": {
+  "../results/centered.json": "4bc7fe9c2f3fdb6c8c1328e62cb448ab3780c7407ae5afef69212e20255a7e2a",
+  "../results/displaced.json": "eb398783e010224ca424ae8ac031a0de7486f7c95372938b47e3ea1c12c81c2d"
+ },
+ "fig3_beside": {
+  "../results/optics.json": "c513163059dbb0f5fc09ed7d3360e035d3cd0e005830ac46e84fa21c3cf32c63"
+ },
+ "fig4_cooling": {
+  "../results/displaced.json": "eb398783e010224ca424ae8ac031a0de7486f7c95372938b47e3ea1c12c81c2d"
+ },
+ "fig5_images": {
+  "../results/optics.json": "c513163059dbb0f5fc09ed7d3360e035d3cd0e005830ac46e84fa21c3cf32c63"
+ },
+ "figv1_modes": {
+  "../results/optics.json": "c513163059dbb0f5fc09ed7d3360e035d3cd0e005830ac46e84fa21c3cf32c63"
+ }
+}

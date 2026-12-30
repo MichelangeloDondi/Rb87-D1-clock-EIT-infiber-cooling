@@ -32,6 +32,8 @@ report("a bibliographic reference and a line of links are not sentences, and nei
        [("warning", "gap")] and
        rules("- G. Morigi, J. Eschner, C. H. Keitel, Phys. Rev. Lett. 85, 4458 (2000).") == [] and
        rules("Contents: " + " · ".join(["one long title of a section"] * 9)) == [])
+report("items that hold links alone do not count in a run, and an item with a word beside its links does",
+       rules("- [one long title of a chapter](a.md): [appendix](b.md) · [validation](c.md)\n" * 60) == [] and rules("- [one long title of a chapter](a.md) and [appendix](b.md)\n" * 60) == [("limit", "gap")])
 warnings = 0
 for page in prose.pages():
     with open(os.path.join(prose.ROOT, page), encoding="utf-8") as f:

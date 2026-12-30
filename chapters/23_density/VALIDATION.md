@@ -10,6 +10,8 @@ The mean rate at which the atoms of the trajectories collide agrees with Eq. (23
 
 The response to one collision (Fig. 23.2b) follows <!--v:response_count-->3,300<!--/v--> atoms from the axial ground level, with and without a round of collisions at the start. Eq. (23.3) with this response and the slopes of Fig. 23.2a agree within <!--v:slope_check-->26<!--/v--> percent.
 
+The clouds rise nearly in proportion to the partners. In the light for one atom, clouds with <!--v:partners_1e4-->1.4<!--/v--> and with <!--v:partners_1e5-->14<!--/v--> partners were followed for <!--v:few_cases-->eight<!--/v--> configurations ([chapter 14](../14_polarization/README.md)). The first lie above the straight line between the second and those without partners, by <!--v:few_mean-->0.0033 ± 0.0011<!--/v--> on average. For the clock pair with one EOM on the D2 line this is <!--v:few_clock-->2.5<!--/v--> standard errors. The clouds share their random numbers, so that these differences are not independent. Collisions that follow each other faster than the light cools would bend the line in this direction. Whether they do is open, and clouds with new random numbers have to decide.
+
 The clouds follow <!--v:count-->2,200<!--/v--> atoms with <!--v:levels-->24<!--/v--> axial levels. An atom that a collision lifts above these levels counts as lost, although the site binds more of them. The other losses are evaporation, since a collision can also give an atom more radial energy than the depth of the trap. With 20 partners <!--v:lost_20-->16 to 19<!--/v--> percent of the atoms are lost in 10 ms.
 
 ## The probe

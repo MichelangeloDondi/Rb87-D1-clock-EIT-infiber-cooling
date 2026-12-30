@@ -1,0 +1,69 @@
+% written by tools/latex.py from chapters/47_launch/APPENDIX.md
+
+\pageappendix{chapters:47_launch_appendix}
+
+\section{The amplitude of a mode}\label{chapters:47_launch_appendix:a-the-amplitude-of-a-mode}
+
+The mode LP$_{lm}$ of a core of the radius $a$ has the field $J_l(ur/a)\cos l\varphi$, with $u = u_{lm}$ the zero number $m$ of $J_l$. The angle $\varphi$ starts from the direction of the displacement. The field at the end of the fiber is the Fourier transform of that in the plane of the lens. A point of this plane at the distance $s$ from the axis has the transverse wave number $ks/f$, and $q = kas/f$ measures it in units of $1/a$.
+
+A displacement of the focus by $d$ multiplies the field $F$ in this plane by a phase,
+\begin{equation}
+F_d(q, \psi) = F(q, \psi) e^{-iq(d/a)\cos\psi},
+\pageeq{A47.1}{eq:A47.1}
+\end{equation}
+
+\noindent and a tilt of the light by the angle $\vartheta$ displaces beam and iris together by $ka\vartheta$. The amplitude of a mode follows from the angular part $F_l$ of this field and the Fourier transform of the mode,
+\begin{equation}
+c_{lm} \propto i^l \int_0^\infty F_l(q) \frac{u J_l(q)}{u^2 - q^2} q dq.
+\pageeq{A47.2}{eq:A47.2}
+\end{equation}
+
+The program \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/launch.py}{\texttt{core/\allowbreak{}launch.\allowbreak{}py}} computes every launch of this chapter in this way.
+
+A small displacement $d$ of the focus or a small tilt $\vartheta$ puts the share
+\begin{equation}
+s_{11} \simeq (k\Theta d)^2 \qquad \text{or} \qquad s_{11} \simeq (kX\vartheta)^2
+\pageeq{A47.3}{eq:A47.3}
+\end{equation}
+
+\noindent of the light into LP$_{11}$, with the length $X$ and the angle $\Theta$ of Appendix C. These are the squares of the elements $\langle\mathrm{LP}_{11}|\partial/\partial x|\mathrm{LP}_{01}\rangle d$ and $\langle\mathrm{LP}_{11}|x|\mathrm{LP}_{01}\rangle k\vartheta$. They hold for a beam with the profile of LP$_{01}$ and lie within 4~percent of the computed shares behind the iris.
+
+\section{The image that returns to the fiber}\label{chapters:47_launch_appendix:b-the-image-that-returns-to-the-fiber}
+
+The light that leaves the fiber passes a lens of the focal length $f$, the AOM, a second lens $f_{3}$ and the mirror. The AOM lies in the focal planes of both lenses. A ray that leaves the fiber at the distance $x$ and at the angle $\alpha$ comes back, in the coordinates of the mirrored path, as
+\begin{equation}
+\begin{pmatrix} x' \\ \alpha' \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ \alpha \end{pmatrix}.
+\pageeq{A47.4}{eq:A47.4}
+\end{equation}
+
+Every point of the fiber end is thus imaged on itself. This is the cat's eye of \hyperref[docs:modulators]{the double pass}. A flat mirror in the place of the AOM gives $x' = - x$ and $\alpha' = - \alpha$. The image is then turned by $\pi$ about the axis.
+
+At the end of the fiber the light behind a cat's eye has the profile of the forward beam. At the depth $z$ the phase between LP$_{11}$ and LP$_{01}$ in the two beams differs by $4\pi z/L$, with $L = 7.7$~mm the beat length of the two modes. The two spots coincide again at the depths L/2 and $L$.
+
+\section{The center and the width of the light}\label{chapters:47_launch_appendix:c-the-center-and-the-width-of-the-light}
+
+With the share $s$ of the light in LP$_{11}$ and the phase $\varphi$ of LP$_{11}$ against LP$_{01}$ the center of the light lies at
+\begin{equation}
+x = 2X\sqrt{s(1-s)}\cos\varphi, \qquad X = \langle \mathrm{LP}_{01}|x|\mathrm{LP}_{11}\rangle,
+\pageeq{A47.5}{eq:A47.5}
+\end{equation}
+
+\noindent from the axis. LP$_{11}$ has the smaller wave number, so that $\varphi$ falls by $2\pi$ in one beat length $L = 4\pi ka^2/(u_{11}^2 - u_{01}^2)$. The center therefore follows a sine curve, whose slope is the angle of the light behind the fiber,
+\begin{equation}
+\vartheta = 2\Theta\sqrt{s(1-s)}\sin\varphi, \qquad \Theta = \frac{2\pi X}{L}.
+\pageeq{A47.6}{eq:A47.6}
+\end{equation}
+
+The two images measure the cosine and the sine of the same phase, which gives Eq.~\eqref{eq:47.2}. At 780~nm $X = 8.6$~$\mu$m and $\Theta = 7.0$ mrad.
+
+The width of the far field shows a tilt whatever the phases are. A mode with the zero $u$ has the transverse wave number u/a, and the fiber keeps the power of every mode. A tilt by $\vartheta$ adds $k \vartheta$ to the wave number of all the light at the launch. The rms angle behind the fiber then grows as
+\begin{equation}
+\vartheta_{\mathrm{rms}}^2 = \vartheta_0^2 + \vartheta^2,
+\pageeq{A47.7}{eq:A47.7}
+\end{equation}
+
+\noindent with $\vartheta_{0} = 12$ mrad for a beam along the axis.
+
+\section{The loss of the higher modes}\label{chapters:47_launch_appendix:d-the-loss-of-the-higher-modes}
+
+In a hollow waveguide with a smooth wall the loss of a mode is proportional to $u^{2}$ \cite{Marcatili1964_1783}. LP$_{11}$ would lose 2.5 times as many decibels as LP$_{01}$, LP$_{02}$ 5.3 times and LP$_{08}$ 103 times. The structure of a kagome cladding changes these numbers, which have to be measured. The computations leave the loss out and keep eight modes of each angular order, so that their light holds more of the higher modes than the fiber would carry.

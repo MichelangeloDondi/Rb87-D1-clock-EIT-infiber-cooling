@@ -38,7 +38,15 @@ minus = lambda text: str(text).replace("-", "−")
 
 
 def load(*names):
-    return {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    """the results of these stages. For the clock pair with one EOM the clouds of chapter 14 in one mode and of chapter 24 with one percent in LP02 stand here as well. They hold more atoms at nearly the same settings, and one case
+    then has one value on every page"""
+    d = {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    if "optimized" in d:
+        again = dict(O.load(os.path.join(os.path.dirname(HERE), "24_tolerances", "results"), "single.json")["clouds"]["87 D2 clock, EOM"])["LP02 1 percent"]
+        alone = next(r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None)
+        for key, row in (("searched", again), ("one", alone)):
+            d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"][key].update({k: row[k] for k in ("n_window", "sem_window", "lost_10ms", "P0") if k in row})
+    return d
 
 
 def decimals(ax, *values):
@@ -123,8 +131,8 @@ def clouds_figure(d):
             axs[0].errorbar([q["n_window"]], [at], xerr=[q["sem_window"]], color=color, ls="none", ms=4.6, elinewidth=0.9, **look)
             axs[1].plot([100 * q["lost_10ms"]], [at], color=color, ls="none", ms=4.6, **look)
     figures.row_names(axs[0], range(len(rows)), [LIGHTS[n] for n in rows])
-    axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log", xlim=(0.004, 0.04))
-    axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.005, 0.01, 0.02, 0.04)))
+    axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log", xlim=(0.0033, 0.036))
+    axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.005, 0.01, 0.02)))
     axs[0].xaxis.set_major_formatter(style.plt.FixedFormatter(["0.005", "0.01", "0.02", "0.04"]))
     axs[0].xaxis.set_minor_formatter(style.plt.NullFormatter())
     axs[1].set(xlabel="atoms lost in 10 ms (%)")
@@ -279,6 +287,8 @@ def page_values(d):
                 v["alone_" + ("clock" if "clock" in r["name"] else "stretched")] = pages.plain(r["n_window"])
         s = 100 * np.array(d["launch"]["shares"])
         v.update(beam_other="%.1f" % (100 - s[0]), beam_third=two(s[2]), beam_fourth=two(s[3]), beam_radius="%.1f" % d["launch"]["radius_um"])
+    if "tones" in d:
+        v.update(tone_all=pages.plain(d["tones"]["estimate"]["all"]), tone_repumper=pages.plain(d["tones"]["estimate"]["F = 2 repumper"]), tone_probe=pages.plain(d["tones"]["estimate"]["probe"]))
     if "lengths" in d:                                             # the estimates for the beams of the stage launch: in the five short fibers, and near 1 m and 1.5 m
         for key, n in (("near", [r["estimate"] for r in d["lengths"]["rows"] if r["length_mm"] < 500]), ("lengths", [r["estimate"] for r in d["lengths"]["rows"] if r["length_mm"] > 500])):
             v.update({key + "_low": pages.plain(min(n)), key + "_high": pages.plain(max(n))})
@@ -310,7 +320,7 @@ def pure_block(d):
 
 
 def page_content():
-    d = load("shares", "optimized", "launch", "lengths")
+    d = load("shares", "optimized", "launch", "lengths", "tones")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -319,7 +329,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("shares", "optimized", "launch", "lengths")
+    d = load("shares", "optimized", "launch", "lengths", "tones")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

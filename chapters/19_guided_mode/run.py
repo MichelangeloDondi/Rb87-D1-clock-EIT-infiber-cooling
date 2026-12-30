@@ -5,6 +5,7 @@
     python run.py launch        results/launch.json     two configurations of chapter 14 for the launch of the beams at the two ends of the fiber: several shares of LP02 against the sum of the phases of the two cooling beams, and Gaussian
                                                         beams with all their modes in fibers of five lengths, in the light for one mode
     python run.py lengths       results/lengths.json    the estimate for these Gaussian beams in fibers of about 0.1, 1 and 1.5 m
+    python run.py tones         results/tones.json      the estimate at the least favorable launch when the returned profile acts on every returned tone, on one of them or on none
     python run.py headline      results/headline.json   the cloud of the design to build now with this light, for the first page
 
 A stage runs for one cloud as shares:D2_tone. The clouds are those of core.clouds, and the light that of core.modes. Every part is stored in units/ and read back by a run that
@@ -185,7 +186,29 @@ def lengths(name="D2 clock, EOM"):
     print({length: round(float(v), 4) for length, v in zip(LONG_MM, n)}, flush=True)
 
 
-STAGES = dict(shares=shares, optimized=optimized, launch=launch, lengths=lengths, headline=headline)
+TRIED = 8                                                          # places along a beat length for an estimate
+RETURNED = {"all": None, "F = 2 repumper": ("F = 2 repumper",), "probe": ("probe",), "none": ()}          # the returned tones that have the profile of the returned beam, in the test of what the launch acts on
+
+
+def _of_tone(job):
+    """the estimate in the light of one pair of phases, with the returned profile on some of the returned tones"""
+    name, y, who, phases = job
+    p, x = OPT.point(name, y)
+    lattice, forward, back = (M.Two(0.01, v) for v in phases)
+    return M.estimate_in(p, x, [(lattice, forward, back if RETURNED[who] is None else M.Only(back, RETURNED[who]))])
+
+
+def tones(name="D2 clock, EOM"):
+    """which of the returned tones brings the effect of the launch: the estimate at the least favorable sum of the phases, one percent in LP02, when all the returned tones have the profile of their beam, one of them or none"""
+    y = next(q["y"] for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if q["name"] == name and q["extinction_dB"] is None)
+    jobs = [(name, y, who, phases) for who in RETURNED for phases in M.launched_phases(TRIED, np.pi)]
+    with Pool(WORKERS) as pool:
+        n = np.reshape(pool.map(_of_tone, jobs, chunksize=1), (len(RETURNED), TRIED)).mean(1)
+    O.save(RESULTS, "tones.json", dict(name=name, share=0.01, sum_over_pi=1.0, places=TRIED, estimate={who: float(v) for who, v in zip(RETURNED, n)}))
+    print({who: round(float(v), 4) for who, v in zip(RETURNED, n)}, flush=True)
+
+
+STAGES = dict(shares=shares, optimized=optimized, launch=launch, lengths=lengths, tones=tones, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

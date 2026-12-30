@@ -39,7 +39,7 @@ Every tone with its own frequency and power, further tones, and light that chang
 
 The power, the wavelength, the mode and the polarization of the light that holds the atoms.
 
-[16. Returned light and lattice power](16_light_powers/README.md) · [19. Light in two guided modes](19_guided_mode/README.md) · [22. The trapping wavelength](22_trapping_wavelength/README.md) · [25. Lattice in the LP₀₂ mode](25_lp02_lattice/README.md) · [28. Wavelength and power of the lattice](28_lattice_map/README.md) · [39. A lattice of circular light](39_circular_lattice/README.md)
+[16. Returned light and lattice power](16_light_powers/README.md) · [19. Light in two guided modes](19_guided_mode/README.md) · [22. The trapping wavelength](22_trapping_wavelength/README.md) · [25. Lattice in the LP₀₂ mode](25_lp02_lattice/README.md) · [28. Wavelength and power of the lattice](28_lattice_map/README.md) · [39. A lattice of circular light](39_circular_lattice/README.md) · [47. Launch of the light into the fiber](47_launch/README.md)
 
 ### Raman pulses
 

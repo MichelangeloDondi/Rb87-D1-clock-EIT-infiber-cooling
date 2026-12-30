@@ -82,6 +82,8 @@ More power does not cool faster, since the time of a sweep and the pumping set t
 
 The heating of the lattice adds to these values. In a conveyor belt for single atoms the relative phase of the two beams heated at 0.4 mK/s [1], which is <!--v:heating-->28<!--/v--> quanta per second here. After 20 ms it would add <!--v:rise_100-->0.014<!--/v--> at 100 mW and <!--v:rise_20-->0.10<!--/v--> at 20 mW (Fig. 45.4b). The EIT cooling removes a quantum sooner, and the same heating adds <!--v:rise_eit-->0.0035<!--/v--> to it. The lattice light is therefore first of all the light for the reading. With enough power it also cools.
 
+A modulated lattice beam reaches the strength of 100 mW with ξ = 0.5 and β = 1 in Eq. (45.5). A crystal modulator for 9.8 GHz takes 8.3 W of drive for β = 1 at 1064 nm and is rated for 5 W [4]. The reading takes β = 0.42 and 1.5 W.
+
 ## A microwave between displaced sites
 
 ![The intensity and the circular part of the light of two beams whose polarizations stand at 45 degrees, the atoms that a sweep of a microwave moves, and the mean axial occupation after EIT cooling in such lattices](images/fig5_microwave.png)
@@ -163,3 +165,4 @@ All three read the same quantity with different errors. Two of them in one appar
 1. W. Alt, D. Schrader, S. Kuhr, M. Müller, V. Gomer, and D. Meschede, Phys. Rev. A **67**, 033403 (2003).
 2. L. Förster, M. Karski, J.-M. Choi, A. Steffen, W. Alt, D. Meschede, A. Widera, E. Montano, J. H. Lee, W. Rakreungdet, and P. S. Jessen, Phys. Rev. Lett. **103**, 233001 (2009).
 3. R. Reimann, W. Alt, T. Macha, D. Meschede, N. Thau, S. Yoon, and L. Ratschbacher, New J. Phys. **16**, 113042 (2014).
+4. QUBIG GmbH, test data sheet of the resonant phase modulator PM10-NIR, 9.8 GHz.

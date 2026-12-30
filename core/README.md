@@ -28,7 +28,8 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the clouds of chapters 8 to 10.
 - [`ensemble.py`](ensemble.py), [`pumping.py`](pumping.py) and [`stretched.py`](stretched.py): many settings at once, the pump of |1,0⟩ and the stretched pairs.
 - [`clouds.py`](clouds.py): the clouds that several chapters compare.
-- [`modes.py`](modes.py), [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): guided modes, collisions and photons of the lattice.
+- [`modes.py`](modes.py) and [`launch.py`](launch.py): the guided modes and the launch into them.
+- [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): collisions, photons of the lattice.
 - [`interference.py`](interference.py) and [`product_states.py`](product_states.py): the paths of a photon, and a second program for them.
 - [`field_noise.py`](field_noise.py) and [`lowering.py`](lowering.py): a changing field and a lowered lattice.
 - [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading and the tolerances.

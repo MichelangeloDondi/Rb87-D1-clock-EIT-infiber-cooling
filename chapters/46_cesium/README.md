@@ -1,7 +1,7 @@
 # 46. Cesium in the same lattice
 
 <!-- begin nav -->
-[← 45. Raman pulses with the light of the lattice](../45_lattice_light/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
+[← 45. Raman pulses with the light of the lattice](../45_lattice_light/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [47. Launch of the light into the fiber →](../47_launch/README.md)
 <!-- end nav -->
 
 Cesium is the other alkali atom of the experiments with cold atoms in hollow-core fibers [1]. This chapter puts ¹³³Cs into the lattice of the study and cools it with free tones on its two lines at 895 and 852 nm. The pairs of sublevels are those of the chapters on rubidium, with the light optimized in the same way.

@@ -129,7 +129,10 @@ class Text:
             return "\x00%d\x01" % (len(self.kept) - 1)
         s = re.sub(r"\$`(.+?)`\$", lambda m: keep("$%s$" % m.group(1)), s)
         s = re.sub(r"`([^`]+)`", lambda m: keep(r"\texttt{%s}" % re.sub(r"(\\_|/|\.)", r"\1\\allowbreak{}", escape(m.group(1))).replace("--", "-{}-")), s)
-        s = re.sub(r"<br ?/?>", " ", re.sub(r"</?(?:b|i|sup|sub|p|a|details|summary)[^>]*>", "", s)).replace(r"\|", "|").replace("&nbsp;", " ")
+        s = re.sub(r"(\d)([SPDF])<sub>(\d/2)</sub>", lambda m: keep(r"$%s\mathrm{%s}_{%s}$" % m.groups()), s)          # a level of the atom
+        s = re.sub(r"([A-Za-z]{2,})<(sub|sup)>(.*?)</\2>", lambda m: m.group(1) + keep("$%s{%s}$" % ("_" if m.group(2) == "sub" else "^", math(m.group(3)))), s)          # a mode or a unit
+        s = re.sub(r"<(sub|sup)>(.*?)</\1>", lambda m: "%s{%s}" % ("_" if m.group(1) == "sub" else "^", m.group(2)), s)
+        s = re.sub(r"<br ?/?>", " ", re.sub(r"</?(?:b|i|p|a|details|summary)[^>]*>", "", s)).replace(r"\|", "|").replace("&nbsp;", " ")
         s = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\(([^)\s]+)\)", lambda m: keep(self.link(m.group(1), m.group(2))), s)
 
         def cite(m):
@@ -146,7 +149,8 @@ class Text:
         s = re.sub(r"__(.+?)__", lambda m: keep(r"\textbf{%s}" % self(m.group(1))), s)
         s = re.sub(r"(\d) (?=(?:ms|µs|ns|s|kHz|MHz|GHz|THz|Hz|µK|mK|nK|K|G|mG|µm|nm|cm|mm|km|mW|µW|W|dB|percent)\b)", "\\1\x02", s)
         s = re.sub(r"(\d[\d.]*) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: keep(r"$%s\times10^{%s}$" % (m.group(1), "".join(SUPER[c] for c in m.group(2)))), s)
-        s = re.sub(r"(\d)°", lambda m: m.group(1) + keep(r"$^\circ$"), s).replace("µ", keep(r"$\mu$"))
+        s = re.sub(r"(\d)°", lambda m: m.group(1) + keep(r"$^\circ$"), s)
+        s = re.sub(r"µ([A-Za-z]*)", lambda m: keep(r"$\mu$" + m.group(1)), s)          # with the letters of its unit, which are no symbols
         s = re.sub(ATOM, lambda m: keep("$%s$" % math(m.group(0))), s)
         s = re.sub(r"(?<![\w.$\\{'\x02-])(?<!Appendix )(?<!Part )([b-zB-HJ-Z])(?=[\s,.;:)\x00]|$)(?!\. [A-Z][a-z]+,)", lambda m: keep("$%s$" % m.group(1)), s)          # a letter that stands alone is a symbol
         s = re.sub("([%s]+)" % "".join(SUPER), lambda m: keep("$^{%s}$" % "".join(SUPER[c] for c in m.group(1))), s)

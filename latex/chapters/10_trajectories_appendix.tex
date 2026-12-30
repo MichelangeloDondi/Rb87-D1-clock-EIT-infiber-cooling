@@ -9,7 +9,7 @@ The master equation of chapter 8 at the radius $r$ has a generator that is block
 \psi(t) = e^{-i(H_b - iK_b/2)t} \psi(0),
 \end{equation*}
 
-\noindent which \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trajectories.py}{\texttt{core/\allowbreak{}trajectories.\allowbreak{}py}} evaluates through the eigendecomposition of $H_b - iK_b$/2. The squared norm of $\psi$ decays at the rate $\langle \psi|K_b|\psi\rangle$. A jump occurs when the squared norm falls to a uniform random number drawn at the previous jump, and its time is found by Brent's method to $10^{-7}$ $\mu s$. The jump term ($t$, A, kernel) and the node $k$ are then chosen with the probability
+\noindent which \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trajectories.py}{\texttt{core/\allowbreak{}trajectories.\allowbreak{}py}} evaluates through the eigendecomposition of $H_b - iK_b$/2. The squared norm of $\psi$ decays at the rate $\langle \psi|K_b|\psi\rangle$. A jump occurs when the squared norm falls to a uniform random number drawn at the previous jump, and its time is found by Brent's method to $10^{-7}$ $\mu$s. The jump term ($t$, A, kernel) and the node $k$ are then chosen with the probability
 \begin{equation*}
 p_k = \frac{w_k \lVert (A \otimes M_k)\psi \rVert^2}{\langle\psi|K_b|\psi\rangle},
 \end{equation*}

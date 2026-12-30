@@ -418,7 +418,7 @@ def high_rows(root, R=0.5):
 
 def fair_rows(root):
     """{configuration of chapter 24: {condition of the apparatus: row}}, with every setting of the light optimized for each condition. The cases of SHARED_CASES are the clouds of chapters 14, 33 and 37, so that a case has one
-    value on every page. Less returned light comes from chapter 16, and the second mode for the clock pair with one EOM from chapter 19"""
+    value on every page. Less returned light comes from chapter 16"""
     out, one, more, heavy = fair_rows_alone(root), alike(root), occupied(root), same_vapor(root)
     for name, rows in out.items():
         case = name[3:]
@@ -434,8 +434,6 @@ def fair_rows(root):
                 rows["R %g" % r["R"]] = r
         if name == NOW_HIGH:                                       # the clouds of chapter 14 in this field
             rows.update({c: high_rows(root)[dB] for c, (dB, number) in SHARED_CASES.items() if not number}, **{"R 0.25": high_rows(root, 0.25)[None]})
-        if name == "87 D2 clock, EOM" and "LP02 1 percent" in rows:          # one percent of the light in the second mode, from chapter 19
-            rows["LP02 1 percent"] = _load(root, "19_guided_mode", "optimized.json")["clouds"][case]["clouds"]["searched"]
         if "clock" in case and "ideal" in rows:                    # a scatter of 10 mG leaves the clock pair as it is
             rows["10 mG"] = rows["ideal"]
         elif name == "87 D2 stretched, AOMs":
@@ -498,7 +496,7 @@ def conditions_figure(root):
 
 def first_rows(root):
     """the clock pair of the D2 line in the light of one EOM near 4 G when one condition of the apparatus changes, and when several do: [(what changes, <n> with the light optimized for it, <n> in the settings of the ideal conditions, in
-    which the tones follow the two resonances, or the lowest, the mean and the highest of several launches)], first one condition at a time and then several (chapters 14, 19, 23, 24 and 45)"""
+    which the tones follow the two resonances, or the lowest, the mean and the highest of several launches)], first one condition at a time and then several (chapters 14, 19, 23, 24, 45 and 47)"""
     own, first = both_methods(root)["87 D2 clock, EOM"], _load(root, "24_tolerances", "first.json")
     launch, more = _load(root, "19_guided_mode", "launch.json")["clouds"]["D2 clock, EOM"], _load(root, "24_tolerances", "shared.json")["held"].get("87 D2 clock, EOM", {})
     held = {(r["R"], r["extinction_dB"]): r["n_window"] for r in first["kept"]}
@@ -507,11 +505,12 @@ def first_rows(root):
     warm = _load(root, "45_lattice_light", "heated.json")
     cold = next(r for r in warm["rows"] if r["power_mW"] is None)          # EIT cooling in a lattice that heats
     span = lambda values: (min(values), float(np.mean(values)), max(values))
-    sums, beams = [r["n_window"] for r in launch["sums"] if r["share"] == 0.01], launch["beams"]
+    sums, axis, beside = [r["n_window"] for r in launch["sums"] if r["share"] == 0.01], _load(root, "47_launch", "centered.json"), _load(root, "47_launch", "displaced.json")
     ideal = own["ideal"][0]
     one = [("a lattice that heats by %g quanta/s" % warm["quanta_per_s"], ideal + cold["heated"][0] - cold["still"][0], None), ("a quarter of the light returned", own["R 0.25"][0], held[0.25, None]), ("0.15 of the light returned", own["R 0.15"][0], held[0.15, None]), ("10⁴ atoms in the cloud", own["1e4 atoms"][0], crowd["1e4 atoms"]),
            ("extinction ratio of 20 dB", own["20 dB"][0], held[0.5, 20.0]), ("extinction ratio of 10 dB", own["10 dB"][0], held[0.5, 10.0]), ("10⁵ atoms in the cloud", own["1e5 atoms"][0], crowd["1e5 atoms"]),
-           ("Gaussian beams, five fiber lengths", None, span([b["held"]["n_window"] for b in beams])),
+           ("centered Gaussian beams", None, span([r["n_window"] for r in axis["Gaussian"]])), ("an iris in front of every launch lens", None, span([r["n_window"] for r in beside["clouds"] if r["um"] == 0])),
+           ("irises, cooling light 2 µm off the axis", None, span([r["n_window"] for r in beside["clouds"] if r["um"] == 2.0])),
            ("1 percent in LP₀₂, all launches", None, span(sums))]
     top = lambda q: max(np.max(v) for v in q[1:] if v is not None)
     several = [("a quarter returned, %g dB" % r["extinction_dB"], r["n_window"], None) for r in first["rows"] if r["R"] == 0.25]
@@ -543,7 +542,7 @@ def first_figure(root):
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     look = dict(ls="none", marker="o", ms=5, mec=ink)
     fig.legend(handles=[Line2D([], [], mfc=ink, label="light optimized for the condition", **look), Line2D([], [], mfc="white", label="settings of the ideal conditions", **look)], loc="upper left", bbox_to_anchor=(0.275, 1.0), ncol=2, columnspacing=1.6, handletextpad=0.3, **SMALL)
-    save(fig, os.path.join(root, "images"), "first", [os.path.join(places.folder(root, c), "results", f) for c, f in (("24_tolerances", "first.json"), ("19_guided_mode", "launch.json"), ("45_lattice_light", "experiment.json"))])
+    save(fig, os.path.join(root, "images"), "first", [os.path.join(places.folder(root, c), "results", f) for c, f in (("24_tolerances", "first.json"), ("19_guided_mode", "launch.json"), ("45_lattice_light", "experiment.json"), ("47_launch", "centered.json"), ("47_launch", "displaced.json"))])
 
 
 def ledger_figure(root):
@@ -1011,6 +1010,20 @@ def _guided_mode(ax):
     ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
 
 
+def _launch(ax):
+    """a beam that passes an iris and a lens into the core"""
+    blue = style.OKABE_ITO["blue"]
+    ax.fill([0.02, 0.22, 0.22, 0.02], [0.20, 0.20, 0.80, 0.80], color=blue, alpha=0.18, lw=0)
+    ax.fill([0.22, 0.38, 0.72, 0.38, 0.22], [0.34, 0.34, 0.50, 0.66, 0.66], color=blue, alpha=0.38, lw=0)
+    for y in (0.08, 0.66):
+        ax.add_patch(Rectangle((0.205, y), 0.03, 0.26, fc=style.INK, ec="none"))
+    y = np.linspace(0.22, 0.78, 40)
+    bulge = 0.035 * (1 - ((y - 0.5) / 0.28) ** 2)
+    ax.fill_betweenx(y, 0.38 - bulge, 0.38 + bulge, fc="white", ec=style.INK, lw=0.8)
+    for y in (0.37, 0.56):
+        ax.add_patch(Rectangle((0.72, y), 0.26, 0.07, fc=GRAY, ec="none"))
+
+
 def _transport(ax):
     """the beams of the lattice that narrow toward the tip of the fiber below, with atoms that move into it"""
     y = np.linspace(0.40, 0.98, 40)
@@ -1271,13 +1284,13 @@ def _equal_shifts(ax):
         low = 0.40 - 0.22 * np.exp(-3.0 * ((at - 0.5) / 0.44) ** 2)
         _go(ax, (at, low + 0.03), (at, low + 0.49), style.OKABE_ITO["bluish_green"], 1.5)
 
-ICONS = {"cesium": _cesium, "magic_lattice": _equal_shifts, "lattice_light": _two_beams, "tripods": _tripod, "sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
+ICONS = {"launch": _launch, "cesium": _cesium, "magic_lattice": _equal_shifts, "lattice_light": _two_beams, "tripods": _tripod, "sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
          "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions, "changing_light": _program, "circular_lattice": _turning, "uses": _pulse_stored}
-TITLES = {"cesium": "cesium in the\nsame lattice", "magic_lattice": "equal light\nshifts", "lattice_light": "pulses with the\nlattice light", "tripods": "tripods and\ndouble EIT", "sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
+TITLES = {"launch": "launch into\nthe fiber", "cesium": "cesium in the\nsame lattice", "magic_lattice": "equal light\nshifts", "lattice_light": "pulses with the\nlattice light", "tripods": "tripods and\ndouble EIT", "sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",

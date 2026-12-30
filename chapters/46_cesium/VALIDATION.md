@@ -1,7 +1,7 @@
 # Chapter 46 validation
 
 <!-- begin nav -->
-[← 45. Raman pulses with the light of the lattice](../45_lattice_light/README.md) · [46. Cesium in the same lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
+[← 45. Raman pulses with the light of the lattice](../45_lattice_light/README.md) · [46. Cesium in the same lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [47. Launch of the light into the fiber →](../47_launch/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

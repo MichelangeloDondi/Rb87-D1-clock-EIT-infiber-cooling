@@ -8,7 +8,7 @@ A visual element is a figure (a Markdown or HTML image), a table, a displayed eq
 run but are not sentences. Notation is not punctuation: commas inside math, kets and bras, code, numbers, lists of numbers (0, 0.3, 1 and
 3 ms), lists of references ([1, 2]) and a publisher with its year are not counted, and an inline formula, ket or code span counts as one
 word. The bold title of a figure and the label that opens a table caption are labels and are not counted, as in core/test_chapters.words;
-a list item that is a bibliographic reference and a line of links separated by " · " are lists, neither sentences nor part of a run. The text of
+a list item that is a bibliographic reference, a line of links separated by " · " and an item that holds links alone are lists, neither sentences nor part of a run. The text of
 a table cell is held to the limits on the length of a sentence, and its commas are not counted, since a cell often lists items.
 core/test_prose.py applies the limits to every page."""
 import os
@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORDS_LIMIT, WORDS_WARN = 40, 30
 COMMAS_LIMIT, COMMAS_WARN = 2, 1
 GAP_LIMIT, GAP_WARN = 400, 300
+LINK = re.compile(r"\[[^\]]*\]\([^)]*\)")
 
 ABBREV = ["Figs.", "Fig.", "Eqs.", "Eq.", "Refs.", "Ref.", "e.g.", "i.e.", "et al.", "vs.", "cf.", "Sec.", "Secs.", "Ch.", "No.",
           "approx.", "Phys.", "Rev.", "Lett.", "Opt.", "Appl.", "Mol.", "Nat.", "Sci.", "Prof.", "Dr.", "St.", "Jr.", "Proc.", "Commun.",
@@ -177,7 +178,8 @@ def check(text):
                 elif w > WORDS_WARN:
                     cases.append(("warning", "words", line, w, sent))
             continue                                    # a cell often lists items, so its commas are not counted
-        if kind == "reference" or c.count(" · ") >= 2:      # a bibliography and a line of links are lists, neither a sentence nor part of a run
+        links_alone = len(LINK.findall(body)) > 1 and not re.search(r"\w", LINK.sub("", body))
+        if kind == "reference" or c.count(" · ") >= 2 or links_alone:          # a bibliography and a line of links are lists, neither a sentence nor part of a run
             continue
         if run_start is None and nwords(c):
             run_start = line

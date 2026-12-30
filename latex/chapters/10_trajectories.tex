@@ -4,7 +4,7 @@
 
 Chapter 9 describes a moving atom by its $\langle n\rangle$ alone, which relaxes as that of an atom at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an $\langle n\rangle$ after 10~ms 68 $\pm$ 3~percent above that of the 99993 trajectories of this chapter (\hyperref[chapters:10_trajectories:validation-of-the-quasi-static-approximation]{comparison}). The transverse recoil changes it by ($-1.1$ $\pm$ 7.0) $\times$ $10^{-4}$. This is 0.2 standard errors from zero. For a weak probe and one coupling for all atoms, the ratio of the areas of the first red and blue sidebands gives $\langle n\rangle$ in the Lamb--Dicke regime (\hyperref[chapters:15_raman_thermometry]{Raman thermometry}). The ground-level population is at least 1 $-$ $\langle n\rangle$.
 
-This chapter runs 99993 quantum trajectories from the initial temperature of 200/30~$\mu K$ at the optimum of chapter 9. Their mean axial occupation $\langle n\rangle$ falls from 2.498 to (1.751 $\pm$ 0.036) $\times$ $10^{-2}$ in 10~ms, and 99~percent of the atoms end in the axial ground level. A separate run of 40008 trajectories at the same settings gives (1.710 $\pm$ 0.049) $\times$ $10^{-2}$. The quasi-static description of chapter 9 gives $2.9\times10^{-2}$, and this chapter replaces it.
+This chapter runs 99993 quantum trajectories from the initial temperature of 200/30~$\mu$K at the optimum of chapter 9. Their mean axial occupation $\langle n\rangle$ falls from 2.498 to (1.751 $\pm$ 0.036) $\times$ $10^{-2}$ in 10~ms, and 99~percent of the atoms end in the axial ground level. A separate run of 40008 trajectories at the same settings gives (1.710 $\pm$ 0.049) $\times$ $10^{-2}$. The quasi-static description of chapter 9 gives $2.9\times10^{-2}$, and this chapter replaces it.
 
 \section{Model and parameters}\label{chapters:10_trajectories:model-and-parameters}
 
@@ -20,7 +20,7 @@ The rows without a letter in the table are 24 couplings of the tones to the othe
 
 \subsection{Trajectories along the orbits}\label{chapters:10_trajectories:trajectories-along-the-orbits}
 
-This chapter follows each atom with its full internal and axial state along its classical radial orbit. The master equation of the site of the atom is unraveled into quantum trajectories, in which each spontaneous photon is a quantum jump (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trajectories.py}{\texttt{core/\allowbreak{}trajectories.\allowbreak{}py}}). The state is a vector in one block of the master equation of chapter 8 at the radius of the atom. The generators are computed at radii 0.16~$\mu m$ apart, from the axis through the cut of the cloud at 20.0~$\mu m$ to the wall of the core at 24.5~$\mu m$. Between two spontaneous photons the state $\psi$ evolves under the non-Hermitian Hamiltonian $H$ $-$ iK/2 of its block,
+This chapter follows each atom with its full internal and axial state along its classical radial orbit. The master equation of the site of the atom is unraveled into quantum trajectories, in which each spontaneous photon is a quantum jump (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trajectories.py}{\texttt{core/\allowbreak{}trajectories.\allowbreak{}py}}). The state is a vector in one block of the master equation of chapter 8 at the radius of the atom. The generators are computed at radii 0.16~$\mu$m apart, from the axis through the cut of the cloud at 20.0~$\mu$m to the wall of the core at 24.5~$\mu$m. Between two spontaneous photons the state $\psi$ evolves under the non-Hermitian Hamiltonian $H$ $-$ iK/2 of its block,
 \begin{equation}
 \frac{d\psi}{dt} = -i\left(H - iK/2\right)\psi, \qquad K = \sum L^\dagger L.
 \pageeq{1}{eq:chapters:10_trajectories:1}
@@ -34,13 +34,13 @@ F(r) = -V'(r)\left[1 - \langle\psi|\sin^2(k_t z)|\psi\rangle\right].
 \pageeq{2}{eq:chapters:10_trajectories:2}
 \end{equation}
 
-The force is taken in the axial state $\psi$ of its own trajectory. The motion is integrated by the velocity Verlet method in steps of 1~$\mu s$. The atoms of the cloud are those of chapter 9. They are the radially bound atoms whose orbits stay inside the cut of the cloud (\hyperref[chapters:08_cloud_appendix:b-thermal-distribution-and-quadrature]{Appendix 8B}). Every fraction of atoms lost in this chapter is a fraction of these atoms. An emitted photon kicks the atom by $\hbar k \surd$(1 $-$ $u^{2}$) across the axis in a random direction, $u$ being the cosine of its direction of emission on the fiber axis. On average the kick adds $E_R$(1 $-$ $u^{2}$) to the radial energy. Here $E_R$ is the recoil energy of a 795~nm photon (\hyperref[chapters:10_trajectories_appendix]{Appendix B}),
+The force is taken in the axial state $\psi$ of its own trajectory. The motion is integrated by the velocity Verlet method in steps of 1~$\mu$s. The atoms of the cloud are those of chapter 9. They are the radially bound atoms whose orbits stay inside the cut of the cloud (\hyperref[chapters:08_cloud_appendix:b-thermal-distribution-and-quadrature]{Appendix 8B}). Every fraction of atoms lost in this chapter is a fraction of these atoms. An emitted photon kicks the atom by $\hbar k \surd$(1 $-$ $u^{2}$) across the axis in a random direction, $u$ being the cosine of its direction of emission on the fiber axis. On average the kick adds $E_R$(1 $-$ $u^{2}$) to the radial energy. Here $E_R$ is the recoil energy of a 795~nm photon (\hyperref[chapters:10_trajectories_appendix]{Appendix B}),
 \begin{equation}
 E_R = \frac{h^2}{2m\lambda^2},
 \pageeq{3}{eq:chapters:10_trajectories:3}
 \end{equation}
 
-\noindent with $E_R/k_B = 0.174$~$\mu K$. An atom that reaches the wall of the core is lost on it. An atom that enters a site binding fewer axial levels than it occupies leaves the trap with the probability of the levels above (\hyperref[chapters:10_trajectories_appendix]{Appendix C}).
+\noindent with $E_R/k_B = 0.174$~$\mu$K. An atom that reaches the wall of the core is lost on it. An atom that enters a site binding fewer axial levels than it occupies leaves the trap with the probability of the levels above (\hyperref[chapters:10_trajectories_appendix]{Appendix C}).
 
 The $\langle n\rangle$ of one trajectory is near zero most of the time and near one for a while after a photon has heated it. Its standard deviation over the trajectories is therefore about 6 times its mean, and a standard error of two percent of $\langle n\rangle$ takes about $1\times10^{5}$ trajectories. They are shared among the atoms of the cloud in proportion to their weights (\hyperref[chapters:10_trajectories_appendix]{Appendix D}). Runs that are compared share their random numbers, so that the standard error of a difference is that of the paired trajectories.
 
@@ -80,10 +80,10 @@ This chapter adds or changes the parameters below. Every other one keeps its val
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/10_trajectories/images/fig2_check.pdf}
-  \caption{\pagefig{10.2}{fig:10.2}\textbf{The quasi-static description of chapter 9 tested.} (a) $\langle n\rangle$ against time of 10000 trajectories of an atom at rest at the optimum of chapter 9, at $r = 0.0$~$\mu m$ (solid) and 11.9~$\mu m$ (dash-dotted), with their standard errors (bands). The dotted lines are the master equation of chapter 8. (b) $\langle n\rangle$ of the cloud: the quasi-static description (dashed), and 40008 trajectories without and with the radial recoil (bands). (c) $\langle n\rangle$ after 10~ms of the atoms of each orbit against its largest distance from the axis, quasi-static (open circles) and from the trajectories.}
+  \caption{\pagefig{10.2}{fig:10.2}\textbf{The quasi-static description of chapter 9 tested.} (a) $\langle n\rangle$ against time of 10000 trajectories of an atom at rest at the optimum of chapter 9, at $r = 0.0$~$\mu$m (solid) and 11.9~$\mu$m (dash-dotted), with their standard errors (bands). The dotted lines are the master equation of chapter 8. (b) $\langle n\rangle$ of the cloud: the quasi-static description (dashed), and 40008 trajectories without and with the radial recoil (bands). (c) $\langle n\rangle$ after 10~ms of the atoms of each orbit against its largest distance from the axis, quasi-static (open circles) and from the trajectories.}
 \end{figure}
 
-The trajectories of an atom at rest reproduce the master equation of chapter 8 at its distance from the axis (a). On the axis they give $\langle n\rangle$ = (3.78 $\pm$ 0.11) $\times$ $10^{-2}$ after 10~ms and at $r = 11.9$~$\mu m$ (6.93 $\pm$ 0.31) $\times$ $10^{-2}$, 1.2 and 0.2 standard errors from it. Along the whole curves they stay within 1.9 standard errors.
+The trajectories of an atom at rest reproduce the master equation of chapter 8 at its distance from the axis (a). On the axis they give $\langle n\rangle$ = (3.78 $\pm$ 0.11) $\times$ $10^{-2}$ after 10~ms and at $r = 11.9$~$\mu$m (6.93 $\pm$ 0.31) $\times$ $10^{-2}$, 1.2 and 0.2 standard errors from it. Along the whole curves they stay within 1.9 standard errors.
 
 For the cloud at the optimum of chapter 9 the trajectories without the radial recoil give $\langle n\rangle$ = (1.736 $\pm$ 0.054) $\times$ $10^{-2}$ after 10~ms. The description of that chapter gives $2.9\times10^{-2}$, 69 $\pm$ 5~percent more (b). Over the trajectories trapped in both runs the recoil changes $\langle n\rangle$ after 10~ms by ($-1.1$ $\pm$ 7.0) $\times$ $10^{-4}$ and its mean over 15 to 20~ms by ($-4.7$ $\pm$ 2.6) $\times$ $10^{-4}$ (b, c). With the radial force of chapter 9, which holds the populations of the thermal start fixed, the trajectories without the recoil give (1.827 $\pm$ 0.051) $\times$ $10^{-2}$. The state carried along the orbit thus accounts for a change of $-38$~percent, and the force of each atom's own state for a further $-5$~percent.
 
@@ -96,13 +96,13 @@ With the radial recoil the 40008 trajectories give $\langle n\rangle$ = (1.710 $
 
 \begin{table}[tbp]
 \centering\small
-\caption{\pagetab{10.1}{tab:10.1}The optimum of the trajectories, and the settings of the apparatus that realize it. The Rabi frequencies, the detuning $\Delta$ and the cooling condition are those on the fiber axis. The initial $\langle n\rangle$ is the mean over the cloud. It exceeds that on the axis, since the shallower sites off the axis hold more quanta at 30~$\mu K$.}
+\caption{\pagetab{10.1}{tab:10.1}The optimum of the trajectories, and the settings of the apparatus that realize it. The Rabi frequencies, the detuning $\Delta$ and the cooling condition are those on the fiber axis. The initial $\langle n\rangle$ is the mean over the cloud. It exceeds that on the axis, since the shallower sites off the axis hold more quanta at 30~$\mu$K.}
 \begin{tabularx}{\linewidth}{XX}
 \toprule
 setting & value \\
 \midrule
 initial internal state & $|F = 1, m_F = -1\rangle$, every other sublevel empty \\
-initial temperature, radial and axial, and initial $\langle n\rangle$ & 200~$\mu K$, 30~$\mu K$, 2.498 \\
+initial temperature, radial and axial, and initial $\langle n\rangle$ & 200~$\mu$K, 30~$\mu$K, 2.498 \\
 detuning of the control $\Delta/2\pi$ & 37.6~MHz \\
 two-photon detuning of the tones $\delta/2\pi$, and between the light-shifted clock states $\delta_{\mathrm{eff}}/2\pi$ & +5.5~kHz, +7.8~kHz \\
 control: $\Omega_c/2\pi$ & 7.65~MHz \\
@@ -113,7 +113,7 @@ magnetic field along the fiber axis $B$ & +55~mG \\
 AOM, passed twice by the backward beam: shift $f_A$, drive frequency |$f_A$|/2, diffraction order & $-956$~MHz, 478~MHz, $-1$, held \\
 back-reflection $R$, a setting of at most 0.5 & 0.50, at this bound, held \\
 EOM: $f_{\mathrm{EOM}}$, index $\beta$ & 7791~MHz, 0.532 \\
-forward power at the atoms & 0.141~$\mu W$ \\
+forward power at the atoms & 0.141~$\mu$W \\
 repumpers: detunings from $|1,+1\rangle \to |1',0\rangle$ and $|2,-1\rangle \to |1',0\rangle$ & +1810~MHz, $-102$~MHz \\
 $\langle n\rangle$ after 10~ms & (1.751 $\pm$ 0.036) $\times$ $10^{-2}$ \\
 population outside the axial ground level after 10~ms, 1 $-$ $P_{0}$ & $1.5\times10^{-2}$ \\
@@ -142,7 +142,7 @@ At each iteration the center and its ten neighbors, one step up and one step dow
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/10_trajectories/images/fig4_optimum.pdf}
-  \caption{\pagefig{10.4}{fig:10.4}\textbf{Cooling at the optimum.} (a) $\langle n\rangle$ against time from 200/30~$\mu K$ at the optimum. The curve is the mean of 99993 trajectories with its standard error (band). Its mean over the last 5~ms is dotted. At the optimum of chapter 9 the trajectories (dash-dotted, with band) and the quasi-static description of that chapter (dashed) are shown. (b) The change of $\langle n\rangle$ after 10~ms one step up and one step down in each coordinate of the search, from its last center. The panel shows the standard errors of the differences.}
+  \caption{\pagefig{10.4}{fig:10.4}\textbf{Cooling at the optimum.} (a) $\langle n\rangle$ against time from 200/30~$\mu$K at the optimum. The curve is the mean of 99993 trajectories with its standard error (band). Its mean over the last 5~ms is dotted. At the optimum of chapter 9 the trajectories (dash-dotted, with band) and the quasi-static description of that chapter (dashed) are shown. (b) The change of $\langle n\rangle$ after 10~ms one step up and one step down in each coordinate of the search, from its last center. The panel shows the standard errors of the differences.}
 \end{figure}
 
 \subsection{Cooling beyond 10~ms}\label{chapters:10_trajectories:cooling-beyond-10-ms}
@@ -173,11 +173,11 @@ The narrow peak lies 95.8~kHz above the red sideband at +299.2~kHz (e). It is $\
 
 Each spontaneous photon moves an atom between the axial levels, and its $\langle n\rangle$ jumps and relaxes again in the dark state (a). Most of the time a trajectory is in the axial ground level, and the mean of the cloud comes from the few atoms that a recent photon has heated. An atom scatters 23 photons in 10~ms on average, and a fraction 0.08 of the atoms scatters none (b).
 
-The mean radial energy of the atoms still trapped changes by ($-2.628$ $\pm$ 0.096) $\mu K$ in 10~ms (c), $-1.3$~percent of the radial temperature of 200~$\mu K$. It falls by 2.37~$\mu K$ within the first 0.1~ms, through the work of the axial term of the force and the loss of the atoms that leave at once. After 2.5~ms it rises again through the transverse recoil of the photons, whose energies $E_R$(1 $-$ $u^{2}$) sum to 2.69~$\mu K$. The axial term does $-5.38$~$\mu K$ of work in all (\hyperref[chapters:10_trajectories_appendix]{Appendix B}).
+The mean radial energy of the atoms still trapped changes by ($-2.628$ $\pm$ 0.096) $\mu$K in 10~ms (c), $-1.3$~percent of the radial temperature of 200~$\mu$K. It falls by 2.37~$\mu$K within the first 0.1~ms, through the work of the axial term of the force and the loss of the atoms that leave at once. After 2.5~ms it rises again through the transverse recoil of the photons, whose energies $E_R$(1 $-$ $u^{2}$) sum to 2.69~$\mu$K. The axial term does $-5.38$~$\mu$K of work in all (\hyperref[chapters:10_trajectories_appendix]{Appendix B}).
 
 After 10~ms 99~percent of the atoms are in the axial ground level. A fraction $2.1\times10^{-2}$ of the atoms of the cloud has been lost. The wall of the core takes $6.6\times10^{-3}$, a recoil above the bound levels of the site $2.0\times10^{-4}$, and a site that binds fewer levels than the atom occupies $1.4\times10^{-2}$.
 
-The transverse recoil adds 2.69~$\mu K$ of radial energy in 10~ms to atoms at a radial temperature of 200~$\mu K$. In the paired runs it raises the fraction of the cloud lost on the wall of the core by 10~ms from $1.0\times10^{-4}$ to $6.1\times10^{-3}$.
+The transverse recoil adds 2.69~$\mu$K of radial energy in 10~ms to atoms at a radial temperature of 200~$\mu$K. In the paired runs it raises the fraction of the cloud lost on the wall of the core by 10~ms from $1.0\times10^{-4}$ to $6.1\times10^{-3}$.
 
 The derivations behind this chapter are in its \hyperref[chapters:10_trajectories_appendix]{appendix}, and its numerical checks in its \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/10_trajectories/VALIDATION.md}{validation}.
 

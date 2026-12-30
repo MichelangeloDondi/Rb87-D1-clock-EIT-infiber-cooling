@@ -768,7 +768,10 @@ def first_content(root):
         for key, n in (("sums", [r["n_window"] for r in q.get("sums", []) if r["share"] == 0.01]), ("beams", [r["held"]["n_window"] for r in q.get("beams", [])])):
             if n:
                 v.update({"launch_%s_%s_%s" % (key, tag, end): plain(value) for end, value in (("low", min(n)), ("high", max(n)), ("mean", float(np.mean(n))))})
-    v["launch_other"] = "%.1f" % (100 * (1 - launch["shares"][0]))          # percent of a centered Gaussian beam in the higher modes
+    axis, beside, optics = (read("47_launch", f) for f in ("centered", "displaced", "optics"))          # five sets of phases near the length of the fiber in the vacuum chamber: Gaussian beams, an iris for every beam, and a focus 2 um from the axis
+    for key, n in (("gauss", [r["n_window"] for r in axis["Gaussian"]]), ("iris", [r["n_window"] for r in beside["clouds"] if r["um"] == 0]), ("beside", [r["n_window"] for r in beside["clouds"] if r["um"] == 2.0])):
+        v.update({"launch_%s_low" % key: plain(min(n)), "launch_%s_high" % key: plain(max(n)), "launch_%s_mean" % key: plain(float(np.mean(n)))})
+    v.update(launch_gauss_other="%.1f" % (100 * optics["gaussian"]["outside"]), launch_iris_other="%.2f" % (100 * next(r for r in optics["sizes"] if abs(r["size"] - 1) < 1e-6)["outside"]))
     r, warm = next(q for q in run["rows"] if q["partners"] and q["extinction_dB"] == 20.0), next(q for q in read("45_lattice_light", "heated")["rows"] if q["power_mW"] is None)
     v["run_rise"] = plain(warm["heated"][0] - warm["still"][0])
     inside = run["captured"] * run["carried"]
@@ -829,7 +832,7 @@ THEMES = (
      ("32_free_tones", "33_aom_light", "34_cooling_channels", "38_changing_light", "44_tripods")),
     ("The lattice and the guided mode",
      "The power, the wavelength, the mode and the polarization of the light that holds the atoms.",
-     ("16_light_powers", "19_guided_mode", "22_trapping_wavelength", "25_lp02_lattice", "28_lattice_map", "39_circular_lattice")),
+     ("16_light_powers", "19_guided_mode", "22_trapping_wavelength", "25_lp02_lattice", "28_lattice_map", "39_circular_lattice", "47_launch")),
     ("Raman pulses",
      "They read ⟨n⟩ inside the fiber, they cool as well, and the lattice laser can drive them.",
      ("15_raman_thermometry", "30_thermometry_claims", "35_repeated_pulses", "36_raman_cooling", "37_best_scheme", "45_lattice_light")),
@@ -1301,6 +1304,8 @@ def experiment_content(root):
     for r in q["rows"]:
         key = "%.0f%s" % (r["extinction_dB"], "" if r["partners"] else "_alone")
         f = fit["line"][0] + fit["line"][1] * 10 ** (-0.1 * r["extinction_dB"])
+        if not r["partners"]:                                          # how far the corrected reading of a cloud with one atom in a site lies above its <n>, with the errors of the reading and of the factor
+            out["run_off_%.0f" % r["extinction_dB"]] = "%.0f ± %.0f" % (100 * (f * r["over"] - 1), 100 * f * np.hypot(r["over_sem"], r["over"] * fit["spread"] / f / np.sqrt(len(fit["rows"]))))
         out.update({"run_n_" + key: "%.3f ± %.3f" % (r["n"], r["sem"]), "run_read_" + key: "%.3f ± %.3f" % (r["reading"], r["reading_sem"]), "run_true_" + key: "%.3f ± %.3f" % (f * r["reading"], f * r["reading_sem"]), "run_factor_" + key: "%.2f" % f})
     w = fit["waited"]
     return dict(out, run_slope="%.0f" % w["slope_per_s"][0], run_slope_hit="%.0f" % w["slope_per_s"][1], run_hit="%.0f" % abs(100 * (w["ratio"] - 1)), run_partners="%g" % w["partners"], run_line="%.2f + %.1f" % tuple(fit["line"]), run_spread="%.0f" % (100 * fit["spread"]), run_clouds="%d" % len(fit["rows"]))

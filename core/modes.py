@@ -136,15 +136,62 @@ def of_gaussian(radius_um, modes):
     return c / np.sqrt(np.sum((c * j1(u)) ** 2)) * abs(j1(u[0]))
 
 
+@lru_cache(maxsize=None)
+def of_iris(edge, over, modes, shift_mm=0.0, wavelength_nm=780.24):
+    """the fields on the axis of the modes that the focus of a Gaussian beam excites when a round iris stands in front of the lens, as of_gaussian gives them. The rim of the iris is seen from the fiber end at an angle whose sine is
+    edge / (k a), with a the radius of the core, and the beam is over times as wide as the iris. shift_mm moves the focus along the fiber"""
+    a, u, k = trap.core_radius_um(), jn_zeros(0, modes), 2 * np.pi / (1e-9 * wavelength_nm)
+    r, q = np.linspace(0.0, 1.0, 1501), np.linspace(0.0, edge, 1501)
+    far = np.exp(-(q / (edge * over)) ** 2 - 1j * q ** 2 * 1e-3 * shift_mm / (2 * k * (1e-6 * a) ** 2))          # the field in the plane of the iris, which the lens turns into that of the focus
+    near = trapezoid(j0(np.outer(r, q)) * far * q, q, axis=1)
+    c = np.array([2 / j1(v) ** 2 * trapezoid(near * j0(v * r) * r, r) for v in u])
+    return tuple(c / np.sqrt(np.sum(np.abs(c * j1(u)) ** 2)) * abs(j1(u[0])))
+
+
+def through_iris(edge, over):
+    """the share of the power of a Gaussian beam that reaches the LP01 mode when a round iris stands in front of the launch lens, with the arguments of of_iris"""
+    r, q, w = np.linspace(0.0, 1.0, 1501), np.linspace(0.0, edge, 1501), edge * over          # the far field exp(-(q / w)^2) holds the power w^2 / 4
+    near = trapezoid(j0(np.outer(r, q)) * np.exp(-(q / w) ** 2) * q, q, axis=1)
+    return float((trapezoid(near * j0(trap.U01 * r) * r, r) * np.sqrt(2) / j1(trap.U01)) ** 2 / (0.25 * w ** 2))
+
+
+def shares_of(fields):
+    """the shares of the guided power in the modes LP0m whose fields on the axis are given"""
+    return np.abs(np.array(fields) * j1(jn_zeros(0, len(fields))) / j1(trap.U01)) ** 2
+
+
 def shares_of_gaussian(radius_um, modes):
     """the shares of the guided power of such a beam in its modes"""
-    return (of_gaussian(radius_um, modes) * j1(jn_zeros(0, modes)) / j1(trap.U01)) ** 2
+    return shares_of(of_gaussian(radius_um, modes))
+
+
+def further(light, wavelength_nm, way_mm):
+    """a light in several modes after a further way_mm in the fiber. The modes run apart, each with its own propagation constant"""
+    a, u, k = 1e-6 * trap.core_radius_um(), jn_zeros(0, len(light.amplitudes)), 2 * np.pi / (1e-9 * wavelength_nm)
+    return Several(tuple(complex(v) for v in np.array(light.amplitudes) * np.exp(-1j * (u ** 2 - u[0] ** 2) * 1e-3 * way_mm / (2 * k * a ** 2))))
 
 
 def inside(radius_um, modes, wavelength_nm, way_mm):
-    """the light of such a beam at the distance way_mm from the end where it enters. The modes run apart, each with its own propagation constant"""
-    a, u, k = 1e-6 * trap.core_radius_um(), jn_zeros(0, modes), 2 * np.pi / (1e-9 * wavelength_nm)
-    return Several(tuple(complex(v) for v in of_gaussian(radius_um, modes) * np.exp(-1j * (u ** 2 - u[0] ** 2) * 1e-3 * way_mm / (2 * k * a ** 2))))
+    """the light of such a beam at the distance way_mm from the end where it enters"""
+    return further(Several(tuple(of_gaussian(radius_um, modes))), wavelength_nm, way_mm)
+
+
+@lru_cache(maxsize=None)
+def _free_space(modes, wavelength_nm, way_mm):
+    """what a way in free space makes of each mode at the end of the fiber, as amplitudes of the modes at unit power. The Hankel transform of a mode is that of a Bessel function that ends at the wall"""
+    q, u, k = np.linspace(1e-6, 120.0, 60001), jn_zeros(0, modes), 2 * np.pi / (1e-9 * wavelength_nm)          # q is the transverse wave number times the radius of the core
+    f = np.sqrt(2) * u[:, None] * np.sign(j1(u))[:, None] * j0(q) / (u[:, None] ** 2 - q ** 2)
+    return (f * q * (q[1] - q[0]) * np.exp(-1j * q ** 2 * 1e-3 * way_mm / (2 * k * (1e-6 * trap.core_radius_um()) ** 2))) @ f.T
+
+
+def image(light, wavelength_nm, shift_mm=0.0):
+    """(what the image of the end of the fiber on itself excites in it, at the same guided power, and the share of the light that stays guided). Lenses and a mirror bring the light back that leaves the fiber, with every mode at its own
+    phase, and its focus lies shift_mm from the end. In first order a shift turns the phases of the modes as a longer fiber does, and does not mix them, since they vanish at the wall"""
+    u = jn_zeros(0, len(light.amplitudes))
+    unit = np.abs(j1(u)) / j1(u[0])                                # the field of a mode on the axis times this is its amplitude at unit power
+    c = _free_space(len(u), wavelength_nm, shift_mm) @ (np.array(light.amplitudes) * unit)
+    before, after = float(np.sum(np.abs(np.array(light.amplitudes) * unit) ** 2)), float(np.sum(np.abs(c) ** 2))
+    return Several(tuple(complex(v) for v in c / unit * np.sqrt(before / after))), after / before
 
 
 @dataclass(frozen=True)
@@ -191,18 +238,30 @@ def cut_radius_um(light):
     return brentq(lambda x: float(light.profile(x)) - cloud.PROFILE_MIN, r[last], r[last + 1])
 
 
-class Against:
-    """the settings s with the amplitudes of the tones along -z multiplied by a factor"""
+class Only:
+    """the profile of the returned light for the returned tones of these names. The other ones keep the profile of the forward beam, which shows what each tone contributes"""
 
-    def __init__(self, s, factor):
-        self._s, self._factor = s, factor
+    def __init__(self, light, names):
+        self._light, self.names = light, tuple(names)
+
+    def __getattr__(self, name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        return getattr(self._light, name)
+
+
+class Against:
+    """the settings s with the amplitudes of the tones along -z multiplied by a factor, or of those of these names"""
+
+    def __init__(self, s, factor, names=None):
+        self._s, self._factor, self._names = s, factor, names
 
     def __getattr__(self, name):
         return getattr(self._s, name)
 
     def tones(self, *args, **more):
         tones, probe, control = self._s.tones(*args, **more)
-        return [replace(t, rabi0_MHz=self._factor * t.rabi0_MHz) if t.direction < 0 else t for t in tones], probe, control
+        return [replace(t, rabi0_MHz=self._factor * t.rabi0_MHz) if t.direction < 0 and (self._names is None or t.name in self._names) else t for t in tones], probe, control
 
 
 @contextmanager
@@ -214,13 +273,14 @@ def guided(lattice, cooling, returned=None):
     class Site(cloud.Site):
         def __init__(self, *args, **more):
             super().__init__(*args, **more)
-            self.light = float(cooling.profile(self.r_um))         # for core.level_rates
+            self.light = float(cooling.profile(self.r_um))         # for build() and core.level_rates
             self.back = 1.0 if returned is None else float(np.sqrt(returned.profile(self.r_um) / max(self.light, 1e-12)))
+            self.returned = getattr(returned, "names", None)       # the names of the tones that have it, of an Only
 
         def build(self, s, N=None, nodes=None):
-            depth, self.p = self.p, float(cooling.profile(self.r_um))              # core.cloud.Site scales the tones with p, which is that of the lattice elsewhere
+            depth, self.p = self.p, self.light                     # core.cloud.Site scales the tones with p, which is that of the lattice elsewhere
             try:
-                return super().build(s if returned is None else Against(s, self.back), N, nodes)
+                return super().build(s if returned is None else Against(s, self.back, self.returned), N, nodes)
             finally:
                 self.p = depth
 
