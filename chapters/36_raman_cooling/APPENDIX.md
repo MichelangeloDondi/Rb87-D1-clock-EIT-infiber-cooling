@@ -1,11 +1,11 @@
 # Appendix 36. The model of the Raman cooling
 
 <!-- begin nav -->
-[← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [36. Raman sideband cooling of the same cloud](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [37. The best scheme for each condition →](../37_best_scheme/README.md)
+[← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [36. Raman sideband cooling of the same cloud](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [37. Cooling schemes under equal conditions →](../37_best_scheme/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. A pulse in a site](#a-a-pulse-in-a-site) · [B. The pumping light](#b-the-pumping-light) · [C. The search](#c-the-search) · [D. What the model leaves out](#d-what-the-model-leaves-out) · [E. The motion in three dimensions](#e-the-motion-in-three-dimensions)
+**Contents:** [A. A pulse in a site](#a-a-pulse-in-a-site) · [B. The pumping light](#b-the-pumping-light) · [C. The search](#c-the-search) · [D. Omitted effects](#d-omitted-effects) · [E. The motion in three dimensions](#e-the-motion-in-three-dimensions)
 <!-- end contents -->
 
 ## A. A pulse in a site
@@ -48,7 +48,7 @@ with U_j the transfers of the pulse at the distance r_j, G_j the rates of the pu
 | continuous, D2 pump | 242 | – | 68 | – | 2.4 | 0.9 |
 <!-- end settings -->
 
-## D. What the model leaves out
+## D. Omitted effects
 
 The Raman beams also scatter photons. In the 10 ms of the pulses of one frequency they scatter <!--v:raman_photons-->7<!--/v--> from every hundred atoms, against <!--v:photons_one_frequency_default-->11<!--/v--> pumping photons from each. The clouds of Figs. 36.3 and 36.6 leave these photons out. Those of Fig. 36.5 hold them, with the recoil of each photon and with the atoms that change their hyperfine level. They raise the estimate of the pulses on |1,−1⟩ by a tenth.
 

@@ -123,6 +123,14 @@ def knobs(name, y, dB=None):
     return dict(carrier_MHz=float(carrier.f_MHz - closed), closed="F = 2 to F' = %d" % top, drives=drives, aom_MHz=-0.5 * float(y[4]), returned=10 ** R, field_G=float(s.B_G), tilt_deg=float(np.degrees(getattr(s, "tilt", 0.0))))
 
 
+def modulators(name, y):
+    """the two drives of the EOM and the AOM behind the settings y of a configuration in the light of one EOM: their frequencies (MHz), the shift of the returned light, the two indices and the returned power over the forward one"""
+    p, x = point(name, y)
+    s = p.settings(x)
+    o = s.modulators(p.model_at(s.B_G))
+    return dict(eom_MHz=float(o["eom_MHz"]), second_tone_MHz=float(o["second_tone_MHz"]), aom_MHz=float(s.aom_MHz), beta=float(o["beta"]), second_beta=float(o["second_beta"]), backward_power_ratio=float(s.R))
+
+
 STUDY_KHZ = 301.3                                                  # the axial frequency in the lattice of the study, at 0.5 W
 
 
@@ -333,7 +341,7 @@ def drawn(units, key, name, y, k, low, high, kept, dB=None, phase=0, count=1100,
     def compute():
         atoms, share = between(start, kept, low, high, count, k)
         p, x = point(name, y, dB, phase)
-        _, r = EN.evaluate(p, [x], count, "by level %d %d" % (low, k), Serial(), state=home(name), start=start, numerics=dict(EN.FAST_TENSOR, batch=10 * count, levels=kept), keep=True, atoms=atoms)[0]
+        _, r = EN.evaluate(p, [x], count, "by level %d %d" % (low, k), Serial(), state=p.scheme.probe if config.ISOTOPE == 85 else home(name), start=start, numerics=dict(EN.FAST_TENSOR, batch=10 * count, levels=kept), keep=True, atoms=atoms)[0]
         n = r["window"][np.isfinite(r["window"])]
         return dict(share=share, trapped=len(n) / count, n=float(n.mean()), sem=float(n.std(ddof=1) / np.sqrt(len(n))), radius_um=float(np.median(np.hypot(*atoms.pos.T))))
     return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, k, low, high, kept, count, start, config.TRAP_POWER_W], compute)

@@ -1,7 +1,7 @@
 # 42. Noise and its mitigation
 
 <!-- begin nav -->
-[← 41. The sequences of the experiment](../41_sequences/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. From a reading to a claim →](../43_claims/README.md)
+[← 41. Experimental sequences](../41_sequences/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. Estimators of the axial occupation →](../43_claims/README.md)
 <!-- end nav -->
 
 A laboratory has noise in its field, its light and its lattice. The chapters before computed what each kind does to one scheme or another. This chapter puts them side by side, as the amplitude that raises ⟨n⟩ by half. It then computes the techniques that reduce the critical ones.

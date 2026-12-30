@@ -682,9 +682,10 @@ def route():
 
 
 def headline():
-    q = O.load(RESULTS, "cooling.json")
-    r, k = next(r for r in q["rows"] if (r["power_mW"], r["extinction_dB"]) == (100.0, 20.0)), q["times_us"].index(1e4)
-    O.save(RESULTS, "headline.json", dict(n_10ms=r["n_t"][k], sem=r["sem_t"][k], start="default", label="%s, sweeps", what="sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"))
+    """the relative uncertainty of the share of the excited atoms from the sweeps with 1e5 atoms, for the map of the chapters"""
+    q = O.load(RESULTS, "limits.json")
+    k = int(np.argmin(np.abs(np.array(q["atoms"]) - 1e5)))
+    O.save(RESULTS, "headline.json", dict(n_window=q["rows"]["lattice light, 10 mW"][k], start="default", label="error %s", what="the relative uncertainty of the share of the excited atoms from sweeps with the lattice light, with 1e5 atoms"))
 
 
 STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, factor=factor, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, quarter=quarter, experiment=experiment, moving=moving, limits=limits, route=route, headline=headline)

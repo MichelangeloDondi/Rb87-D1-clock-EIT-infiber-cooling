@@ -1,6 +1,9 @@
 """Tests of core/launch.py: the modes that a displaced beam excites against an integral over the end of the fiber, their power, the symmetry of an inverted beam, and the cooling in light without a displacement against
 core.modes, for the estimate and for quantum trajectories. python core/test_launch.py takes about two minutes on one core"""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from scipy.integrate import trapezoid

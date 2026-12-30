@@ -147,10 +147,9 @@ def bearing():
 
 
 def headline():
-    """the field at 50 Hz that the stretched pair bears with a trigger, for the figure of the chapters"""
-    q = O.load(RESULTS, "mains.json")
-    i = q["amplitudes_mG"].index(30.0)
-    O.save(RESULTS, "headline.json", dict(n_10ms=float(np.min(q["n"][i])), start="default", label="%s, 30 mG", what="stretched pair of the D2 line, estimate in 30 mG at 50 Hz with a trigger on the mains"))
+    """the error of the laser frequency at which <n> of any scheme rises by half, for the map of the chapters"""
+    least = min(q["at"] for q in O.load(RESULTS, "bearing.json")["rows"]["laser frequency"].values() if q["at"] is not None)
+    O.save(RESULTS, "headline.json", dict(n_window=least, label="laser within\n%.1f MHz" % least, start="default", what="the error of the laser frequency (MHz) at which <n> of the most sensitive scheme rises by half"))
 
 
 STAGES = dict(mains=mains, beat=beat, common=common, bearing=bearing, headline=headline)

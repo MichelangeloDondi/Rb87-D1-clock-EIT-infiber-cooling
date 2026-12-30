@@ -1,7 +1,8 @@
 {
- "n_10ms": 0.02598352323971553,
- "sem": 0.0012885854721624524,
- "P0_10ms": 0.9768184911659219,
+ "n_window": 0.026440714472526185,
+ "change_percent": 3.1093045526565457,
+ "change_sem": 3.0023720083973338,
+ "label": "+3 \u00b1 3 percent",
  "start": "default",
- "what": "D2 line, second tone on the EOM, with the excited sublevels in their own potential"
+ "what": "the change of <n> by the excited sublevels in their own potential, D2 line, the design of chapter 13"
 }

@@ -1,11 +1,8 @@
 """The computations of chapter 24. Each stage writes a file in results/, which plots.py and checks.py read:
 
-    python run.py knobs         results/knobs.json     the two designs of the D2 line with one knob of the laboratory moved at a time (core.bench)
-    python run.py tuning        results/tuning.json    a laboratory that starts from errors of every knob and scans one knob after the other
-    python run.py apparatus     results/apparatus.json the same designs over draws of the properties of the apparatus that are not measured
-    python run.py scatter       results/scatter.json   the stretched pair over the same draws in a field that scatters more
-    python run.py impure        results/impure.json    both pairs of the D2 line over the same draws with an extinction ratio down to 10 dB, with the settings that chapter 17 finds for each ratio
-    python run.py optimized     results/optimized.json the configurations of the D2 line over the same draws, with every setting of the light and the field searched again for each apparatus: both pairs of 87Rb
+    python run.py knobs         results/knobs.json     the design to build now and the stretched pair, both in the light of one EOM (chapter 14), with one knob of the laboratory moved at a time (core.bench): the estimate over the
+                                                       range of each knob, and two clouds for each
+    python run.py optimized     results/optimized.json the configurations of the D2 line over draws of the properties of the apparatus that are not measured, with every setting of the light and the field searched for each apparatus: both pairs of 87Rb
                                                        in the light of one laser and in that of AOMs alone, and 85Rb in the light of AOMs
     python run.py crossed       results/optimized.json the settings of every apparatus tested against those that the stage optimized found for the others, with two further searches from the best of them
     python run.py shielded      results/shielded.json  the stretched pairs in the same apparatus with a field that repeats from run to run, and crossed_shielded and crossed_single the same test for them and for the cases of the stage single
@@ -22,10 +19,13 @@
                                                        site and for 1e5 atoms
     python run.py first         results/first.json     the clock pair in the light of one EOM near 4 G for other returned fractions in impure light, with every setting searched for each, and under a changed condition in the settings
                                                        of the ideal ones
+    python run.py unchanged     results/unchanged.json the light of the ideal conditions in the draws of the stage optimized: with every tone as the laboratory set it, and with the tones set again on the lines and on the axial frequency of
+                                                       each apparatus
+    python run.py law           results/law.json      Eq. (24.3): <n> against the properties of the apparatus, from the stages optimized and single, with the part of each property in the spread
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
-In the stage apparatus the lattice and the start are parameters of config.py, so that each draw has a process of its own, which sets them before core loads."""
+The lattice and the start are parameters of config.py, so that each apparatus has a process of its own, which sets them before core loads."""
 import json
 import os
 import pickle
@@ -42,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import config                                                      # noqa: E402
 
-DRAW = json.loads(os.environ.get("APPARATUS_DRAW", "null"))        # the apparatus of this process (stage apparatus)
+DRAW = json.loads(os.environ.get("APPARATUS_DRAW", "null"))        # the apparatus of this process
 if DRAW and "isotope" in DRAW:
     config.ISOTOPE = int(DRAW["isotope"])
 if DRAW:
@@ -50,17 +50,20 @@ if DRAW:
     config.STARTS = dict(config.STARTS, default=(DRAW["T_uK"], 0.17 * DRAW["T_uK"]))
 import numpy as np                                                 # noqa: E402
 from scipy.stats import norm, qmc                                  # noqa: E402
-from core import bench as BE, clouds as CL, d1, ensemble as EN, keep, modes as M, optimize as O, pumping as PU, stretched as ST          # noqa: E402
+from core import bench as BE, clouds as CL, d1, ensemble as EN, keep, level_rates as LR, modes as M, optimize as O, pumping as PU, stretched as ST          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
 WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN = "chapter 24"
-CLOUDS = ("D2 tone", "D2 stretched")
-COUNT = 880
-MOVES = {"laser frequency": (-6.0, -2.0, 2.0, 6.0), "laser power": (-10.0, -4.0, 4.0, 10.0), "first drive, frequency": (-25.0, -10.0, 10.0, 25.0), "first drive, power": (-30.0, -10.0, 10.0, 30.0),
-         "second drive, frequency": (-6.0, -2.0, 2.0, 6.0), "second drive, power": (-60.0, -25.0, 25.0, 60.0)}
-FIELD_MG = {"D2 tone": (-1000.0, -200.0, 200.0, 1000.0), "D2 stretched": (-20.0, -7.0, 7.0, 20.0)}
+CLOUDS = CL.OPTIMIZED                                              # the design to build now and the stretched pair, with the settings of chapter 14
+COUNT = 1100
+# the errors of the knobs in the units of core.bench: the range of the estimate on either side, and the errors of the two clouds
+MOVES = {"laser frequency": (8.0, (-4.0, 4.0)), "laser power": (24.0, (-12.0, 12.0)), "first drive, frequency": (30.0, (-15.0, 15.0)), "first drive, power": (45.0, (-30.0, 30.0)),
+         "second drive, frequency": (9.0, (-6.0, 6.0)), "second drive, power": (75.0, (-50.0, 50.0))}
+FIELD_MG = {CLOUDS[0]: (1200.0, (-1000.0, 1000.0)), CLOUDS[1]: (24.0, (-12.0, 12.0))}
+LOWEST = {(CLOUDS[1], "second drive, frequency"): -2.0}            # below it the probe and the weak line of the stretched pair come within 3 MHz of the two-photon resonance of |2,+2> and |2,-2>, which the model leaves out
+POINTS, CURVE = 25, dict(count=24, pairs=(1, 3, 8))               # of each curve, with the design in the middle, and the radii and the pairs of levels of the estimate
 
 
 class _Serial:
@@ -87,203 +90,58 @@ def _knob(job):
     return q
 
 
+def _estimate(job):
+    name, knob, error = job
+    try:
+        return min(float(LR.Estimate(BE.bench(name, {knob: error} if knob else {}), CL.design(name), "default", **CURVE).mean()), 3.0)
+    except (ValueError, np.linalg.LinAlgError):
+        return 3.0
+
+
 def knobs(names=CLOUDS):
     names = [n.replace("_", " ") for n in names]
-    jobs = []
-    for name in names:
-        tag = name.replace(" ", "_")
-        jobs.append((name, "", 0.0, "knob_%s_none" % tag))
-        for k, (knob, values) in enumerate(list(MOVES.items()) + [("field along the fiber", FIELD_MG[name])]):
-            jobs += [(name, knob, e, "knob_%s_%d_%g" % (tag, k, e)) for e in values]
+    ranges = {n: {k: (max(-wide, LOWEST.get((n, k), -wide)), wide, tuple(max(e, LOWEST.get((n, k), e)) for e in at)) for k, (wide, at) in {**MOVES, "field along the fiber": FIELD_MG[n]}.items()} for n in names}
+    below = lambda low, high: int(round((POINTS - 1) * -low / (high - low)))
+    grid = {n: {k: [float(e) for e in np.append(np.linspace(low, 0.0, below(low, high) + 1)[:-1], np.linspace(0.0, high, POINTS - below(low, high)))] for k, (low, high, _) in q.items()} for n, q in ranges.items()}
+    fine = [(n, "", 0.0) for n in names] + [(n, k, e) for n in names for k in ranges[n] for e in grid[n][k]]
+    jobs = [(n, "", 0.0, "knob_%s_none" % n.replace(" ", "_")) for n in names] + [(n, k, e, "knob_%s_%d_%g" % (n.replace(" ", "_"), i, e)) for n in names for i, (k, (_, _, at)) in enumerate(ranges[n].items()) for e in at]
     with Pool(WORKERS) as pool:
+        near = dict(zip(fine, keep.unit(UNITS, "knob_estimates", [fine, [CL.design(n).tolist() for n in names], sorted(CURVE.items())], lambda: pool.map(_estimate, fine, chunksize=1))))
         done = pool.map(_knob, jobs, chunksize=1)
     out, window = {}, lambda q: dict(window=np.array([np.nan if v is None else v for v in q["window"]]))
     for name in names:
         cld = EN.cloud(COUNT, CAMPAIGN, CL.numerics(name)["levels"], "default")
         base = next(q for q, j in zip(done, jobs) if j[0] == name and not j[1])
-        plain, rows = {k: v for k, v in base.items() if k != "window"}, {}
+        plain = lambda q: {k: v for k, v in q.items() if k != "window"}
+        rows = {k: dict(errors=grid[name][k], estimate=[near[name, k, e] for e in grid[name][k]], clouds=[]) for k in ranges[name]}
         for q, (n, knob, error, _) in zip(done, jobs):
             if n == name and knob:
                 change = EN.paired(cld, window(q), window(base), base["times_us"], window=True)
-                rows.setdefault(knob, []).append(dict({k: v for k, v in q.items() if k != "window"}, error=error, change=float(change[0]), change_sem=float(change[1])))
-        out[name] = dict(base=plain, knobs=rows)
-    before = O.load(RESULTS, "knobs.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "knobs.json")) else {}
-    O.save(RESULTS, "knobs.json", dict(count=COUNT, clouds={**before, **out}))
-
-
-# a laboratory that finds the settings: it starts from errors of every knob and scans one knob after the other ------------------------------------
-TUNE_COUNT = 660
-SCANS = (("laser power", 10.0), ("first drive, frequency", 12.0), ("laser power", 5.0), ("first drive, frequency", 6.0), ("second drive, frequency", 4.0), ("first drive, power", 20.0), ("laser frequency", 2.0))
-ERRORS = {"first drive, frequency": 20.0, "laser power": -15.0, "first drive, power": 30.0, "laser frequency": 3.0, "second drive, frequency": -6.0, "second drive, power": 60.0,
-          "field along the fiber": 10.0}
-
-
-def _tune(job):
-    name, errors, part = job
-    return cloud(name, errors, part, TUNE_COUNT)
-
-
-def best(values, n):
-    """the value of a knob with the lowest <n>: the minimum of a parabola through ln <n>, or the lowest point if the parabola has none within the scan"""
-    a, b, _ = np.polyfit(values, np.log(n), 2)
-    low = -b / (2 * a) if a > 0 else np.inf
-    return float(low) if min(values) <= low <= max(values) else float(values[int(np.argmin(n))])
-
-
-def tuning(names=CLOUDS):
-    names = [n.replace("_", " ") for n in names]
-    now, out = {n: dict(ERRORS) for n in names}, {n: [] for n in names}
-    with Pool(WORKERS) as pool:
-        for i, (knob, step) in enumerate(SCANS):
-            grid = {n: [now[n][knob] + k * step for k in (-2, -1, 0, 1, 2)] for n in names}
-            jobs = [(n, {**now[n], knob: v}, "tune_%s_%d_%d" % (n.replace(" ", "_"), i, k)) for n in names for k, v in enumerate(grid[n])]
-            res = pool.map(_tune, jobs, chunksize=1)
-            for n in names:
-                q = [a for a, j in zip(res, jobs) if j[0] == n]
-                row = dict(knob=knob, before=dict(now[n]), values=grid[n], n=[a["n_window"] for a in q], sem=[a["sem_window"] for a in q])
-                now[n][knob] = row["found"] = best(grid[n], row["n"])
-                out[n].append(row)
-                print(n, knob, "%.4f at %+.1f, moved to %+.1f" % (row["n"][2], grid[n][2], row["found"]), ["%.4f" % v for v in row["n"]], flush=True)
-        last = pool.map(_tune, [(n, dict(now[n]), "tune_%s_last" % n.replace(" ", "_")) for n in names], chunksize=1)
-    O.save(RESULTS, "tuning.json", dict(count=TUNE_COUNT, errors=ERRORS, clouds={n: dict(scans=out[n], errors=now[n], n=q["n_window"], sem=q["sem_window"]) for n, q in zip(names, last)}))
-    print("tuned", {n: "%.4f +- %.4f" % (q["n_window"], q["sem_window"]) for n, q in zip(names, last)}, flush=True)
+                rows[knob]["clouds"].append(dict(plain(q), error=error, change=float(change[0]), change_sem=float(change[1])))
+        out[name] = dict(base=plain(base), estimate=near[name, "", 0.0], knobs=rows)
+    O.save(RESULTS, "knobs.json", dict(count=COUNT, clouds=out))
 
 
 # the properties of the apparatus that are not measured: their ranges, uniform unless a mean and a standard deviation are named ------------------
-DRAWS, ATOMS, PHASES, NUMERICS = 32, 440, 2, dict(nodes=28, levels=16, step_us=2.0)
-FIELD_SD_MG = {"D2 tone": 50.0, "D2 stretched": 5.0}
+OWN_DRAWS, SCATTER_OWN_MG = 32, 10.0                               # the apparatus, and the scatter of the field from run to run, alike for every pair
+ATOMS, NUMERICS = 440, dict(nodes=28, levels=16, step_us=2.0)
+RANGES = dict(R=(0.08, 0.5), dB=(10.0, 35.0), share=(0.0, 0.03), partners=(0.0, 5.0))
 
 
-RANGES = {"unknown": dict(R=(0.08, 0.5), dB=(18.0, 35.0), share=(0.0, 0.03)), "coupled": dict(R=(0.35, 0.5), dB=(25.0, 35.0), share=(0.0, 0.003)),          # before and after work on the coupling
-          "impure": dict(R=(0.08, 0.5), dB=(10.0, 35.0), share=(0.0, 0.03))}
-
-
-def draws(name, ranges="unknown", count=DRAWS, field_sd_mG=None):
-    """the properties of each of count apparatus, from a scrambled Sobol sequence: the returned fraction R (uniform in its logarithm), the extinction ratio of both beams and the angles of
-    their ellipses, the share of LP02 in every beam, the power of the lattice, the radius of the mode, the radial temperature of the start, the field, the partners in a site and the power
-    of the cooling light at the atoms over the one asked for. field_sd_mG is the standard deviation of the error of the field, that of FIELD_SD_MG by default"""
-    k, sd = RANGES[ranges], field_sd_mG or FIELD_SD_MG[name]
-    u = qmc.Sobol(11, seed=24).random(2 ** int(np.ceil(np.log2(DRAWS))))[:count]
+def draws(count=OWN_DRAWS):
+    """the properties of each of count apparatus, from a scrambled Sobol sequence: the returned fraction R (uniform in its logarithm), the extinction ratio of both beams and the angles of their ellipses, the share of LP02 in every
+    beam, the power of the lattice, the radius of the mode, the radial temperature of the start and the partners in a site. Every setting of the light is optimized for each, so that the last two properties, a constant error of the
+    field and the power of the cooling light at the atoms, change nothing. They stay in the sequence, which fixes the others"""
+    k = RANGES
+    u = qmc.Sobol(11, seed=24).random(2 ** int(np.ceil(np.log2(OWN_DRAWS))))[:count]
     z = norm.ppf(np.clip(u, 1e-6, 1 - 1e-6))
     return [dict(R=float(k["R"][0] * (k["R"][1] / k["R"][0]) ** q[0]), dB=float(k["dB"][0] + (k["dB"][1] - k["dB"][0]) * q[1]), angles=[float(180 * q[2]), float(180 * q[3])], share=float(k["share"][1] * q[4]),
-                 power_W=float(0.5 * (1 + 0.08 * g[5])), radius_um=float(18.2 + 1.6 * q[6]), T_uK=float(100 + 100 * q[7]), field_mG=float(sd * g[8]), partners=float(5 * q[9]),
+                 power_W=float(0.5 * (1 + 0.08 * g[5])), radius_um=float(18.2 + 1.6 * q[6]), T_uK=float(100 + 100 * q[7]), field_mG=float(SCATTER_OWN_MG * g[8]), partners=float(k["partners"][1] * q[9]),
                  light=float(1 + 0.1 * g[10])) for q, g in zip(u, z)]
 
 
-def problem(name, q):
-    """the problem of a design with the polarizations and the field of the apparatus q"""
-    if name == "D2 tone":
-        return PU.PumpProblem("D2", "eom", extinction_dB=q["dB"], angles_deg=tuple(q["angles"]), field_error_G=1e-3 * q["field_mG"])
-    return ST.StretchedProblem("along", "D2", None, field_error_G=1e-3 * q["field_mG"], extinction_dB=q["dB"], phase_deg=2 * q["angles"][0], pump=CL.WEAK_LINE)
-
-
-def light(name, q):
-    """the tones that a laboratory sets for the design in the lattice of the study, with the polarizations, the power, the mode and the returned light of the apparatus q"""
-    x = CL.design(name)
-    if name == "D2 tone":
-        p = CL.problem(name)
-        s = p.settings(x)
-        tones = PU.elliptical(s.tones(p.model_at(s.B_G))[0], q["dB"], q["angles"])
-    else:
-        tones = problem(name, dict(q, field_mG=0.0)).settings(x).fixed
-    a = np.sqrt(q["light"]) * 19.0 / q["radius_um"]
-    return [replace(t, rabi0_MHz=a * t.rabi0_MHz * (np.sqrt(q["R"] / 10 ** x[5]) if t.direction < 0 else 1.0)) for t in tones]
-
-
-def own_case(name, q):
-    """(problem, coordinates, home sublevel) of a pair of the D2 line, "D2 clock" or "D2 stretched", in the apparatus q, with the settings that chapter 17 finds for the nearest extinction ratio
-    (own.json, those of pure light above 25 dB)"""
-    y = min(O.load(os.path.join(CL.CHAPTERS, "17_stretched_pair", "results"), "own.json")["pairs"][name], key=lambda r: abs((r["extinction_dB"] or 30.0) - q["dB"]))["y"]
-    if name.endswith("clock"):
-        return PU.PumpProblem("D2", "eom", extinction_dB=q["dB"], angles_deg=tuple(q["angles"]), field_error_G=1e-3 * q["field_mG"]), list(y[:5]) + [0.0] + list(y[5:]), (1, -1)
-    p = ST.StretchedProblem("along", "D2", None, field_error_G=1e-3 * q["field_mG"], extinction_dB=q["dB"], phase_deg=2 * q["angles"][0], pump=CL.WEAK_LINE[:2] + (float(y[6]), float(10 ** y[7])))
-    return p, list(y[:4]) + [float(CL.design("D2 stretched")[4]), 0.0] + list(y[4:6]), (1, 1)
-
-
-def draw_case():
-    """one apparatus: the cloud with the tones of the design (light), and with the tones set again to the lines and to the axial frequency of this apparatus"""
-    q, name, out = DRAW, DRAW["cloud"], {}
-    if q.get("own"):
-        d1.SECULAR_MIN_MHZ = 3.0                                    # the weak line may stand closer to a two-photon resonance in the light of an apparatus than in a search
-    for case in q.get("cases", ("held", "set again")):
-        p, x, home = own_case(name, q) if q.get("own") else (problem(name, q), CL.design(name), CL.home(name))
-        x = np.array(x, float)
-        if case == "held":
-            with open(DRAW["tones"], "rb") as f:
-                tones = pickle.load(f)
-            s = p.settings(x)
-            s = replace(s, R=q["R"], fixed=tuple(tones))
-            p.settings = lambda _, s=s: s
-        p.case = case                                          # enters the identity of the problem, by which core.trajectories keeps the sites
-        x[5] = np.log10(q["R"])
-        p.partners = Partners(q["partners"], q["T_uK"])
-        s = M.evaluate([(p, x, q["share"], q["share"])], ATOMS, CAMPAIGN, _Serial(), NUMERICS, PHASES, home)[0]
-        out[case] = {k: s[k] for k in ("n_window", "sem_window", "n_10ms", "lost_10ms", "P0")}
-    print(json.dumps(out))
-
-
-def _draw(name, ranges, part, cases, k, q, own=False):
-    """the clouds of one apparatus, in a process of its own"""
-    def compute():
-        tones = os.path.join(UNITS, "tones_%s_%d.pkl" % (part, k))
-        if "held" in cases:
-            with open(tones, "wb") as f:
-                pickle.dump(light(name, q), f)
-        r = subprocess.run([sys.executable, os.path.abspath(__file__), "draw_case"], stdout=subprocess.PIPE, text=True, cwd=HERE,
-                           env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(q, cloud=name, tones=tones, cases=cases, **(dict(own=True) if own else {})))))
-        if r.returncode:
-            raise RuntimeError("draw %d of %s failed" % (k, name))
-        return json.loads(r.stdout.strip().splitlines()[-1])
-    res = keep.unit(UNITS, "%s_%d" % (part, k), [q, ATOMS, PHASES, sorted(NUMERICS.items())] + (["own"] if own else []), compute)
-    print(name, ranges, k, ", ".join("%s %.4f" % (c, res[c]["n_window"]) for c in cases), flush=True)
-    return dict(q, **{c.replace(" ", "_"): res[c] for c in cases})
-
-
-def _draws(name, ranges, count, part, cases, field_sd_mG=None):
-    """the clouds of count apparatus"""
-    with ThreadPoolExecutor(WORKERS) as pool:
-        return list(pool.map(lambda job: _draw(name, ranges, part, cases, *job), enumerate(draws(name, ranges, count, field_sd_mG))))
-
-
-def apparatus(names=CLOUDS):
-    os.makedirs(UNITS, exist_ok=True)
-    names = [n.replace("_", " ") for n in names]
-    out = {n: _draws(n, "unknown", DRAWS, "draw_" + n.replace(" ", "_"), ["held", "set again"]) for n in names}
-    better = {n: _draws(n, "coupled", DRAWS // 2, "coupled_" + n.replace(" ", "_"), ["set again"]) for n in names}
-    O.save(RESULTS, "apparatus.json", dict(atoms=ATOMS, phases=PHASES, field_sd_mG=FIELD_SD_MG, ranges=RANGES, clouds=out, coupled=better))
-
-
-SCATTER_MG = (10.0, 20.0)                                          # of the field in the stage scatter, beside the FIELD_SD_MG of the stage apparatus
-
-
-def scatter(name="D2 stretched"):
-    """the stretched pair in the same apparatus with a field whose error scatters more, with the tones set again"""
-    os.makedirs(UNITS, exist_ok=True)
-    out = [dict(field_sd_mG=sd, clouds=_draws(name, "unknown", DRAWS, "scatter%g" % sd, ["set again"], sd)) for sd in SCATTER_MG]
-    O.save(RESULTS, "scatter.json", dict(atoms=ATOMS, phases=PHASES, cloud=name, rows=out))
-
-
-IMPURE_MG = (("D2 clock", 50.0), ("D2 stretched", 10.0), ("D2 stretched", 20.0))          # the pairs and the scatter of the field in the stage impure
-
-
-def impure(only=()):
-    """both pairs of the D2 line with the settings that chapter 17 finds for the extinction ratio of each apparatus, from 10 to 35 dB. impure:D2_stretched stores the clouds of this pair alone, for a computer with
-    several nodes, and writes no results"""
-    os.makedirs(UNITS, exist_ok=True)
-    pairs = [q for q in IMPURE_MG if not only or q[0] == only[0].replace("_", " ")]
-    jobs = [(name, "impure", "impure_%s_%g" % (name.replace(" ", "_"), sd), ["set again"], k, q, True) for k in range(DRAWS) for name, sd in pairs for q in [draws(name, "impure", DRAWS, sd)[k]]]
-    with ThreadPoolExecutor(WORKERS) as pool:
-        done = list(pool.map(lambda job: _draw(*job), jobs))
-    if only:
-        return
-    rows = [dict(cloud=name, field_sd_mG=sd, clouds=[r for r, j in zip(done, jobs) if j[2] == "impure_%s_%g" % (name.replace(" ", "_"), sd)]) for name, sd in IMPURE_MG]
-    O.save(RESULTS, "impure.json", dict(atoms=ATOMS, phases=PHASES, ranges=RANGES["impure"], rows=rows))
-
-
-# light optimized for each apparatus -----------------------------------------------------------------------------------------------------------------------------
 OWN = ("87 D2 clock, EOM", "87 D2 stretched, EOM", "87 D2 clock, AOMs", "87 D2 stretched, AOMs", "85 D2 stretched, AOMs", "87 D1 clock, EOM", "87 D1 stretched, EOM", "87 D1 clock, toned", "87 D1 stretched, toned", "85 D1 stretched, toned", "87 D2 clock, EOM, AOM for 110 MHz", "87 D2 stretched, EOM, AOM for 110 MHz", "87 D2 clock, EOM, 25 G")
 # an isotope and a configuration of core.optima. The light of AOMs has no returned beam, so that R does not enter it. The third part of a name is the AOM of the returned beam, whose drive stays in its range, or the field, which stays at this value. Without it both are free
-OWN_DRAWS, SCATTER_OWN_MG = 32, 10.0                               # the field scatters alike from run to run for every pair
 SCATTERED = ((-1.0, 0.5), (1.0, 0.5))                              # Gauss and Hermite, in units of the scatter
 MORE_ATOMS = 0.7217 / 0.2783                                       # of 85Rb than of 87Rb from the same vapor
 BELOW_NEXT = {"87": 200.0, "85": 95.0}                             # MHz, the largest detuning of the control, below the next excited hyperfine level (chapter 32)
@@ -481,8 +339,8 @@ def _owns(names, cases, key, file, **more):
 
 
 def optimized(only=None):
-    """the configurations of OWN over the first OWN_DRAWS apparatus of the stage impure"""
-    _owns(only, {k: dict(q, scatter_mG=SCATTER_OWN_MG) for k, q in enumerate(draws("D2 clock", "impure", OWN_DRAWS, SCATTER_OWN_MG))}, "optimized", "optimized.json")
+    """the configurations of OWN over the first OWN_DRAWS apparatus, with light of 10 to 35 dB"""
+    _owns(only, {k: dict(q, scatter_mG=SCATTER_OWN_MG) for k, q in enumerate(draws())}, "optimized", "optimized.json")
 
 
 OTHER_MINIMUM = {"87 D2 stretched, EOM": (5, 8.0), "87 D2 stretched, AOMs": (5, 25.0)}          # the setting that tells the two minima of the stretched pair apart, and its least distance: the field (G) or the detuning of the pump (MHz)
@@ -491,7 +349,7 @@ tag_of = lambda name: name.replace(" ", "_").replace(",", "")
 
 
 def _apparatus(scatter_mG):
-    return {k: dict(q, scatter_mG=scatter_mG) for k, q in enumerate(draws("D2 clock", "impure", OWN_DRAWS, SCATTER_OWN_MG))}
+    return {k: dict(q, scatter_mG=scatter_mG) for k, q in enumerate(draws())}
 
 
 def shielded(only=None):
@@ -759,7 +617,7 @@ def _pulsed(name, k, q, key, rounds=14):
 def pulses(only=None):
     """the pulses of PULSES in the apparatus of the stage optimized, and in the ones of the stage single. FARM_PART = 0/3 computes every third job and writes no results"""
     names = [n for n in PULSES if only is None or n.replace(" ", "_").replace(",", "").replace("=_", "") in (only if isinstance(only, str) else only[0]).split("+")]
-    sets = {str(k): dict(q, scatter_mG=SCATTER_OWN_MG) for k, q in enumerate(draws("D2 clock", "impure", OWN_DRAWS, SCATTER_OWN_MG))}
+    sets = {str(k): dict(q, scatter_mG=SCATTER_OWN_MG) for k, q in enumerate(draws())}
     alone = {k: dict(IDEAL, **q, **({"ellipses": True} if q.get("dB") else {})) for k, q in SINGLE.items() if not k.startswith("R ")}          # both beams of the pulses have the power that they need
     jobs = [(n, k, q, "pulses_single") for k, q in reversed(list(alone.items())) for n in names] + [(n, k, q, "pulses") for k, q in sets.items() for n in names]
     mine, parts = (int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
@@ -1031,19 +889,164 @@ def first():
     O.save(RESULTS, "first.json", dict(name=FIRST_LIGHT, rows=rows, kept=kept))
 
 
+# the light of the ideal conditions in the apparatus of the stage optimized ---------------------------------------------------------------------
+UNCHANGED, UNCHANGED_ATOMS = CLOUDS[0], 220                         # half the atoms of the optimized clouds, since these ones stay hot and take long
+
+
+def laboratory_tones(q):
+    """the tones of the design to build now as they are set in the lattice of the study, at the atoms of the apparatus q. Their frequencies stay, and their amplitudes follow the power and the mode of the light, the returned part
+    and the polarization"""
+    x, p = CL.design(UNCHANGED), CL.problem(UNCHANGED)
+    s = p.settings(x)
+    tones, a = PU.elliptical(s.tones(p.model_at(s.B_G))[0], q["dB"], q["angles"]), np.sqrt(q["light"]) * 19.0 / q["radius_um"]
+    return [replace(t, rabi0_MHz=a * t.rabi0_MHz * (np.sqrt(q["R"] / 10 ** x[5]) if t.direction < 0 else 1.0)) for t in tones]
+
+
+def unchanged_case():
+    """the clouds of one apparatus in the light of the ideal conditions, in a process of its own: with the tones of laboratory_tones, and with the coordinates of the settings held, where the tones follow the lines and the axial
+    frequency of this apparatus. The second drive of the EOM keeps its frequency in both"""
+    q, out = DRAW, {}
+    d1.SECULAR_MIN_MHZ = 1.0
+    with open(q["tones"], "rb") as f:
+        tones = tuple(pickle.load(f))
+    for word in ("unchanged", "set again"):
+        p, x = own_problem(UNCHANGED, CL.optimized(UNCHANGED), q, q["field_mG"])
+        x[7] += q["second_MHz"] - BE.second_drive_MHz(UNCHANGED, x)
+        if word == "unchanged":
+            s = p.settings(x)
+            fixed = d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, q["R"], s.B_G, tones)
+            p.settings = lambda _, s=fixed: s
+        p.case, p.partners = word, Partners(q["partners"], q["T_uK"])          # the word enters the identity of the problem, by which core.trajectories keeps the sites
+        s = M.evaluate([(p, x, q["share"], q["share"])], UNCHANGED_ATOMS, CAMPAIGN, _Serial(), dict(NUMERICS, levels=24), 4, CL.home(UNCHANGED))[0]
+        out[word] = {k: float(s[k]) for k in ("n_window", "sem_window", "lost_10ms", "P0")}
+    print(json.dumps(out))
+
+
+def _unchanged(job):
+    """the two clouds of an apparatus (k, its properties, the tones of laboratory_tones, the frequency of the second drive), computed in a process of its own"""
+    k, q, tones, second = job
+
+    def compute():
+        path = os.path.join(UNITS, "tones_%d.pkl" % k)
+        with open(path, "wb") as f:
+            pickle.dump(tones, f)
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "unchanged_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(q, tones=path, second_MHz=second))))
+        if r.returncode:
+            raise RuntimeError("the apparatus %d failed" % k)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    out = keep.unit(UNITS, "unchanged_%d" % k, [q, CL.design(UNCHANGED).tolist(), second, UNCHANGED_ATOMS], compute)
+    print("apparatus %d: %.4f with the light unchanged, %.4f with the tones set again" % (k, *(out[w]["n_window"] for w in ("unchanged", "set again"))), flush=True)
+    return dict(q, **{w.replace(" ", "_"): v for w, v in out.items()})
+
+
+def unchanged():
+    os.makedirs(UNITS, exist_ok=True)
+    second = round(BE.second_drive_MHz(UNCHANGED, CL.design(UNCHANGED)), 3)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(_unchanged, [(k, q, laboratory_tones(q), second) for k, q in enumerate(draws())]))
+    O.save(RESULTS, "unchanged.json", dict(name=UNCHANGED, atoms=UNCHANGED_ATOMS, second_drive_MHz=second, rows=rows))
+
+
+# <n> of an apparatus whose properties are known, Eq. (24.3) ------------------------------------------------------------------------------------
+LAW = ("87 D2 clock, EOM", "87 D2 clock, EOM, 25 G", "87 D2 stretched, EOM", "87 D2 clock, AOMs", "87 D2 stretched, AOMs", "85 D2 stretched, AOMs")
+HEATS = (("light in LP₀₂", lambda q: 100 * q["share"]), ("atoms in a site", lambda q: q["partners"]), ("impure light", lambda q: 0.0 if q["dB"] is None else 100 * 10 ** (-q["dB"] / 10)))          # percent, partners and percent
+OTHERS = (("initial temperature", lambda q: q["T_uK"] / 100 - 1.5), ("radius of the mode", lambda q: (q["radius_um"] - 19.0) / 0.8), ("power of the lattice", lambda q: (q["power_W"] / 0.5 - 1) / 0.08))          # half of their ranges
+BETTER = dict(R=(0.35, 0.5), dB=(25.0, 35.0), share=(0.0, 0.003))          # the ranges after work on the coupling of the light into the fiber
+
+
+def heat_law(c, returned, heats):
+    """<n> of Eq. (24.3) for c = (exponent, ideal value, part per percent of the light in LP02, part per partner, part of the wrong polarization), returned = ln(0.5 / R) and the columns HEATS of heats. In light optimized for its
+    purity a weak impurity adds in proportion to its power and a strong one to its amplitude, as at the optimum of two terms that compete"""
+    return np.exp(c[0] * returned) * (np.sqrt(c[1] ** 2 + c[4] ** 2 * heats[:, 2]) + c[2] * heats[:, 0] + c[3] * heats[:, 1])
+
+
+def apart(name):
+    """clouds of a configuration of LAW in optimized light, within the ranges of the formula, that take no part in its fit: from the stages first and shared and from chapter 14"""
+    there = lambda file, chapter="14_polarization": O.load(os.path.join(os.path.dirname(HERE), chapter, "results"), file)["rows"]
+    more = MORE_ATOMS if name.startswith("85") else 1.0
+    shared_cases = O.load(RESULTS, "shared.json")["clouds"].get(name, {})
+    out = [dict(IDEAL, **SHARED[k], n_window=r["n_window"], sem_window=r["sem_window"]) for k, r in shared_cases.items() if k in SHARED]
+    out = [dict(r, partners=more * r["partners"]) for r in out]
+    if name == "87 " + FIRST_LIGHT:
+        out += [dict(IDEAL, R=r["R"], dB=r["extinction_dB"], n_window=r["n_window"], sem_window=r["sem_window"]) for r in there("first.json", "24_tolerances") if r["extinction_dB"] >= RANGES["dB"][0]]
+    if name.endswith("25 G"):
+        rows = [r for r in there("high_field.json") if r["tag"] == "held" and r["extinction_dB"] and (r["R"], r["extinction_dB"]) not in ((0.5, 20.0), (0.5, 10.0))]
+    else:
+        rows = [r for r in there("equal.json") if "87 " + r["name"] == name and r["extinction_dB"] == 15.0]
+    return out + [dict(IDEAL, R=r.get("R", 0.5), dB=r["extinction_dB"], n_window=r["n_window"], sem_window=r["sem_window"]) for r in rows]
+
+
+def law(only=None):
+    """the least-squares fit of ln <n> to Eq. (24.3) over the apparatus of the stage optimized and the cases of the stage single, each with the light optimized for it. The errors come from cases picked again at random, and each
+    property has the factor of <n> between the ends of its range and its part in the variance of ln <n> over the ranges, the mean over the other properties taken in both"""
+    from scipy.optimize import least_squares
+    sets, alone, out, rng = O.load(RESULTS, "optimized.json")["clouds"], O.load(RESULTS, "single.json")["clouds"], {}, np.random.default_rng(24)
+    u = qmc.Sobol(4, seed=25).random(2 ** 12)
+
+    def over(ranges, more):
+        """ln(0.5 / R) and the sources of heat of evenly spread apparatus"""
+        k = {**RANGES, **ranges}
+        q = [dict(R=k["R"][0] * (k["R"][1] / k["R"][0]) ** a, share=k["share"][1] * b, partners=more * k["partners"][1] * p, dB=k["dB"][0] + (k["dB"][1] - k["dB"][0]) * d) for a, b, p, d in u]
+        return np.array([np.log(0.5 / r["R"]) for r in q]), np.array([[f(r) for _, f in HEATS] for r in q])
+    for name in LAW:
+        rows, others = [dict(r, kind="apparatus") for r in sets[name].values()] + [dict(r, kind=k) for k, r in alone[name].items()], [dict(r, kind="apart") for r in apart(name)]
+        back = not name.endswith("AOMs")                           # the light of AOMs has no returned beam
+        terms = lambda rows: (np.array([np.log(0.5 / r["R"]) if back else 0.0 for r in rows]), np.array([[f(r) for _, f in HEATS] for r in rows]).reshape(-1, len(HEATS)))
+        (x, H), y = terms(rows), np.log([r["n_window"] for r in rows])
+
+        def fit(pick, start=(0.2, 0.015, 0.004, 0.002, 0.01)):
+            free = lambda c: np.log(heat_law(np.where([back] + 4 * [True], c, 0.0), x[pick], H[pick])) - y[pick]
+            return least_squares(free, start, x_scale=(0.2, 0.01, 0.005, 0.003, 0.005), bounds=((-1.0, 1e-4, 0.0, 0.0, 0.0), np.inf)).x * np.where([back] + 4 * [True], 1.0, 0.0)
+        c = fit(np.arange(len(rows)))
+        again = np.array([fit(rng.integers(0, len(rows), len(rows)), np.maximum(c, 2e-4)) for _ in range(200)])
+        rest = np.log(heat_law(c, x, H)) - y
+        alone_out = np.array([np.log(heat_law(fit(np.delete(np.arange(len(rows)), i), np.maximum(c, 2e-4)), x[i:i + 1], H[i:i + 1]))[0] - y[i] for i in range(len(rows))])
+        k, away = np.array([r["kind"] == "apparatus" for r in rows]), np.log(heat_law(c, *terms(others))) - np.log([r["n_window"] for r in others])
+        X = np.column_stack([np.ones(k.sum())] + [[f(r) for r in rows if r["kind"] == "apparatus"] for _, f in OTHERS])
+        slope, noise = np.linalg.lstsq(X, -rest[k], rcond=None)[0], None
+        noise = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * np.var(-rest[k] - X @ slope, ddof=4))
+        R, S = over({}, MORE_ATOMS if name.startswith("85") else 1.0)
+
+        def parts(c):
+            """the factor of <n> between the ends of the range of each property, its share of the variance, the first-order Sobol index of Eq. (24.5), and the share that no property has alone, their interactions"""
+            n, bins = np.log(heat_law(c, R, S)), 32
+            total, factor, share = np.var(n) + np.var(rest), [], []
+            for i in range(4):
+                low, high = (heat_law(c, np.full(len(R), e) if i == 0 else R, np.column_stack([np.full(len(R), e) if i == j + 1 else S[:, j] for j in range(3)]))
+                             for e in ((R.min(), R.max()) if i == 0 else (S[:, i - 1].min(), S[:, i - 1].max())))
+                factor.append(float(np.exp(np.mean(np.log(high / low)))))
+                share.append(float(np.var([np.mean(n[np.floor(u[:, i] * bins) == b]) for b in range(bins)]) / total))
+            return factor, share, float(np.var(n) / total - sum(share))
+        (factor, share, joint), many = parts(c), [parts(a) for a in again[:100]]
+        better = {word: float(np.median(heat_law(c, *over(ranges, MORE_ATOMS if name.startswith("85") else 1.0)))) for word, ranges in (("all", {}), ("better", BETTER))}
+        keys = ("returned light",) + tuple(k for k, _ in HEATS)
+        rise = lambda c: float(np.hypot(c[1], c[4]) - c[1])        # what light of 20 dB adds
+        out[name] = dict(exponent=c[0], ideal=c[1], heats=c[2:].tolist(), errors=again.std(axis=0).tolist(), at_20_dB=rise(c), at_20_dB_error=float(np.std([rise(a) for a in again])), apart=len(others),
+                         rms_apart=float(np.sqrt(np.mean(away ** 2))), worst_apart=float(np.exp(np.abs(away).max())), rms_sets=float(np.sqrt(np.mean(rest[k] ** 2))), rms_single=float(np.sqrt(np.mean(rest[~k] ** 2))),
+                         left_out=float(np.sqrt(np.mean(alone_out ** 2))), worst=float(np.exp(np.abs(rest).max())), median=better["all"], median_better=better["better"],
+                         factor={q: dict(value=factor[i], low=float(np.quantile([m[0][i] for m in many], 0.16)), high=float(np.quantile([m[0][i] for m in many], 0.84))) for i, q in enumerate(keys) if i or back},
+                         share={q: dict(value=share[i], sem=float(np.std([m[1][i] for m in many]))) for i, q in enumerate(keys) if i or back},
+                         interactions=dict(value=joint, sem=float(np.std([m[2] for m in many]))), rest=float(np.var(rest) / (np.var(np.log(heat_law(c, R, S))) + np.var(rest))),
+                         others={q: dict(value=float(slope[i + 1]), sem=float(noise[i + 1])) for i, (q, _) in enumerate(OTHERS)},
+                         rows=[dict(kind=r["kind"], n=r["n_window"], sem=r["sem_window"], law=float(np.exp(a) * r["n_window"])) for r, a in zip(rows + others, np.append(rest, away))])
+        print("%s: exponent %.2f, ideal %.4f, parts %s, errors %s, rms %.2f and %.2f, left out %.2f, worst %.2f, median %.4f, better %.4f, %d clouds apart: rms %.2f, worst %.2f" % (name, c[0], c[1], np.round(c[2:], 4).tolist(), np.round(again.std(axis=0), 4).tolist(),
+              out[name]["rms_sets"], out[name]["rms_single"], out[name]["left_out"], out[name]["worst"], better["all"], better["better"], len(others), out[name]["rms_apart"], out[name]["worst_apart"]), flush=True)
+        print("    interactions %.3f(%.0f), outside the formula %.2f" % (joint, 1e3 * out[name]["interactions"]["sem"], out[name]["rest"]))
+        print("    factors %s, shares %s, others %s" % ({k: round(v["value"], 2) for k, v in out[name]["factor"].items()}, {k: round(v["value"], 2) for k, v in out[name]["share"].items()},
+              {k: "%.2f(%.0f)" % (v["value"], 100 * v["sem"]) for k, v in out[name]["others"].items()}), flush=True)
+    O.save(RESULTS, "law.json", dict(clouds=out))
+
+
 def headline():
-    import plots
-    q = O.load(RESULTS, "apparatus.json")
-    out = {n: dict(zip(("median", "low", "high"), plots.spread(rows, "set_again")), coupled=plots.spread(q["coupled"][n], "set_again")[0]) for n, rows in q["clouds"].items()}
     own = float(np.median([r["n_window"] for r in O.load(RESULTS, "optimized.json")["clouds"]["87 D2 clock, EOM"].values()]))
-    O.save(RESULTS, "headline.json", dict(n_10ms=own, label="%s, median", start="default", what="D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them", clouds=out))
+    O.save(RESULTS, "headline.json", dict(n_window=own, label="%s, median", start="default", what="D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them"))
 
 
-STAGES = dict(first=first, knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, impure=impure, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, headline=headline)
+STAGES = dict(first=first, knobs=knobs, unchanged=unchanged, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, law=law, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["draw_case"], ["optimized_case"], ["pulsed_case"], ["anywhere_part"]):
-        {"draw_case": draw_case, "optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part}[sys.argv[1]]()
+    if sys.argv[1:] in (["optimized_case"], ["pulsed_case"], ["anywhere_part"], ["unchanged_case"]):
+        {"optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part, "unchanged_case": unchanged_case}[sys.argv[1]]()
         sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)

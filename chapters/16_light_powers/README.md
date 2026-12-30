@@ -1,12 +1,12 @@
 # 16. Returned light and lattice power
 
 <!-- begin nav -->
-[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [17. A stretched pair in a tilted field →](../17_stretched_pair/README.md)
+[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [17. Stretched pair in a tilted field →](../17_stretched_pair/README.md)
 <!-- end nav -->
 
 Two powers were held fixed in the chapters before. The fraction R = 0.5 of the forward light returns to the atoms, and each lattice beam carries P = 0.5 W in the fiber. Neither has been measured with atoms in the core. This chapter changes R by a factor of six and P by a factor of sixteen.
 
-The design to build now needs its returned light. With its light held ⟨n⟩ rises from <!--v:n_d2_tone_R0.5-->0.028<!--/v--> at R = 0.5 to <!--v:held_d2_tone_R0.15-->0.075<!--/v--> at R = 0.15. Light optimized for R = 0.15 holds the clock pair at <!--v:again_d2_clock_0.15-->0.025<!--/v-->. The stretched pair of this line hardly depends on the returned light and stays at <!--v:again_d2_stretched_0.15-->0.0083<!--/v--> there. The power of the lattice matters little once the light is set for it, and a lattice lowered after the capture brings no gain.
+The clock pair of the D2 line needs its returned light. In the light of [chapter 13](../13_second_drive/README.md) ⟨n⟩ rises from <!--v:n_d2_tone_R0.5-->0.028<!--/v--> at R = 0.5 to <!--v:held_d2_tone_R0.15-->0.075<!--/v--> at R = 0.15. Light optimized for R = 0.15 holds this pair at <!--v:again_d2_clock_0.15-->0.025<!--/v-->. The stretched pair of this line hardly depends on the returned light and stays at <!--v:again_d2_stretched_0.15-->0.0083<!--/v--> there. The power of the lattice matters little once the light is set for it, and a lattice lowered after the capture brings no gain.
 
 ## The two powers in the apparatus
 
@@ -28,9 +28,9 @@ The depth of the lattice grows as $`P`$ and the axial frequency as $`P^{1/2}`$ (
 
 ![The mean axial occupation and the loss of four clouds against the returned fraction](images/fig2_light.png)
 
-*__Fig. 16.2. The clouds against the returned light__ of an EOM. (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost. The solid lines have every setting optimized at each R. The dashed lines keep the light of R = 0.5, with the index of the EOM adjusted to the same probe. The dotted line is the design to build now with its light held.*
+*__Fig. 16.2. The clouds against the returned light__ of an EOM. (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost. The solid lines have every setting optimized at each R. The dashed lines keep the light of R = 0.5, with the index of the EOM adjusted to the same probe. The dotted line is the design of chapter 13 with its light held.*
 
-With half of the returned light ⟨n⟩ of the design to build now rises by <!--v:rise_R25_held-->68 ± 6<!--/v--> percent at its settings. Its two repumpers both depend on the returned beam, as the cause below shows.
+With half of the returned light ⟨n⟩ of the design of chapter 13 rises by <!--v:rise_R25_held-->68 ± 6<!--/v--> percent at its settings. Its two repumpers both depend on the returned beam, as the cause below shows.
 
 With every setting optimized at each R the clock pair still loses (Fig. 16.2a). ⟨n⟩ goes from <!--v:again_d2_clock_0.5-->0.015<!--/v--> at R = 0.5 to <!--v:again_d2_clock_0.25-->0.019<!--/v--> at R = 0.25 and <!--v:again_d2_clock_0.08-->0.038<!--/v--> at R = 0.08. With the light of R = 0.5 held it would reach <!--v:kept_d2_clock_0.25-->0.039<!--/v--> and <!--v:kept_d2_clock_0.08-->0.14<!--/v-->.
 
@@ -50,11 +50,11 @@ Two tones change when R falls. The EOM must put more light into the F = 1 repump
 
 A deeper lattice keeps the atoms. The clock pair of the D2 line loses <!--v:gone_d2_clock_0.25-->9.5<!--/v--> percent of them at 0.25 W per beam, <!--v:gone_d2_clock_0.5-->2.3<!--/v--> percent at 0.5 W and <!--v:gone_d2_clock_1-->0.2<!--/v--> percent at 1 W (Fig. 16.4b). With the light and the field optimized at each power ⟨n⟩ of this pair stays between <!--v:power_d2_clock_0.25-->0.018<!--/v--> and <!--v:power_d2_clock_2-->0.015<!--/v--> from 0.25 to 2 W (Fig. 16.4a). In the deepest lattices the best field is about 11 G. It undoes the mixing of the excited sublevels by the tensor light shift ([chapter 28](../28_lattice_map/README.md#the-tensor-light-shift)). The other two clouds gain from the deepest lattice.
 
-The light has to be set for the depth. At 1 W per beam the design to build now ends at <!--v:held_d2_tone_P1-->0.085<!--/v--> with its settings. The tensor light shift of 5P<sub>3/2</sub> causes most of this rise. It grows with the depth and mixes excited sublevels whose m′ differ by two, which are close to each other at the clock field. At 1 W and at the clock field the whole shift gives <!--v:tensor_full-->0.065<!--/v-->, and its diagonal part alone <!--v:tensor_diagonal-->0.031<!--/v-->, as in the design at 0.5 W. Light optimized at 1 W brings the clock pair to <!--v:power_d2_clock_1-->0.015<!--/v-->.
+The light has to be set for the depth. At 1 W per beam the design of chapter 13 ends at <!--v:held_d2_tone_P1-->0.085<!--/v--> with its settings. The tensor light shift of 5P<sub>3/2</sub> causes most of this rise. It grows with the depth and mixes excited sublevels whose m′ differ by two, which are close to each other at the clock field. At 1 W and at the clock field the whole shift gives <!--v:tensor_full-->0.065<!--/v-->, and its diagonal part alone <!--v:tensor_diagonal-->0.031<!--/v-->, as in the design at 0.5 W. Light optimized at 1 W brings the clock pair to <!--v:power_d2_clock_1-->0.015<!--/v-->.
 
 A lattice of 0.5 W per beam therefore serves the D2 line. It loses few atoms, and more power lowers ⟨n⟩ of the clock pair no further.
 
-## A lattice lowered after the capture
+## Lower lattice power after the capture
 
 ![The mean occupation and the share of the captured atoms against the power of the lattice during the cooling](images/fig5_lowered.png)
 

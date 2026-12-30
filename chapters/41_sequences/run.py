@@ -2,6 +2,7 @@
 
     python run.py settling   results/settling.json  the estimate for both pairs of the D2 line with an error of the field that decays during the cooling, as after the switching of a coil
     python run.py tuning     results/tuning.json    laboratories that start with errors in every knob of the light and find the settings by scans of two knobs, with the counting noise of a few runs per point
+    python run.py found      results/found.json     moving clouds at the settings that the first laboratories find with three runs in each point
     python run.py tables     results/*.csv          the tables of the sequences for a control system
     python run.py one_laser  results/one_laser.json the Raman light of the cooling laser itself, moved below the line: its strength, photons and light shift, the reading of the cooled clouds with it, and the cooling by its pulses
     python run.py second_laser results/second_laser.json the pulses of a second laser far below the line: their strength and light shift against the polarization, their photons, and the cooling by them
@@ -29,29 +30,21 @@ OTHERS = os.path.dirname(HERE)
 WORKERS = int(os.environ.get("RUN_WORKERS", "8"))
 
 # the field after the switching of the coils -------------------------------------------------------------------------------------------------------------
-PAIRS = {"clock pair": (R.MODULATORS, 3.23), "stretched pair": (R.MODULATORS_PAIR, 50.0)}
+PAIRS = {"clock pair": (CL.OPTIMIZED[0], S.FIELD_G), "stretched pair": (CL.OPTIMIZED[1], 50.0)}          # the design to build now and the stretched pair in the light of the same modulators (chapter 14)
 WAITS = (0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0)       # in time constants of the field, between the switching and the start of the cooling
 TAUS_MS = (0.3, 1.0, 3.0)
 
 
-def light(scheme):
-    if scheme == R.MODULATORS:
-        folder = next(f for f in sorted(os.listdir(OTHERS)) if f.startswith("38_"))
-        return O.load(os.path.join(OTHERS, folder, "results"), "searches.json")["modulators"]["default"]["constant"]["x"]
-    return CL.design(R.LASER[scheme]).tolist()
-
-
 def _settled(job):
-    scheme, x, error_mG, tau_ms = job
-    p = R.problem(scheme, "D2")
-    return min(float(R.mean(p, np.array(x), R.Ramp(None, tau_ms=tau_ms, field_mG=error_mG), **F.COARSE)), 5.0)
+    name, error_mG, tau_ms = job
+    return min(float(R.mean(CL.problem(name), CL.design(name), R.Ramp(None, tau_ms=tau_ms, field_mG=error_mG), **F.COARSE)), 5.0)
 
 
 def settling():
-    jobs = [(scheme, light(scheme), 1e3 * B * float(np.exp(-w)), tau) for scheme, B in PAIRS.values() for tau in TAUS_MS for w in WAITS]
-    jobs += [(scheme, light(scheme), 0.0, 1.0) for scheme, _ in PAIRS.values()]
+    jobs = [(name, 1e3 * B * float(np.exp(-w)), tau) for name, B in PAIRS.values() for tau in TAUS_MS for w in WAITS]
+    jobs += [(name, 0.0, 1.0) for name, _ in PAIRS.values()]
     with Pool(WORKERS) as pool:
-        n = keep.unit(UNITS, "settling", [jobs], lambda: pool.map(_settled, jobs, chunksize=1))
+        n = keep.unit(UNITS, "settling", [jobs, [CL.design(name).tolist() for name, _ in PAIRS.values()]], lambda: pool.map(_settled, jobs, chunksize=1))
     k, out = len(TAUS_MS) * len(WAITS), {}
     for i, (name, (_, B)) in enumerate(PAIRS.items()):
         v = np.reshape(n[i * k:(i + 1) * k], (len(TAUS_MS), len(WAITS)))
@@ -61,7 +54,7 @@ def settling():
 
 
 # a laboratory that finds the settings ---------------------------------------------------------------------------------------------------------------------
-DESIGNS = ("D2 tone", "D2 stretched")
+DESIGNS = CL.OPTIMIZED                                             # the design to build now and the stretched pair in the light of one EOM (chapter 14)
 LABORATORIES, ATOMS, RUNS = 24, 1e4, (1, 3, 10)                    # laboratories with errors of their own, the atoms of a run (assumed) and the runs of a point
 START = {"laser frequency": 2.0, "laser power": 10.0, "first drive, frequency": 15.0, "first drive, power": 20.0, "second drive, frequency": 4.0, "second drive, power": 40.0, "field along the fiber": 5.0}
                                                                    # rms errors at the start, in the units of core.bench
@@ -72,8 +65,6 @@ COUNTED, BACKGROUND = 0.94, 0.006                                  # of chapter 
 def value(design, errors):
     """<n> of a design with errors in its knobs, from the estimate"""
     p = BE.bench(design, errors)
-    if design == "D2 tone":
-        p.scheme = F.clock(2)
     try:
         return min(float(LR.Estimate(p, CL.design(design), **F.COARSE).mean()), 3.0)
     except (ValueError, np.linalg.LinAlgError):
@@ -124,6 +115,32 @@ def tuning():
             v = np.array(out[d]["runs"][str(r)])
             print(d, r, "runs per point: the medians after each scan", np.round(np.median(v, axis=0), 4).tolist(), "over the design %.4f" % out[d]["exact"], flush=True)
     O.save(RESULTS, "tuning.json", dict(start=START, steps=[list(s) for s in STEPS], atoms=ATOMS, points=5, designs=out))
+
+
+FOUND = 4                                                          # laboratories of each pair whose settings a cloud tests
+LOWEST = {CL.OPTIMIZED[1]: -2.0}                                   # the error of the second drive (MHz) below which the model refuses the light of the stretched pair, for a two-photon resonance of its weak line (chapter 24)
+
+
+def _found(job):
+    """a cloud of a design with the errors that a laboratory leaves in its knobs"""
+    from core import ensemble as EN
+    from core.lattices import Serial
+    design, k = job
+    errors = _laboratory((design, k, 3))
+
+    def compute():
+        s = EN.evaluate(BE.bench(design, errors["errors"][-1]), [CL.design(design)], 1100, "chapter 41", Serial(), state=CL.home(design), numerics=dict(CL.numerics(design), batch=1100))[0]
+        return {key: float(s[key]) for key in ("n_window", "sem_window", "lost_10ms", "P0")}
+    return dict(design=design, laboratory=k, start=errors["n"][0], estimate=errors["n"][-1], **keep.unit(UNITS, "found_%s_%d" % (design.replace(" ", "_"), k), [design, k, errors["errors"][-1], 1100], compute))
+
+
+def found():
+    accepted = {d: [k for k in range(LABORATORIES) if _laboratory((d, k, 3))["errors"][-1]["second drive, frequency"] > LOWEST.get(d, -np.inf)][:FOUND] for d in DESIGNS}
+    with Pool(WORKERS) as pool:
+        rows = pool.map(_found, [(d, k) for d in DESIGNS for k in accepted[d]], chunksize=1)
+    for r in rows:
+        print("%-20s laboratory %d: estimate %.4f at the start, %.4f at the end, cloud %.4f +- %.4f" % (r["design"], r["laboratory"], r["start"], r["estimate"], r["n_window"], r["sem_window"]), flush=True)
+    O.save(RESULTS, "found.json", dict(runs=3, atoms=1100, rows=rows))
 
 
 def tables():
@@ -319,7 +336,7 @@ def near():
     O.save(RESULTS, "near.json", dict(rows=rows))
 
 
-COUNTED, LEVELS_COUNTED = 440, (0, 1, 2)                           # atoms of each axial level in the stage trains
+EACH_LEVEL, LEVELS_COUNTED = 440, (0, 1, 2)                           # atoms of each axial level in the stage trains
 LATTICE_LIGHT = dict(vector=0.02064, single_MHz=11.19 / 4, element=np.sqrt(3) / 2)          # at 1064 nm: the vector over the scalar polarizability of 5S (chapter 39), the light shift by one lattice beam on the axis, and <2,-1|sigma_z|1,-1>
 
 
@@ -350,7 +367,7 @@ def _train(job):
     else:
         shift = ONE.far(-1)["shift"]
         pulses = [RC.Pulse(d, T.rabi_kHz, T.duration_us, d, shift=shift, follow=0.6) for d in T.deltas_kHz]
-    cld = EN.cloud(COUNTED, "chapter 41", 16)
+    cld = EN.cloud(EACH_LEVEL, "chapter 41", 16)
     core = RC.Core(4.4, [RC.Pump(2, 3, T.shelve_from_axis_MHz, -1, 1, T.shelve_MHz)], pulses, home=(1, -1), other=(2, -1), levels=10, nodes=96)
     steps = [s for k in range(len(pulses)) for s in (("pulse", k), ("pump", T.shelve_us))]
     cycle = sum(RC.clocked(p.duration_us) + RC.clocked(T.shelve_us) for p in pulses)
@@ -394,10 +411,10 @@ def pumped():
 def headline():
     q = O.load(RESULTS, "tuning.json")
     runs = len(q["steps"]) * q["points"] * 3
-    O.save(RESULTS, "headline.json", dict(n_10ms=float(np.median(np.array(q["designs"]["D2 tone"]["runs"]["3"])[:, -1])), start="default", label="%s, tuned", what="the design to build now after a tuning of %d runs from errors in every knob, estimate" % runs, runs=runs))
+    O.save(RESULTS, "headline.json", dict(n_10ms=float(np.median(np.array(q["designs"][DESIGNS[0]]["runs"]["3"])[:, -1])), start="default", label="%s, tuned", what="the design to build now after a tuning of %d runs from errors in every knob, estimate" % runs, runs=runs))
 
 
-STAGES = dict(settling=settling, tuning=tuning, tables=tables, one_laser=one_laser, second_laser=second_laser, near=near, trains=trains, pumped=pumped, headline=headline)
+STAGES = dict(settling=settling, tuning=tuning, found=found, tables=tables, one_laser=one_laser, second_laser=second_laser, near=near, trains=trains, pumped=pumped, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

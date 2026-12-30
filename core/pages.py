@@ -461,7 +461,7 @@ def cloud_field_values(root):
 
 
 def wavelength_content(root):
-    """the values of chapter 22 that other pages quote: the wavelength searched there, its power at the depth of the study, and <n> of the design to build now"""
+    """the values of chapter 22 that other pages quote: the wavelength searched there, its power at the depth of the study, and <n> of the design of chapter 13"""
     from . import optimize as O
     path = os.path.join(places.folder(root, "22_trapping_wavelength"), "results")
     if not os.path.exists(os.path.join(path, "searched.json")):
@@ -482,7 +482,7 @@ def lattice_content(root):
 
 
 def density_content(root):
-    """the values of chapter 23 that other pages quote: <n> of the design to build now in a cloud of 10^4 atoms and their mean number of partners in a site, and the range of what a partner
+    """the values of chapter 23 that other pages quote: <n> of the design of chapter 13 in a cloud of 10^4 atoms and their mean number of partners in a site, and the range of what a partner
     adds to <n>"""
     from . import optimize as O
     path = os.path.join(places.folder(root, "23_density"), "results")
@@ -493,14 +493,13 @@ def density_content(root):
 
 
 def last_chapters_content(root):
-    """the values of chapters 25 to 27 that other pages quote: <n> of the clock pair in the lobe of an LP02 lattice and in the LP01 lattice of the study with the light optimized in both, and the power of the beams in LP02, <n> of the first and of the last
-    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control. From chapter 30, the factor between the reading of the
-    Raman pulse after the clean-up and <n> of all the atoms of the design to build now, over the extinction ratios of at least 20 dB"""
+    """the values of chapters 25 and 26 that other pages quote: <n> of the clock pair in the lobe of an LP02 lattice and in the LP01 lattice of the study with the light optimized in both, and the power of the beams in LP02, <n> of the first and of the last
+    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design. From chapter 30, the factor between the reading of the
+    Raman pulse after the clean-up and <n> of all the atoms of the design of chapter 13, over the extinction ratios of at least 20 dB"""
     from . import optimize as O
     v = {}
     for chapter, take in (("25_lp02_lattice", lambda q: dict(lo_n="%.3f" % q["n_window"], lo_study="%.3f" % q["study"], lo_W="%.2f" % q["power_W"])),
-                          ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"])),
-                          ("27_dark_states", lambda q: dict(sw_1=two_figures(q["standing"]["1"]), sw_01=two_figures(q["standing"]["0.1"])))):
+                          ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"]))):
         path = os.path.join(places.folder(root, chapter), "results") if chapter in places.numbered(root) else ""
         if os.path.exists(os.path.join(path, "headline.json")):
             v.update(take(O.load(path, "headline.json")))
@@ -512,8 +511,8 @@ def last_chapters_content(root):
 
 
 def best_content(root):
-    """the values of the section Results of the README: <n> between 7 and 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), <n> of the design to
-    build now in the lattice of chapter 22, that of the clouds of 85Rb, and that of the clouds with free tones, with the cloud of the design to build now without the F = 1 repumper"""
+    """the values of the section Results of the README: <n> between 7 and 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), <n> of the design of
+    chapter 13 in the lattice of chapter 22, that of the clouds of 85Rb, and that of the clouds with free tones, with the cloud of the design to build now without the F = 1 repumper"""
     from . import optimize as O, overview
     if not all(c in places.numbered(root) for c in ("12_pump_laser", "13_second_drive", "17_stretched_pair", "22_trapping_wavelength")):
         return {}
@@ -523,7 +522,7 @@ def best_content(root):
     for (line, kind), q in overview.best_free(root).items():
         heavy["free_%s_%s" % (line.lower(), kind)] = plain(q["n"])
     if "free_d2_clock" in heavy:
-        heavy["free_lines"] = two_figures(next(r["n_window"] for r in read("32_free_tones", "freedoms.json")["lines"] if r["name"] == "every line but the F = 1 repumper"))
+        heavy["free_lines"] = two_figures(next(r["n_window"] for r in read("32_free_tones", "steps.json")["lines"] if r["name"] == "every line but the F = 1 repumper"))
     if "34_cooling_channels" in places.numbered(root):                # the clouds of the clock pair of the D1 line without and with the tone that shifts its two sublevels
         q = read("34_cooling_channels", "shifting.json")["87"]["D1 F'2 one"]
         heavy.update(free_d1_shifted=plain(q["alone, shifting tone"]["cloud"]["n_window"]), free_d1_bare=plain(overview.alike(root)["D1 clock, AOMs"][None]["n_window"]))
@@ -539,7 +538,7 @@ def best_content(root):
         heavy["pulses_near_wins"] = "%d" % overview.one_against_one(root)["wins"]
         r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
-    return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d1="%.3f" % n["D1"])
+    return dict(heavy, best_d1="%.3f" % n["D1"])
 
 
 HOT_ATOMS = {"D2 clock, EOM": "clock", "D2 clock, EOM, 25 G": "field", "D1 stretched, EOM": "d1s", "D1 clock, laser": "laser"}          # the first pair of the study, and the three whose light hardly cools the atoms of the highest axial levels
@@ -556,7 +555,7 @@ def hot_content(rows):
             dB = "" if r["extinction_dB"] is None else "_%g" % r["extinction_dB"]
             v.update({key + dB + "_from": plain(r["n_window"]), key + dB + "_all": "%.4f ± %.4f" % whole(r) if (key, dB) == ("hot_clock", "") else plain(whole(r)[0])})
     clock = next(r for r in rows if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None)
-    v.update(hot_share="%.1f" % (100 * next(g["share"] for g in clock["parts"] if g["low"] == 16)), hot_cold="%.2f" % (100 * OPT.starts("colder", 24)[2][:, 16:].sum()),
+    v.update(hot_clock_two=plain(whole(clock)[0]), hot_share="%.1f" % (100 * next(g["share"] for g in clock["parts"] if g["low"] == 16)), hot_cold="%.2f" % (100 * OPT.starts("colder", 24)[2][:, 16:].sum()),
              hot_others="%.3f" % max(r["adds"] for r in rows if HOT_ATOMS.get(r["name"], "clock") == "clock"))
     return v
 
@@ -579,9 +578,9 @@ def alike_content(root):
     n = {(r["name"], r["extinction_dB"]): r["n_window"] for r in O.load(path, "equal.json")["rows"]}
     v.update({"eq_ratio_" + ("pure" if dB is None else "%g" % dB): "%.1f" % (n["D2 clock, EOM", dB] / n["D2 stretched, EOM", dB]) for dB in (None, 20.0, 10.0) if ("D2 clock, EOM", dB) in n and ("D2 stretched, EOM", dB) in n})
     from . import overview
-    if os.path.exists(os.path.join(path, "occupied.json")):       # in pure light with 1.4 and 14 partners in a site, of optimized light: oc_LINE_PAIR_LIGHT_PARTNERS, and oc_now_PARTNERS of the design to build now
+    if os.path.exists(os.path.join(path, "occupied.json")):       # in pure light with 1.4 and 14 partners in a site, of optimized light: oc_LINE_PAIR_LIGHT_PARTNERS
         for name, rows in overview.occupied(root).items():
-            v.update({"oc_%s_%g" % ("now" if name.startswith("design") else name.replace(", ", "_").replace(" ", "_").replace("'", "").lower(), n): plain(r["n_window"]) for n, r in rows.items()})
+            v.update({"oc_%s_%g" % (name.replace(", ", "_").replace(" ", "_").replace("'", "").lower(), n): plain(r["n_window"]) for n, r in rows.items()})
     if os.path.exists(os.path.join(path, "hot.json")):            # <n> in pure light with the atoms of the axial levels that the clouds leave out
         v.update(hot_content(O.load(path, "hot.json")["rows"]))
     v.update(wave_content(root))
@@ -670,7 +669,7 @@ def design_content(root):
                   cross_iso="%.0f" % noise_crossing(field7, opt7["n_10ms"], high["n_10ms"], "isotropic"))
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
         values.update({k: v for k, v in highfield_values(O.load(results, "highfield.json")).items() if k in ("hf_axial10", "hf_rel10")})
-    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")}, **wavelength_content(root),
+    values.update({k: v for k, v in designs_content(root).items() if k == "design_later"}, **wavelength_content(root),
                   **{k: v for k, v in alike_content(root).items() if k in ("eq_d2_clock_eom_pure", "eq_d1_clock_eom_pure", "eq_d1_clock_laser_pure", "eq_d2_clock_aoms_pure", "eq_d1_clock_aoms_pure")})   # the choice of the line (Transition)
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
@@ -691,7 +690,7 @@ def design_content(root):
     collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
                   pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)))
-    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_study", "lo_W", "sw_1")})
+    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_study", "lo_W")})
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
@@ -708,10 +707,10 @@ def design_content(root):
                   gravity_sag="%.1f" % g["sag_pm"], gravity_coupling="%.0f" % g["coupling_Hz"], gravity_x0="%.1f" % g["x0_nm"],
                   gravity_barrier=sci(g["barrier"], 0))
     best = best_content(root)
-    values.update({k: best[k] for k in ("best_tone", "free_d2_clock", "free_d1_shifted", "free_lines") if k in best})
+    values.update({k: best[k] for k in ("free_d2_clock", "free_d1_shifted", "free_lines", "pulses_near_wins") if k in best}, **{k: v for k, v in light_content(root).items() if k not in ("light_aom", "light_sum")}, **{k: v for k, v in cloud_cases_content(root).items() if k == "cc_sw1_now"}, **{k: v for k, v in fair_content(root).items() if k == "fair_ideal_cn"})
     values.update({k: v for k, v in uses_content(root).items() if k in ("use_shift", "use_home", "use_circle_d1", "use_circle_free", "use_t_held", "use_t_long", "use_free_gradient", "use_bear_stretched", "use_bear_end")})
     lattice = lattice_content(root)
-    values.update({k: lattice[k] for k in ("lat_nm_852_d2c", "lat_at_0.5_d2c", "lat_range_lo_d2c", "lat_range_hi_d2c", "lat_tol_lo_now", "lat_tol_hi_now", "lat_deep_W", "lat_deep_clock", "lat_deep_share_clock") if k in lattice})
+    values.update({k: lattice[k] for k in ("lat_nm_852_d2c", "lat_at_0.5_d2c", "lat_range_lo_d2c", "lat_range_hi_d2c", "lat_tol_lo_d2c", "lat_tol_hi_d2c", "lat_deep_W", "lat_deep_clock", "lat_deep_share_clock") if k in lattice})
     return {}, values
 
 
@@ -792,6 +791,10 @@ def first_content(root):
     axis, beside, optics = (read("47_launch", f) for f in ("centered", "displaced", "optics"))          # five sets of phases near the length of the fiber in the vacuum chamber: Gaussian beams, an iris for every beam, and a focus 2 um from the axis
     for key, n in (("gauss", [r["n_window"] for r in axis["Gaussian"]]), ("iris", [r["n_window"] for r in beside["clouds"] if r["um"] == 0]), ("beside", [r["n_window"] for r in beside["clouds"] if r["um"] == 2.0])):
         v.update({"launch_%s_low" % key: plain(min(n)), "launch_%s_high" % key: plain(max(n)), "launch_%s_mean" % key: plain(float(np.mean(n)))})
+    n = [r["iris"]["n_window"] for r in read("47_launch", "sets")["rows"]]          # the likely sets of conditions with an iris of fixed size for every beam
+    v.update(law_near="%.0f" % (5 * np.ceil(20 * read("24_tolerances", "law")["clouds"]["87 D2 clock, EOM"]["rms_apart"])))          # how near the formula of chapter 24 comes to clouds that took no part in its fit, rounded up to 5 percent
+    v.update(left_median=two_figures(float(np.median([r["unchanged"]["n_window"] for r in read("24_tolerances", "unchanged")["rows"]]))))          # the light of the ideal conditions, left as it is in the 32 sets of conditions
+    v.update(launch_sets_iris=plain(float(np.median(n))), launch_sets_from=plain(float(np.quantile(n, 0.16))), launch_sets_to=plain(float(np.quantile(n, 0.84))))
     v.update(launch_gauss_other="%.1f" % (100 * optics["gaussian"]["outside"]), launch_iris_other="%.2f" % (100 * next(r for r in optics["sizes"] if abs(r["size"] - 1) < 1e-6)["outside"]))
     r, warm = next(q for q in run["rows"] if q["partners"] and q["extinction_dB"] == 20.0), next(q for q in read("45_lattice_light", "heated")["rows"] if q["power_mW"] is None)
     v["run_rise"] = plain(warm["heated"][0] - warm["still"][0])
@@ -860,7 +863,7 @@ THEMES = (
     ("The experiment",
      "The loading and the tolerances, the noise and the sequences of a run, and what a reading can claim.",
      ("20_transport", "24_tolerances", "29_field_noise", "41_sequences", "42_noise", "43_claims")),
-    ("Uses and other atoms",
+    ("Applications and other atoms",
      "What the cooled cloud is worth, and the same design for another atom.",
      ("31_rubidium85", "40_uses", "46_cesium")),
 )
@@ -909,7 +912,7 @@ MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
 ROOT_PAGES = ("README.md", "docs/RESULTS.md", "docs/IMPLEMENTATIONS.md", "START_HERE.md", "chapters/README.md", "docs/TESTING.md", "docs/NOTATION.md", "docs/OPEN_QUESTIONS.md", "docs/APPARATUS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md", "docs/FIRST_EXPERIMENT.md",
-              "docs/APPLICATIONS.md", "docs/OPTICS.md")
+              "docs/APPLICATIONS.md", "docs/OPTICS.md", "docs/MODULATORS.md")
 
 
 def thermometry_content(path):
@@ -1206,7 +1209,7 @@ def root_content(root):
     return out
 
 
-OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_", "run_", "first_", "launch_", "hot_")           # the values of chapters 14, 19, 24, 28, 32 and 45 for every scheme and case, of which the pages quote a few
+OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_", "run_", "first_", "launch_", "hot_", "cc_", "light_")           # the values of chapters 14, 19, 24, 28, 32 and 45 for every scheme and case, of which the pages quote a few
 
 
 def root_missing(root):
@@ -1270,33 +1273,35 @@ def polarization_values(root):
     return v
 
 
-def cloud_cases_content(path):
-    """the values of the section "The mode radius, the lattice and the start" of docs/LIMITATIONS.md, from tools/cloud_cases.py: the clouds without a pump, and those
-    with the second tone on the EOM"""
+def cloud_cases_content(root):
+    """the values of docs/LIMITATIONS.md from tools/cloud_cases.py: cc_CASE_now for the design to build now and cc_CASE_str for the stretched pair, factors of <n> with their errors for the large changes and percent for the small
+    ones, over the <n> of chapter 14 (core.overview.case_rows)"""
     import config
-    with open(path, encoding="utf-8") as f:
-        rows = json.load(f)["rows"]
-    plain, tone = ("D1", "D2"), ("D1, second tone", "D2, second tone")
-    # the changes of the mean between 7 and 10 ms, which fluctuates less than <n> after 10 ms on the same atoms
-    step = lambda r, l: 100 * (r["lines"][l]["n_window"] / rows[0]["lines"][l]["n_window"] - 1)
-    change = lambda word, names: up(max(abs(step(r, l)) for r in rows if word in r["name"] for l in names), 0)
-    row = lambda word: next(r for r in rows if word in r["name"])
-    v = dict(guided_radius="%.1f ± %.1f" % config.GUIDED_RADIUS_MEASURED_UM, case_radius=change("mode radius", plain), tone_radius=change("mode radius", tone),
-             all_start=change("µK", plain + tone), all_state=change("evenly", plain + tone))
-    for key, word in (("cold", "100/15"), ("hot", "400/60")):
-        lost = [100 * row(word)["lines"][l]["lost_10ms"] for l in plain + tone]
-        v["lost_" + key] = "%.1f to %.1f" % (min(lost), max(lost))
-    for key, word in (("tone_R25_d2", "R = 0.25"), ("tone_R10_d2", "R = 0.1")):
-        q, q0 = row(word)["lines"]["D2, second tone"], rows[0]["lines"]["D2, second tone"]
-        error = 100 * q["n_window"] / q0["n_window"] * np.hypot(q["sem_window"] / q["n_window"], q0["sem_window"] / q0["n_window"])
-        v[key] = "%.0f ± %.0f" % (step(row(word), "D2, second tone"), error)
-    rises = [step(row("R = 0.25"), l) for l in plain + tone]
-    v["R25_range"] = "%.0f to %.0f" % (min(rises), max(rises))
+    from . import overview
+    rows, v = overview.case_rows(root), dict(guided_radius="%.1f ± %.1f" % config.GUIDED_RADIUS_MEASURED_UM)
+    with open(os.path.join(root, "images", "cloud_cases.json"), encoding="utf-8") as f:
+        stored = {r["name"]: r["lines"] for r in json.load(f)["rows"]}
+    digits = lambda error: 2 if error < 0.095 else 1
+    many = lambda q: "%.*f ± %.*f" % (digits(q[1]), q[0], digits(q[1]), q[1])
+    for name, tag in (("D2 clock, EOM", "now"), ("D2 stretched, EOM", "str")):
+        if sum(name in q for q in rows.values()) < 20:             # the clouds are not computed yet
+            continue
+        change = lambda word: 100 * (rows[word][name][0] - 1)
+        most = lambda *words: up(max(abs(change(w)) for w in words), 0)
+        v.update({"cc_%s_%s" % (k, tag): many(rows[w][name]) for k, w in (("R25", "returned light R = 0.25"), ("R10", "returned light R = 0.1"), ("dB20", "extinction ratio 20 dB"), ("dB10", "extinction ratio 10 dB"), ("lp", "1 percent in LP02"),
+                  ("sw01", "0.1 percent of the control reflected"), ("sw1", "1 percent of the control reflected"), ("partners", "1.4 partners in a site"), ("cold", "start at 100/15 µK"),
+                  ("hot", "start at 400/60 µK"), ("narrow", "mode radius 17 µm"), ("deep", "lattice power × 1.25"))})
+        v.update({"cc_radius_" + tag: most("mode radius 17 µm", "mode radius 21 µm"), "cc_power_" + tag: most("lattice power × 0.8", "lattice power × 1.25"),
+                  "cc_state_" + tag: most("start spread evenly over the eight sublevels", "start spread evenly over F = 2"), "cc_field_" + tag: most("field off by 10 mG")})
+        own = rows["excited sublevels in their own potential"][name]
+        v["cc_own_" + tag] = "%s ± %.0f" % (signed(change("excited sublevels in their own potential"), 0) if abs(own[0] - 1) >= 0.005 else "0", 100 * own[1])
+        v.update({"cc_lost%s_%s" % (k, tag): "%.1f" % rows[w][name][2] for k, w in (("", "as designed"), ("_cold", "start at 100/15 µK"), ("_hot", "start at 400/60 µK"))})
+        v.update({"cc_ground%s_%s" % (k, tag): "%.1f" % (100 * stored[w][name]["P0"]) for k, w in (("", "as designed"), ("_hot", "start at 400/60 µK"))})          # percent of the trapped atoms in the axial ground level
     return v
 
 
 def start_content(root):
-    """the values of the section "A start at 400/60 µK" of docs/LIMITATIONS.md, from chapter 18: the design to build now from 200/30 and from 400/60 uK, each with its own settings"""
+    """the values of the section "A start at 400/60 µK" of docs/LIMITATIONS.md, from chapter 18: the design of chapter 13 from 200/30 and from 400/60 uK, each with its own settings"""
     from . import cloud
     with open(os.path.join(places.folder(root, "18_initial_temperature"), "results", "starts.json"), encoding="utf-8") as f:
         q = {r["start"]: r["best"] for r in json.load(f)["clouds"]["D2 tone"]}
@@ -1354,6 +1359,16 @@ def designs_content(root):
     return dict(design_now=pm_(q["now"]), design_later=pm_(q["later"]), design_field="%.0f" % (100 * worst))
 
 
+def light_content(root):
+    """the light of the design to build now as its laser and its modulators make it (core.optima.modulators and knobs): the drives and the indices of the EOM, the AOM, the laser and the field"""
+    from . import clouds, optima
+    name = clouds.OPTIMIZED[0]
+    y = clouds.optimized(name)
+    q, k = optima.modulators(name, y), optima.knobs(name, y)
+    return dict(light_f1="%.2f" % (1e-3 * q["eom_MHz"]), light_f2="%.2f" % (1e-3 * q["second_tone_MHz"]), light_beta="%.2f" % q["beta"], light_beta2="%.3f" % q["second_beta"], light_shift=("%.0f" % q["aom_MHz"]).replace("-", "−"),
+                light_aom="%.0f" % k["aom_MHz"], light_sum="%.2f" % (1e-3 * (q["eom_MHz"] + q["aom_MHz"])), light_laser="%.0f" % -k["carrier_MHz"], light_field="%.1f" % k["field_G"])
+
+
 def headline_content(root):
     """the generated parts of the README of the repository and of the pages of docs/: the blocks and the values, from the stored results of the chapters and the tools"""
     from . import optimize as O, overview
@@ -1362,7 +1377,7 @@ def headline_content(root):
     blocks = {"chapters": chapters_block(root)}
     cases = os.path.join(root, "images", "cloud_cases.json")
     if os.path.exists(cases):
-        worth_values.update(cloud_cases_content(cases))
+        worth_values.update(cloud_cases_content(root))
     if "18_initial_temperature" in places.numbered(root):
         worth_values.update(start_content(root))
     small = os.path.join(root, "images", "estimates.json")
@@ -1377,9 +1392,7 @@ def headline_content(root):
         worth_values.update({k: v for k, v in designs_content(root).items() if k != "design_later"})          # which docs/DESIGN.md quotes alone
     light = os.path.join(places.folder(root, "14_polarization"), "results")          # the clouds with elliptical light (chapter 14)
     if os.path.exists(os.path.join(light, "final.json")):
-        v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
-        pure, best = next(r for r in q if r["extinction_dB"] is None), next(r for r in q if r["searched"])
-        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]))
+        worth_values["pol_rise_d1_20"] = polarization_values(root)["pol_rise_d1_20"]
     values = {"done_count": number_word(len(done_chapters())), "theme_count": number_word(len(THEMES)), **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
     # depth of the lattice and the natural linewidth of 5P1/2, so that a change of config.py fails their check (START_HERE.md, Try one change)
@@ -1442,8 +1455,8 @@ def headline_content(root):
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
     values.update(last_chapters_content(root))
-    values.update({k: v for k, v in best_content(root).items() if k not in ("free_lines", "best_tone")})          # which docs/DESIGN.md quotes alone
-    values.update({k: v for k, v in density_content(root).items() if k in ("dn_tone", "dn_partners")})          # the cloud of 10^4 atoms (chapter 23)
+    values.update({k: v for k, v in best_content(root).items() if k != "free_lines"})          # which docs/DESIGN.md quotes alone
+    values.update({k: v for k, v in density_content(root).items() if k == "dn_partners"})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
     # powers of the laser. The power in the fiber was much lower
@@ -1468,11 +1481,8 @@ def headline_content(root):
     path = os.path.join(places.folder(root, "19_guided_mode"), "results")         # the light of two guided modes (chapter 19)
     if os.path.exists(os.path.join(path, "shares.json")):
         from . import modes
-        q = O.load(path, "shares.json")["clouds"]["D2 tone"]
-        one = next(r for r in q["both"] if r["share"] == 0.01)
         low, high = (100 * modes.match(n)[0] for n in ("10W__3", "6.5W__20"))
-        values.update(md_n1="%.3f" % one["n_window"], md_rise1="%.0f" % (100 * (one["n_window"] / q["pure"]["n_window"] - 1)), md_low="%.1f" % low, md_high="%.1f" % high,
-                      md_beat="%.0f" % modes.beat_length_mm(1064.0))
+        values.update(md_low="%.1f" % low, md_high="%.1f" % high, md_beat="%.0f" % modes.beat_length_mm(1064.0))
     path = os.path.join(places.folder(root, "20_transport"), "results")           # the atoms carried from the molasses into the core (chapter 20)
     if os.path.exists(os.path.join(path, "cases.json")):
         q = O.load(path, "cases.json")["rows"][0]
@@ -1480,9 +1490,10 @@ def headline_content(root):
     path = os.path.join(places.folder(root, "21_anti_trapping"), "results")       # the clouds whose excited sublevels move in their own potential (chapter 21)
     if os.path.exists(os.path.join(path, "clouds.json")):
         percent = {n: (100 * q["change"] / q["plain"]["n_window"], 100 * q["change_sem"] / q["plain"]["n_window"]) for n, q in O.load(path, "clouds.json")["clouds"].items()}
-        values.update(an_design="%s ± %.0f" % (signed(percent["D2 tone"][0], 0), percent["D2 tone"][1]), an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
+        values.update(an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
     values.update(lattice_content(root))
     values.update(alike_content(root))
+    values.update(light_content(root))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)
@@ -1498,7 +1509,8 @@ def headline_content(root):
         run = SQ.measurement()
         values.update(seq_run="%.0f" % (1e-3 * (run.length_us - SQ.LOADING_US)), seq_transport="%.0f" % (1e-3 * next(p.length_us for p in run.phases if p.name == "transport")))
         tuned = O.load(os.path.join(places.folder(root, "41_sequences"), "results"), "tuning.json")
-        for design, k in (("D2 tone", "clock"), ("D2 stretched", "stretched")):
+        from .clouds import OPTIMIZED
+        for design, k in zip(OPTIMIZED, ("clock", "stretched")):
             middle = np.median(np.array(tuned["designs"][design]["runs"]["1"]), axis=0)
             values.update({"seq_start_" + k: plain(middle[0]), "seq_tuned_" + k: plain(middle[2]), "seq_design_" + k: plain(tuned["designs"][design]["exact"])})
     if "42_noise" in places.numbered(root):

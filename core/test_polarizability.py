@@ -3,6 +3,9 @@ uses at 1064 nm, and the scattering of the lattice against that of two separate 
 Phys. Rev. A 104, 052813 (2021), and against that of equal light shifts of 6S1/2 and 6P3/2 of Le Kien et al., Eur. Phys. J. D 67, 92 (2013). python core/test_polarizability.py"""
 import json
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import subprocess
 import sys
 
@@ -15,7 +18,8 @@ if sys.argv[1:] == ["cesium"]:
     from scipy.optimize import brentq
     from core import constants as C, polarizability as P           # noqa: E402
     a = P.sum_over_states
-    print(json.dumps(dict(static=list(a(np.inf)), lattice=[a(1064.0).S, C.ALPHA_5S_1064], tune_out_nm=brentq(lambda nm: a(nm).S, 879.0, 882.0), equal_nm=brentq(lambda nm: a(nm).S - a(nm).P32, 933.0, 938.0))))
+    spread = lambda nm: abs(a(nm).P32_tensor / a(nm).S) * 0.5 * (3 * 5 ** 2) / (5 * 9)          # of the sublevels of F' = 5 over the depth, in linear light across the field: (3 m^2 - F (F + 1)) / F (2F - 1) from m = 0 to 5
+    print(json.dumps(dict(spread=spread(935.2), static=list(a(np.inf)), lattice=[a(1064.0).S, C.ALPHA_5S_1064], tune_out_nm=brentq(lambda nm: a(nm).S, 879.0, 882.0), equal_nm=brentq(lambda nm: a(nm).S - a(nm).P32, 933.0, 938.0))))
     sys.exit()
 from core import constants as k, polarizability as PZ, trap        # noqa: E402
 from core.checks import report, finish                             # noqa: E402
@@ -43,4 +47,5 @@ q = json.loads(r.stdout) if r.returncode == 0 else sys.exit(r.stderr[-2000:])
 report("cesium: the light shift of 6S1/2 vanishes at the measured 880.218 nm within 0.1 nm", abs(q["tune_out_nm"] - 880.218) < 0.1, "%.3f nm" % q["tune_out_nm"])
 report("cesium: 6S1/2 and 6P3/2 have the same scalar polarizability near 935 nm, and the sum gives the value of core.constants at 1064 nm", abs(q["equal_nm"] - 935.2) < 0.3 and abs(q["lattice"][0] / q["lattice"][1] - 1) < 1e-3,
        "%.1f nm, %.1f a.u." % (q["equal_nm"], q["lattice"][0]))
+report("cesium: the tensor light shift at 935.2 nm spreads the sublevels of F' = 5 over 16 percent of the depth (docs/OPEN_QUESTIONS.md)", abs(q["spread"] - 0.16) < 0.005, "%.3f" % q["spread"])
 finish()

@@ -3,6 +3,9 @@ sublevels add to the amplitude of Eq. (1), whose imaginary part is the spectrum;
 F = 2 sublevel has an exact dark state at its two-photon resonance; and two paths whose probe and control couplings have ratios of opposite
 sign leave none, while each path alone does."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -10,10 +10,16 @@ part pages, read in order, show every figure of images/ in the order of their nu
 every relative link of its pages leads to a file. A chapter whose page is split (a folder details/) keeps its appendix, its validation and
 its other pages there, and its README.md shows every figure of images/ in order, in at most README_WORDS words with the captions."""
 import ast
+import json
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import re
 import shutil
+import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.checks import report, finish
 from core import places  # noqa: E402
@@ -312,4 +318,67 @@ report("the structure test refuses a theory whose pages keep the number 0 in the
 for chapter in [THEORY] + places.numbered(ROOT):
     found = problems(places.folder(ROOT, chapter))
     report("%s uses the shared code and the layout" % chapter, not found, "; ".join(found))
+
+# the value of a chapter on the map of the chapters (images/chapters.png): the stage headline of its run.py gives the stored one again, so that no value stays behind when the results move, and the page of the chapter states it
+AGAIN = """import json, os, sys
+sys.path[:0] = [os.getcwd(), os.path.dirname(os.path.dirname(os.getcwd()))]
+from core import optimize as O
+O.save = lambda folder, name, data: print("HEADLINE" + json.dumps(data)) if name == "headline.json" else None
+import run
+run.headline()"""
+
+
+def headline_problems(chapter):
+    """the problems of results/headline.json of a chapter, or None where the chapter has none"""
+    from core import overview
+    folder = places.folder(ROOT, chapter)
+    path = os.path.join(folder, "results", "headline.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    found = []
+    with open(os.path.join(folder, "run.py"), encoding="utf-8") as f:
+        stage = "headline=headline" in f.read()
+    if stage:
+        r = subprocess.run([sys.executable, "-c", AGAIN], cwd=folder, capture_output=True, text=True, encoding="utf-8", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+        line = next((s for s in r.stdout.splitlines() if s.startswith("HEADLINE")), None)
+        if line is None:
+            found.append("the stage headline fails: " + (r.stderr.strip().splitlines() or ["no output"])[-1])
+        else:
+            new = json.loads(line[len("HEADLINE"):])
+            same = lambda a, b: abs(a - b) <= 1e-9 * max(abs(a), abs(b)) if isinstance(a, float) and isinstance(b, (int, float)) else a == b
+            old = sorted(k for k in set(new) | set(q) if k not in new or k not in q or not same(new[k], q[k]))
+            found += ["%s: %s is stored and %s follows from the results" % (k, q.get(k), new.get(k)) for k in old if not isinstance(q.get(k), dict)][:2]
+    with open(os.path.join(folder, "README.md"), encoding="utf-8") as f:
+        page = re.sub(r"<!--.*?-->", "", f.read())
+    printed = " ".join(words for _, words in overview.on_map(chapter, q))
+    number = re.search(r"\d[\d.]*(?: × 10[⁻⁰¹²³⁴-⁹]+)?", printed.replace("⟨n⟩ = ", ""))
+    n = 100 * q.get("n_10ms", q.get("n_window", 0.0))
+    forms = [number.group(0).rstrip(".")] + ["(%.*f ±" % (k, n) for k in (1, 2)] if number else []          # the second form is that of (4.7 ± 0.1) × 10⁻²
+    if number and "error" not in printed and "µK" not in printed and not any(s in page for s in forms):
+        found.append("the map prints %r, which the page does not state" % printed)
+    return found
+
+
+def threaded(text):
+    """whether a program loads numpy without one BLAS thread set before it. Many threads are slower for the small matrices of the study, above all beside other work"""
+    loads = [at for at in (text.find("\nimport numpy"), text.find("\nfrom core")) if at >= 0]
+    return bool(loads) and not 0 <= text.find('"VECLIB_MAXIMUM_THREADS"') < min(loads)
+
+
+programs = [os.path.join(folder, name) for folder in [os.path.join(ROOT, "theory")] + [os.path.join(ROOT, "chapters", c) for c in places.numbered(ROOT)] for name in ("run.py", "plots.py", "checks.py")]
+programs += [os.path.join(ROOT, d, name) for d in ("core", "tools") for name in sorted(os.listdir(os.path.join(ROOT, d))) if name.endswith(".py") and (d == "tools" or "test_" in name)]
+late = []
+for path in filter(os.path.exists, programs):
+    with open(path, encoding="utf-8") as f:
+        late += [os.path.relpath(path, ROOT)] if threaded(f.read()) else []
+report("a program that loads numpy before it sets one BLAS thread is found", threaded("import os\nimport numpy as np\n") and not threaded('os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")\nimport numpy as np\n'))
+report("every program of the chapters, the tests and the tools sets one BLAS thread before numpy loads", not late, ", ".join(late))
+
+with ThreadPoolExecutor(6) as side_by_side:
+    chapters = [c for c in places.numbered(ROOT) if int(c[:2]) > 10]
+    for chapter, found in zip(chapters, side_by_side.map(headline_problems, chapters)):
+        if found is not None:
+            report("the value of %s on the map follows from its results and stands on its page" % chapter, not found, "; ".join(found))
 finish()

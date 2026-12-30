@@ -461,7 +461,7 @@ def page_values(d):
     for (iso, name), key in ((("87", "end"), "end"), (("87", "m = 0"), "zero"), (("85", "end"), "heavy")):          # pairs.json: SCHEME_START, _20, _10 (dB) and _mG10 to _mG100
         for r in d.get("pairs", {}).get(iso, {}).get(name, []):
             v["%s_%s" % (key, "%g" % r["extinction_dB"] if r["extinction_dB"] else "mG%g" % r["scatter_mG"] if r["scatter_mG"] else r["start"])] = two(r["n_window"])
-    purity = overview.configurations(os.path.dirname(os.path.dirname(HERE)))["purity"]["D2 tone"]          # of the design to build now
+    purity = overview.configurations(os.path.dirname(os.path.dirname(HERE)))["purity"]["D2 tone"]          # of the design of chapter 13
     v.update({"eit_db%g" % dB: two(max(n for x, n, _ in purity if x == dB)) for dB in (20.0, 10.0)})
     there = lambda chapter, file: O.load(os.path.join(os.path.dirname(HERE), chapter, "results"), file)          # EIT cooling with settings of its own: at 10 dB, and from 400/60 uK after 3 ms
     own = overview.alike(os.path.dirname(os.path.dirname(HERE)))          # the common search of chapter 14

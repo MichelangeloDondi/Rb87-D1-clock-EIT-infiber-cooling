@@ -1,11 +1,11 @@
 {
- "n_10ms": 0.027582930977352475,
- "sem": 0.0006635129771377549,
- "P0_10ms": 0.9731574648178343,
+ "n_window": 0.028874666303709804,
+ "sem": 0.0006635129771377558,
+ "mean": 0.02758293097735251,
  "label": "%s, depth 100",
  "start": "default",
- "what": "D2 line, second tone on the EOM, the mean over a cloud of the optical depth 100 after 20 ms",
+ "what": "D2 line, the design of chapter 13, the last atoms of a cloud of the optical depth 100 after 20 ms",
  "first": 0.026619297628363806,
- "last": 0.028874666303710727,
- "more_d1": 11.660072596090348
+ "last": 0.028874666303709804,
+ "more_d1": 11.660072536029599
 }

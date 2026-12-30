@@ -2,6 +2,9 @@
 counted as punctuation, and every page of the repository keeps the limits. The warnings of each page are counted and printed, since each is
 weighed case by case and not refused."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import prose                                                  # noqa: E402

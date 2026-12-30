@@ -38,7 +38,7 @@ On Windows the interpreter is `.venv\Scripts\python`. The docstrings write a bar
 
 <img src="images/chapters.png" alt="The chapters by theme, with a drawing of what each one adds and the mean axial occupation at its optimum" width="760">
 
-*__Fig. 1. The chapters by theme.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__Fig. 1. The chapters by theme.__ What each one adds to the model, and ⟨n⟩ at the end of the cooling at its optimum from 200/30 µK.*
 
 1. The [README](README.md) gives the apparatus, the design and what limits it.
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
@@ -73,7 +73,7 @@ git checkout -- chapters/07_f1_interference/
 
 A few settings are outside `config.py`. The bounds of the search coordinates are `PROBLEM.lower`, `PROBLEM.upper` and `PROBLEM.B_RANGE_G`, changed in a chapter's `run.py` as in [chapter 7](chapters/07_f1_interference/run.py). Chapters 8 to 10 hold some coordinates with `PROBLEM.frozen`. The cut of the cloud is `PROFILE_MIN` in [`core/cloud.py`](core/cloud.py). The smallest two-photon detuning between tones treated incoherently is `SECULAR_MIN_MHZ` in [`core/d1.py`](core/d1.py), 5 MHz.
 
-## A first change
+## Changing one parameter
 
 To try one change, set `TRAP_POWER_W` in `config.py` to 0.6 W in place of 0.5 W and run the checks of chapter 1, which take about 10 s:
 

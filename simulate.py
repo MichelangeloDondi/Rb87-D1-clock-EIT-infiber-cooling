@@ -18,34 +18,36 @@ import json
 import math
 import os
 
+from core.inputs import between, numbers
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(variable, "1")                           # one thread of linear algebra for each process
 
-parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
 light = parser.add_argument_group("the scheme")
 light.add_argument("--line", choices=("D1", "D2"), default="D2", help="the line that cools (default %(default)s)")
 light.add_argument("--pair", choices=("clock", "stretched"), default="clock", help="|1,-1> and |2,+1>, or |1,+1> and |2,+1> in a field of 50 G (default %(default)s)")
 light.add_argument("--light", choices=("eom", "aoms", "laser"), default="eom", help="one laser with an EOM and an AOM, an AOM for each tone, or a second laser for the pump of the D1 clock pair (default %(default)s)")
 light.add_argument("--high-field", action="store_true", help="the clock pair of the D2 line with one EOM in a field of 25 G, with its light for this field (chapter 14)")
-light.add_argument("--settings", metavar="JSON", help="the settings of the light as a list of numbers, in the order that --tones prints")
+light.add_argument("--settings", type=numbers, metavar="JSON", help="the settings of the light as a list of numbers, in the order that --tones prints")
 light.add_argument("--elsewhere", action="store_true", help="test the settings: try a thousand others anywhere in their range, search from the best three and print where the searches end (a quarter of an hour)")
 light.add_argument("--optimize", action="store_true", help="search every setting of the light again under the conditions below, with the estimate (some minutes)")
 apparatus = parser.add_argument_group("the apparatus")
-apparatus.add_argument("--purity", type=float, metavar="DB", help="the extinction ratio of every beam in dB (default: pure light)")
-apparatus.add_argument("--returned", type=float, metavar="R", default=0.5, help="the power of the returned light over that of the forward light (default %(default)s)")
-apparatus.add_argument("--aom", type=float, nargs=2, metavar=("LOW", "HIGH"), help="the range of the drive of the AOM of the returned beam in MHz (default: any drive)")
-apparatus.add_argument("--field-error", type=float, metavar="MG", default=0.0, help="a steady error of the magnetic field in mG (default 0)")
-apparatus.add_argument("--power", type=float, metavar="W", default=0.5, help="the power of each lattice beam (default %(default)s)")
-apparatus.add_argument("--wavelength", type=float, metavar="NM", default=1064.0, help="the wavelength of the lattice (default %(default)s)")
-apparatus.add_argument("--mode-radius", type=float, metavar="UM", default=19.0, help="the 1/e^2 radius of the guided light (default %(default)s)")
+apparatus.add_argument("--purity", type=between(3, 80, "dB"), metavar="DB", help="the extinction ratio of every beam in dB (default: pure light)")
+apparatus.add_argument("--returned", type=between(0.01, 1), metavar="R", default=0.5, help="the power of the returned light over that of the forward light (default %(default)s)")
+apparatus.add_argument("--aom", type=between(1, 5000, "MHz"), nargs=2, metavar=("LOW", "HIGH"), help="the range of the drive of the AOM of the returned beam in MHz (default: any drive)")
+apparatus.add_argument("--field-error", type=between(-5000, 5000, "mG"), metavar="MG", default=0.0, help="a steady error of the magnetic field in mG (default 0)")
+apparatus.add_argument("--power", type=between(0.02, 20, "W"), metavar="W", default=0.5, help="the power of each lattice beam (default %(default)s)")
+apparatus.add_argument("--wavelength", type=between(820, 2000, "nm"), metavar="NM", default=1064.0, help="the wavelength of the lattice (default %(default)s)")
+apparatus.add_argument("--mode-radius", type=between(3, 100, "um"), metavar="UM", default=19.0, help="the 1/e^2 radius of the guided light (default %(default)s)")
 atoms = parser.add_argument_group("the atoms")
-atoms.add_argument("--start", type=float, nargs=2, metavar=("TR", "TZ"), default=(200.0, 30.0), help="the initial temperatures across and along the fiber in uK (default 200 30)")
-atoms.add_argument("--partners", type=float, metavar="N", default=0.0, help="the mean number of other atoms in the site of an atom: 1.4 in a cloud of 10^4 atoms and 14 in one of 10^5 (default 0)")
-atoms.add_argument("--without", type=int, nargs="+", metavar="F", default=(), help="excited hyperfine levels F' whose couplings to the light are switched off")
+atoms.add_argument("--start", type=between(0.1, 2000, "uK"), nargs=2, metavar=("TR", "TZ"), default=(200.0, 30.0), help="the initial temperatures across and along the fiber in uK (default 200 30)")
+atoms.add_argument("--partners", type=between(0, 100), metavar="N", default=0.0, help="the mean number of other atoms in the site of an atom: 1.4 in a cloud of 10^4 atoms and 14 in one of 10^5 (default 0)")
+atoms.add_argument("--without", type=between(0, 3, kind=int), nargs="+", metavar="F", default=(), help="excited hyperfine levels F' whose couplings to the light are switched off")
 run = parser.add_argument_group("the computation")
-run.add_argument("--atoms", type=int, metavar="N", default=440, help="the atoms of the cloud (default %(default)s). Four times as many halve the error")
-run.add_argument("--processes", type=int, metavar="N", default=min(8, os.cpu_count() or 1), help="the processes that share them (default %(default)s)")
+run.add_argument("--atoms", type=between(8, 10 ** 6, kind=int), metavar="N", default=440, help="the atoms of the cloud (default %(default)s). Four times as many halve the error")
+run.add_argument("--processes", type=between(1, 256, kind=int), metavar="N", default=min(8, os.cpu_count() or 1), help="the processes that share them (default %(default)s)")
 run.add_argument("--tones", action="store_true", help="print the tones of the light and leave the cloud out")
 run.add_argument("--plot", metavar="FILE", help="draw <n> against the time into this file")
 
@@ -57,6 +59,8 @@ def outputs(given):
     start = next((name for name, T in config.STARTS.items() if tuple(T) == tuple(given.start)), "chosen")
     config.STARTS[start] = tuple(given.start)
     os.environ["RETURNED_R"] = "%g" % given.returned
+    if given.aom and given.aom[0] >= given.aom[1]:
+        parser.error("--aom takes the lower end of the range first")
     drives = tuple(given.aom) if given.aom and given.light == "eom" else ()
     os.environ["RETURNED_AOM"] = "%g %g" % drives if drives else ""
     from multiprocessing import Pool
@@ -75,7 +79,9 @@ def outputs(given):
         parser.error("the light of the study drives this AOM at %.0f MHz. With --optimize the program searches light for your range" % (-0.5 * rows[0]["y"][4]))
     asked = 1e3 if given.purity is None else given.purity
     known = min(rows, key=lambda r: abs((r["extinction_dB"] or 60.0) - min(asked, 60.0)))
-    y = json.loads(given.settings) if given.settings else known["y"]
+    if given.settings and len(given.settings) != len(known["y"]):
+        parser.error("--settings takes %d numbers for this light, in the order that --tones prints" % len(known["y"]))
+    y = given.settings or known["y"]
     print("scheme     %s pair of the %s line, %s" % (given.pair, given.line, {"eom": "one laser with an EOM and an AOM", "aoms": "an AOM for each tone", "laser": "one laser with an EOM and an AOM, and a second laser as the pump"}[given.light]))
     print("lattice    %.0f nm, %g W in each beam: depth %.0f uK, axial frequency %.0f kHz" % (config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), trap.axial_frequency_kHz()))
     print("light      %s, a returned fraction of %g" % ("pure" if given.purity is None else "extinction ratio of %g dB" % given.purity, given.returned) + (", an AOM driven between %g and %g MHz" % drives if drives else "") + (", without F' = %s" % ", ".join(map(str, given.without)) if given.without else ""))

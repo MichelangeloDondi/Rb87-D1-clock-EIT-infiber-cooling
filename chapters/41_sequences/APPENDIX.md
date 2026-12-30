@@ -1,7 +1,7 @@
 # Appendix 41. The control system and the simulated laboratories
 
 <!-- begin nav -->
-[← 40. Uses of the cooled cloud](../40_uses/README.md) · [41. The sequences of the experiment](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
+[← 40. Applications of the cooled cloud](../40_uses/README.md) · [41. Experimental sequences](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -19,7 +19,7 @@ A sequence uses at most <!--v:outputs-->17<!--/v--> outputs. A field programmabl
 | light of the trap and the molasses, cooling light, both lights of the counts, counter | switch | edges within 1 µs |
 | two lattice beams | synthesizers near 110 MHz | a common clock, a difference up to 1.9 MHz that changes by 190 kHz per millisecond without a jump of the phase |
 | coils | current | settles to 0.1 percent of the field within the transport, to 2 × 10⁻⁴ for the stretched pair |
-| two drives of the EOM, AOM of the returned light | synthesizers near 7.0, 6.6 and 0.1 GHz | constant frequencies on the common clock, a ramp of the first drive within 20 µs |
+| two drives of the EOM, AOM of the returned light | synthesizers near 7.1, 6.6 and 0.13 GHz for the clock pair | constant frequencies on the common clock, a ramp of the first drive within 20 µs |
 | Raman beams | amplitude and frequency | the Blackman shape in steps of 1 µs, a new frequency within 2 µs with a continuous phase |
 
 One run with the train has <!--v:events-->219<!--/v--> events, most of them in its <!--v:train_ms-->1.8<!--/v--> ms of pulses. A step of the program of [chapter 38](../38_changing_light/README.md) changes four powers and four frequencies. Eight steps in 10 ms are enough for it ([validation of chapter 38](../38_changing_light/VALIDATION.md#b-the-number-of-intervals)).
@@ -36,7 +36,7 @@ in the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). A 
 
 ## C. The simulated laboratories
 
-Each laboratory starts with an error in every knob of its light, drawn from normal distributions with the widths of Table 41.2. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10 percent and 12 kHz, then half as large. A parabola through ln⟨n⟩ gives the new setting, as in [chapter 24](../24_tolerances/README.md#finding-the-settings).
+Each laboratory starts with an error in every parameter of its light, drawn from normal distributions with the widths of Table 41.2. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10 percent and 12 kHz, then half as large. A parabola through ln⟨n⟩ gives the new setting. If it has no minimum within the scan, the lowest of the five points gives it. The two parameters move the two resonances that decide the cooling ([chapter 24](../24_tolerances/README.md#resonance-positions)).
 
 *__Table 41.2. The errors at the start,__ as rms values.*
 

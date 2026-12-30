@@ -1,6 +1,9 @@
 """Tests of core/trap.py: the LP01 mode, the power it carries, the axial frequency from the curvature of the lattice, the Lamb-Dicke
 parameter, the bound levels, the Rabi frequency against the power, and gravity along a vertical fiber."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from scipy.integrate import quad

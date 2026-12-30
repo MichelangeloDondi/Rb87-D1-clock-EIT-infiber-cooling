@@ -242,7 +242,7 @@ SETTINGS = {"log10 Delta/2pi (MHz)": "detuning Δ of the pair", "log10 of the ra
 
 
 def aom_figure(d):
-    """the estimate of the design to build now against the shift of the returned light, with the other settings optimized at each value"""
+    """the estimate of the clock pair in the light of one EOM against the shift of the returned light, with the other settings optimized at each value"""
     fig, ax = style.figure("one", 6.2)
     fig.subplots_adjust(left=0.165, right=0.97, bottom=0.17, top=0.86)
     for name, said, color, marker, ls in (("10 dB", "10 dB", style.OKABE_ITO["vermilion"], "s", style.DASHED), ("pure", "pure light", style.OKABE_ITO["blue"], "o", "-")):
@@ -312,7 +312,7 @@ def page_values(d):
         cost = lambda case, start: {n: w / d["frozen"][case][start]["ramp"] for n, w in zip(d["frozen"][case][start]["names"], d["frozen"][case][start]["without"])}
         three = [100 * (w - 1) for n, w in cost("D2 stretched", "default").items() if w > 1.1]
         v.update(hold_repumper_clock="%.1f" % max(cost("D2 clock", "default").values()), hold_repumper_clock_hot="%.0f" % max(cost("D2 clock", "hotter").values()), hold_stretched="%.0f to %.0f" % (min(three), max(three)))
-    if "design" in d:                                              # the modulators of the design to build now
+    if "design" in d:                                              # the modulators of the clock pair in the light of one EOM
         q = d["design"]["this chapter"]
         m, fields = q["modulators"], [r["n"] for r in q["rows"] if r["kind"] == "field"]
         old = {(r["kind"], r["returned"]): r["n"] for r in d["design"]["chapter 13"]["rows"] if r["kind"] != "field"}

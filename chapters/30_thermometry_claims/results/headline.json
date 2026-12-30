@@ -1,8 +1,7 @@
 {
- "n_10ms": 0.04191969687359137,
- "sem": 0.0019956771741594386,
- "P0_10ms": 0.9625774893557066,
- "label": "%s at 20 dB",
+ "n_window": 1.0182923392144323,
+ "sem": 0.04817374722053763,
+ "label": "\u27e8n\u27e9 is 1.02 \u00b1 0.05\ntimes the reading",
  "start": "default",
- "what": "D2 line, clock pair with the second EOM tone, at an extinction ratio of 20 dB"
+ "what": "<n> of all the atoms over the reading after the clean-up, in light of at least 20 dB"
 }

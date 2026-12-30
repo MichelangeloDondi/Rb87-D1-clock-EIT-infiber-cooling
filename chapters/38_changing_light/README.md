@@ -1,14 +1,14 @@
-# 38. Light that changes during the cooling
+# 38. Time-dependent cooling light
 
 <!-- begin nav -->
-[← 37. The best scheme for each condition](../37_best_scheme/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [39. A lattice of circular light →](../39_circular_lattice/README.md)
+[← 37. Cooling schemes under equal conditions](../37_best_scheme/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [39. Circularly polarized lattice →](../39_circular_lattice/README.md)
 <!-- end nav -->
 
-The chapters before hold the light for the whole cooling. The modulators of [chapter 33](../33_aom_light/README.md) set the power and the frequency of each tone within a microsecond, so that both can also follow a program. This chapter asks how much such a program gains, in which light, and which knob has to move. It also gives the errors of the light that a servo has to remove.
+The chapters before hold the light for the whole cooling. The modulators of [chapter 33](../33_aom_light/README.md) set the power and the frequency of each tone within a microsecond, so that both can also follow a program. This chapter asks how much such a program gains, in which light, and which parameter has to change. It also gives the errors of the light that a servo has to remove.
 
-With an AOM for each tone the stretched pair ends at ⟨n⟩ = <!--v:r_stretched_default-->0.0040<!--/v--> in place of <!--v:c_stretched_default-->0.0066<!--/v-->, and the clock pair at <!--v:r_clock_default-->0.0093<!--/v--> in place of <!--v:c_clock_default-->0.012<!--/v-->. One knob, the power of the probe or a chirp of the laser, gives most of this in the stretched pair and about half of it in the clock pair.
+With an AOM for each tone the stretched pair ends at ⟨n⟩ = <!--v:r_stretched_default-->0.0040<!--/v--> in place of <!--v:c_stretched_default-->0.0066<!--/v-->, and the clock pair at <!--v:r_clock_default-->0.0093<!--/v--> in place of <!--v:c_clock_default-->0.012<!--/v-->. One parameter, the power of the probe or a chirp of the laser, gives most of this in the stretched pair and about half of it in the clock pair.
 
-The same search finds lower constant light for the design to build now. With the AOM at 120 MHz in place of 99 MHz ⟨n⟩ falls from 0.028 to <!--v:c_modulators_default-->0.018<!--/v--> with the same set of parts ([appendix](APPENDIX.md#e-the-design-to-build-now-with-another-aom-frequency)). The common search of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) goes on from there and ends at <!--v:common_aom-->134<!--/v--> MHz with <!--v:common_n-->0.016<!--/v-->.
+The same search finds lower constant light for one laser with one EOM. With the AOM at 120 MHz, in place of the 99 MHz of [chapter 13](../13_second_drive/README.md), ⟨n⟩ falls from 0.028 to <!--v:c_modulators_default-->0.018<!--/v--> with the same set of parts ([appendix](APPENDIX.md#e-the-frequency-of-the-aom-behind-the-fiber)). The common search of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) goes on from there and ends at <!--v:common_aom-->134<!--/v--> MHz with <!--v:common_n-->0.016<!--/v-->, the design to build now.
 
 ## The programs
 
@@ -26,7 +26,7 @@ The settings x are those of [chapter 32](../32_free_tones/README.md). They give 
 
 In the stretched pair the probe starts <!--v:probe_stretched-->17<!--/v--> times stronger than it ends, and control and probe start <!--v:laser_stretched-->15<!--/v--> MHz closer to their transition (Fig. 38.1a and c). Both relax with τ = <!--v:tau_stretched-->1.8<!--/v--> ms. In the clock pair the detuning hardly changes. Its probe starts <!--v:probe_clock-->6<!--/v--> times stronger, and its repumper on F = 2 starts at <!--v:repumper_clock-->7<!--/v--> percent of its last power (Fig. 38.1b).
 
-## A fast light and a cold light
+## Cooling rate and final occupation
 
 ![The mean occupation against the time with the light of the start held, with that of the end held, in the best constant light and with the ramp](images/fig2_held.png)
 
@@ -48,19 +48,19 @@ The stretched pair gains time above all. With the program it stands at <!--v:r3_
 
 At the end a hot cloud gains more than a cold one. From 400/60 µK the stretched pair reaches <!--v:r_stretched_hotter-->0.0042<!--/v--> in place of <!--v:c_stretched_hotter-->0.0065<!--/v-->, and the clock pair <!--v:r_clock_hotter-->0.0093<!--/v--> in place of <!--v:c_clock_hotter-->0.013<!--/v-->. From 100/15 µK the stretched pair ends at <!--v:r_stretched_colder-->0.0031<!--/v--> with the program and at <!--v:c_stretched_colder-->0.0038<!--/v--> without it. The program brings it to the same value from every initial temperature.
 
-## The knobs to program
+## Programmed parameters
 
-![The gain of programs that move a few knobs of the laboratory against that of every setting](images/fig4_knobs.png)
+![The gain of programs that change a few parameters of the light against that of every setting](images/fig4_knobs.png)
 
-*__Fig. 38.4. Programs of a few knobs.__ ⟨n⟩ of (a) the stretched pair and (b) the clock pair of the D2 line, in the moving clouds (full) and in the estimate (open). The settings that a program does not name stay constant.*
+*__Fig. 38.4. Programs of a few parameters.__ ⟨n⟩ of (a) the stretched pair and (b) the clock pair of the D2 line, in the moving clouds (full) and in the estimate (open). The settings that a program does not name stay constant.*
 
-A laboratory would program as few knobs as possible. A chirp moves the laser and with it every tone alike. For the stretched pair it starts <!--v:labl_chirp_stretched-->16<!--/v--> MHz closer to the line and ends at ⟨n⟩ = <!--v:lab_chirp_stretched-->0.0043<!--/v-->, against <!--v:c_stretched_default-->0.0066<!--/v--> in constant light. A ramp of the power of the probe alone does as much, with <!--v:lab_probe_stretched-->0.0045<!--/v-->. The probe then starts <!--v:labp_probe_stretched-->19<!--/v--> times stronger than it ends and falls with τ = <!--v:labt_probe_stretched-->2.0<!--/v--> ms. Its frequency follows by <!--v:labf_probe_stretched-->75<!--/v--> kHz, the light shift of the stronger probe.
+A laboratory would program as few parameters as possible. A chirp moves the laser and with it every tone alike. For the stretched pair it starts <!--v:labl_chirp_stretched-->16<!--/v--> MHz closer to the line and ends at ⟨n⟩ = <!--v:lab_chirp_stretched-->0.0043<!--/v-->, against <!--v:c_stretched_default-->0.0066<!--/v--> in constant light. A ramp of the power of the probe alone does as much, with <!--v:lab_probe_stretched-->0.0045<!--/v-->. The probe then starts <!--v:labp_probe_stretched-->19<!--/v--> times stronger than it ends and falls with τ = <!--v:labt_probe_stretched-->2.0<!--/v--> ms. Its frequency follows by <!--v:labf_probe_stretched-->75<!--/v--> kHz, the light shift of the stronger probe.
 
-One knob gives about half of the gain in the clock pair. It ends at <!--v:lab_chirp_clock-->0.010<!--/v--> with a chirp and at <!--v:lab_probe_clock-->0.010<!--/v--> with the probe alone, against <!--v:c_clock_default-->0.012<!--/v--> in constant light. With the powers of the probe and of both pumps it reaches <!--v:lab_pumps_clock-->0.0098<!--/v-->, and the whole program ends at <!--v:r_clock_default-->0.0093<!--/v-->. The repumper on F = 2 is the one that has to change with the probe ([Appendix C](APPENDIX.md#c-the-settings-that-have-to-change)).
+One parameter gives about half of the gain in the clock pair. It ends at <!--v:lab_chirp_clock-->0.010<!--/v--> with a chirp and at <!--v:lab_probe_clock-->0.010<!--/v--> with the probe alone, against <!--v:c_clock_default-->0.012<!--/v--> in constant light. With the powers of the probe and of both pumps it reaches <!--v:lab_pumps_clock-->0.0098<!--/v-->, and the whole program ends at <!--v:r_clock_default-->0.0093<!--/v-->. The repumper on F = 2 is the one that has to change with the probe ([Appendix C](APPENDIX.md#c-the-settings-that-have-to-change)).
 
-One ramp is therefore enough for either pair, on the radio-frequency power of the AOM of the probe. The other knobs lower ⟨n⟩ by a further tenth.
+One ramp is therefore enough for either pair, on the radio-frequency power of the AOM of the probe. The other parameters lower ⟨n⟩ by a further tenth.
 
-## Which light gains
+## Gain of each configuration
 
 ![The gain of a program for six kinds of light after three milliseconds and at the end, and the mean occupation against the number of partners in a site](images/fig5_gains.png)
 

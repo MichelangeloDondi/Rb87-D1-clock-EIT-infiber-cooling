@@ -2,6 +2,9 @@
 
     python core/test_bench.py"""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 import numpy as np
@@ -17,7 +20,7 @@ def tones(name, errors):
     return s.tones(p.model_at(s.B_G))[0]
 
 
-for name in ("D2 tone", "D2 stretched"):
+for name in CL.OPTIMIZED + ("D2 tone", "D2 stretched"):
     here = tones(name, {})
     there = tones(name, {"laser power": 1e-12})                         # too small to matter, but it takes the way through the lines of the modulator
     report("%s: without errors the knobs return the tones" % name, len(here) == len(there)

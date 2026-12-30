@@ -16,19 +16,19 @@ Each question below says what the study already knows, what is missing and where
 
 ### 1. The atoms in the core
 
-The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Their temperature and their number there are not measured. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that its shape should give their radial extent.
+The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Their temperature and number there are not measured. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that its shape should give their radial extent.
 
 ### 2. The returned light and its purity
 
-With a quarter of the light returned in place of a half ⟨n⟩ of the clock pair with one EOM goes from <!--v:fair_ideal_cn-->0.016<!--/v--> to <!--v:fair_R25_cn-->0.019<!--/v-->, in light optimized for each case. At an extinction ratio of 10 dB it ends at <!--v:fair_dB10_cn-->0.053<!--/v-->, and at <!--v:fair_dB10_ch-->0.028<!--/v--> in [a field of 25 G](../chapters/14_polarization/README.md#the-field-as-a-remedy). The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
+With a quarter of the light returned in place of a half ⟨n⟩ of the clock pair with one EOM goes from <!--v:fair_ideal_cn-->0.016<!--/v--> to <!--v:fair_R25_cn-->0.019<!--/v-->, in optimized light. At an extinction ratio of 10 dB it ends at <!--v:fair_dB10_cn-->0.053<!--/v-->, and at <!--v:fair_dB10_ch-->0.028<!--/v--> in [a field of 25 G](../chapters/14_polarization/README.md#the-field-as-a-remedy). The atoms can measure the purity of each beam inside the fiber. This begins with the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
 
 ### 3. The second guided mode
 
-One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.020<!--/v--> in light optimized again, when both cooling beams have the same profile. In unchanged light their launch at the two ends of the fiber puts the pair between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). In the model an iris in front of each launch lens brings the pair to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). Two radii of the iris show whether the modes of the fiber follow the model.
+One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.020<!--/v--> for the best launch, in optimized light. In unchanged light the launch at the two ends of the fiber puts it between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). An iris in front of each launch lens should bring the pair to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). The median over 32 likely sets of conditions then falls from <!--v:fair_median_cn-->0.063<!--/v--> to <!--v:launch_sets_iris-->0.051<!--/v-->. Two radii of the iris show whether the modes of the fiber follow the model.
 
 ## In the model
 
-### 4. Light that the atoms exchange
+### 4. Light exchanged between the atoms
 
 The atoms of a site collide in the model, and the cloud absorbs the probe along its length (chapters [23](../chapters/23_density/README.md) and [26](../chapters/26_optical_depth/README.md)). A photon that one atom scatters and another absorbs is left out, as are the collisions that the cooling light assists. A photon on resonance is absorbed again on its way out of the cloud with a probability of about
 
@@ -42,9 +42,9 @@ for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across t
 
 The strong control drives |2,+1⟩ and the dark state is mostly |1,−1⟩. Swapped, the strong field drives |1,−1⟩ → |2′,0⟩, whose dipole factor is 1/12 in place of 1/4. It needs three times the power for the same Rabi frequency, and the dark state lies mostly in |2,+1⟩, which other tones empty. Free tones allow both assignments. A search from the swapped one with the problem of [`core/free.py`](../core/free.py) decides between them, as those of [chapter 32](../chapters/32_free_tones/README.md) do for each pair.
 
-### 6. All parameters at once
+### 6. Joint variation of all parameters
 
-The study moves one parameter at a time, or draws several from their likely ranges ([chapter 24](../chapters/24_tolerances/README.md)). An analysis of the variance over all of them gives the share of each parameter, and of each pair of them, in the spread of ⟨n⟩. It starts from the stage `apparatus` of [`run.py`](../chapters/24_tolerances/run.py) in chapter 24, with more draws.
+The study moves one parameter at a time, or draws several from their likely ranges ([chapter 24](../chapters/24_tolerances/README.md)). The empirical formula of this chapter gives the shares of four properties of the apparatus in the spread of ⟨n⟩. An analysis of the variance over all the parameters gives the share of each of them and of each pair. It starts from the function `draws` and the stage `optimized` of [`run.py`](../chapters/24_tolerances/run.py) in chapter 24, with more draws.
 
 ## In the light and the fiber
 
@@ -80,7 +80,7 @@ The cooling light acts along the fiber alone, and the atoms keep their radial te
 
 *__Fig. 3. The two rubidium isotopes and cesium.__ (a) The hyperfine interval of the ground level. (b) That of the excited level of the D1 line. (c) The number of ground sublevels.*
 
-⁸⁵Rb gives 2.6 times more atoms from the same vapor and ends as cold as ⁸⁷Rb on the D1 line and hotter on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium in the lattice of the study ends below ⁸⁷Rb in pure light, at <!--v:cesium_d1s-->0.0029<!--/v--> on the D1 line ([chapter 46](../chapters/46_cesium/README.md)). Open are its cooling with one laser and an EOM at 9.2 GHz, and the number of atoms that a molasses brings into the core. A lattice near 935 nm leaves the D2 line of cesium unshifted, so that every atom sees the same detuning. `ISOTOPE` in [`config.py`](../config.py) selects the atom, and its data stand in [`core/constants.py`](../core/constants.py).
+⁸⁵Rb gives 2.6 times more atoms from the same vapor and ends as cold as ⁸⁷Rb on the D1 line and hotter on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium in the lattice of the study ends below ⁸⁷Rb in pure light, at <!--v:cesium_d1s-->0.0029<!--/v--> on the D1 line ([chapter 46](../chapters/46_cesium/README.md)). Open are its cooling with one laser and an EOM at 9.2 GHz, and the number of atoms that a molasses brings into the core. A lattice near 935 nm shifts both levels of the D2 line of cesium alike. The tensor part of the shift still spreads the sublevels of F′ = 5 over 16 percent of the depth. `ISOTOPE` in [`config.py`](../config.py) selects the atom, and its data stand in [`core/constants.py`](../core/constants.py).
 
 ### 11. The release of the cooled atoms
 

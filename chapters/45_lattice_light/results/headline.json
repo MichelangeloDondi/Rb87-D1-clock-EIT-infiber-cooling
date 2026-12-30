@@ -1,7 +1,6 @@
 {
- "n_10ms": 0.11754666688463833,
- "sem": 0.01379101373042289,
+ "n_window": 0.09627137570541458,
  "start": "default",
- "label": "%s, sweeps",
- "what": "sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"
+ "label": "error %s",
+ "what": "the relative uncertainty of the share of the excited atoms from sweeps with the lattice light, with 1e5 atoms"
 }

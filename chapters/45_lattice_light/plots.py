@@ -7,6 +7,9 @@ Fig. 45.4 (images/fig4_cooling.png): <n> against the time while the sweeps cool,
 Fig. 45.5 (images/fig5_microwave.png): the light of two beams whose polarizations stand at an angle, the sweep of a microwave, and the EIT cooling in such a lattice.
 Fig. 45.6 (images/fig6_modulator.png): the power in the lines of a modulated beam, the atoms that a sweep moves with the modulator in a lattice beam against the ellipse of its light, and the heating by the patterns that the second beam forms with the lattice."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

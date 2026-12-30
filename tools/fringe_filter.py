@@ -71,6 +71,10 @@ Examples
   python tools/fringe_filter.py beam.png --colormap inferno --method notch --threshold 0.6 --mask 0.05
   python tools/fringe_filter.py --self-test
 """
+import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import argparse
 import json
 import sys

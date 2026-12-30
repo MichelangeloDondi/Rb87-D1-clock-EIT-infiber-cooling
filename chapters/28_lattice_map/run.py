@@ -6,7 +6,6 @@
     python run.py chart         results/optima.json    the further lattices of the map of both pairs in the light of an EOM
     python run.py equal         results/equal.json     the clouds at these settings
     python run.py held          results/held.json      the clouds of the study in other lattices, while every tone keeps its frequency and its power
-    python run.py design        results/held.json      the same for the design to build now, at its settings of chapter 13
     python run.py pulses        results/pulses.json    the Raman pulses of chapter 36 in the same lattices, searched and held
     python run.py causes        results/causes.json    the estimate with the tones held, when only the axial frequency or only the lines follow the depth
     python run.py photons       results/photons.json   the four clouds of core.clouds at 1064 nm and at 852 nm, with the photons of the lattice at their rate and many times more often
@@ -425,22 +424,6 @@ def held(names=CONFIGURATIONS):
     gather("held.json", jobs, lattices.farm(__file__, jobs, WORKERS, "equal_case"))
 
 
-DESIGN = "the design to build now"
-
-
-def design_jobs():
-    """the clouds of the design to build now at its settings of chapter 13, with every tone held, at the depths of the stage held and at that of the study"""
-    from core import optima as OP
-    y = np.delete(CL.design("D2 tone"), 5).tolist()                # without the returned fraction
-    tones = OP.frozen(CONFIGURATIONS[0], y)
-    return [(STUDY_NM, float("%.4g" % (STUDY_W * f)), START, dict(kind="cloud", part="design", label=DESIGN, name=CONFIGURATIONS[0], y=y, k=k, tones=tones)) for f in sorted(HELD + (1.0,)) for k in range(CLOUDS_EACH(DESIGN))]
-
-
-def design():
-    jobs = design_jobs()
-    gather("held.json", jobs, lattices.farm(__file__, jobs, WORKERS, "equal_case"))
-
-
 # Raman pulses in the same lattices ---------------------------------------------------------------------------------------------------------------------
 PULSES = {"pulses, |1,-1>": "end", "pulses, |1,0>": "m = 0"}      # the schemes of chapter 36 by the names of this chapter
 
@@ -698,13 +681,13 @@ def carried():
 
 
 def headline():
-    """the cloud that the first page quotes: the clock pair in the light of an EOM, searched in the lattice where it cools best"""
+    """the clock pair in the light of an EOM, searched in the lattice where it cools best, for the map of the chapters"""
     q = min((r for r in O.load(RESULTS, "equal.json")["rows"] if r["name"] == CONFIGURATIONS[0]), key=lambda r: r["n_window"])
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s, best lattice", start="default", what="D2 line, clock pair, one laser with an EOM, in the lattice of the map where it cools best",
-                                          **{k: q[k] for k in ("wavelength_nm", "power_W", "depth_uK", "n_window")}))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s at its minimum", start="default", what="D2 line, clock pair, one laser with an EOM, in the lattice of the map where it cools best",
+                                          **{k: q[k] for k in ("wavelength_nm", "power_W", "depth_uK")}))
 
 
-STAGES = dict(optima=optima, chart=chart, polish=polish, wander=wander, equal=equal, held=held, design=design, pulses=pulses, causes=causes, photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, scalar=scalar, spread=spread, longer=longer, carried=carried, headline=headline)
+STAGES = dict(optima=optima, chart=chart, polish=polish, wander=wander, equal=equal, held=held, pulses=pulses, causes=causes, photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, scalar=scalar, spread=spread, longer=longer, carried=carried, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["case"], ["equal_case"], ["raman_case"], ["cause_case"]):

@@ -4,14 +4,14 @@
   "../results/pulse.json": "9bc18d1cce254606b08edbb244bc48219c9310497118693ba02856a1fecccdea"
  },
  "fig2_errors": {
-  "../results/known.json": "62f8170f9816b6f9a86d7fca0e8bb35ae7d50a8b92a9cb9bbed5ba876af6ba4f",
-  "../results/reading.json": "7b8eaa8e1447c974d93b36ef30a98ef7836d7e99891c0570b1dde128598c0f9f"
+  "../results/known.json": "5ebe4f72c5a8cb9068df279d44a8a6162648d5ca2eec58960ea53ec693aa8b20",
+  "../results/reading.json": "e0319a4908dd9fe09a10cb18bd612ffd2f2b4b9ecd3bfcfd0d3c432f73286efb"
  },
  "fig3_estimators": {
   "../results/estimators.json": "7a9f331c8552010e6b06cfbb8429d8f75360c54e063fe747400ddacfac5e850e"
  },
  "fig4_limits": {
-  "../results/limits.json": "ea0ef2177c56c004b1fc326dcec3aca47dd8ea51b063a9b3b105da06743f9c2f"
+  "../results/limits.json": "5a2fbe1b1e2719e72ae254020b1181797bbb6c6a58a27f6b0767a2726f43b514"
  },
  "fig5_tone": {
   "../results/tone.json": "82f63ef9434f4e34c667fe9a8cf86c2295247b52497d29dae4b330307f7be316"

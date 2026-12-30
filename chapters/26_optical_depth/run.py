@@ -4,7 +4,7 @@
                                                          power, at a quarter and at twice of it
 
     python run.py transitions   results/transitions.json  the photons that a cold atom at rest takes from the probe, with and without the transitions that its dark state does not protect
-    python run.py headline      results/headline.json  the mean of a cloud of the design to build now with the optical depth 100, for the first page
+    python run.py headline      results/headline.json  the mean of a cloud of the design of chapter 13 with the optical depth 100, for the first page
 
 The clouds are those of core.clouds in the model of the final clouds. The marches through many atoms are computed in plots.py from this file. RUN_WORKERS sets the number of
 processes (default 10). Every part is stored in units/."""
@@ -101,8 +101,8 @@ def headline():
     warm = plots.march(d, name, plots.DEPTH / plots.depth_per_atom(name))[2][-1]
     n = float(warm.mean())
     q = plots.at_power(d, name, 1.0)
-    O.save(RESULTS, "headline.json", dict(n_10ms=n, sem=n * q["n_late_sem"] / q["n_late"], P0_10ms=1 / (1 + n), label="%s, depth 100", start="default",
-                                          what="D2 line, second tone on the EOM, the mean over a cloud of the optical depth 100 after 20 ms",
+    O.save(RESULTS, "headline.json", dict(n_window=float(warm[-1]), sem=n * q["n_late_sem"] / q["n_late"], mean=n, label="%s, depth 100", start="default",
+                                          what="D2 line, the design of chapter 13, the last atoms of a cloud of the optical depth 100 after 20 ms",
                                           first=float(warm[0]), last=float(warm[-1]), more_d1=plots.crossing(d, "D1 tone")[0] / plots.crossing(d, name)[0]))
 
 

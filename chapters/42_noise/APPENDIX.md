@@ -1,7 +1,7 @@
 # Appendix 42. The noise in the model
 
 <!-- begin nav -->
-[← 41. The sequences of the experiment](../41_sequences/README.md) · [42. Noise and its mitigation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. From a reading to a claim →](../43_claims/README.md)
+[← 41. Experimental sequences](../41_sequences/README.md) · [42. Noise and its mitigation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. Estimators of the axial occupation →](../43_claims/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -33,7 +33,7 @@ The tolerances come from the schemes of [chapter 37](../37_best_scheme/README.md
 
 ## B. The mains
 
-The field errs by A sin(2πft + φ) with f = 50 Hz, at the time t of the cooling. In the estimate the field is constant in each of 20 intervals, at the mean of this error, as in [chapter 41](../41_sequences/APPENDIX.md#b-the-field-that-settles). From 1.5 ms on they last 0.5 ms. The field of 50 Hz changes little within an atomic process, so that the light sees it as constant in each interval. [Chapter 29](../29_field_noise/README.md#a-field-that-changes-during-the-cooling) follows faster oscillations with the clouds.
+The field errs by A sin(2πft + φ) with f = 50 Hz, at the time t of the cooling. In the estimate the field is constant in each of 20 intervals, at the mean of this error, as in [chapter 41](../41_sequences/APPENDIX.md#b-the-field-that-settles). From 1.5 ms on they last 0.5 ms. The field of 50 Hz changes little within an atomic process, so that the light sees it as constant in each interval. [Chapter 29](../29_field_noise/README.md#field-drift-during-the-cooling) follows faster oscillations with the clouds.
 
 ## C. The beat of probe and control
 

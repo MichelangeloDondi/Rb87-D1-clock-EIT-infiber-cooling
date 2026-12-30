@@ -1,7 +1,7 @@
-# 40. Uses of the cooled cloud
+# 40. Applications of the cooled cloud
 
 <!-- begin nav -->
-[← 39. A lattice of circular light](../39_circular_lattice/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [41. The sequences of the experiment →](../41_sequences/README.md)
+[← 39. Circularly polarized lattice](../39_circular_lattice/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [41. Experimental sequences →](../41_sequences/README.md)
 <!-- end nav -->
 
 Cold atoms in a hollow-core fiber store light and sense forces. This chapter takes the cloud of the design to build now, in light with an extinction ratio of 20 dB, and computes what the axial ground level is worth for each of these uses. It also names the further step that each use needs, and what stands against the gain.
@@ -26,7 +26,7 @@ A pulse of 20 µs moves <!--v:moved_low-->93<!--/v--> percent of these atoms. Of
 
 The motion across the core limits the interferometer next. The two beams of the pulse have the profile of the mode, so that no pulse moves more than <!--v:across-->76<!--/v--> percent of the atoms on orbits at 200 µK. The guide also becomes shallower. When one lattice beam goes out, the other one holds a quarter of the depth, and <!--v:stay_quarter-->54<!--/v--> percent of the atoms stay. Four times its power would hold them all.
 
-## A sensor of heating
+## Sensor of heating
 
 ![The atoms to count for a change of the mean axial occupation against this occupation, and the smallest rate of heating against the number of atoms](images/fig3_sensing.png)
 

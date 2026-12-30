@@ -199,7 +199,8 @@ def headline():
     q, each = O.load(RESULTS, "clouds.json")["clouds"], plots.partners_of(1e4, plots.LENGTHS_MM[0])
     slopes = {n: float(plots.slope(rows)) for n, rows in q.items()}
     n = {name: rows[0]["n_window"] + each * slopes[name] for name, rows in q.items()}
-    O.save(RESULTS, "headline.json", dict(n_10ms=n["D2 tone"], sem=q["D2 tone"][0]["sem_window"], label="%s, 10⁴ atoms", start="default", what="D2 line, second tone on the EOM, in a cloud of 10^4 atoms",
+    best = O.load(os.path.join(os.path.dirname(HERE), "24_tolerances", "results"), "single.json")["clouds"]["87 D2 clock, EOM"]["1e4 atoms"]          # with the light optimized for this cloud (the last section)
+    O.save(RESULTS, "headline.json", dict(n_window=best["n_window"], sem=best["sem_window"], label="%s, 10⁴ atoms", start="default", what="D2 line, clock pair with one EOM, in a cloud of 10^4 atoms, every setting optimized for it",
                                           atoms=1e4, partners=each, clouds=n, slopes=slopes))
 
 

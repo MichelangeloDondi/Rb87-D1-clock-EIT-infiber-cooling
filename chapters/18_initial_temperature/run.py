@@ -113,9 +113,9 @@ def save(name, out):
 
 
 def headline():
-    """the cloud that the figure of the chapters on the first page quotes: the stretched pair on the D2 line from the hottest start"""
+    """the stretched pair on the D2 line from the hottest start, for the map of the chapters"""
     q = next(r["best"] for r in O.load(RESULTS, "starts.json")["clouds"]["D2 stretched"] if r["start"] == "hotter")
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s from 400/60", start="hotter", what="D2 line, stretched pair, from 400/60 uK"))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s from 400/60", start="hotter", what="D2 line, stretched pair, from 400/60 uK"))
 
 
 STAGES = dict(starts=starts, tones=tones, headline=headline)

@@ -1,12 +1,12 @@
 # Chapter 26 validation
 
 <!-- begin nav -->
-[← 25. Lattice in the LP₀₂ mode](../25_lp02_lattice/README.md) · [26. An optically thick cloud](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [27. Dark states and standing waves →](../27_dark_states/README.md)
+[← 25. Lattice in the LP₀₂ mode](../25_lp02_lattice/README.md) · [26. Optically thick cloud](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [27. Dark states and standing waves →](../27_dark_states/README.md)
 <!-- end nav -->
 
 **Contents:**
 <!-- begin contents -->
-**Contents:** [The effective time](#the-effective-time) · [The march](#the-march) · [What the model leaves out](#what-the-model-leaves-out) · [Reproduction](#reproduction)
+**Contents:** [The effective time](#the-effective-time) · [The march](#the-march) · [Omitted effects](#omitted-effects) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## The effective time
@@ -21,10 +21,10 @@ This leaves one approximation. The last atoms see a probe that grows as the clou
 
 With twice the slices and half the step ⟨n⟩ of the last atoms changes by less than <!--v:finer-->1<!--/v--> percent. For an atom that takes photons at a constant rate the march returns Eq. (26.3).
 
-## What the model leaves out
+## Omitted effects
 
 - The collisions between the atoms of a site, which [chapter 23](../23_density/README.md) adds.
-- The photons that an atom scatters and another one absorbs. In a cloud of 10 mm rms length with 6 × 10⁵ atoms this happens to at most <!--v:again_d2_tone-->2<!--/v--> percent of the photons of the design to build now and to <!--v:again_d2_stretched-->11<!--/v--> percent of those of the stretched pair.
+- The photons that an atom scatters and another one absorbs. In a cloud of 10 mm rms length with 6 × 10⁵ atoms this happens to at most <!--v:again_d2_tone-->2<!--/v--> percent of the photons of the design of [chapter 13](../13_second_drive/README.md) and to <!--v:again_d2_stretched-->11<!--/v--> percent of those of the stretched pair.
 - The absorption of the repumper on F = 1 and of the pump. At the optical depth 100 they lose about a fifth and a third of their power on the way through the cold cloud.
 - Four-wave mixing, which needs beams along the same direction.
 

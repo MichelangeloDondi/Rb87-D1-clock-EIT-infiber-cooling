@@ -5,6 +5,9 @@ out stratum by stratum, against closed forms on small examples (one survivor in 
 lost, unequal weights), against a stratified bootstrap of whole trajectories, which keeps the pairs of two runs together, and on the cases
 where they are undefined. The mean itself is that of the standard error conditional on the numbers still trapped, digit for digit."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -2,6 +2,9 @@
 equation of their site, in the block model and in the coherent model with the full tensor light shift, whose jumps carry several sublevels at once.
 The joint record of the sublevels and the axial levels, the start in a mixture of sublevels, the pump of core.pumping on either line, and the search of the moving cloud on a known valley."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -3,218 +3,218 @@ time_us,phase,output,value,unit,ramp_us,shape
 1000000.0,molasses in the lattice,upper lattice beam,0.5,W,0.0,step
 1000000.0,molasses in the lattice,lower lattice beam,0.5,W,0.0,step
 1020000.0,molasses in the lattice,trap and molasses light,0.0,,0.0,step
-1020000.0,transport,lattice frequency difference,1.879699,MHz,10000.0,linear
-1020000.0,transport,field along the fiber,3.23,G,100.0,linear
-1030477.8,transport,lattice frequency difference,0.0,MHz,10000.0,linear
-1040477.8,cooling,cooling light,1.0,,0.0,step
-1040477.8,cooling,first drive of the EOM,1.0,,0.0,step
-1040477.8,cooling,second drive of the EOM,1.0,,0.0,step
-1040477.8,cooling,AOM of the returned light,1.0,,0.0,step
-1050477.8,clean-up,first drive of the EOM,0.0,,20.0,linear
-1050697.8,clean-up,cooling light,0.0,,0.0,step
-1050697.8,clean-up,second drive of the EOM,0.0,,0.0,step
-1050697.8,clean-up,AOM of the returned light,0.0,,0.0,step
-1150705.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1150707.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150743.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1150743.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150745.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150745.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1150781.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1150781.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150783.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150783.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1150819.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1150819.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150821.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150821.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1150857.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1150857.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150859.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150859.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1150895.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1150895.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150897.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150897.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1150933.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1150933.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150935.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150935.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1150971.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1150971.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1150973.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1150973.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151009.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151009.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151011.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151011.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151047.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151047.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151049.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151049.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151085.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151085.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151087.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151087.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151123.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151123.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151125.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151125.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151161.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151161.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151163.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151163.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151199.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151199.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151201.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151201.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151237.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151237.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151239.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151239.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151275.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151275.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151277.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151277.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151313.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151313.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151315.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151315.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151351.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151351.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151353.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151353.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151389.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151389.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151391.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151391.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151427.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151427.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151429.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151429.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151465.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151465.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151467.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151467.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151503.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151503.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151505.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151505.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151541.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151541.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151543.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151543.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151579.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151579.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151581.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151581.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151617.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151617.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151619.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151619.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151655.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151655.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151657.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151657.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151693.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151693.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151695.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151695.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151731.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151731.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151733.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151733.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151769.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151769.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151771.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151771.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151807.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151807.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151809.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151809.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151845.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151845.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151847.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151847.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151883.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151883.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151885.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151885.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151921.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1151921.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151923.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151923.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151959.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1151959.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151961.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151961.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1151997.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1151997.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1151999.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1151999.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152035.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1152035.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152037.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152037.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152073.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1152073.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152075.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152075.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152111.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1152111.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152113.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152113.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152149.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1152149.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152151.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152151.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152187.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1152187.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152189.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152189.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152225.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1152225.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152227.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152227.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152263.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1152263.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152265.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152265.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152301.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1152301.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152303.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152303.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152339.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1152339.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152341.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152341.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152377.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1152377.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152379.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152379.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152415.8,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
-1152415.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152417.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152417.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152453.8,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
-1152453.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152455.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152455.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152491.8,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
-1152491.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152493.8,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
-1152493.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152529.8,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152531.8,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152541.8,two counts,upper lattice beam,0.0,W,0.0,step
-1152541.8,two counts,lower lattice beam,0.0,W,0.0,step
-1152551.8,two counts,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152551.8,two counts,photon counter,1.0,,0.0,step
-1152601.8,two counts,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152601.8,two counts,photon counter,0.0,,0.0,step
-1152609.8,two counts,light on F = 1 → F′ = 2,1.0,,0.0,step
-1152623.8,two counts,light on F = 1 → F′ = 2,0.0,,0.0,step
-1152631.8,two counts,light on F = 2 → F′ = 3,1.0,,0.0,step
-1152631.8,two counts,photon counter,1.0,,0.0,step
-1152681.8,two counts,light on F = 2 → F′ = 3,0.0,,0.0,step
-1152681.8,two counts,photon counter,0.0,,0.0,step
+1020000.0,transport,lattice frequency difference,1.315789,MHz,10000.0,half cosine
+1020000.0,transport,field along the fiber,4.39,G,100.0,linear
+1043471.4,transport,lattice frequency difference,0.0,MHz,200.0,half cosine
+1043671.4,cooling,cooling light,1.0,,0.0,step
+1043671.4,cooling,first drive of the EOM,1.0,,0.0,step
+1043671.4,cooling,second drive of the EOM,1.0,,0.0,step
+1043671.4,cooling,AOM of the returned light,1.0,,0.0,step
+1053671.4,clean-up,first drive of the EOM,0.0,,20.0,linear
+1053891.4,clean-up,cooling light,0.0,,0.0,step
+1053891.4,clean-up,second drive of the EOM,0.0,,0.0,step
+1053891.4,clean-up,AOM of the returned light,0.0,,0.0,step
+1153899.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1153901.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1153937.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1153937.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1153939.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1153939.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1153975.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1153975.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1153977.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1153977.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154013.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154013.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154015.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154015.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154051.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154051.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154053.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154053.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154089.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154089.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154091.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154091.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154127.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154127.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154129.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154129.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154165.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154165.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154167.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154167.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154203.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154203.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154205.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154205.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154241.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154241.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154243.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154243.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154279.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154279.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154281.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154281.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154317.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154317.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154319.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154319.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154355.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154355.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154357.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154357.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154393.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154393.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154395.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154395.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154431.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154431.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154433.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154433.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154469.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154469.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154471.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154471.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154507.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154507.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154509.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154509.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154545.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154545.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154547.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154547.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154583.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154583.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154585.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154585.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154621.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154621.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154623.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154623.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154659.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154659.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154661.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154661.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154697.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154697.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154699.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154699.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154735.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154735.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154737.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154737.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154773.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154773.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154775.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154775.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154811.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154811.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154813.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154813.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154849.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154849.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154851.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154851.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154887.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1154887.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154889.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154889.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154925.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1154925.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154927.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154927.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1154963.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1154963.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1154965.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1154965.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155001.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155001.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155003.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155003.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155039.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1155039.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155041.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155041.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155077.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1155077.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155079.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155079.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155115.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155115.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155117.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155117.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155153.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1155153.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155155.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155155.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155191.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1155191.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155193.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155193.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155229.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155229.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155231.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155231.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155267.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1155267.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155269.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155269.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155305.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1155305.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155307.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155307.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155343.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155343.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155345.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155345.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155381.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1155381.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155383.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155383.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155419.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1155419.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155421.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155421.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155457.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155457.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155459.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155459.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155495.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1155495.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155497.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155497.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155533.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1155533.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155535.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155535.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155571.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155571.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155573.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155573.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155609.4,train of Raman pulses,Raman detuning,280.0,kHz,0.0,step
+1155609.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155611.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155611.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155647.4,train of Raman pulses,Raman detuning,220.0,kHz,0.0,step
+1155647.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155649.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155649.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155685.4,train of Raman pulses,Raman detuning,160.0,kHz,0.0,step
+1155685.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155687.4,train of Raman pulses,Raman beams,1.0,,36.0,Blackman
+1155687.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155723.4,train of Raman pulses,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155725.4,train of Raman pulses,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155735.4,two counts,upper lattice beam,0.0,W,0.0,step
+1155735.4,two counts,lower lattice beam,0.0,W,0.0,step
+1155745.4,two counts,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155745.4,two counts,photon counter,1.0,,0.0,step
+1155795.4,two counts,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155795.4,two counts,photon counter,0.0,,0.0,step
+1155803.4,two counts,light on F = 1 → F′ = 2,1.0,,0.0,step
+1155817.4,two counts,light on F = 1 → F′ = 2,0.0,,0.0,step
+1155825.4,two counts,light on F = 2 → F′ = 3,1.0,,0.0,step
+1155825.4,two counts,photon counter,1.0,,0.0,step
+1155875.4,two counts,light on F = 2 → F′ = 3,0.0,,0.0,step
+1155875.4,two counts,photon counter,0.0,,0.0,step

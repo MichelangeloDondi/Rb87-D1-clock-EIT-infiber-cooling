@@ -6,7 +6,7 @@
 
 The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
 
-The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth. Light with a stronger probe removes a part of this rise ([the last section](#light-for-several-atoms-in-a-site)).
+The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design of [chapter 13](../13_second_drive/README.md) then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth. Light with a stronger probe removes a part of this rise ([the last section](#light-for-several-atoms-in-a-site)).
 
 ## The number of atoms in a site
 
@@ -48,9 +48,9 @@ With one partner an atom collides every <!--v:pair_ms-->110<!--/v--> ms at 200 �
 \frac{d\langle n\rangle}{dN_\mathrm{p}} = \Gamma_1 \int_0^\infty \Delta n(t) dt, \qquad (23.3)
 ```
 
-with Δn(t) the mean occupation that a collision leaves after the time t. The collisions are the same in every cloud, so that the time in which the light removes these quanta decides. The design to build now takes longest (Fig. 23.2b). Its ⟨n⟩ rises by <!--v:slope_d2_tone-->0.011<!--/v--> per partner, that of the clock pair on the D1 line by <!--v:slope_d1-->0.007<!--/v--> and that of the stretched pairs by <!--v:slope_d2_stretched-->0.005<!--/v-->.
+with Δn(t) the mean occupation that a collision leaves after the time t. The collisions are the same in every cloud, so that the time in which the light removes these quanta decides. The design of chapter 13 takes longest (Fig. 23.2b). Its ⟨n⟩ rises by <!--v:slope_d2_tone-->0.011<!--/v--> per partner, that of the clock pair on the D1 line by <!--v:slope_d1-->0.007<!--/v--> and that of the stretched pairs by <!--v:slope_d2_stretched-->0.005<!--/v-->.
 
-Few atoms carry this occupation. With ten partners <!--v:P10_d2_tone-->95<!--/v--> percent of the trapped atoms of the design to build now are in n = 0, and <!--v:P10_d2_stretched-->98<!--/v--> percent of those of the stretched pair on this line.
+Few atoms carry this occupation. With ten partners <!--v:P10_d2_tone-->95<!--/v--> percent of the trapped atoms of the design of chapter 13 are in n = 0, and <!--v:P10_d2_stretched-->98<!--/v--> percent of those of the stretched pair on this line.
 
 ## The probe along the cloud
 
@@ -58,7 +58,7 @@ Few atoms carry this occupation. With ten partners <!--v:P10_d2_tone-->95<!--/v-
 
 *__Fig. 23.3. The probe in a dense cloud.__ (a) The photons that an atom scatters until the time t. (b) The power of the probe behind the atoms over that in front of them for the two clouds of the D2 line, from Eq. (23.4).*
 
-The probe carries <!--v:P_d2_tone-->2.6<!--/v--> nW in the design to build now, <!--v:flux_d2_tone-->1.0 × 10⁷<!--/v--> photons in 1 ms. In the stretched pair on the D2 line it carries <!--v:P_d2_stretched-->0.4<!--/v--> nW. A hot atom there scatters <!--v:first_d2_stretched-->1.6<!--/v--> photons in the first 0.1 ms, so that 10⁴ hot atoms take up to <!--v:taken_d2_stretched-->10<!--/v--> percent of the probe.
+The probe carries <!--v:P_d2_tone-->2.6<!--/v--> nW in the design of chapter 13, <!--v:flux_d2_tone-->1.0 × 10⁷<!--/v--> photons in 1 ms. In the stretched pair on the D2 line it carries <!--v:P_d2_stretched-->0.4<!--/v--> nW. A hot atom there scatters <!--v:first_d2_stretched-->1.6<!--/v--> photons in the first 0.1 ms, so that 10⁴ hot atoms take up to <!--v:taken_d2_stretched-->10<!--/v--> percent of the probe.
 
 A cold atom is in the dark state and scatters fewer photons. The cloud therefore becomes more transparent as it cools, first at the side where the probe enters. Behind x atoms the light has acted for the effective time τ at full power, with
 
@@ -66,7 +66,7 @@ A cold atom is in the dark state and scatters fewer photons. The cloud therefore
 \int_\tau^t \frac{dt'}{G(t')} = \frac{x}{\Phi}, \qquad (23.4)
 ```
 
-where Φ is the number of photons of the probe per unit time and G(t) the number that an atom scatters until t (Fig. 23.3a, [Appendix C](APPENDIX.md#c-the-probe-through-the-cloud)). The last atoms therefore wait for about NG/Φ. After 10 ms this delay is at most <!--v:delay_d2_tone-->0.05<!--/v--> ms for 10⁴ atoms with the design to build now and <!--v:delay_d2_stretched-->0.16<!--/v--> ms with the stretched pair. Even with 10⁵ atoms it stays below <!--v:delay_most-->2<!--/v--> ms, so that all the atoms are cold after 10 ms.
+where Φ is the number of photons of the probe per unit time and G(t) the number that an atom scatters until t (Fig. 23.3a, [Appendix C](APPENDIX.md#c-the-probe-through-the-cloud)). The last atoms therefore wait for about NG/Φ. After 10 ms this delay is at most <!--v:delay_d2_tone-->0.05<!--/v--> ms for 10⁴ atoms with the design of chapter 13 and <!--v:delay_d2_stretched-->0.16<!--/v--> ms with the stretched pair. Even with 10⁵ atoms it stays below <!--v:delay_most-->2<!--/v--> ms, so that all the atoms are cold after 10 ms.
 
 The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another atom absorbs at most <!--v:second-->3<!--/v--> percent of them ([Appendix D](APPENDIX.md#d-the-scattered-photons)).
 
@@ -76,7 +76,7 @@ The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another
 
 *__Fig. 23.4. A cloud that is cold and optically thick.__ (a) The largest efficiency with which atoms can store a pulse of light and return it, against their resonant optical depth [3]. (b) ⟨n⟩ of the two clouds of the D2 line against the same depth, for three rms lengths. Each line ends at 20 partners in a site.*
 
-A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#a-memory-for-light)). For guided light on the transition of the probe N atoms have the resonant optical depth
+A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#optical-memory)). For guided light on the transition of the probe N atoms have the resonant optical depth
 
 ```math
 D = N \frac{3\lambda^2}{2\pi} a^2 \frac{\langle J_0^2(j_{01} r/a_\mathrm{c}) \rangle}{\pi a_\mathrm{c}^2 J_1^2(j_{01})}, \qquad (23.5)
@@ -98,7 +98,7 @@ The memory can use another transition than the cooling. On |1,−1⟩ → |1′,
 
 A collision takes the axial energy that it gives from the motion across the core. As long as the light holds the atoms in the axial ground level, the radial temperature falls. With ten partners it halves in <!--v:half_10-->64<!--/v--> ms (Fig. 23.5a). With two partners the recoil of the scattered photons undoes more than half of this cooling. Trajectories over 100 ms confirm the energy that the atoms lose (Fig. 23.5b), and their ⟨n⟩ stays near <!--v:long_n-->0.04<!--/v--> meanwhile. Degenerate Raman sideband cooling along one direction has cooled a dense gas of cesium in all three directions in this way [2].
 
-This radial cooling needs a dark state that holds for two close atoms as well. Without it the probe would excite each atom about <!--v:events_dark-->5<!--/v--> times together with a partner in the 0.1 s of Fig. 23.5b, and such a pair can leave the trap. The other tones, from which no dark state protects, do so for <!--v:events_rest-->10<!--/v--> percent of the atoms of this pair. In the clock pair of this line they would excite each atom about <!--v:events_tone-->3<!--/v--> times ([validation](VALIDATION.md#what-the-model-leaves-out)).
+This radial cooling needs a dark state that holds for two close atoms as well. Without it the probe would excite each atom about <!--v:events_dark-->5<!--/v--> times together with a partner in the 0.1 s of Fig. 23.5b, and such a pair can leave the trap. The other tones, from which no dark state protects, do so for <!--v:events_rest-->10<!--/v--> percent of the atoms of this pair. In the clock pair of this line they would excite each atom about <!--v:events_tone-->3<!--/v--> times ([validation](VALIDATION.md#omitted-effects)).
 
 For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig. 23.1a).
 

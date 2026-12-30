@@ -110,8 +110,9 @@ def save(name, out):
 
 
 def headline():
-    q = O.load(RESULTS, "shares.json")["clouds"]["D2 tone"]["both"][SHARES.index(0.01)]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s at 1 percent", start="default", what="D2 line, one percent of the light in the LP02 mode"))
+    """the clock pair with one percent of every beam in LP02, from the best to the worst launch of the two cooling beams, for the map of the chapters"""
+    n = [r["n_window"] for r in O.load(RESULTS, "launch.json")["clouds"]["D2 clock, EOM"]["sums"] if r["share"] == 0.01]
+    O.save(RESULTS, "headline.json", dict(n_window=min(n), highest=max(n), label="%%s to %.3f" % max(n), start="default", what="D2 line, clock pair with one EOM, one percent of every beam in the LP02 mode, over the launches of the two cooling beams"))
 
 
 SUMS = (0.0, 0.5, 1.0, 1.5)                                        # of the stage launch: the sum of the phases of the two cooling beams over pi

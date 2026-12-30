@@ -521,7 +521,7 @@ def page_values(d):
         r = next(r for r in O.load(light, "light.json")["clouds"]["D2 tone"] if r["R"] == 0.08)
         every = next(q for q in O.load(light, "returned.json")["rows"] if (q["name"], q["R"], q["held"]) == ("D2 clock, EOM", 0.08, False))
         v.update(clock_R008=two(r["held"]["n_window"]), clock_R008_searched=two(every["n_window"]))
-    impure = pages.polarization_values(os.path.dirname(ROOT)).get("pol_n_d2_tone_20")                    # the design to build now at 20 dB (chapter 14)
+    impure = pages.polarization_values(os.path.dirname(ROOT)).get("pol_n_d2_tone_20")                    # the design of chapter 13 at 20 dB (chapter 14)
     if impure and "n_20dB_D2" in v:
         v.update(clock_20dB_D2=impure, gain_20dB_D2="%.1f" % (float(impure) / float(v["n_20dB_D2"])))
     return v

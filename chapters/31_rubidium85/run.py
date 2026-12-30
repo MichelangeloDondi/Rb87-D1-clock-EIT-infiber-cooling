@@ -252,7 +252,7 @@ def paths():
 
 def headline():
     q = O.load(RESULTS, "clouds.json")["clouds"]["D2 stretched"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s, ⁸⁵Rb", start="default", what="85Rb on the D2 line, stretched pair"))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s, ⁸⁵Rb", start="default", what="85Rb on the D2 line, stretched pair"))
 
 
 STAGES = dict(levels=levels, clouds=clouds, emptying=emptying, errors=errors, models=models, paths=paths, headline=headline)

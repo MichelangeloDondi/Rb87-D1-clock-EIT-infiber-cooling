@@ -6,7 +6,7 @@
 
 The depth of the lattice sets the axial frequency, and it shifts every line that the cooling light uses. This chapter asks how each scheme of the study tolerates another depth, from another power or from another wavelength. First the light is optimized again in each lattice, with every setting free. Then every tone stays as it is, as in a laboratory whose lattice is not the one expected.
 
-With the light optimized the depth is nearly a free choice. From 0.25 to 2 W per beam at 1064 nm the clock pair of the D2 line in the light of an EOM lies between <!--v:range_lo_d2c-->0.015<!--/v--> and <!--v:range_hi_d2c-->0.018<!--/v-->. With its light held the design to build now keeps ⟨n⟩ below 1.5 times its value until the depth falls by <!--v:tol_lo_now-->17<!--/v--> or grows by <!--v:tol_hi_now-->27<!--/v--> percent. A lattice of another wavelength always needs other light. With it every scheme cools at least as far as at 1064 nm.
+With the light optimized the depth is nearly a free choice. From 0.25 to 2 W per beam at 1064 nm the clock pair of the D2 line in the light of an EOM lies between <!--v:range_lo_d2c-->0.015<!--/v--> and <!--v:range_hi_d2c-->0.018<!--/v-->. With its light held the design to build now keeps ⟨n⟩ below 1.5 times its value until the depth falls by <!--v:tol_lo_d2c-->16<!--/v--> or grows by <!--v:tol_hi_d2c-->41<!--/v--> percent. A lattice of another wavelength always needs other light. With it every scheme cools at least as far as at 1064 nm.
 
 ## The light optimized in each lattice
 
@@ -86,6 +86,6 @@ The photons matter more once the cooling light is off. An atom in the axial grou
 
 *__Fig. 28.6. Clouds followed for 50 ms,__ the lattice of the study (black) and the lattices in which ⟨n⟩ still falls after 10 ms. The color gives the depth of the lattice.*
 
-The cooling has nearly ended after 10 ms (Fig. 28.6). From then to 50 ms ⟨n⟩ of no cloud changes by more than <!--v:long_sigma-->1.9<!--/v--> standard errors. In the lattice of the study the design to build now has ⟨n⟩ = <!--v:long_10_d2_tone-->0.024<!--/v--> after 10 ms and <!--v:long_50_d2_tone-->0.022<!--/v--> after 50 ms. Longer cooling loses atoms. This cloud has lost <!--v:long_lost_10_d2_tone-->2<!--/v--> percent of them after 10 ms and <!--v:long_lost_50_d2_tone-->6<!--/v--> percent after 50 ms.
+The cooling has nearly ended after 10 ms (Fig. 28.6). From then to 50 ms ⟨n⟩ of no cloud changes by more than <!--v:long_sigma-->1.9<!--/v--> standard errors. In the lattice of the study the design of [chapter 13](../13_second_drive/README.md) has ⟨n⟩ = <!--v:long_10_d2_tone-->0.024<!--/v--> after 10 ms and <!--v:long_50_d2_tone-->0.022<!--/v--> after 50 ms. Longer cooling loses atoms. This cloud has lost <!--v:long_lost_10_d2_tone-->2<!--/v--> percent of them after 10 ms and <!--v:long_lost_50_d2_tone-->6<!--/v--> percent after 50 ms.
 
 The [appendix](APPENDIX.md) gives the quantum jumps of the lattice photons and the searches. The [validation](VALIDATION.md) holds their tests.

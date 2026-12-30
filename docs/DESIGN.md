@@ -1,6 +1,16 @@
 # Design choices
 
-The apparatus and the model rest on a few choices that every chapter inherits. This page gives the physical basis of each choice and its alternatives.
+The apparatus and the model rest on a few choices. This page begins with the design to build now and then gives the physical basis of each choice and its alternatives.
+
+## The design to build now
+
+![The path of the cooling light through the modulators and the fiber](../images/optics_path.png)
+
+*__Fig. 1. The design to build now.__ One laser, one electro-optic modulator (EOM) with two drives and one acousto-optic modulator (AOM) make the five tones, in a field along the fiber. The width of each line follows the logarithm of its power ([modulators](MODULATORS.md#the-path-of-the-cooling-light)).*
+
+The design cools the clock pair |1,−1⟩, |2,+1⟩ on the D2 line. The laser at 780 nm is the control and stands <!--v:light_laser-->156<!--/v--> MHz below the transition F = 2 → F′ = 3 of the free atom. The EOM has one drive at <!--v:light_f1-->7.10<!--/v--> GHz with the index <!--v:light_beta-->0.30<!--/v--> and one at <!--v:light_f2-->6.58<!--/v--> GHz with the index <!--v:light_beta2-->0.077<!--/v-->. Half of the light returns through the AOM, which shifts it by <!--v:light_shift-->−267<!--/v--> MHz. The field is <!--v:light_field-->4.4<!--/v--> G.
+
+In ideal conditions the cloud ends at ⟨n⟩ = <!--v:fair_ideal_cn-->0.016<!--/v-->, the mean from 7 to 10 ms of cooling. [Chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike) finds these settings, and [chapter 24](../chapters/24_tolerances/README.md) gives the tolerance of each parameter of the light. They have to be optimized again for the returned light and the purity of a real apparatus ([first experiment](FIRST_EXPERIMENT.md#order-of-the-measurements)). [Simulation of one apparatus](TESTING.md#simulation-of-one-apparatus) prints every tone and cools a cloud in this light.
 
 ## Laboratory frame and notation
 
@@ -28,13 +38,13 @@ EIT cooling and Raman sideband cooling both remove motional quanta through a two
 
 One setting of EIT cooling therefore serves many axial temperatures. The optimum of chapter 7 was found at 200/30 µK. An atom that starts from ⟨n⟩ = <!--v:transfer_nh-->3.97<!--/v--> reaches <!--v:transfer_h-->6.3 × 10⁻³<!--/v--> with it, against <!--v:own_h-->5.5 × 10⁻³<!--/v--> with the settings found for that start. From ⟨n⟩ = <!--v:transfer_nc-->0.63<!--/v--> the two values are <!--v:transfer_c-->4.8 × 10⁻³<!--/v--> and <!--v:own_c-->4.5 × 10⁻³<!--/v--> ([chapter 7](../chapters/07_f1_interference/README.md)).
 
-The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. [Chapter 37](../chapters/37_best_scheme/README.md) compares both schemes for the moving cloud, with the settings of each optimized for every condition. The Raman pulses end lower under all of them. They need a program optimized for the whole cloud, a further laser and a timed sequence, and EIT cooling needs none of these.
+The argument is weaker across the core (Fig. 2). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. [Chapter 37](../chapters/37_best_scheme/README.md) compares both schemes for the moving cloud, with the settings of each optimized for every condition. In ⁸⁷Rb the Raman pulses end lower under each condition alone, and with light of the same laser in <!--v:pulses_near_wins-->24<!--/v--> of 32 likely sets of conditions. They need a timed sequence, with a further laser or with light of the cooling laser through AOMs.
 
 <img src="../images/schemes.png" alt="The red sideband of an atom across the core, and the resonances that cool it" width="430">
 
-*__Fig. 1. The cooling resonance across the core.__ The red sideband of an atom lies at the local axial frequency (dashed). The narrow resonance of EIT cooling (solid, with its width) is computed at the settings of chapter 10. In Raman sideband cooling the lasers or the field fix the resonance (dotted, at an arbitrary value). The shaded area is the radial distribution of the atoms at 200/30 µK.*
+*__Fig. 2. The cooling resonance across the core.__ The red sideband of an atom lies at the local axial frequency (dashed). The narrow resonance of EIT cooling (solid, with its width) is computed at the settings of chapter 10. In Raman sideband cooling the lasers or the field fix the resonance (dotted, at an arbitrary value). The shaded area is the radial distribution of the atoms at 200/30 µK.*
 
-A second radio-frequency tone on the AOM brings back further probe lines, resonant with the red sideband at other distances from the axis. The probe of one line excites the atoms that another cools. In [chapter 18](../chapters/18_initial_temperature/README.md#a-second-drive-tone-on-the-aom) no cloud gains from the second tone around the settings of one tone.
+A second radio-frequency tone on the AOM brings back further probe lines, resonant with the red sideband at other distances from the axis. The probe of one line excites the atoms that another cools. In [chapter 18](../chapters/18_initial_temperature/README.md#second-drive-tone-on-the-aom) no cloud gains from the second tone around the settings of one tone.
 
 ## Cooling inside the fiber
 
@@ -62,11 +72,11 @@ Our group studies two ways to improve the axial cooling of a cloud. A lattice in
 
 ![The excited sublevels of the D1 and the D2 line on one frequency scale](../images/lines.png)
 
-*__Fig. 2. The excited levels of the two lines.__ (a) The D1 line. (b) The D2 line. Each sublevel is drawn without the light of the lattice (gray) and at an antinode on the axis (thick), from the diagonalization near zero field. The dashed line is the frequency at which the probe and the control meet at the optimum of each line.*
+*__Fig. 3. The excited levels of the two lines.__ (a) The D1 line. (b) The D2 line. Each sublevel is drawn without the light of the lattice (gray) and at an antinode on the axis (thick), from the diagonalization near zero field. The dashed line is the frequency at which the probe and the control meet at the optimum of each line.*
 
-The lasers of the apparatus work at 780 nm. The design to build now therefore cools the moving cloud on the D2 line, to ⟨n⟩ = <!--v:design_now-->(2.7 ± 0.1) × 10⁻²<!--/v--> ([chapter 13](../chapters/13_second_drive/README.md)). With optimized light the clock pair reaches <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> on the D2 line and <!--v:eq_d1_clock_eom_pure-->0.020<!--/v--> on the D1 line. Independent tones bring it to <!--v:eq_d2_clock_aoms_pure-->0.011<!--/v--> and <!--v:eq_d1_clock_aoms_pure-->0.015<!--/v--> ([chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike)). The D1 line at 795 nm is the model system. In the long-term design it cools, since one probe serves more atoms ([chapter 26](../chapters/26_optical_depth/README.md)). Light at 780 nm empties |1,0⟩. The cloud reaches <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at the clock field ([chapter 12](../chapters/12_pump_laser/README.md)) and <!--v:eq_d1_clock_laser_pure-->0.016<!--/v--> in light optimized over all fields. This takes a second laser and an AOM near 480 MHz. A further tone brings this clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)). In circular lattice light the stretched pair ends at <!--v:use_circle_d1-->0.0034<!--/v--> with one laser and at <!--v:use_circle_free-->0.0026<!--/v--> with free tones ([chapter 39](../chapters/39_circular_lattice/README.md#the-stretched-pair-in-circular-light)).
+The lasers of the apparatus work at 780 nm. The design to build now therefore cools the moving cloud on the D2 line. With optimized light the clock pair reaches <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> on the D2 line and <!--v:eq_d1_clock_eom_pure-->0.020<!--/v--> on the D1 line. Independent tones bring it to <!--v:eq_d2_clock_aoms_pure-->0.011<!--/v--> and <!--v:eq_d1_clock_aoms_pure-->0.015<!--/v--> ([chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike)). The D1 line at 795 nm is the model system. In the long-term design it cools, since one probe serves more atoms ([chapter 26](../chapters/26_optical_depth/README.md)). Light at 780 nm empties |1,0⟩. The cloud reaches <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at the clock field ([chapter 12](../chapters/12_pump_laser/README.md)) and <!--v:eq_d1_clock_laser_pure-->0.016<!--/v--> in light optimized over all fields. This takes a second laser and an AOM near 480 MHz. A further tone brings this clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#light-shift-by-a-further-tone)). In circular lattice light the stretched pair ends at <!--v:use_circle_d1-->0.0034<!--/v--> with one laser and at <!--v:use_circle_free-->0.0026<!--/v--> with free tones ([chapter 39](../chapters/39_circular_lattice/README.md#the-stretched-pair-in-circular-light)).
 
-On the D1 line F′ = 1 lies 817 MHz from F′ = 2 (Fig. 2). On the D2 line the neighbors of F′ = 2 lie 157 and 267 MHz away [Steck]. The transition F = 2 → F′ = 3 has no dark superposition of the F = 2 sublevels, so that light near it scatters from every atom in F = 2. The tensor polarizability vanishes for 5P₁/₂ and splits the sublevels of 5P₃/₂.
+On the D1 line F′ = 1 lies 817 MHz from F′ = 2 (Fig. 3). On the D2 line the neighbors of F′ = 2 lie 157 and 267 MHz away [Steck]. The transition F = 2 → F′ = 3 has no dark superposition of the F = 2 sublevels, so that light near it scatters from every atom in F = 2. The tensor polarizability vanishes for 5P₁/₂ and splits the sublevels of 5P₃/₂.
 
 ## Isotope
 
@@ -90,7 +100,7 @@ A shorter wavelength cools further. At <!--v:tw_nm-->852<!--/v--> nm the depth o
 
 Each lattice beam carries 0.5 W in the fiber. A weaker lattice loses atoms, and a deeper one at 1064 nm mixes the excited sublevels of the D2 line ([chapter 16](../chapters/16_light_powers/README.md#the-power-of-the-lattice)). A field of about 10 G separates them again ([chapter 28](../chapters/28_lattice_map/README.md#the-tensor-light-shift)). With light set for it ⟨n⟩ of the clock pair lies between <!--v:lat_range_lo_d2c-->0.015<!--/v--> and <!--v:lat_range_hi_d2c-->0.018<!--/v--> from 0.25 to 2 W per beam.
 
-The light has to match the depth at the atoms. With its light held the design to build now tolerates a depth that is lower by <!--v:lat_tol_lo_now-->17<!--/v--> or higher by <!--v:lat_tol_hi_now-->27<!--/v--> percent ([chapter 28](../chapters/28_lattice_map/README.md#the-light-held-while-the-depth-changes)). An uncertain depth calls for light set for the lowest one.
+The light has to match the depth at the atoms. With its light held the design to build now tolerates a depth that is lower by <!--v:lat_tol_lo_d2c-->16<!--/v--> or higher by <!--v:lat_tol_hi_d2c-->41<!--/v--> percent ([chapter 28](../chapters/28_lattice_map/README.md#the-light-held-while-the-depth-changes)). An uncertain depth calls for light set for the lowest one.
 
 ## Polarization of the lattice
 
@@ -100,11 +110,11 @@ The design to build now keeps linear and parallel lattice light, which has no ve
 
 <img src="../images/pairs.png" alt="The shift of the two-photon resonance of four pairs of ground sublevels against the error of the field" width="430">
 
-*__Fig. 3. The two-photon resonances in a field that errs.__ The shift of the resonance of each pair, from the diagonalization at the depth of the lattice. The dotted line is the width of the narrow resonance at the optimum of chapter 7. A pair keeps the cooling as long as its line stays well below it.*
+*__Fig. 4. The two-photon resonances in a field that errs.__ The shift of the resonance of each pair, from the diagonalization at the depth of the lattice. The dotted line is the width of the narrow resonance at the optimum of chapter 7. A pair keeps the cooling as long as its line stays well below it.*
 
-The dark state is a superposition of two ground sublevels, and the cooling needs their two-photon resonance to stay where the settings place it. For the clock pair |1,−1⟩ and |2,+1⟩ the Zeeman shifts nearly cancel, since g_F m_F is +1/2 for both. The resonance moves by 2.8 Hz/mG near zero field and is stationary at the clock field of 3.23 G. A stretched pair moves by 1.40 or 2.10 kHz/mG, about five hundred times faster (Fig. 3). The same tones drive the second Λ system of |1,0⟩ and |2,+2⟩, which moves by 1.40 kHz/mG and sets the field tolerance near zero field ([chapter 6](../chapters/06_second_dark_state/README.md)).
+The dark state is a superposition of two ground sublevels, and the cooling needs their two-photon resonance to stay where the settings place it. For the clock pair |1,−1⟩ and |2,+1⟩ the Zeeman shifts nearly cancel, since g_F m_F is +1/2 for both. The resonance moves by 2.8 Hz/mG near zero field and is stationary at the clock field of 3.23 G. A stretched pair moves by 1.40 or 2.10 kHz/mG, about five hundred times faster (Fig. 4). The same tones drive the second Λ system of |1,0⟩ and |2,+2⟩, which moves by 1.40 kHz/mG and sets the field tolerance near zero field ([chapter 6](../chapters/06_second_dark_state/README.md)).
 
-A memory on this pair uses |1,−1⟩ as its initial state, where the cooling leaves <!--v:use_home-->98<!--/v--> percent of the atoms ([applications](APPLICATIONS.md#a-memory-for-light)).
+A memory on this pair uses |1,−1⟩ as its initial state, where the cooling leaves <!--v:use_home-->98<!--/v--> percent of the atoms ([applications](APPLICATIONS.md#optical-memory)).
 
 ## Magnetic field direction
 
@@ -126,11 +136,11 @@ The clock pair shifts by nearly the same amount in either field. Its two-photon 
 
 ## Two field configurations
 
-Without a pump the searches find two optima of the field along the fiber (Fig. 4). For one atom on the axis they lie at <!--v:low_B-->+59 mG<!--/v--> and <!--v:high_B-->+30.0 G<!--/v-->, with ⟨n⟩ after 10 ms of <!--v:low_n-->5.2 × 10⁻³<!--/v--> and <!--v:high_n-->8.2 × 10⁻³<!--/v-->.
+Without a pump the searches find two optima of the field along the fiber (Fig. 5). For one atom on the axis they lie at <!--v:low_B-->+59 mG<!--/v--> and <!--v:high_B-->+30.0 G<!--/v-->, with ⟨n⟩ after 10 ms of <!--v:low_n-->5.2 × 10⁻³<!--/v--> and <!--v:high_n-->8.2 × 10⁻³<!--/v-->.
 
 ![⟨n⟩ and the populations after 10 ms against the field at the two optima of chapter 7](../chapters/07_f1_interference/images/fig8_two_optima.png)
 
-*__Fig. 4. The two optima of the field,__ from [chapter 7](../chapters/07_f1_interference/README.md#high-field-optimum) for one atom on the axis of the D1 line.*
+*__Fig. 5. The two optima of the field,__ from [chapter 7](../chapters/07_f1_interference/README.md#high-field-optimum) for one atom on the axis of the D1 line.*
 
 Near zero field the second Λ system lies near two-photon resonance with the clock pair, so that it cools the atoms that decay into |1,0⟩ where they are. The field must be held to some ten milligauss in every direction. A quasi-static noise of <!--v:noise_axial7-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩ of one atom on the axis, with the tones held. In the moving cloud an error of 20 mG changes ⟨n⟩ by at most <!--v:cloud_held-->12<!--/v--> percent ([chapter 11](../chapters/11_d2_line/README.md#tolerance-to-the-field)).
 
@@ -150,7 +160,7 @@ A pump relaxes the choice. A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ an
 
 ![The mean axial occupation of four cooling schemes against an error of the field, and the time of the memory against the gradient of the field, with the fields measured in laboratories without and with a magnetic shield](../chapters/39_circular_lattice/images/fig6_shield.png)
 
-*__Fig. 5. What needs a magnetic shield.__ (a) ⟨n⟩ of the moving clouds on the D₂ line against an error of the field along the fiber. (b) The time up to which 90 percent of a stored pulse come back against the gradient of the field, for clouds of three rms lengths. The gray areas are measured fields ([chapter 39](../chapters/39_circular_lattice/README.md#the-field-without-and-with-a-shield)).*
+*__Fig. 6. What needs a magnetic shield.__ (a) ⟨n⟩ of the moving clouds on the D₂ line against an error of the field along the fiber. (b) The time up to which 90 percent of a stored pulse come back against the gradient of the field, for clouds of three rms lengths. The gray areas are measured fields ([chapter 39](../chapters/39_circular_lattice/README.md#the-field-without-and-with-a-shield)).*
 
 The cooling needs no shield. The clock pair with a pump tolerates an error of 1 G. The stretched pair tolerates <!--v:use_bear_stretched-->11<!--/v--> mG and the Raman pulses on |1,−1⟩ <!--v:use_bear_end-->27<!--/v--> mG before ⟨n⟩ doubles. Feedback to coils holds the field within 0.5 mG in an open laboratory.
 
@@ -170,7 +180,7 @@ Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not cou
 
 The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The other assignment, with settings of its own, is [an open question](OPEN_QUESTIONS.md#5-the-probe-and-the-control-swapped).
 
-## A vertical fiber
+## Vertical fiber
 
 The fiber stands vertically below the molasses, so that gravity acts along the lattice. It raises the minimum of each site by <!--v:gravity_site-->1.14<!--/v--> kHz above that of the site below, against a depth of <!--v:gravity_depth-->11.19<!--/v--> MHz. It shifts each minimum down by <!--v:gravity_sag-->2.7<!--/v--> pm, against a zero-point amplitude of <!--v:gravity_x0-->13.9<!--/v--> nm, and couples neighboring axial levels by <!--v:gravity_coupling-->30<!--/v--> Hz at an axial frequency of <!--v:gravity_nu-->301<!--/v--> kHz. The barrier toward the site below falls by <!--v:gravity_barrier-->5 × 10⁻⁵<!--/v--> of the depth. Gravity therefore leaves the cooling unchanged, and the model omits it.
 
@@ -184,13 +194,13 @@ It is highest with the retro-reflection at the end nearer the atoms. The transmi
 
 ## Back-reflection and the acousto-optic frequency shift
 
-One laser, one fiber EOM and a retro-reflection through an AOM generate the tones of the scheme (Fig. 6). The forward beam carries the carrier of the EOM as the control and its +1 sideband as the F = 1 repumper. After a double pass through the AOM and a quarter-wave plate, a fraction R of it returns along −z shifted by f_A. Its carrier is then the F = 2 repumper and its +1 sideband the probe.
+One laser, one fiber EOM and a retro-reflection through an AOM generate the tones of the scheme (Fig. 1). The forward beam carries the carrier of the EOM as the control and its +1 sideband as the F = 1 repumper. After a double pass through the AOM and a quarter-wave plate, a fraction R of it returns along −z shifted by f_A. Its carrier is then the F = 2 repumper and its +1 sideband the probe. With ν_L the frequency of the laser the four tones are
 
-![The path of the cooling light through the modulators and the fiber](../images/optics_path.png)
+```math
+\underbrace{\nu_\mathrm{L}}_{\text{control}},\quad \underbrace{\nu_\mathrm{L} + f_\mathrm{EOM}}_{\text{F = 1 repumper}} \quad (+z) \qquad \text{and} \qquad \underbrace{\nu_\mathrm{L} + f_A}_{\text{F = 2 repumper}},\quad \underbrace{\nu_\mathrm{L} + f_A + f_\mathrm{EOM}}_{\text{probe}} \quad (-z).
+```
 
-*__Fig. 6. The path of the cooling light in the design to build now.__ A second drive of the EOM adds the pump. The width of each line is proportional to the logarithm of its power ([modulators](MODULATORS.md#the-path-of-the-cooling-light)).*
-
-The tones are phase coherent, as the dark state requires, without a second laser locked to the first. No standing wave of the cooling light forms, since the AOM returns it at other frequencies and the quarter-wave plate with the opposite circular polarization. Otherwise each tone would form a standing wave of period 398 nm, and every site of the lattice would see another intensity. One percent of the control, reflected at its own frequency, raises ⟨n⟩ of the design to build now to <!--v:sw_1-->0.063<!--/v--> ([chapter 27](../chapters/27_dark_states/README.md#a-standing-wave-of-the-control)).
+The tones are phase coherent, as the dark state requires, without a second laser locked to the first. No standing wave of the cooling light forms, since the AOM returns it at other frequencies and the quarter-wave plate with the opposite circular polarization. Otherwise each tone would form a standing wave of period 398 nm, and every site of the lattice would see another intensity. One percent of the control, reflected at its own frequency, raises ⟨n⟩ of the design to build now by a factor of <!--v:cc_sw1_now-->3.5 ± 0.2<!--/v--> ([chapter 27](../chapters/27_dark_states/README.md#standing-wave-of-the-control)).
 
 The tones are then tied together through f_EOM, f_A and R. Nearly every search ends at the bound R = 0.5. R has not been measured in the apparatus ([limitations](LIMITATIONS.md#back-reflection)). The default optima of chapters 4 to 10 place the radio frequency of the AOM between <!--v:aom_rf_low-->450<!--/v--> and <!--v:aom_rf_high-->492<!--/v--> MHz. On the D2 line it lies near 134 MHz ([chapter 24](../chapters/24_tolerances/README.md#the-aom-of-the-returned-beam)).
 
@@ -211,7 +221,7 @@ The probe is the upper sideband of the backward beam and the control the carrier
 f_\mathrm{EOM} + f_A \approx 6.83\ \mathrm{GHz}.
 ```
 
-With f_A < 0 the backward carrier lies |f_A| below the control. As the F = 2 repumper it can then be tuned close to the transitions of F = 2 to F′ = 1, about 0.8 GHz below F′ = 2 on the D1 line. Being σ⁺, it is the only tone that empties |2,−2⟩. The control empties |2,−1⟩, |2,0⟩ and |2,+2⟩, and the probe |1,+1⟩. The sublevel |1,0⟩ is the dark state of the second Λ system and is cooled where it is. The F = 1 repumper lies far from every transition it can drive and repumps nothing at the optimum. As the upper sideband of the forward beam it cannot be removed. It scatters from |1,−1⟩, the main component of the dark state, faster than any other tone ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Without it the moving cloud of the design to build now would end at <!--v:free_lines-->0.019<!--/v--> in place of <!--v:best_tone-->0.027<!--/v--> ([chapter 32](../chapters/32_free_tones/README.md#which-freedom-counts)).
+With f_A < 0 the backward carrier lies |f_A| below the control. As the F = 2 repumper it can then be tuned close to the transitions of F = 2 to F′ = 1, about 0.8 GHz below F′ = 2 on the D1 line. Being σ⁺, it is the only tone that empties |2,−2⟩. The control empties |2,−1⟩, |2,0⟩ and |2,+2⟩, and the probe |1,+1⟩. The sublevel |1,0⟩ is the dark state of the second Λ system and is cooled where it is. The F = 1 repumper lies far from every transition it can drive and repumps nothing at the optimum. As the upper sideband of the forward beam it cannot be removed. It scatters from |1,−1⟩, the main component of the dark state, faster than any other tone ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Without it the moving cloud of the design to build now would end at <!--v:free_lines-->0.013<!--/v--> in place of <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> ([chapter 32](../chapters/32_free_tones/README.md#contribution-of-each-free-tone)).
 
 With f_A > 0 the F = 2 repumper would lie above F′ = 2, far from every F = 2 transition, and no tone would empty |2,−2⟩. The searches of chapters 4 to 7 allow either sign and settle at f_A = <!--v:aom_low-->−0.89<!--/v--> to <!--v:aom_high-->−1.02<!--/v--> GHz for the three initial temperatures. This shift is a double pass in the order −1 of a modulator driven at <!--v:drive_low-->444<!--/v--> to <!--v:drive_high-->511<!--/v--> MHz. A quadruple pass would halve this frequency, to <!--v:drive4_low-->222<!--/v--> to <!--v:drive4_high-->255<!--/v--> MHz.
 
@@ -249,7 +259,7 @@ The excited sublevel |2′,+2⟩ is the only one that σ⁺ light reaches from |
 
 With the field near the fiber both beams are σ⁺ and the control drives |2,+1⟩. They pump every sublevel toward m = +2, and |2,+2⟩ collects the atoms. A tilt of the field by some ten degrees gives the control a π part, which empties |2,+2⟩. With the field across the fiber the control drives |2,+2⟩ with π light. Every beam along the fiber then has σ⁺ and σ⁻ parts of almost equal strength, and the atoms spread over more sublevels.
 
-[Chapter 17](../chapters/17_stretched_pair/README.md) computes both. The pair near the fiber cools better, and on both lines it cools the cloud further and faster than the clock pair. It needs a steady field. Its two-photon resonance moves by 1.40 kHz/mG, as that of the second Λ system of the clock scheme does (Fig. 3).
+[Chapter 17](../chapters/17_stretched_pair/README.md) computes both. The pair near the fiber cools better, and on both lines it cools the cloud further and faster than the clock pair. It needs a steady field. Its two-photon resonance moves by 1.40 kHz/mG, as that of the second Λ system of the clock scheme does (Fig. 4).
 
 ## References
 

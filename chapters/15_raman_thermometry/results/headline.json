@@ -1,6 +1,7 @@
 {
  "n_10ms": 0.02219052405680014,
- "label": "reads %s",
+ "over": 0.8237500230271442,
+ "label": "reads 0.8 \u27e8n\u27e9",
  "start": "default",
- "what": "the Raman reading of the D2 line, second tone on the EOM"
+ "what": "the Raman reading over <n> of all the atoms, D2 line, the design of chapter 13"
 }

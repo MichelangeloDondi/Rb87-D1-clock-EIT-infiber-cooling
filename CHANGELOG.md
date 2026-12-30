@@ -2,6 +2,33 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.2.0
+
+The design to build now is one light in every chapter, figure and table that names it. An empirical formula gives the ⟨n⟩ of optimized light for a measured apparatus.
+
+![The mean axial occupation of the formula against that of the clouds for both pairs, and the part that each source of heat adds](chapters/24_tolerances/images/fig4_law.png)
+
+**New:**
+
+- [Chapter 24](chapters/24_tolerances/README.md#empirical-formula-for-a-measured-apparatus) gives ⟨n⟩ of either pair in optimized light from four properties of the apparatus: the returned light, the light in LP₀₂, the partners in a site and the purity. For the clock pair the formula holds within 16 percent rms over 32 likely sets of conditions. The purity has a first-order Sobol index of 36 percent and the returned light one of 23 percent.
+- The same chapter follows the light of the ideal conditions, left unchanged, in these 32 sets. The clock pair then has a median of 1.8, against 0.063 in light optimized for each set.
+- [Chapter 47](chapters/47_launch/README.md#the-likely-sets-of-conditions) puts an iris in front of every launch lens in these sets. The median falls from 0.063 to 0.051, and 68 percent of the sets lie between 0.038 and 0.067 in place of 0.041 and 0.085.
+- [Limitations](docs/LIMITATIONS.md#main-assumptions) weighs eighteen assumptions for this design and for the stretched pair of the same modulator, each with one of them changed and the light held.
+- [`latex/commands.tex`](latex/README.md) holds all that a page of the LaTeX version needs, so that it compiles in other documents.
+- `simulate.py` and `experiment.py` refuse numbers outside the range of the model.
+
+**Changed:**
+
+- Section titles are technical terms, and the links to the sections change with them.
+
+**Fixed:**
+
+- The pages had called two lights the design to build now, that of chapter 13 with ⟨n⟩ = 0.027 and that of chapter 14 with 0.016. The name now stands for the second one alone, and the first is the design of chapter 13.
+- The tables for the control system in [chapter 41](chapters/41_sequences/README.md) hold the fields of this design and of the memory, 4.39 G and 5.25 G in place of 3.23 G and 4.40 G.
+- With this light chapters [24](chapters/24_tolerances/README.md) and [41](chapters/41_sequences/README.md) compute the tolerances and the tuning, and chapters [43](chapters/43_claims/README.md) and [45](chapters/45_lattice_light/README.md) the errors of the readings. With 10⁵ atoms two readings give the share of the excited atoms within 5 percent in place of 3.
+- The first page names its ⟨n⟩ as the mean from 7 to 10 ms and marks the configurations that the hottest atoms warm.
+- Every program uses one thread for its matrices, so that a new chapter is drawn in one minute in place of seven.
+
 ## 3.1.1
 
 The hottest atoms of the start. The clouds keep 16 axial levels, and the atoms that start above them now have a test of their own.
@@ -47,7 +74,7 @@ Two corrections. A sensor of heating now follows the axial levels one by one, an
 
 **Fixed:**
 
-- [Chapter 40](chapters/40_uses/README.md#a-sensor-of-heating) had turned the count of atoms above the axial ground level into quanta as for thermal populations. A collision lifts an atom by several levels at once, and intensity noise lifts it by two. The populations of the levels are now followed for each kind of heating ([Eq. A40.5](chapters/40_uses/APPENDIX.md#c-the-counting-error)).
+- [Chapter 40](chapters/40_uses/README.md#sensor-of-heating) had turned the count of atoms above the axial ground level into quanta as for thermal populations. A collision lifts an atom by several levels at once, and intensity noise lifts it by two. The populations of the levels are now followed for each kind of heating ([Eq. A40.5](chapters/40_uses/APPENDIX.md#c-the-counting-error)).
 - The best cloud of 1.1 mm then holds about 2500 atoms in place of 600. In one run it resolves 0.11 quanta per second of a lattice that shakes, in place of 0.21, and 0.20 quanta per second of intensity noise. With one atom in each site 10⁴ atoms resolve intensity noise of −130 dB/Hz in place of −133.
 - [Chapter 19](chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) follows the Gaussian beams through five fibers of about 100 mm. [The fiber in the vacuum chamber](docs/APPARATUS.md#the-guided-mode) is longer. The page now says that each length stands for one set of phases of the modes. For ten lengths near 1 m and 1.5 m the estimate lies between 0.027 and 0.052, within the span of the short fibers.
 
@@ -71,7 +98,7 @@ One page now holds the numbers of a first experiment. The launch of the cooling 
 **Changed:**
 
 - [Applications](docs/APPLICATIONS.md) states what each use gains, takes and gives up. It no longer discusses registers of single atoms.
-- The atoms of a shared site heat each other by 19 quanta per second for each partner. [Chapter 40](chapters/40_uses/README.md#a-sensor-of-heating) had left this out for a sensor of heating. The best cloud of 1.1 mm holds about 600 atoms and resolves 0.21 quanta per second in one run. The former value of 0.022 holds for 10⁴ atoms with one in each site.
+- The atoms of a shared site heat each other by 19 quanta per second for each partner. [Chapter 40](chapters/40_uses/README.md#sensor-of-heating) had left this out for a sensor of heating. The best cloud of 1.1 mm holds about 600 atoms and resolves 0.21 quanta per second in one run. The former value of 0.022 holds for 10⁴ atoms with one in each site.
 - Chapter 40 takes the cloud in light of 20 dB, with ⟨n⟩ = 0.023 in place of 0.027.
 - Wave functions in three dimensions for 39 sets of settings give 0.99 ± 0.05 times the ⟨n⟩ of classical orbits, in place of 1.02 ± 0.08 for 26 sets ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).
 - The errors of the simulated runs come from whole runs drawn again. They change by less than a fifth.
@@ -95,7 +122,7 @@ Searches from settings spread over the whole range found better light for the cl
 
 - [Chapter 37](chapters/37_best_scheme/VALIDATION.md#f-one-atom-in-an-optical-tweezer) computes the published EIT cooling of one atom in an optical tweezer. The model ends at 0.57 ± 0.01 and 1.07 ± 0.02 for two angles of the probe, against 1.18 ± 0.05 measured and 0.002 for three levels.
 - [Chapter 43](chapters/43_claims/README.md#the-motion-across-the-core) cancels the light shift of the clock pair and optimizes every other setting again. The pair ends at 0.020 in place of 0.013.
-- `simulate.py --elsewhere` tests whether other settings cool better ([testing](docs/TESTING.md#whether-the-light-is-the-best-one)).
+- `simulate.py --elsewhere` tests whether other settings cool better ([testing](docs/TESTING.md#test-of-the-optimum)).
 - Wave functions in three dimensions for 26 configurations give 1.02 ± 0.08 times the ⟨n⟩ of classical orbits ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).
 
 ![The mean axial occupation of the clock pair and of the stretched pair against the share of the light in the second guided mode, with one phase between the modes in both cooling beams and with a phase of its own in the returned light](https://raw.githubusercontent.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/v3.0.1/chapters/19_guided_mode/images/fig5_returned.png)
@@ -124,7 +151,7 @@ Cesium joins the two isotopes of rubidium, and one command now follows the same 
 
 [Chapter 46](chapters/46_cesium/README.md) puts ¹³³Cs into the same lattice and cools it with free tones at 895 and 852 nm, with every setting optimized as for rubidium. In pure light the stretched pair of cesium ends at 0.0029 on the D1 line and at 0.0042 on the D2 line, against 0.0044 and 0.0058 for ⁸⁷Rb. The lattice shifts the lines of cesium less, so that the narrow resonance stays closer to the red sideband across the core. No pump fills the clock pair of cesium, and its other pairs take a field that repeats within about 10 mG. The polarizabilities, the collisions and the lines of cesium stand in `core/`, and `ISOTOPE = 133` in `config.py` selects them. The polarizabilities give two published wavelengths.
 
-[`experiment.py`](experiment.py) loads atoms from the molasses into the moving lattice, cools them in the core, collects them in one sublevel and counts them with sweeps on both sidebands. A quarter of the light returns, and the atoms collide and are heated by the lattice. In light of 20 dB they end at ⟨n⟩ = 0.045 ± 0.002, and the counts give 0.039 ± 0.002, since the hotter atoms are counted in part only ([testing](docs/TESTING.md#the-whole-experiment-in-one-command)).
+[`experiment.py`](experiment.py) loads atoms from the molasses into the moving lattice, cools them in the core, collects them in one sublevel and counts them with sweeps on both sidebands. A quarter of the light returns, and the atoms collide and are heated by the lattice. In light of 20 dB they end at ⟨n⟩ = 0.045 ± 0.002, and the counts give 0.039 ± 0.002, since the hotter atoms are counted in part only ([testing](docs/TESTING.md#simulation-of-the-experiment)).
 
 ![The mean axial occupation of the simulated atoms during the cooling, the atoms counted after each sweep, and the mean axial occupation from the counts against that of the atoms](images/experiment.png)
 
@@ -165,7 +192,7 @@ EIT cooling and Raman pulses now cool the same clouds in the same apparatus, wit
 
 The first page orders the configurations by the electro-optic modulators (EOMs) of their cooling light, each with and without a magnetic shield. It counts the EOM of the pulses that read ⟨n⟩ as well.
 
-An EOM for each beam makes the independent tones of ⁸⁷Rb ([chapter 33](chapters/33_aom_light/README.md#an-electro-optic-modulator-for-each-beam)). In fields of 23 to 29 G the clock pair then ends at 0.011 in place of 0.016, and at 10 dB at 0.023 in place of 0.064.
+An EOM for each beam makes the independent tones of ⁸⁷Rb ([chapter 33](chapters/33_aom_light/README.md#electro-optic-modulator-in-each-beam)). In fields of 23 to 29 G the clock pair then ends at 0.011 in place of 0.016, and at 10 dB at 0.023 in place of 0.064.
 
 The AOM of the design to build now has its best drive at 134 MHz in place of 99 MHz. ⟨n⟩ falls from 0.024 to 0.016 in pure light and from 0.12 to 0.064 at 10 dB ([chapter 24](chapters/24_tolerances/README.md#the-aom-of-the-returned-beam)).
 
@@ -187,7 +214,7 @@ Every comparison of the study now shows light that is optimized for the case at 
 
 *⟨n⟩ on the D2 line with one condition of the apparatus changed at a time.*
 
-[Chapter 24](chapters/24_tolerances/README.md#light-optimized-for-each-apparatus) searches the light again for each of 32 likely apparatus. With one EOM the median ⟨n⟩ of the clock pair is 0.078 in place of 0.17, and that of the stretched pair 0.031 in place of 0.048. The returned light accounts for about half of the spread of the clock pair.
+[Chapter 24](chapters/24_tolerances/README.md#unmeasured-properties-of-the-apparatus) searches the light again for each of 32 likely apparatus. With one EOM the median ⟨n⟩ of the clock pair is 0.078 in place of 0.17, and that of the stretched pair 0.031 in place of 0.048. The returned light accounts for about half of the spread of the clock pair.
 
 [Chapter 33](chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor) compares ⁸⁵Rb and ⁸⁷Rb from the same vapor, which gives 2.6 times more ⁸⁵Rb, in the light of an AOM for each tone. With one atom in a site the stretched pair of ⁸⁵Rb ends at 0.0083 in place of 0.012 on the D1 line and at 0.023 in place of 0.027 on the D2 line, after the same search as for ⁸⁷Rb. In the clouds from the same vapor the two isotopes end equally cold on the D1 line. The collisions of ⁸⁵Rb are now computed.
 
@@ -269,7 +296,7 @@ With a reflected power of 10⁻⁴ a lattice at 5.3 cm/s brings 54 percent of th
 
 ![The frequency difference of the lattice beams for the motions, and what arrives in the core against the reflected power](chapters/20_transport/images/fig3_stray.png)
 
-*Motions of the lattice with a stray reflection of one beam. [Chapter 20](chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam) describes the figure.*
+*Motions of the lattice with a stray reflection of one beam. [Chapter 20](chapters/20_transport/README.md#stray-reflection-of-a-lattice-beam) describes the figure.*
 
 Chapter 34 no longer sets the D2 line against an atom without the level F′ = 3, in which the light had been held. The D1 line with and without the shifting tone makes the same point with a real atom and every setting optimized (0.0049 against 0.015).
 

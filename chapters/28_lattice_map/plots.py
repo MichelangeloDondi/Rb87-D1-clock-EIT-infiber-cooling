@@ -24,7 +24,7 @@ import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from core import constants as C, curves, figures, motion as MO, optimize as O, pages, polarizability as PZ, structure, style, trap          # noqa: E402
 from core.lattice_photons import spin_shares                       # noqa: E402
-from core.lattice_maps import COLUMNS, DESIGN, FACTOR, SCHEMES, TAGS, against_depth, against_wavelength, alike, bar, best, columns, draw_map, key, scheme_key, series, tolerance_bars, values          # noqa: E402
+from core.lattice_maps import COLUMNS, FACTOR, SCHEMES, TAGS, against_depth, against_wavelength, alike, bar, best, columns, draw_map, key, scheme_key, series, tolerance_bars, values          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 28
@@ -106,7 +106,6 @@ def held_figure(d):
         ax.xaxis.set_minor_locator(style.plt.NullLocator())
         ax.set_title(COLUMNS[c], fontsize=style.LABEL_PT, pad=5)
         style.panel(ax, "abc"[k], x=0.0, y=1.03)
-        ax.text(0.96, 0.95, "light held at its\noptimum for %.2f mK" % (1e-3 * trap.depth_uK(run.STUDY_W)), transform=ax.transAxes, ha="right", va="top", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
         if k:
             ax.tick_params(labelleft=False)
     first.set_ylabel("⟨n⟩ from 7 to 10 ms")
@@ -117,7 +116,7 @@ def held_figure(d):
     tolerance_bars(bx, RESULTS, names)
     bx.set_xlabel("depth over that of the study, with ⟨n⟩ below %.1f times its value there" % FACTOR)
     style.panel(bx, "d", x=-0.40, y=1.02)
-    scheme_key(fig, DESIGN in names, "light optimized at each depth", ncol=4)
+    scheme_key(fig, "light optimized at each depth", "light held at its optimum for %.2f mK" % (1e-3 * trap.depth_uK(run.STUDY_W)), ncol=4)
     figures.save(fig, IMAGES, "fig2_held", [os.path.join(RESULTS, n + ".json") for n in ("held", "equal", "pulses")])
 
 

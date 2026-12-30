@@ -6,7 +6,7 @@ Fig. 16.1 (images/fig1_powers.png): the returned fraction R against the coupling
 Fig. 16.2 (images/fig2_light.png): <n> and the loss of four clouds against R, with every setting optimized at each value and with those of R = 0.5.
 Fig. 16.3 (images/fig3_cause.png): the cloud at a low R with one repumper at a time at its power for R = 0.5.
 Fig. 16.4 (images/fig4_lattice.png): <n> and the loss against the power of each lattice beam, with the light optimized at each power (chapter 28).
-Fig. 16.5 (images/fig5_lowered.png): the design to build now in a lattice whose power falls after the capture, from two initial temperatures.
+Fig. 16.5 (images/fig5_lowered.png): the design of chapter 13 in a lattice whose power falls after the capture, from two initial temperatures.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -120,7 +120,7 @@ def _both(axs, x, rows, shape, **look):
 
 
 def light_figure(d):
-    """<n> and the loss against R: with every setting optimized at each value, and with the light of R = 0.5 held, for three configurations in the light of one EOM and for the design to build now"""
+    """<n> and the loss against R: with every setting optimized at each value, and with the light of R = 0.5 held, for three configurations in the light of one EOM and for the design of chapter 13"""
     fig, axs = style.figure("two", 7.4, ncols=2)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.15, top=0.77, wspace=0.24)
     for a in axs:
@@ -141,7 +141,7 @@ def light_figure(d):
         ticks(a, (0.08, 0.15, 0.25, 0.35, 0.5))
         a.set(xlabel="returned fraction R", xlim=(0.07, 0.57))
         style.panel(a, letter, x=-0.13, y=1.06)
-    hs = [Line2D([], [], lw=1.3, ms=4.2, label=said, **look) for said, look in ALIKE.values()] + [Line2D([], [], lw=1.1, ms=3.8, label="design to build now", **DESIGN_LOOK)]
+    hs = [Line2D([], [], lw=1.3, ms=4.2, label=said, **look) for said, look in ALIKE.values()] + [Line2D([], [], lw=1.1, ms=3.8, label="design of chapter 13", **DESIGN_LOOK)]
     hs += [Line2D([], [], color=style.MUTED, lw=1.3, label="light optimized at each R"), Line2D([], [], color=style.MUTED, lw=0.9, ls=style.DASHED, label="light of R = 0.5")]
     fig.legend(handles=hs, loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handlelength=2.2)
     figures.save(fig, IMAGES, "fig2_light", [os.path.join(RESULTS, n + ".json") for n in ("returned", "light")])
@@ -277,9 +277,9 @@ def page_values(d):
 
 
 def settings_block(d):
-    """Table 16.1: the settings of the clock pair of the D2 line in the light of one EOM, of the design to build now and optimized at every value of the two powers"""
+    """Table 16.1: the settings of the clock pair of the D2 line in the light of one EOM, of the design of chapter 13 and optimized at every value of the two powers"""
     name, now = "D2 clock, EOM", run.design("D2 tone")
-    columns = [("design to build now", np.delete(now, 5))]
+    columns = [("design of chapter 13", np.delete(now, 5))]
     columns += [("R = %g" % q["R"], np.array(q["y"])) for q in sorted((q for q in d["returned"]["rows"] if q["name"] == name and not q["held"]), key=lambda q: -q["R"])]
     light = O.load(os.path.join(ROOT, "28_lattice_map", "results"), "optima.json")["rows"]
     columns += [("%g W" % P, np.array(light["%s|1064|%g" % (name, P)]["y"])) for P in (0.125, 0.25, 1.0, 2.0)]

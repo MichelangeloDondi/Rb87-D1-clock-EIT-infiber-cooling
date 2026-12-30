@@ -5,6 +5,9 @@ the narrow dressed state; no banned phrasing ("rather than", "not only", "not ju
 The table of the atomic data that the pages quote states the constants the model uses, and every relative link of a page leads to a
 file."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import re
 import subprocess
 import sys

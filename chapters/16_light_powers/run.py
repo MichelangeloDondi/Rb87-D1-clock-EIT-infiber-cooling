@@ -38,7 +38,7 @@ from core import ensemble as EN, keep, optics as OP, optimize as O, pumping as P
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
 WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN = "chapter 15"                                            # the name from which the random numbers of these clouds derive
-CLOUDS = ("D2 tone", "D1 tone", "D1")                              # the design to build now, the same light on the D1 line, and the D1 line without a pump
+CLOUDS = ("D2 tone", "D1 tone", "D1")                              # the design of chapter 13, the same light on the D1 line, and the D1 line without a pump
 LIGHT_R = (0.35, 0.25, 0.15, 0.08)                                 # below the 0.5 of the design
 POWER_W = ((1.0, 2.0), (0.25,))                                    # of each lattice beam, away from the 0.5 W of the design in both directions
 SEARCH_COUNT, FINAL_COUNT = {"D1": 1100, "D2": 1100}, {"D1": 4400, "D2": 2200}
@@ -233,7 +233,7 @@ def lowered_settings(power_W):
 
 
 def lowered():
-    """the design to build now after a capture at DESIGN_W per beam, with the power lowered in RAMP_US before the cooling (core.lowering)"""
+    """the design of chapter 13 after a capture at DESIGN_W per beam, with the power lowered in RAMP_US before the cooling (core.lowering)"""
     rows = []
     for start in LOWERED_STARTS:
         cld = EN.cloud(CAPTURED, CAMPAIGN + " lowered", EN.FAST_TENSOR["levels"], start)
@@ -320,9 +320,9 @@ def returned():
 
 
 def headline():
-    """the cloud that the figure of the chapters on the first page quotes: the design with the little light that the present fiber would return"""
-    q = next(r["searched"] for r in O.load(RESULTS, "light.json")["clouds"]["D2 tone"] if r["R"] == CAUSE_R)
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s at R = %g" % CAUSE_R, start="default", what="D2 line, second tone on the EOM, R = %g" % CAUSE_R))
+    """the clock pair with the little light that the present fiber would return, with every setting optimized for it, for the map of the chapters"""
+    q = next(r for r in O.load(RESULTS, "returned.json")["rows"] if (r["name"], r["R"], r["held"]) == ("D2 clock, EOM", CAUSE_R, False))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%%s at R = %g" % CAUSE_R, start="default", what="D2 line, clock pair with one EOM, every setting optimized for R = %g" % CAUSE_R))
 
 
 STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, lowered=lowered, returned=returned, headline=headline)

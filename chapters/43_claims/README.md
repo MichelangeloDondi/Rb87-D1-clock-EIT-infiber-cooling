@@ -1,4 +1,4 @@
-# 43. From a reading to a claim
+# 43. Estimators of the axial occupation
 
 <!-- begin nav -->
 [← 42. Noise and its mitigation](../42_noise/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [44. Tripods and double EIT →](../44_tripods/README.md)
@@ -8,7 +8,7 @@ A measurement gives counts of atoms. A claim needs a value without bias, its int
 
 The second measurement reads velocities. When the lattice is lowered slowly, each axial level fills a range of speeds of its own, and swept Raman pulses count the atoms in two of these ranges. A known step of the lattice before the lowering excites a known share of the atoms and gives the factor of each count. No model of the cooling or of the pulses enters. In 64 apparatus with unknown properties the result is <!--v:est_step_stretched-->1.01<!--/v--> to <!--v:est_step_clock-->1.03<!--/v--> times the true share of excited atoms, with a spread of <!--v:est_step_width_clock-->2<!--/v--> to <!--v:est_step_width_stretched-->3<!--/v--> percent.
 
-## A second reading of the levels
+## Reading by band mapping
 
 ![The axial speeds of the atoms of four levels after the lattice is lowered, and the share of the atoms that a swept Raman pulse counts against their speed](images/fig1_velocities.png)
 
@@ -26,13 +26,13 @@ In each window a second sweep takes the atoms that move the other way. Half of t
 
 A narrow pulse finds the edge of the first zone at one recoil on both sides, which gives the zero of the velocity and its scale.
 
-## A known step of the lattice
+## Calibration by a lattice phase step
 
 ![The error of the share of the excited atoms with errors of the pulse, of the ramp and of the temperature, for four clouds, with a factor from the simulation and with a step of the lattice](images/fig2_errors.png)
 
-*__Fig. 43.2. One error at a time,__ for four clouds of the study with ⟨n⟩ from <!--v:n_high-->0.028<!--/v--> to 0.0020. (a) The count is divided by the factor of the simulated measurement without errors. (b) The factor comes from a step of the lattice by <!--v:step_rad-->0.2<!--/v--> rad.*
+*__Fig. 43.2. One error at a time,__ for four clouds of the study with ⟨n⟩ from <!--v:n_high-->0.016<!--/v--> to 0.0020. (a) The count is divided by the factor of the simulated measurement without errors. (b) The factor comes from a step of the lattice by <!--v:step_rad-->0.2<!--/v--> rad.*
 
-Each window needs a factor, since its pulses miss a part of the atoms of their level. A simulated measurement gives both factors. An error of 0.3 kHz in the frequency of the sweeps then changes the result by <!--v:shift_design-->3<!--/v--> percent and by up to <!--v:shift_after-->17<!--/v--> percent for the coldest cloud (Fig. 43.2a).
+Each window needs a factor, since its pulses miss a part of the atoms of their level. A simulated measurement gives both factors. An error of 0.3 kHz in the frequency of the sweeps then changes the result by <!--v:shift_design-->4<!--/v--> percent and by up to <!--v:shift_after-->17<!--/v--> percent for the coldest cloud (Fig. 43.2a).
 
 The experiment can measure the factors instead. A step of the phase of one lattice beam by φ moves every site by φ/2k_t at once, with k_t the wave number of the lattice. An atom of n = 0 is then displaced in its site and leaves the ground level with the probability
 
@@ -46,7 +46,7 @@ with z₀ the harmonic length of the site. A step of <!--v:step_rad-->0.2<!--/v-
 \frac{S'_j}{S_j} = \frac{\sum_i P_i M_{ij}}{P_j}, \qquad j = 1, 2. \qquad (43.2)
 ```
 
-The two equations are linear in P₁ and P₂, whose sum is P(n ≥ 1). The few counts of n = 0 are subtracted before. For the design to build now all the errors of the pulses then stay within <!--v:step_design-->2<!--/v--> percent (Fig. 43.2b). The temperature across the core enters through the mean axial frequency, and a change by 40 µK changes the result by <!--v:step_T-->3<!--/v--> percent. In the coldest cloud the counts of n = 0 set the limit. An error of 0.3 kHz changes them, and the result by <!--v:step_after-->15<!--/v--> percent.
+The two equations are linear in P₁ and P₂, whose sum is P(n ≥ 1). The few counts of n = 0 are subtracted before. For the design to build now ([chapter 14](../14_polarization/README.md)) all the errors of the pulses then stay within <!--v:step_design-->3<!--/v--> percent (Fig. 43.2b). The temperature across the core enters through the mean axial frequency, and a change by 40 µK changes the result by <!--v:step_T-->3<!--/v--> percent. In the coldest cloud the counts of n = 0 set the limit. An error of 0.3 kHz changes them, and the result by <!--v:step_after-->15<!--/v--> percent.
 
 The step has to be fast against the axial period of 3.3 µs. The phase of the radio frequency of an acousto-optic modulator changes within a tenth of a microsecond. The lattice also shakes the atoms while it is lowered. At −130 dBc/Hz this excites <!--v:shake_130-->0.049<!--/v--> percent of them and at −120 dBc/Hz <!--v:shake_120-->0.49<!--/v--> percent, which runs with a longer ramp measure.
 
@@ -70,15 +70,15 @@ The step from the addressed atoms to all of them comes from the model in every c
 
 The two measurements err for different reasons. The train loses atoms to the mixing of the excited sublevels and counts what its beams scatter. The velocities depend on the ramp and on the edge of the sweep. Their agreement therefore tests what no analysis of one of them can test.
 
-With 10⁵ atoms the mean of both is known within <!--v:both_design-->3<!--/v--> percent for the design to build now. For the stretched pair with a program it is <!--v:both_program-->14<!--/v--> percent and after the pulses <!--v:both_after-->24<!--/v--> percent. A disagreement of more than <!--v:clash-->16<!--/v--> percent between the two readings of the design shows an error that neither budget holds, at 95 percent.
+With 10⁵ atoms the mean of both is known within <!--v:both_design-->5<!--/v--> percent for the design to build now. For the stretched pair with a program it is <!--v:both_program-->14<!--/v--> percent and after the pulses <!--v:both_after-->24<!--/v--> percent. A disagreement of more than <!--v:clash-->23<!--/v--> percent between the two readings of the design shows an error that neither budget holds, at 95 percent.
 
-Both budgets leave out the noise of the camera and the heating by the lattice during the measurement. A lattice that heats by 28 quanta per second, as one of [chapter 45](../45_lattice_light/README.md#cooling-with-the-same-beam) did, adds 0.025 quanta in half of the 1.8 ms of the train. This is as much as the design holds. Runs that wait before the measurement give the heating, and their noise adds to that of the others.
+Both budgets leave out the noise of the camera and the heating by the lattice during the measurement. A lattice that heats by 28 quanta per second, as one of [chapter 45](../45_lattice_light/README.md#cooling-with-the-same-beam) did, adds 0.025 quanta in half of the 1.8 ms of the train. This is more than the design to build now holds. Runs that wait before the measurement give the heating, and their noise adds to that of the others.
 
 ## The motion across the core
 
 ![The narrow resonance of the clock pair and the red sideband across the core for three light shifts of the pair, and the mean occupation against this shift for the moving cloud and for an atom at rest](images/fig5_tone.png)
 
-*__Fig. 43.5. The design with a further tone.__ (a) The red sideband of an atom and the narrow resonance of the pair across the core for three light shifts S. The gray area shows where the atoms spend their time. (b) ⟨n⟩ against S, with the frequency of the probe set again for each value. Symbols are moving clouds and lines the estimate. The dotted line marks where [Eq. (34.2)](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels) is fulfilled.*
+*__Fig. 43.5. The design with a further tone.__ (a) The red sideband of an atom and the narrow resonance of the pair across the core for three light shifts S. The gray area shows where the atoms spend their time. (b) ⟨n⟩ against S, with the frequency of the probe set again for each value. Symbols are moving clouds and lines the estimate. The dotted line marks where [Eq. (34.2)](../34_cooling_channels/README.md#light-shift-by-a-further-tone) is fulfilled.*
 
 The atoms cross the core many times while they cool. The narrow resonance has to stay on their red sideband all the way. This takes a light shift S of the two sublevels against each other, which F′ = 3 supplies in the design ([chapter 34](../34_cooling_channels/README.md#the-rate-across-the-core)). A further tone can change S and so test this condition.
 
@@ -88,7 +88,7 @@ For an atom at rest on the axis this makes up for the shift. At 20 dB its estima
 
 A further search holds S at zero with this tone and optimizes every other setting, the field included. The probe and the control then move by −<!--v:free_delta-->0.43<!--/v--> ω_z from the two-photon resonance of the pair. For S = 0 Eq. (34.2) gives −<!--v:free_rule-->0.46<!--/v--> ω_z. The resonance follows the sideband in this light as well. In a field of <!--v:free_field-->30<!--/v--> G the clouds end at <!--v:free_none-->0.020<!--/v--> in pure light and at <!--v:free_20-->0.022<!--/v--> at 20 dB. Without the tone the lowest values are <!--v:free_own-->0.013<!--/v--> and <!--v:free_own_20-->0.015<!--/v-->, near 25 G.
 
-## Runs that drift
+## Drifts between the runs
 
 ![The error of the difference of two settings for five orders of the runs and three kinds of drift](images/fig6_order.png)
 
@@ -102,9 +102,9 @@ The four kinds of runs of one measurement alternate in the same way.
 
 Each claim needs a number of atoms and has a result that would refute it.
 
-1. The atoms cool. P(n ≥ 1) falls from 0.69 to <!--v:P_design-->0.024<!--/v-->, which 10³ atoms show. The count of the survivors excludes a loss of the hot atoms as the cause ([measurements](../../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)).
+1. The atoms cool. P(n ≥ 1) falls from 0.69 to <!--v:P_design-->0.013<!--/v-->, which 10³ atoms show. The count of the survivors excludes a loss of the hot atoms as the cause ([measurements](../../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)).
 2. The cloud is colder than any before it in a hollow-core fiber, where 0.25 is the lowest ⟨n⟩. One run shows this. A reading above 0.25 after the tuning refutes the design.
-3. ⟨n⟩ has the predicted value. Both readings with 10⁵ atoms fix it within <!--v:both_design-->3<!--/v--> percent. The prediction is less certain, since 10 percent less returned light raises it by <!--v:returned_10-->11<!--/v--> percent. The claim holds when the measured interval and the predicted one overlap, once the returned light, the purity and the modes are measured.
+3. ⟨n⟩ has the predicted value. Both readings with 10⁵ atoms fix it within <!--v:both_design-->5<!--/v--> percent. The prediction is less certain, since 10 percent less returned light raises it by <!--v:returned_10-->11<!--/v--> percent. The claim holds when the measured interval and the predicted one overlap, once the returned light, the purity and the modes are measured.
 4. The dark state cools. With the two-photon frequency 20 kHz away ⟨n⟩ rises by a factor of <!--v:refute-->1.9 to 3.9<!--/v--> at the same powers. Cooling that stays the same refutes the mechanism.
 5. The resonance follows the atoms across the core. The tone for S = <!--v:tone_S_far-->1.6<!--/v--> ω_z raises ⟨n⟩ from <!--v:tone_none-->0.021<!--/v--> to <!--v:tone_far-->0.086<!--/v--> at 20 dB. A cloud that stays cold refutes this.
 6. A further step lowers ⟨n⟩ to 0.005 or less. After ten cycles of Raman pulses both readings with <!--v:atoms_after-->10⁴<!--/v--> atoms exclude 0.005 at 95 percent.

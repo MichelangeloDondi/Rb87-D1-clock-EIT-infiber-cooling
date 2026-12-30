@@ -200,7 +200,7 @@ def in_modes(d, name):
 
 
 def clouds_figure(d):
-    rows = [(NAMES[n].replace(", clock pair, ", ", ").replace("second EOM tone", "design to build now"), LOOK[n]["color"], in_modes(d, n)) for n in NAMES if n in d["lobe"]["clouds"]]
+    rows = [(NAMES[n].replace(", clock pair, ", ", ").replace("second EOM tone", "design of chapter 13"), LOOK[n]["color"], in_modes(d, n)) for n in NAMES if n in d["lobe"]["clouds"]]
     if "later" in d:
         rows.insert(1, ("D2 line, clock pair, optimized alike", LOOK["D2 tone"]["color"], [d["later"]["study"]["cloud"], d["later"]["lobe"]["cloud"], None]))
     fig, axs = style.figure("two", 5.4, ncols=2, sharey=True, width_ratios=(1.35, 1))

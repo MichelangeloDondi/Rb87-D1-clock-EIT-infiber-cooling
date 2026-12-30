@@ -3,15 +3,15 @@
     python run.py light         results/light.json     the clouds of the clock pair on both lines with the cooling light in LP01 modes of several radii, over the lattice of the study
     python run.py lobe          results/lobe.json      the clouds in the lobe of a lattice in the LP02 mode, as deep on the axis as that of the study and at its power: atoms at rest across the
                                                          lobe with the settings of the study and with the best ones for them, then the moving cloud with its settings searched from there
-    python run.py later         results/later.json     the design to build now with every setting free, in this lobe and in the lattice of the study
-    python run.py held          results/held.json      the cloud of the design to build now in the lobe as deep as the lattice of the study, with its settings in the LP01 lattice
-    python run.py shared        results/shared.json    the cloud of the design to build now in the lobe with several atoms in each site
+    python run.py later         results/later.json     the clock pair in the light of one EOM with every setting free, in this lobe and in the lattice of the study
+    python run.py held          results/held.json      the cloud of the design of chapter 13 in the lobe as deep as the lattice of the study, with its settings in the LP01 lattice
+    python run.py shared        results/shared.json    the cloud of the design of chapter 13 in the lobe with several atoms in each site
     python run.py scan          results/scan.json      atoms at rest across the lobe against the offset of the light shift, for three two-photon detunings
     python run.py ring          results/ring.json      an atom at rest in the ring of this LP02 lattice, with the settings of the cloud in the lobe
     python run.py admixture     results/admixture.json the clouds in the shallower lobe with a part of the lattice left in the LP01 mode
-    python run.py higher        results/higher.json    the cloud of the design to build now with a part of the lattice in the LP03 mode
+    python run.py higher        results/higher.json    the cloud of the design of chapter 13 with a part of the lattice in the LP03 mode
     python run.py plate         results/plate.json     the same cloud in the lattice that a phase step alone launches, with every mode LP0m that it excites
-    python run.py headline      results/headline.json  the cloud of the design to build now in this lattice, for the first page
+    python run.py headline      results/headline.json  the cloud of the design of chapter 13 in this lattice, for the first page
 
 The LP02 mode is FIELD^2 times as intense on the axis as the LP01 mode of the same power (core.modes), so that a lattice of the depth of the study needs less power by this factor. Every
 lattice of another depth has processes of its own, whose config.py holds the power of the LP01 lattice as deep on the axis. A stage runs for one cloud as lobe:D2_tone. RUN_WORKERS sets
@@ -189,7 +189,7 @@ MORE_MHZ = (-241.0, -267.0)                                        # the shifts 
 
 
 def later(name="D2 tone"):
-    """the design to build now with every setting of its light and its field free, in the lobe as deep as the lattice of the study and in that lattice itself, each searched in the whole model from the same kinds of start"""
+    """the clock pair in the light of one EOM with every setting of its light and its field free, in the lobe as deep as the lattice of the study and in that lattice itself, each searched in the whole model from the same kinds of start"""
     from core import optima as OP
     whole, there, out = "D2 clock, EOM", lobe(), {}
     p = OP.point(whole, OP.KNOWN[whole][0])[0]
@@ -351,8 +351,8 @@ def save(name, out):
 def headline():
     q = O.load(RESULTS, "later.json")
     c = q["lobe"]["cloud"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=c["n_10ms"], sem=c["sem"], P0_10ms=c["P0"], label="%s in LP$_{02}$", start="default", what="D2 line, second tone on the EOM, in the lobe of a lattice in the LP02 mode, every setting optimized",
-                                          n_window=c["n_window"], study=q["study"]["cloud"]["n_window"], power_W=q["power_W"]))
+    O.save(RESULTS, "headline.json", dict(n_window=c["n_window"], sem=c["sem_window"], P0_10ms=c["P0"], label="%s in LP$_{02}$", start="default", what="D2 line, clock pair with one EOM, in the lobe of a lattice in the LP02 mode, every setting optimized",
+                                          study=q["study"]["cloud"]["n_window"], power_W=q["power_W"]))
 
 
 STAGES = dict(light=light, lobe=in_lobe, later=later, held=held, shared=shared, scan=scan, ring=ring, admixture=admixture, higher=higher, plate=plate, headline=headline)

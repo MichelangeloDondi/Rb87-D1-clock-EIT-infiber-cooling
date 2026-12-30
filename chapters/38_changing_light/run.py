@@ -9,9 +9,9 @@
     python run.py robust     results/robust.json    the estimate in constant and in changing light with errors of 5 percent in every power and of 10 mG in the field, drawn at random
     python run.py servo      results/servo.json     the estimate against a constant error of each knob, which gives the stability that it needs
     python run.py shared     results/shared.json    both kinds of light with several atoms in each site, for the settings of the searches and for settings searched with the collisions of a cloud of 1e4 atoms
-    python run.py design     results/design.json    the design to build now with the constant light of this chapter: the frequencies and depths of its modulators, and the estimate with a field that errs, less returned light
+    python run.py design     results/design.json    the clock pair in the light of one EOM with the constant light of this chapter: the frequencies and depths of its modulators, and the estimate with a field that errs, less returned light
                                                     and impure light, beside the settings of chapter 13
-    python run.py aom        results/aom.json       the design to build now with the AOM at other frequencies, its other settings searched again at each of them, in pure light and at 10 dB
+    python run.py aom        results/aom.json       the same with the AOM at other frequencies, its other settings searched again at each of them, in pure light and at 10 dB
     python run.py headline   results/headline.json  the stretched pair of the D2 line with its program, for the first page
     python run.py tests      results/tests.json     a ramp of zero against constant light with the same atoms, and the ramps with twice the number of intervals of constant light
 
@@ -538,7 +538,7 @@ ELLIPSES = ((0, 0), (90, 90))
 
 
 def _shifted(job):
-    """the estimate of the design to build now for the job (extinction ratio, angles of the ellipses, f_A, its seven other settings)"""
+    """the estimate of the clock pair in the light of one EOM for the job (extinction ratio, angles of the ellipses, f_A, its seven other settings)"""
     from core import level_rates as LR, pumping as PU
     dB, angles, f_A, y = job
     p = PU.PumpProblem("D2", "eom", extinction_dB=dB, angles_deg=angles)
@@ -580,9 +580,9 @@ def aom():
 
 
 def headline():
-    """the stretched pair of the D2 line in changing light, for the first page"""
+    """the stretched pair of the D2 line in changing light, for the map of the chapters"""
     q = O.load(RESULTS, "clouds.json")["D2 stretched"]["default, ramp"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", label="%s, ramp", what="D2 line, stretched pair with free tones that follow a program"))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", label="%s, ramp", what="D2 line, stretched pair with free tones that follow a program"))
 
 
 STAGES = dict(search=search, again=again, clouds=clouds, frozen=frozen, held=held, lab=lab, robust=robust, servo=servo, shared=shared, tests=tests, design=design, aom=aom, headline=headline)

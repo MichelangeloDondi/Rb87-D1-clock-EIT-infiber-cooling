@@ -26,6 +26,8 @@ The sites of the atoms lie on <!--v:rings-->24<!--/v--> distances from the axis 
 
 In a cloud of 2,192 atoms one atom can set the error. Behind the irises in the fiber of <!--v:hot_mm-->1506.8<!--/v--> mm one atom starts in the axial level n = 9 and stays near it for the whole 10 ms, while it scatters 23 photons. It adds 0.005 to ⟨n⟩ of this cloud, which ends at <!--v:hot_cloud-->0.024 ± 0.005<!--/v-->. The mean over the five lengths is less sensitive to such an atom.
 
+The search for one of the 32 sets was run a second time. It ends at the same settings, and its two clouds agree with the first ones within their errors.
+
 ## Reproduction
 
 ```bash
@@ -33,6 +35,7 @@ cd chapters/47_launch
 python run.py optics                # results/optics.json, some seconds on one core
 python run.py centered              # results/centered.json, two hours on eight cores
 python run.py displaced             # results/displaced.json, two hours on eight cores
+python run.py sets                  # results/sets.json, four hours on eight cores, needs the results of chapter 24
 python run.py headline              # results/headline.json, from displaced.json
 python plots.py                     # images/ and the generated numbers of the pages
 python checks.py                    # one line PASS or FAIL per check

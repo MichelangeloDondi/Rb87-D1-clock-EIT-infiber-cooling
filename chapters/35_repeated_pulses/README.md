@@ -8,7 +8,7 @@ The Raman pulse of [chapter 15](../15_raman_thermometry/README.md) reads the ato
 
 The ratio of the sidebands also reads a cloud too cold when its levels are not in thermal equilibrium [1]. In a trapped ion delayed Raman pulses remove one quantum from any level and give the population of the ground level [2]. In optical tweezers the atoms left in excited levels are detected apart from the others [3]. The train does the same for atoms that move across the light of the pulses.
 
-The train counts <!--v:up_low-->93<!--/v--> to <!--v:up_high-->95<!--/v--> percent of the atoms in the levels n = 1 to 3 and <!--v:stay-->0.06<!--/v--> percent of those in n = 0. A count of all the atoms has the same upper limit, so that it divides out. The train gives the share P(n ≥ 1) of the atoms above the ground level within <!--v:relative_train_p1_clock-->3<!--/v--> percent, without a model of the cooling. With 10⁵ atoms it states ⟨n⟩ of the design to build now within <!--v:error_train_n_clock_100000-->6<!--/v--> percent, where the ratio of the sidebands reaches <!--v:error_spectrum_n_clock_100000-->15<!--/v--> percent.
+The train counts <!--v:up_low-->93<!--/v--> to <!--v:up_high-->95<!--/v--> percent of the atoms in the levels n = 1 to 3 and <!--v:stay-->0.06<!--/v--> percent of those in n = 0. A count of all the atoms has the same upper limit, so that it divides out. The train gives the share P(n ≥ 1) of the atoms above the ground level within <!--v:relative_train_p1_clock-->3<!--/v--> percent, without a model of the cooling. With 10⁵ atoms it states ⟨n⟩ of the design of [chapter 13](../13_second_drive/README.md) within <!--v:error_train_n_clock_100000-->6<!--/v--> percent, where the ratio of the sidebands reaches <!--v:error_spectrum_n_clock_100000-->15<!--/v--> percent.
 
 ## The train
 
@@ -56,7 +56,7 @@ The train reads ⟨n⟩ a little too low, since it counts an atom in n = 2 once 
 
 The share P(n ≥ 1) itself needs less from the model (Fig. 35.3c). Its factor lies at <!--v:factor_train_p1_clock-->0.94<!--/v--> ± <!--v:spread_train_p1_clock-->0.03<!--/v--> for the clock pair.
 
-## What a measurement can state
+## Uncertainty of a measurement
 
 ![The uncertainty of the mean occupation and the share of the measurements that hold the true value, against the number of atoms](images/fig4_trials.png)
 
@@ -72,7 +72,7 @@ From 10⁵ atoms on the spread of the factor sets the uncertainty of the train. 
 
 *__Fig. 35.5. Raman light that returns.__ (a) The pairs of fields of one beam that holds both Raman frequencies and returns through the AOM, against their two-photon detuning from the wanted pair. (b) The Rabi frequency of the sidebands when an electro-optic modulator without a filter makes the second frequency, for atoms at different distances from the mirror. (c) The transfer of a pulse 7 µm from the axis when a surface sends back a share of both beams. Each bar spans the phases of this light.*
 
-In the design to build now the cooling light returns through an AOM behind the fiber. The Raman beams share this path ([chapter 15](../15_raman_thermometry/README.md#optics-and-timing)). They enter from both ends, and the AOM is off during the pulses. Beam 1 then goes straight on to the place where a block stops the undiffracted light, and nothing returns.
+In the design of chapter 13 the cooling light returns through an AOM behind the fiber. The Raman beams share this path ([chapter 15](../15_raman_thermometry/README.md#optics-and-timing)). They enter from both ends, and the AOM is off during the pulses. Beam 1 then goes straight on to the place where a block stops the undiffracted light, and nothing returns.
 
 One beam from one end is enough as well. It holds both frequencies and returns through the AOM, shifted by <!--v:aom-->198<!--/v--> MHz. Only a pair of opposite directions gives the recoil that a sideband needs. The shift separates the two such pairs from each other and from those of one direction, which drive the carrier alone (Fig. 35.5a). Without the AOM all of them would act at once.
 
@@ -84,7 +84,7 @@ An electro-optic modulator makes the second frequency on both sides of the first
 
 which vanishes at every <!--v:period_mm-->22<!--/v--> mm (Fig. 35.5b). It stays above 90 percent over <!--v:strong_mm-->12<!--/v--> mm of each period, so that the mirror has to stand at the right place. The two arms of [chapter 33](../33_aom_light/README.md) hold one line each and avoid this. They differ by the ground splitting and need a second laser at 781.25 nm. A peak Rabi frequency of <!--v:rabi-->120<!--/v--> kHz takes <!--v:power1-->230<!--/v--> and <!--v:power2-->240<!--/v--> µW in the fiber.
 
-A window that sends a part of the Raman light back does little harm. The reflected part of one beam runs with the other beam, and this pair drives the carrier alone. At 1 percent the carrier changes by up to <!--v:echo_carrier-->35<!--/v--> percent and the sidebands by at most <!--v:echo_sideband-->9<!--/v--> percent, the red and the blue one alike (Fig. 35.5c). The ratio of the sidebands keeps its value, and the count of the train changes by at most <!--v:echo_train-->1.0<!--/v--> percent even at 5 percent. The pulses should therefore be calibrated on a sideband. The cooling light is far more sensitive to such reflections ([chapter 27](../27_dark_states/README.md#a-standing-wave-of-the-control)).
+A window that sends a part of the Raman light back does little harm. The reflected part of one beam runs with the other beam, and this pair drives the carrier alone. At 1 percent the carrier changes by up to <!--v:echo_carrier-->35<!--/v--> percent and the sidebands by at most <!--v:echo_sideband-->9<!--/v--> percent, the red and the blue one alike (Fig. 35.5c). The ratio of the sidebands keeps its value, and the count of the train changes by at most <!--v:echo_train-->1.0<!--/v--> percent even at 5 percent. The pulses should therefore be calibrated on a sideband. The cooling light is far more sensitive to such reflections ([chapter 27](../27_dark_states/README.md#standing-wave-of-the-control)).
 
 The [appendix](APPENDIX.md) gives the draws and the analysis, and the [validation](VALIDATION.md) the numerical tests.
 

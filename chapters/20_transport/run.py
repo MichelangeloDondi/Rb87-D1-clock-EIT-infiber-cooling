@@ -5,7 +5,7 @@
     python run.py stray         results/stray.json      four motions of the lattice against the power that a stray reflection of one beam returns
     python run.py paths         results/paths.json      the paths of a few atoms from the molasses into the core, for the first figure
     python run.py clouds        results/clouds.json     the clouds of core.clouds that start from the atoms carried in the design, in place of a thermal distribution
-    python run.py headline      results/headline.json   the cloud of the design to build now from these atoms, for the first page
+    python run.py headline      results/headline.json   the cloud of the design of chapter 13 from these atoms, for the first page
 
 Every case is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10)."""
 import os
@@ -184,7 +184,7 @@ def clouds(names=CLOUDS):
 
 def headline():
     q, start = O.load(RESULTS, "clouds.json")["clouds"]["D2 tone"], O.load(RESULTS, "cases.json")["rows"][0]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s from %.0f/%.0f" % (start["T_radial_uK"], start["T_axial_uK"]), start="default", what="D2 line, second tone on the EOM, from the atoms carried into the core"))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%%s from %.0f/%.0f" % (start["T_radial_uK"], start["T_axial_uK"]), start="default", what="D2 line, the design of chapter 13, from the atoms carried into the core"))
 
 
 STAGES = dict(cases=cases, stray=stray, paths=paths, clouds=clouds, headline=headline)

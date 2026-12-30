@@ -6,7 +6,7 @@
 
 In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ in place of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780 nm is the long-term design of the study.
 
-## A pump that leaves |1,−1⟩ dark
+## Transition and dark state of the pump
 
 The pump is σ⁻ light on F = 1 → F′ = 1. It drives |1,0⟩ → |1′,−1⟩ and |1,+1⟩ → |1′,0⟩. From |1,−1⟩ it has no transition to F′ = 1, since m′ = −2 does not exist there. It reaches F′ = 2 alone, far from resonance ([optics on the axis](../../docs/OPTICS.md#dark-state-pump-on-f--1--f--1)). The laser may drive either line, whichever line cools.
 

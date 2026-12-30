@@ -1,16 +1,35 @@
 """Test of the programs at the top of the repository (docs/TESTING.md): minimal.py gives the stationary <n> of chapter 1, simulate.py gives <n> of chapter 14 with few atoms and prints the
 tones of its light and what the laboratory sets, experiment.py cools one run of atoms and counts them, sources.py finds the number of its example, and docs/sources.json, which it reads, holds every computed number of the pages with a file and a command that exist."""
 import ast
+import builtins
 import json
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import re
 import subprocess
+import symtable
 import sys
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import optimize as O                                          # noqa: E402
 from core.checks import report, finish                                  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+# inputs outside the ranges of core/inputs.py: the program ends with one line that names the range, without a traceback and before any computation
+ODD = (("simulate.py", "--purity", "-5"), ("simulate.py", "--purity", "abc"), ("simulate.py", "--returned", "2"), ("simulate.py", "--returned", "0"), ("simulate.py", "--atoms", "0"), ("simulate.py", "--atoms", "2.5"),
+       ("simulate.py", "--start", "0", "30"), ("simulate.py", "--power", "nan"), ("simulate.py", "--without", "5"), ("simulate.py", "--settings", "[1, 2"), ("simulate.py", "--settings", "[1, 2]"), ("simulate.py", "--aom", "100", "60", "--optimize"),
+       ("simulate.py", "--field", "3"), ("experiment.py", "--atoms", "10"), ("experiment.py", "--heating", "-1"), ("experiment.py", "--purity", "12"))
+
+
+def refused(options):
+    """the last line that a program writes for such an input, or the reason why it did not refuse it"""
+    r = subprocess.run([sys.executable, os.path.join(ROOT, options[0]), *options[1:]], capture_output=True, encoding="utf-8", errors="replace", cwd=ROOT, timeout=60)
+    last = (r.stderr.strip().splitlines() or [""])[-1]
+    return last if r.returncode == 2 and "error:" in last and "Traceback" not in r.stderr else "NOT REFUSED: exit %d, %s" % (r.returncode, last[:120])
 
 
 def said(program, *options):
@@ -37,6 +56,45 @@ def inner(path):
     return wrong
 
 
+def undefined(path):
+    """the names that the functions of a program read and that neither the program nor Python defines, as after a constant has been taken out"""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    table, missing = symtable.symtable(text, path, "exec"), set()
+    known = {s.get_name() for s in table.get_symbols() if s.is_assigned() or s.is_imported() or s.is_namespace()} | set(dir(builtins)) | {"__file__", "__doc__", "__name__"}
+    tables = [table]
+    for q in tables:
+        tables += q.get_children()
+        known |= {s.get_name() for s in q.get_symbols() if s.is_declared_global() and s.is_assigned()}
+    for q in tables:
+        own = lambda s: q is not table and (s.is_parameter() or s.is_assigned()) and not s.is_declared_global()          # symtable takes the names of a function that is called top for global ones
+        missing |= {s.get_name() for s in q.get_symbols() if s.is_referenced() and (s.is_global() or q is table) and not own(s) and s.get_name() not in known}
+    return sorted(missing) if "import *" not in text else []
+
+
+def defined_twice(path):
+    """the names that a program assigns or defines twice at its top level. The later one takes the place of the first in every stage, also in those written before it"""
+    with open(path, encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    seen, twice = set(), []
+    for node in tree.body:
+        names = [n.id for target in node.targets for n in ast.walk(target) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)] if isinstance(node, ast.Assign) else [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else []
+        twice += [n for n in names if n in seen and n != "_"]
+        seen |= set(names)
+    return twice
+
+
+clash, gone = {}, {}
+for folder, _, files in os.walk(ROOT):
+    here = os.path.relpath(folder, ROOT).split(os.sep)
+    if here[0] in (".", "core", "tools", "chapters", "theory") and not any(q.startswith(".") and q != "." or q in ("units", "__pycache__") for q in here):
+        clash.update({os.path.relpath(os.path.join(folder, f), ROOT): q for f in files if f.endswith(".py") and not f.startswith("test_") and f != "checks.py" for q in [defined_twice(os.path.join(folder, f))] if q})
+        gone.update({os.path.relpath(os.path.join(folder, f), ROOT): q for f in files if f.endswith(".py") for q in [undefined(os.path.join(folder, f))] if q})
+report("every name that a program reads is defined", not gone, "; ".join("%s: %s" % (k, ", ".join(v)) for k, v in gone.items()))
+report("no program defines a name twice", not clash, "; ".join("%s: %s" % (k, ", ".join(v)) for k, v in clash.items()))
+with ThreadPoolExecutor(6) as side_by_side:
+    for options, last in zip(ODD, side_by_side.map(refused, ODD)):
+        report("%s refuses this input in one line" % " ".join(options), not last.startswith("NOT REFUSED"), last)
 found = {c: inner(os.path.join(ROOT, "chapters", c, "run.py")) for c in sorted(os.listdir(os.path.join(ROOT, "chapters"))) if os.path.exists(os.path.join(ROOT, "chapters", c, "run.py"))}
 report("python run.py without a stage starts no stage that another one calls", not any(found.values()), "%d chapters" % len(found) if not any(found.values()) else str({c: v for c, v in found.items() if v}))
 

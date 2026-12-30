@@ -249,7 +249,7 @@ OTHER_UM = [0.0, 4.0, 8.0, 12.0]
 
 
 def headline():
-    """the clouds that other pages quote: the stretched pair of the D2 line at 20 dB with a further weak line and without it, and the design to build now in a standing wave of the control"""
+    """the clouds that other pages quote: the stretched pair of the D2 line at 20 dB with a further weak line and without it, and the design of chapter 13 in a standing wave of the control"""
     rows = [r for r in O.load(RESULTS, "impure.json")["clouds"] if (r["dB"], r["phase"]) == (20.0, 0.0)]
     q = {CASES[0]: next(r["cloud"] for r in rows if r["case"] == CASES[0]), CASES[2]: next(r["cloud"] for r in rows if r["case"] == CASES[2] and r["rabi_MHz"] == STRONG_MHZ)}
     waves = {r["share"]: r["n_window"] for r in O.load(RESULTS, "standing.json")["clouds"]["D2 tone"]}

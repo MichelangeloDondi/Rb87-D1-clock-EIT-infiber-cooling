@@ -8,6 +8,9 @@ output times or seeds give another fingerprint, a batch of another fingerprint i
 in another file. The search compares the difference of the two means, each over its own atoms still trapped."""
 import json
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import tempfile
 import numpy as np

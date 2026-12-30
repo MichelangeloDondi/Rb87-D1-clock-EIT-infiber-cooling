@@ -5,6 +5,7 @@ Fig. 47.2 (images/fig2_centered.png): <n> of the clock pair for five fiber lengt
 Fig. 47.3 (images/fig3_beside.png): the light in LP11 and the power lost from LP01 and from all modes against a displacement of the focus, a tilt of the beam and a displacement of the iris.
 Fig. 47.4 (images/fig4_cooling.png): the center of the two cooling beams along the fiber, and <n> against the displacement of the focus.
 Fig. 47.5 (images/fig5_images.png): the light at the end of the fiber for four phases of LP11, and the centers of the near and of the far field against this phase.
+Fig. 47.6 (images/fig6_sets.png): <n> over the 32 likely sets of conditions with light in LP02, with an iris for every beam and with LP01 alone, and its rise against the light outside LP01.
 Fig. V47.1 (images/figv1_modes.png): the light outside LP01 against the number of modes that the computation keeps.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all."""
@@ -28,7 +29,7 @@ import run                                                         # noqa: E402
 from core import curves, figures, launch as L, modes as M, optimize as O, pages, style, trap          # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("optics", "centered", "displaced")
+FILES = ("optics", "centered", "displaced", "sets")
 IRIS, GAUSS, OTHER = (style.OKABE_ITO[k] for k in ("blue", "vermilion", "bluish_green"))
 A_UM, INSCRIBED_UM = trap.core_radius_um(), 24.5                   # the radius of the round core whose LP01 has the measured mode radius, and that of the inscribed circle of the fiber (docs/APPARATUS.md)
 
@@ -243,6 +244,31 @@ def images_figure(d):
     figures.save(fig, IMAGES, "fig5_images", [os.path.join(RESULTS, "optics.json")])
 
 
+def sets_figure(d):
+    """(a) the share of the 32 sets of conditions below a value of <n>, with the light in LP02 of chapter 24, behind irises of fixed size and with LP01 alone, and (b) <n> over that of LP01 alone against the light outside LP01"""
+    rows = d["sets"]["rows"]
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.85, wspace=0.27)
+    cases = ((GAUSS, "s", "up to 3 percent in LP₀₂", [r["before"] for r in rows], [100 * r["before"]["share"] for r in rows]), (IRIS, "o", "irises of fixed size", [r["iris"] for r in rows], [100 * r["outside"] for r in rows]))
+    steps = lambda n: (np.append(min(n), np.sort(n)), np.arange(len(n) + 1) / len(n))
+    ax.plot(*steps([r["alone"]["n_window"] for r in rows]), color=style.INK, lw=1.1, ls=style.DOTTED, drawstyle="steps-post")
+    for color, marker, _, got, outside in cases:
+        ax.plot(*steps([q["n_window"] for q in got]), color=color, lw=2.0, drawstyle="steps-post")
+        ratio = np.array([q["n_window"] / r["alone"]["n_window"] for q, r in zip(got, rows)])
+        error = ratio * np.array([np.hypot(q["sem_window"] / q["n_window"], r["alone"]["sem_window"] / r["alone"]["n_window"]) for q, r in zip(got, rows)])
+        bx.errorbar(outside, ratio, yerr=error, ls="none", marker=marker, ms=4.0, color=color, elinewidth=0.7, alpha=0.85)
+    ax.set(xscale="log", xlim=(0.02, 0.15), ylim=(0, 1), xlabel="⟨n⟩ from 7 to 10 ms", ylabel="share of the sets below")
+    ax.set_xticks([0.02, 0.05, 0.1], ["0.02", "0.05", "0.1"])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    bx.axhline(1, color=style.INK, lw=0.9, ls=style.DOTTED)
+    bx.set(xlim=(0, 3), ylim=(0.5, 2.5), xlabel="light outside LP₀₁ (%)", ylabel="⟨n⟩ over that in LP₀₁ alone")
+    for a, letter in ((ax, "a"), (bx, "b")):
+        style.panel(a, letter, x=0.0, y=1.045)
+    fig.legend(handles=[Line2D([], [], color=c, marker=m, lw=2.0, ms=4.5, label=label) for c, m, label, *_ in cases] + [Line2D([], [], color=style.INK, lw=1.1, ls=style.DOTTED, label="LP₀₁ alone")],
+               loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handletextpad=0.5)
+    figures.save(fig, IMAGES, "fig6_sets", [os.path.join(RESULTS, "sets.json")])
+
+
 def modes_figure(d):
     """the light outside LP01 against the number of modes that the computation keeps"""
     fig, ax = style.figure("one", 6.6)
@@ -259,7 +285,7 @@ def modes_figure(d):
     figures.save(fig, IMAGES, "figv1_modes", [os.path.join(RESULTS, "optics.json")])
 
 
-FIGURES = {"figv1_modes": (modes_figure, ("optics",)), "fig1_iris": (iris_figure, ("optics",)), "fig2_centered": (centered_figure, ("centered", "displaced")), "fig3_beside": (beside_figure, ("optics",)), "fig4_cooling": (cooling_figure, ("optics",)), "fig5_images": (images_figure, ("optics",))}
+FIGURES = {"fig6_sets": (sets_figure, ("sets",)), "figv1_modes": (modes_figure, ("optics",)), "fig1_iris": (iris_figure, ("optics",)), "fig2_centered": (centered_figure, ("centered", "displaced")), "fig3_beside": (beside_figure, ("optics",)), "fig4_cooling": (cooling_figure, ("optics",)), "fig5_images": (images_figure, ("optics",))}
 
 
 
@@ -313,6 +339,14 @@ def page_values(d):
         v.update(equal_low=plain(min(n["equal"])), equal_high=plain(max(n["equal"])), deeper_mm="%.1f" % n["deeper_mm"], deeper_gain=percent(1 - np.mean(n["deeper"]) / np.mean(b), 0))
         alike = n["equal_cloud"]                                      # both cooling beams with the profile of the forward one, in trajectories
         v.update(alike_mm="%g" % alike["length_mm"], alike_cloud="%.4f ± %.4f" % (alike["n_window"], alike["sem_window"]), alike_own=plain(s["clouds"][-1]["n_window"]))          # the last cloud has the same length and displacement
+    if "sets" in d:                                                # the likely sets of conditions: the medians with their errors from sets picked again at random, and the range of 68 percent
+        rows, pick = d["sets"]["rows"], np.random.default_rng(47).integers(0, len(d["sets"]["rows"]), (4000, len(d["sets"]["rows"])))
+        for key, n in (("iris", [r["iris"]["n_window"] for r in rows]), ("alone", [r["alone"]["n_window"] for r in rows]), ("before", [r["before"]["n_window"] for r in rows])):
+            n = np.array(n)
+            v.update({"sets_" + key: plain(np.median(n)), "sets_%s_err" % key: "%.3f" % np.std(np.median(n[pick], axis=1)), "sets_%s_from" % key: plain(np.quantile(n, 0.16)), "sets_%s_to" % key: plain(np.quantile(n, 0.84))})
+        gain = np.array([r["iris"]["n_window"] / r["before"]["n_window"] for r in rows])
+        v.update(sets_lower="%d" % sum(gain < 1), sets_count="%d" % len(rows), sets_out_low="%.2f" % (100 * min(r["outside"] for r in rows)), sets_out_high="%.2f" % (100 * max(r["outside"] for r in rows)),
+                 sets_over="%.0f" % (100 * (np.median([r["iris"]["n_window"] / r["alone"]["n_window"] for r in rows]) - 1)))
     return v
 
 

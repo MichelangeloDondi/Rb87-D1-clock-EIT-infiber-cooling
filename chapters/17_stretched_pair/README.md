@@ -1,4 +1,4 @@
-# 17. A stretched pair in a tilted field
+# 17. Stretched pair in a tilted field
 
 <!-- begin nav -->
 [← 16. Returned light and lattice power](../16_light_powers/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [18. Initial temperature and a second drive tone →](../18_initial_temperature/README.md)
@@ -60,7 +60,7 @@ In light of 10 dB the field matters more (Fig. 17.4c). There ⟨n⟩ is <!--v:ow
 
 *__Fig. 17.5. The clouds of the stretched pairs beside those of the clock pair.__ ⟨n⟩ of all the atoms still trapped, on (a) the D1 line and (b) the D2 line. The clouds of the clock pair are those of [chapter 13](../13_second_drive/README.md).*
 
-The stretched pair cools the cloud faster and further. Within 3 ms ⟨n⟩ falls to <!--v:n_3ms-->0.021<!--/v--> on the D1 line and to <!--v:n_D2_3ms-->0.023<!--/v--> on the D2 line, when the clock pair is still at <!--v:n_3ms_clock-->0.071<!--/v-->. Between 7 and 10 ms the D1 cloud is <!--v:gain_plain-->1.7<!--/v--> times colder than the clock pair without a pump. The D2 cloud, in a field of <!--v:field_D2-->29<!--/v--> G at <!--v:angle_D2-->11<!--/v-->° from the fiber, is <!--v:gain_D2-->2.4<!--/v--> times colder than the design to build now. Once the settings of the clock pair are optimized as widely ([tolerances](#tolerances)) this factor is <!--v:alike_D2-->1.5<!--/v-->.
+The stretched pair cools the cloud faster and further. Within 3 ms ⟨n⟩ falls to <!--v:n_3ms-->0.021<!--/v--> on the D1 line and to <!--v:n_D2_3ms-->0.023<!--/v--> on the D2 line, when the clock pair is still at <!--v:n_3ms_clock-->0.071<!--/v-->. Between 7 and 10 ms the D1 cloud is <!--v:gain_plain-->1.7<!--/v--> times colder than the clock pair without a pump. The D2 cloud, in a field of <!--v:field_D2-->29<!--/v--> G at <!--v:angle_D2-->11<!--/v-->° from the fiber, is <!--v:gain_D2-->2.4<!--/v--> times colder than the design of [chapter 13](../13_second_drive/README.md). Once the settings of the clock pair are optimized as widely ([tolerances](#tolerances)) this factor is <!--v:alike_D2-->1.5<!--/v-->.
 
 After 10 ms <!--v:home_share-->97<!--/v--> percent of the trapped atoms are in |1,+1⟩, and <!--v:p0_along-->99<!--/v--> percent in the axial ground level. The cooling loses <!--v:lost_along-->1.0<!--/v--> percent of the atoms and takes <!--v:photons_along-->14<!--/v--> photons per atom. A start spread evenly over the eight ground sublevels ends at <!--v:n_even-->0.011<!--/v-->.
 
@@ -84,9 +84,9 @@ t = \tau \ln\frac{29\ \mathrm{G}}{10\ \mathrm{mG}} \approx 8\tau. \qquad (17.1)
 
 A ripple of this size has little effect from 50 Hz to 200 kHz ([chapter 29](../29_field_noise/README.md)).
 
-Elliptical lattice light acts as a further field along the axis, <!--v:vector_mG-->1.7<!--/v--> mG for a Stokes parameter S₃/S₀ of 0.01 ([limitations](../../docs/LIMITATIONS.md#polarization-purity)). It follows the intensity of the lattice across the core, so that a new setting of the coils removes its mean alone. The rest has no effect up to S₃/S₀ = 0.2 ([chapter 29](../29_field_noise/README.md#a-circular-part-of-the-lattice-light)).
+Elliptical lattice light acts as a further field along the axis, <!--v:vector_mG-->1.7<!--/v--> mG for a Stokes parameter S₃/S₀ of 0.01 ([limitations](../../docs/LIMITATIONS.md#polarization-purity)). It follows the intensity of the lattice across the core, so that a new setting of the coils removes its mean alone. The rest has no effect up to S₃/S₀ = 0.2 ([chapter 29](../29_field_noise/README.md#circular-component-of-the-lattice-light)).
 
-With the settings of pure light held, ⟨n⟩ at 20 dB is at most <!--v:n_20dB-->0.019<!--/v--> on the D1 line and <!--v:n_20dB_D2-->0.029<!--/v--> on the D2 line, against <!--v:clock_20dB_D2-->0.041<!--/v--> for the design to build now ([chapter 14](../14_polarization/README.md)). At 10 dB the cooling fails on both lines (Fig. 17.6c). The σ⁻ component takes both sublevels of the pair to m′ = 0, a second path that the dark state does not cancel ([Appendix C](APPENDIX.md#c-the-purity-of-the-light-on-the-axis)).
+With the settings of pure light held, ⟨n⟩ at 20 dB is at most <!--v:n_20dB-->0.019<!--/v--> on the D1 line and <!--v:n_20dB_D2-->0.029<!--/v--> on the D2 line, against <!--v:clock_20dB_D2-->0.041<!--/v--> for the design of chapter 13 ([chapter 14](../14_polarization/README.md)). At 10 dB the cooling fails on both lines (Fig. 17.6c). The σ⁻ component takes both sublevels of the pair to m′ = 0, a second path that the dark state does not cancel ([Appendix C](APPENDIX.md#c-the-purity-of-the-light-on-the-axis)).
 
 Impure light also makes the weak line of the D2 line necessary. Without it <!--v:collected_20-->8 to 17<!--/v--> percent of the atoms collect in |1,−1⟩ at 20 dB, and ⟨n⟩ is <!--v:bare_20-->0.033 to 0.13<!--/v-->. With the line ⟨n⟩ is <!--v:line_15-->0.036 to 0.11<!--/v--> at 15 dB. A second dark state causes most of this rise ([chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair)).
 

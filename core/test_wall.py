@@ -3,6 +3,9 @@ it or beyond, at the middle or at the end of the step, so that an atom that cros
 as trapped at the end of that step; an atom whose drifts stay inside is not lost. The local generators are replaced by one internal state on
 one axial level without decay, so that the atoms make no jump and only the radial motion acts, in the force of V alone."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

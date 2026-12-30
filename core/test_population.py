@@ -5,6 +5,9 @@ modules: the kept fraction of the atoms at a radius from the Gaussian measure of
 from the levels of the site and the exact zero-point energy of its Hamiltonian, and the averages by adaptive quadrature in the distance from
 the axis."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from scipy.integrate import quad

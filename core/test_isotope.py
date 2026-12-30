@@ -1,6 +1,9 @@
 """Checks of the atom of both isotopes of rubidium and of cesium, config.ISOTOPE = 87, 85 and 133, each in a process of its own: python core/test_isotope.py"""
 import json
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import subprocess
 import sys
 

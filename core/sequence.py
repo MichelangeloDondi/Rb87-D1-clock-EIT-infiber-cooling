@@ -125,6 +125,7 @@ def grid(t_us):
 LOADING_US, MOLASSES_US = 1e6, 2e4      # assumed
 SPEED, START_US, STOP_US, INSIDE_MM = 0.7, 1e4, 200.0, 6.0      # the fast motion of chapter 20: the speed of the lattice (um/us), its smooth start and stop, and the place in the fiber where it ends
 PROBE_RAMP_US, CLEAN_US, COUNT_US = 20.0, 200.0, 50.0          # of chapter 30
+FIELD_G, MEMORY_G = 4.39, 5.25          # of the design to build now (chapter 14), and of the memory in circular lattice light (chapter 39). checks.py of chapter 41 compares both with their chapters
 
 
 def loading(field_G):
@@ -143,7 +144,7 @@ def carrying(field_G, settle_us=5e3):
 
 
 def cooling(length_us=COOLING_US):
-    return Phase("cooling", length_us, "chapter 13", tuple(Event(0.0, n, 1.0) for n in ("cooling light", "first drive of the EOM", "second drive of the EOM", "AOM of the returned light")))
+    return Phase("cooling", length_us, "chapter 14", tuple(Event(0.0, n, 1.0) for n in ("cooling light", "first drive of the EOM", "second drive of the EOM", "AOM of the returned light")))
 
 
 def cleaning():
@@ -176,7 +177,7 @@ def waiting(length_us):
     return Phase("wait", length_us, "chapter 40")
 
 
-def storing(time_us=1e4, repeats=3, field_G=4.40):
+def storing(time_us=1e4, repeats=3, field_G=MEMORY_G):
     """light stored on the clock pair and called back after time_us, several times in one cloud: the control is on, goes off while the pulse is inside the cloud and comes back for the readout"""
     settle, out, t = 2000.0, [Event(0.0, "field along the fiber", field_G, 100.0)], 2000.0
     for _ in range(repeats):
@@ -198,12 +199,12 @@ def releasing(fall_us=2000.0, pulse_us=20.0):
     return Phase("release and interferometer", grid(LOWERING_US + fall_us + 300.0), "chapter 40", tuple(out))
 
 
-def start(field_G=3.23):
+def start(field_G=FIELD_G):
     """the phases that every run begins with, until the atoms are cold and in the sublevel of the probe"""
     return loading(field_G), molasses(), carrying(field_G), cooling(), cleaning()
 
 
-def measurement(field_G=3.23, kind="red", wait_us=0.0):
+def measurement(field_G=FIELD_G, kind="red", wait_us=0.0):
     """one run that cools the atoms and counts those above the axial ground level, after a wait in the lattice if there is one"""
     return Sequence("cooling and thermometry, %s" % kind, start(field_G) + ((waiting(wait_us),) if wait_us else ()) + (pulses(kind), counting()), "one run of the measurement of <n> with the train of chapter 35")
 

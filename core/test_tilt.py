@@ -3,6 +3,9 @@ incoherently (Model.raman_detunings) at the stored optima and at a transverse fi
 model (CoherentModel) against the block model with the field along the axis, against an independent assembly of its generator, and at the
 transverse fields of chapter 7 against the stationary <n> with which it was validated."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import json
 import numpy as np

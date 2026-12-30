@@ -6,15 +6,15 @@
 
 Cesium is the other alkali atom of the experiments with cold atoms in hollow-core fibers [1]. This chapter puts ¹³³Cs into the lattice of the study and cools it with free tones on its two lines at 895 and 852 nm. The pairs of sublevels are those of the chapters on rubidium, with the light optimized in the same way.
 
-Cesium ends below ⁸⁷Rb in pure light on both lines (Fig. 46.3). On the D1 line, with the further tone of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels), the stretched pair reaches ⟨n⟩ = <!--v:cs_d1_stretched_pure-->0.0029<!--/v--> against <!--v:rb_d1_stretched_pure-->0.0044<!--/v-->. On the D2 line four tones bring it to <!--v:cs_d2_stretched_pure-->0.0042<!--/v--> against <!--v:rb_d2_stretched_pure-->0.0058<!--/v-->. The lattice traps cesium deeper at the same power and shifts its lines less. Cesium has no clock pair that a pump fills, so that each of its schemes takes a field that repeats within about 10 mG.
+Cesium ends below ⁸⁷Rb in pure light on both lines (Fig. 46.3). On the D1 line, with the further tone of [chapter 34](../34_cooling_channels/README.md#light-shift-by-a-further-tone), the stretched pair reaches ⟨n⟩ = <!--v:cs_d1_stretched_pure-->0.0029<!--/v--> against <!--v:rb_d1_stretched_pure-->0.0044<!--/v-->. On the D2 line four tones bring it to <!--v:cs_d2_stretched_pure-->0.0042<!--/v--> against <!--v:rb_d2_stretched_pure-->0.0058<!--/v-->. The lattice traps cesium deeper at the same power and shifts its lines less. Cesium has no clock pair that a pump fills, so that each of its schemes takes a field that repeats within about 10 mG.
 
-## What the atom changes
+## Atomic properties of cesium
 
 ![The excited hyperfine levels of rubidium and of cesium, the properties of cesium in the lattice over those of rubidium, and the two-photon resonances of their Λ systems against the field](images/fig1_levels.png)
 
 *__Fig. 46.1. Cesium beside ⁸⁷Rb.__ (a) The excited hyperfine levels of both lines above the lowest one. (b) The properties of cesium over those of ⁸⁷Rb at the same power of the lattice. The recoil is that of a photon of the D2 line. (c) The two-photon resonance of each Λ system of the σ⁺ probe and the σ⁻ control against that of the clock pair, in gray for ⁸⁷Rb. The circles mark the clock fields, and the band has the width of the two red and blue sidebands.*
 
-The nuclear spin of ¹³³Cs is 7/2. Its ground levels F = 3 and F = 4 lie 9.19 GHz apart and hold sixteen sublevels in place of eight. An EOM for each beam with a drive near this interval makes the tones, as for ⁸⁷Rb in [chapter 33](../33_aom_light/README.md#an-electro-optic-modulator-for-each-beam). AOMs alone would have to bridge three times the interval of ⁸⁵Rb. The excited levels of the D1 line lie <!--v:d1_MHz-->1168<!--/v--> MHz apart, against 817 MHz in ⁸⁷Rb (Fig. 46.1a).
+The nuclear spin of ¹³³Cs is 7/2. Its ground levels F = 3 and F = 4 lie 9.19 GHz apart and hold sixteen sublevels in place of eight. An EOM for each beam with a drive near this interval makes the tones, as for ⁸⁷Rb in [chapter 33](../33_aom_light/README.md#electro-optic-modulator-in-each-beam). AOMs alone would have to bridge three times the interval of ⁸⁵Rb. The excited levels of the D1 line lie <!--v:d1_MHz-->1168<!--/v--> MHz apart, against 817 MHz in ⁸⁷Rb (Fig. 46.1a).
 
 The lines of cesium lie closer to the light of the lattice. The same power makes the sites <!--v:deeper-->1.7<!--/v--> times deeper, <!--v:depth-->0.91<!--/v--> mK in place of 0.54 mK. The atom is also heavier, so that its axial frequency stays near that of rubidium, at <!--v:axial-->317<!--/v--> kHz. A photon then gives half as many axial quanta (Fig. 46.1b).
 

@@ -8,11 +8,11 @@ This page follows one run of the experiment, the ways to read $\langle n\rangle$
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig1_run.pdf}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig1_run.pdf}
   \caption{\pagefig{1}{fig:docs:measurement:1}\textbf{One run.} Each row is an output of the control system, over its largest value. The five windows have times of their own. The loading of the trap before the first window takes a second, which is assumed.}
 \end{figure}
 
-A run takes 56~ms after the loading of the trap. The lattice carries the atoms into the core within 24~ms, and the cooling light is on for 10~ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every knob finds its settings within ten runs of $10^{4}$ atoms (\hyperref[chapters:41_sequences]{chapter 41}). Every sequence is a table that a control system can read (\hyperref[chapters:41_sequences:a-file-for-the-control-system]{format}). One command follows simulated atoms through such a run, from the molasses to the counts (\hyperref[docs:testing:the-whole-experiment-in-one-command]{testing}).
+A run takes 56~ms after the loading of the trap. The lattice carries the atoms into the core within 24~ms, and the cooling light is on for 10~ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every parameter finds its settings within ten runs of $10^{4}$ atoms (\hyperref[chapters:41_sequences]{chapter 41}). Every sequence is a table that a control system can read (\hyperref[chapters:41_sequences:file-for-the-control-system]{format}). One command follows simulated atoms through such a run, from the molasses to the counts (\hyperref[docs:testing:simulation-of-the-experiment]{testing}).
 
 \section{The reading of $\langle n\rangle$}\label{docs:measurement:the-reading-of-n}
 
@@ -20,7 +20,7 @@ A Raman pulse from $|1,-1\rangle$ to $|2,-1\rangle$ changes the axial level by o
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/15_raman_thermometry/images/fig2_spectra.pdf}
+  \pagegraphics{\pageroot/chapters/15_raman_thermometry/images/fig2_spectra.pdf}
   \caption{\pagefig{2}{fig:docs:measurement:2}\textbf{The Raman spectra of the two lines.} The transfer of the pulse against the two-photon detuning, before the cooling (dashed) and after 10~ms (solid). (a) The D2 line with the second tone on the EOM. (b) The D1 line without a pump.}
 \end{figure}
 
@@ -28,7 +28,7 @@ A train of sixteen pulses on the red sidebands needs no such factor. Light betwe
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/35_repeated_pulses/images/fig2_train.pdf}
+  \pagegraphics{\pageroot/chapters/35_repeated_pulses/images/fig2_train.pdf}
   \caption{\pagefig{3}{fig:docs:measurement:3}\textbf{The atoms that the train counts,} (a) against the number of cycles and (b) against the distance from the axis, for each axial level at the start. The dashed line is a single pulse.}
 \end{figure}
 
@@ -36,23 +36,23 @@ A train of sixteen pulses on the red sidebands needs no such factor. Light betwe
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig2_sweeps.pdf}
+  \pagegraphics{\pageroot/chapters/45_lattice_light/images/fig2_sweeps.pdf}
   \caption{\pagefig{4}{fig:docs:measurement:4}\textbf{The atoms that one sweep of the lattice light moves} from $|1,-1\rangle$ to $|2,-1\rangle$. (a) From each axial level against the power in the resonant line of the second beam, for sweeps of 2~ms and of 1~ms. (b) From $n = 1$ against an error of the frequency, for 10~mW, 2~ms and three initial temperatures. (c) The red side from $n = 1$ over the blue side from $n = 0$, against the circular part of the lattice light. The sweeps begin 345 or 405~kHz from the carrier. The gray area covers extinction ratios of 15~dB and more.}
 \end{figure}
 
-The laser of the lattice can give the pulses of the measurement in place of a second laser near the D2 line. A modulator at 6.8~GHz stands in one lattice beam, and a fixed wave plate makes the light of this beam slightly elliptical. The modulation then drives the sidebands and no carrier. A second beam at 1064~nm with the crossed linear polarization gives the same pulses and drives the carrier as well. With 30~mW of it in the core and a third of them in the resonant line one sweep over the red sidebands moves 22~percent of the atoms in $n = 1$. Of those in $n = 0$ it moves fewer than 0.01~percent. A measurement with $10^{5}$ atoms then gives the share of the excited atoms within 7~percent. This leaves out the noise of the camera and the heating by the lattice during the sweep, which runs with a further wait have to give. With a second beam the lattice light has to be linear to 15~dB, or the field has to stand across the fiber during the sweep. The same sweeps cool, slower than the other methods, and a microwave can replace them in a lattice of turned polarizations (\hyperref[chapters:45_lattice_light]{chapter 45}).
+The laser of the lattice can give the pulses of the measurement in place of a second laser near the D2 line. A modulator at 6.8~GHz stands in one lattice beam, and a fixed wave plate makes the light of this beam slightly elliptical. The modulation then drives the sidebands and no carrier. A second beam at 1064~nm with the crossed linear polarization gives the same pulses and drives the carrier as well. With 30~mW of it in the core and a third of them in the resonant line one sweep over the red sidebands moves 22~percent of the atoms in $n = 1$. Of those in $n = 0$ it moves fewer than 0.01~percent. A measurement with $10^{5}$ atoms then gives the share of the excited atoms within 10~percent. This leaves out the noise of the camera and the heating by the lattice during the sweep, which runs with a further wait have to give. With a second beam the lattice light has to be linear to 15~dB, or the field has to stand across the fiber during the sweep. The same sweeps cool, slower than the other methods, and a microwave can replace them in a lattice of turned polarizations (\hyperref[chapters:45_lattice_light]{chapter 45}).
 
-\section{From a reading to a claim}\label{docs:measurement:from-a-reading-to-a-claim}
+\section{Second reading and statistical claims}\label{docs:measurement:second-reading-and-statistical-claims}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/43_claims/images/fig3_estimators.pdf}
+  \pagegraphics{\pageroot/chapters/43_claims/images/fig3_estimators.pdf}
   \caption{\pagefig{5}{fig:docs:measurement:5}\textbf{The bias and the spread of five estimators} in 64 simulated apparatus with unknown properties. Each small symbol is one apparatus. The large symbols are medians, with bars that hold 68~percent.}
 \end{figure}
 
 A second measurement lowers the lattice within 2~ms, so that each axial level becomes a range of velocities. Swept Raman pulses count the atoms in two of these ranges. A known step of the lattice before it excites a known share of the atoms and calibrates the counts. This estimator and the train lie within 3~percent of the true share of excited atoms, without a factor from a model. The ratio of the sidebands reads 10 to 14~percent too low.
 
-With $10^{5}$ atoms both measurements together give this share for the design to build now within 3~percent, and one of 0.0020 within 24~percent. \hyperref[chapters:43_claims]{Chapter 43} also gives the order of the runs against drifts. For each claim of the experiment it states the number of atoms that it needs and the result that would refute it.
+With $10^{5}$ atoms both measurements together give this share for the design to build now within 5~percent, and one of 0.0020 within 24~percent. \hyperref[chapters:43_claims]{Chapter 43} also gives the order of the runs against drifts. For each claim of the experiment it states the number of atoms that it needs and the result that would refute it.
 
 \subsection{Selective loss and the axial occupation}\label{docs:measurement:selective-loss-and-the-axial-occupation}
 
@@ -83,15 +83,15 @@ The factor accounts for the atoms that fall back into $F = 2$. It holds on both 
 
 \subsection{Two-photon detuning and powers}\label{docs:measurement:two-photon-detuning-and-powers}
 
-The frequencies of the modulators and the powers in the fiber are calibrated independently. A scan of the two-photon detuning at fixed powers, with $\langle n\rangle$ read before and after the cooling, then shows whether the optimum is that of the narrow resonance or the effect of a power drift. \hyperref[chapters:24_tolerances:finding-the-settings]{Chapter 24} finds the settings from errors in every knob with scans of the laser power and of the first drive of the EOM.
+The frequencies of the modulators and the powers in the fiber are calibrated independently. A scan of the two-photon detuning at fixed powers, with $\langle n\rangle$ read before and after the cooling, then shows whether the optimum is that of the narrow resonance or the effect of a power drift. \hyperref[chapters:41_sequences:finding-the-settings]{Chapter 41} finds the settings from errors in every parameter with scans of the laser power and of the first drive of the EOM.
 
 \subsection{Axial field}\label{docs:measurement:axial-field}
 
-The microwave line $|1,-1\rangle \to |2,-1\rangle$ moves by $-1.40$~MHz/$G$ and calibrates the field. Its noise is recorded over the 10~ms of cooling and between calibrations. At fixed laser frequencies $\langle n\rangle$ doubles for a quasi-static noise of 25~mG rms along the fiber, which sets the shielding that the optimum near zero field needs.
+The microwave line $|1,-1\rangle \to |2,-1\rangle$ moves by $-1.40$~MHz/$G$ and calibrates the field. Its noise is recorded over the 10~ms of cooling and between calibrations. The design to build now tolerates an error of a gauss. The pulses that read $\langle n\rangle$ take a field that repeats within about 30~mG (\hyperref[chapters:45_lattice_light]{chapter 45}), and the stretched pair one that repeats within 10~mG (\hyperref[chapters:29_field_noise]{chapter 29}). Without a pump the optimum near zero field needs a shield, since a quasi-static noise of 25~mG rms along the fiber doubles $\langle n\rangle$ of one atom on the axis.
 
 \subsection{Axial state and survival}\label{docs:measurement:axial-state-and-survival}
 
-The ratio of the Raman sidebands gives $\langle n\rangle$ with a factor from a model (\hyperref[chapters:15_raman_thermometry]{Raman thermometry}). Two further measurements need no factor. A train of pulses counts every atom above the ground level (\hyperref[chapters:35_repeated_pulses]{chapter 35}). The velocities after a slow lowering of the lattice give the same share, calibrated by a known step of the lattice (\hyperref[chapters:43_claims:a-known-step-of-the-lattice]{chapter 43}). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
+The ratio of the Raman sidebands gives $\langle n\rangle$ with a factor from a model (\hyperref[chapters:15_raman_thermometry]{Raman thermometry}). Two further measurements need no factor. A train of pulses counts every atom above the ground level (\hyperref[chapters:35_repeated_pulses]{chapter 35}). The velocities after a slow lowering of the lattice give the same share, calibrated by a known step of the lattice (\hyperref[chapters:43_claims:calibration-by-a-lattice-phase-step]{chapter 43}). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
 
 \subsection{Radial extent of the cloud}\label{docs:measurement:radial-extent-of-the-cloud}
 
@@ -101,11 +101,11 @@ The radial temperature after the transport and the number of atoms in the fiber 
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig8_two_optima.pdf}
+  \pagegraphics{\pageroot/chapters/07_f1_interference/images/fig8_two_optima.pdf}
   \caption{\pagefig{6}{fig:docs:measurement:6}\textbf{The two optima of the field, for one atom on the axis} (\hyperref[chapters:07_f1_interference:high-field-optimum]{chapter 7}). (a, b) $\langle n\rangle$ and the population outside the clock pair after 10~ms against the axial field. (c) $\langle n\rangle$ against time at each optimum. (d) The populations of the leak sublevels. (e, f) $\langle n\rangle$ against the powers and the two-photon detuning.}
 \end{figure}
 
-The magnetic field along the fiber has two optima. The choice between them is one of engineering (\hyperref[docs:design:two-field-configurations]{Design choices}). Two thirds of the photons that the clock pair scatters leave the atom outside it, uncooled. Near zero field (52 to 59~mG) a second $\Lambda$ system cools these atoms where they land, and $\langle n\rangle$ is lowest. At this optimum a quasi-static field noise of 14~mG rms in each of the three directions doubles $\langle n\rangle$ at fixed laser frequencies.
+This section concerns light without a pump, as in the model system on the D1 line. The design to build now has a pump, so that the choice below falls away. Without one the field along the fiber has two optima, and the choice between them is one of engineering (\hyperref[docs:design:two-field-configurations]{Design choices}). Two thirds of the photons that the clock pair scatters leave the atom outside it, uncooled. Near zero field (52 to 59~mG) a second $\Lambda$ system cools these atoms where they land, and $\langle n\rangle$ is lowest. At this optimum a quasi-static field noise of 14~mG rms in each of the three directions doubles $\langle n\rangle$ at fixed laser frequencies.
 
 At +30.0~G the Zeeman energy $\mu_B$ $B$ equals the detuning $\hbar \Delta$ of the probe and the control, and the cooling light itself returns the atoms to the clock pair (\hyperref[theory:magnetic_field:t23-the-optimum-at-high-field]{why}). $\langle n\rangle$ is then $8.2\times10^{-3}$, 1.58 times higher, and it rises by 10~percent when the field moves by 0.6~G. The high field is the better choice when the quasi-static field noise exceeds about 12~mG rms in each of the three directions.
 

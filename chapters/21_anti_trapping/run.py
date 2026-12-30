@@ -5,7 +5,7 @@
     python run.py scale         results/scale.json     the same atoms on the axis with an excited potential of zero to four times its size, and with more axial levels
     python run.py mean          results/mean.json      atoms of the D1 line at rest with the mean of the excited potential in each axial level alone, which shifts the detuning
     python run.py clouds        results/clouds.json    the four moving clouds with and without the excited potential, on the same atoms with the same random numbers
-    python run.py headline      results/headline.json  the cloud of the design to build now with the excited potential, for the first page
+    python run.py headline      results/headline.json  the cloud of the design of chapter 13 with the excited potential, for the first page
 
 The clouds are those of core.clouds, in the model with every coherence. Every case is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of
 processes (default 8)."""
@@ -121,8 +121,11 @@ def clouds(names=CLOUDS):
 
 
 def headline():
-    q = O.load(RESULTS, "clouds.json")["clouds"]["D2 tone"]["own"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, second tone on the EOM, with the excited sublevels in their own potential"))
+    """what the potential of the excited sublevels changes in the design of chapter 13, for the map of the chapters"""
+    q = O.load(RESULTS, "clouds.json")["clouds"]["D2 tone"]
+    n = q["plain"]["n_window"]
+    O.save(RESULTS, "headline.json", dict(n_window=q["own"]["n_window"], change_percent=100 * q["change"] / n, change_sem=100 * q["change_sem"] / n, label="%+.0f ± %.0f percent" % (100 * q["change"] / n, 100 * q["change_sem"] / n), start="default",
+                                          what="the change of <n> by the excited sublevels in their own potential, D2 line, the design of chapter 13"))
 
 
 STAGES = dict(rest=rest, scale=scale, mean=mean, clouds=clouds, headline=headline)

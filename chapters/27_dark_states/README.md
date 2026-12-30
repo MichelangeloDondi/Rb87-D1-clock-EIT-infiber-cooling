@@ -1,12 +1,12 @@
 # 27. Dark states and standing waves
 
 <!-- begin nav -->
-[← 26. An optically thick cloud](../26_optical_depth/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [28. Wavelength and power of the lattice →](../28_lattice_map/README.md)
+[← 26. Optically thick cloud](../26_optical_depth/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [28. Wavelength and power of the lattice →](../28_lattice_map/README.md)
 <!-- end nav -->
 
 An atom cools until it reaches the dark state of its pair in the axial ground level. Another state that the light hardly excites would hold the atom with its quanta. A reflection would turn the control into a standing wave, whose intensity differs from site to site. This chapter looks for both in the four clouds of the study.
 
-In pure light each cloud has one dark state, and the light empties every other state. Impure light gives the stretched pair of the D2 line a second dark state, which |1,0⟩ and |2,+2⟩ form at every field. At the settings of [chapter 17](../17_stretched_pair/README.md) it raises ⟨n⟩ to <!--v:pair_20-->0.030<!--/v--> at an extinction ratio of 20 dB and to <!--v:pair_15-->0.11<!--/v--> at 15 dB. A further weak line empties it and lowers these values to <!--v:line_20-->0.023<!--/v--> and <!--v:line_15-->0.046<!--/v-->. The settings of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) empty it without this line and leave ⟨n⟩ at <!--v:own_pair_20-->0.0071<!--/v--> and <!--v:own_pair_15-->0.0075<!--/v-->. A reflection of one percent of the control raises ⟨n⟩ of the design to build now from <!--v:standing_0_d2_tone-->0.026<!--/v--> to <!--v:standing_1_d2_tone-->0.063<!--/v-->. At 0.1 percent no cloud changes by more than <!--v:most_0.1-->9<!--/v--> percent.
+In pure light each cloud has one dark state, and the light empties every other state. Impure light gives the stretched pair of the D2 line a second dark state, which |1,0⟩ and |2,+2⟩ form at every field. At the settings of [chapter 17](../17_stretched_pair/README.md) it raises ⟨n⟩ to <!--v:pair_20-->0.030<!--/v--> at an extinction ratio of 20 dB and to <!--v:pair_15-->0.11<!--/v--> at 15 dB. A further weak line empties it and lowers these values to <!--v:line_20-->0.023<!--/v--> and <!--v:line_15-->0.046<!--/v-->. The settings of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) empty it without this line and leave ⟨n⟩ at <!--v:own_pair_20-->0.0071<!--/v--> and <!--v:own_pair_15-->0.0075<!--/v-->. A reflection of one percent of the control raises ⟨n⟩ of the design of [chapter 13](../13_second_drive/README.md) from <!--v:standing_0_d2_tone-->0.026<!--/v--> to <!--v:standing_1_d2_tone-->0.063<!--/v-->. At 0.1 percent no cloud changes by more than <!--v:most_0.1-->9<!--/v--> percent.
 
 ## The states of an atom at rest
 
@@ -26,7 +26,7 @@ For the stretched pairs the slowest other state is |1,−1⟩. On the D1 line th
 
 *__Fig. 27.2. The other two-photon resonances.__ The detunings of all pairs of tones that couple two ground sublevels to one excited sublevel, on the axis. The scale is linear between −10 and 10 MHz.*
 
-Two tones form a further dark state when their difference frequency matches the splitting of two sublevels. The modulators make six tones, so that such pairs abound (Fig. 27.2). In the design to build now the pump line and the F = 2 repumper come closest, <!--v:near_d2_tone-->16<!--/v--> MHz from resonance on |1,−1⟩ and |2,−1⟩. The stretched pairs keep <!--v:near_d2_stretched-->73<!--/v--> and <!--v:near_d1_stretched-->236<!--/v--> MHz. These distances are far above the light shifts, which stay below 1 MHz.
+Two tones form a further dark state when their difference frequency matches the splitting of two sublevels. The modulators make six tones, so that such pairs abound (Fig. 27.2). In the design of chapter 13 the pump line and the F = 2 repumper come closest, <!--v:near_d2_tone-->16<!--/v--> MHz from resonance on |1,−1⟩ and |2,−1⟩. The stretched pairs keep <!--v:near_d2_stretched-->73<!--/v--> and <!--v:near_d1_stretched-->236<!--/v--> MHz. These distances are far above the light shifts, which stay below 1 MHz.
 
 The shift f_A of the acousto-optic modulator sets the distances. A new choice of the detuning Δ or of f_A therefore needs this check, and the searches of the study leave out every setting within 5 MHz of such a resonance.
 
@@ -52,7 +52,7 @@ A further weak line on |1,0⟩ → |1′,+1⟩ empties this sublevel and leaves 
 
 The stretched pair of the D1 line does not need it. There impure light empties |1,0⟩ faster than pure light, at least <!--v:d1_15-->41,000<!--/v--> times per second at 8 µm and 15 dB against <!--v:d1_pure-->33,000<!--/v--> times.
 
-## A standing wave of the control
+## Standing wave of the control
 
 ![Atoms at rest against the phase of a standing wave of the control, and the clouds against the power that runs back](images/fig4_standing.png)
 
@@ -62,7 +62,7 @@ The returned beam is shifted by f_A and makes no standing wave with the forward 
 
 A window that reflects the control back into the core keeps its frequency and the direction in which its field turns. With ρ the reflected share the amplitude of the control at a site lies between 1 − ρ^1/2 and 1 + ρ^1/2 of its value. For ρ = 0.01 the light shift differs by up to ±<!--v:wave-->20<!--/v--> percent from site to site, and the narrow resonance leaves the red sideband.
 
-An atom at rest feels this at the worst phase (Fig. 27.4a). In the moving clouds one percent raises ⟨n⟩ of the design to build now to <!--v:standing_1_d2_tone-->0.063<!--/v--> and that of the clock pair of the D1 line from <!--v:standing_0_d1-->0.018<!--/v--> to <!--v:standing_1_d1-->0.023<!--/v-->. The stretched pairs go from <!--v:standing_0_d2_stretched-->0.011<!--/v--> to <!--v:standing_1_d2_stretched-->0.014<!--/v--> on the D2 line and from <!--v:standing_0_d1_stretched-->0.012<!--/v--> to <!--v:standing_1_d1_stretched-->0.017<!--/v--> on the D1 line (Fig. 27.4b). No setting of the light corrects this, since every site sees another intensity.
+An atom at rest feels this at the worst phase (Fig. 27.4a). In the moving clouds one percent raises ⟨n⟩ of the design of chapter 13 to <!--v:standing_1_d2_tone-->0.063<!--/v--> and that of the clock pair of the D1 line from <!--v:standing_0_d1-->0.018<!--/v--> to <!--v:standing_1_d1-->0.023<!--/v-->. The stretched pairs go from <!--v:standing_0_d2_stretched-->0.011<!--/v--> to <!--v:standing_1_d2_stretched-->0.014<!--/v--> on the D2 line and from <!--v:standing_0_d1_stretched-->0.012<!--/v--> to <!--v:standing_1_d1_stretched-->0.017<!--/v--> on the D1 line (Fig. 27.4b). No setting of the light corrects this, since every site sees another intensity.
 
 The demand falls on the optics behind the fiber. A coated window reflects a few tenths of a percent, and a tilt of one degree sends this light out of the core. The light that the acousto-optic modulator does not diffract has the frequency of the control as well. In the stretched scheme it also has its polarization, so that the blocks behind the modulator must stop it.
 

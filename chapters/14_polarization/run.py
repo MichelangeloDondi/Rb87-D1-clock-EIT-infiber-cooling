@@ -28,17 +28,22 @@
     python run.py waves         results/waves.json     two of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
     python run.py waves_more    results/waves_more.json the same for the further settings that this file holds, among them the clock pair with a quarter of the light returned
     python run.py errors        results/errors.json    the estimate of these configurations in pure light when the field errs and every tone stays
+    python run.py headline      results/headline.json  the value of this chapter on the map of the chapters
     python run.py hot           results/hot.json       what the atoms that start in high axial levels add to <n>, in sites that keep 24 levels and in sites that keep 16 as those of the clouds
+    python run.py hot_light     results/hot_light.json the lights that hardly cool these atoms, searched again with an estimate that sees them, and clouds with every axial level before and after
+    python run.py hot_elsewhere results/hot_elsewhere.json clouds with every axial level for the stretched pairs of 85Rb in the light of AOMs (chapters 24 and 33) and for that of the D1 line in circular lattice light (chapter 39)
 
 Every tone, the lines of the modulator included, has the same extinction ratio: the power of its circular component over that of the opposite one. The two components
 are coherent (core.pumping.elliptical, core.d1.CoherentModel). The other settings are those of the clouds of chapters 11 and 13. The maps rank their points by the mean
 <n> between 7 and 10 ms. Every point of a stage follows the same atoms with the same random numbers. A stage for one cloud alone is written pump:D1_tone. RUN_WORKERS
 sets the number of processes (default 10).
 """
+import json
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import subprocess
 import sys
 from dataclasses import replace
 from multiprocessing import Pool
@@ -47,6 +52,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import config                                                      # noqa: E402
+
+for _name, _value in json.loads(os.environ.get("RUN_CONFIG", "{}")).items():          # a process of the stage hot_elsewhere has another isotope or another lattice, set before core loads
+    setattr(config, _name, _value)
 from core import d1, ensemble as EN, free as F, keep, manifold as MF, optics as OP, optimize as O, parameters as par, places, pumping as PU    # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -459,9 +467,6 @@ def final(names=DESIGNS):
                 rows.append(dict(extinction_dB=SEARCH_DB, x=O.load(RESULTS, "search.json")["lines"][name]["x"], searched=True))
             out[name] = part("final", name, rows, FINAL_COUNT[line], CAMPAIGN + " final", pool)
     store("final.json", FINAL_COUNT, out)
-    rows = O.load(RESULTS, "final.json")["lines"]["D2 tone"]                                         # the design to build now at SEARCH_DB, for the README
-    q = min((r for r in rows if r["extinction_dB"] == SEARCH_DB), key=lambda r: r["n_window"])
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, second tone, extinction ratio of 20 dB"))
 
 
 def store(name, count, out):
@@ -717,7 +722,6 @@ def equal(names=None):
             _store_equal(_equal_clouds(pool, "equal_cloud_" + tag, name, found))
 
 
-DESIGN = "design to build now"                                      # of the stage occupied, with its constant settings, the last of core.optima.KNOWN
 OCCUPIED_CLOUDS, OCCUPIED_HELD = 8, 4                              # of the stage occupied: the clouds at the settings found, and those with the light of one atom
 
 
@@ -732,9 +736,9 @@ def occupied(names=None):
     with the light of one atom. Several processes may compute one configuration each"""
     import fcntl
     from core import optima as OPT
-    asked, names, path = names, [n for n in OPT.NAMES if names is None or n in names], os.path.join(RESULTS, "occupied.json")
+    names, path = [n for n in OPT.NAMES if names is None or n in names], os.path.join(RESULTS, "occupied.json")
     alone = {q["name"]: q for q in O.load(RESULTS, "equal.json")["rows"] if q["extinction_dB"] is None} if names else {}
-    order = [DESIGN] + list(OPT.NAMES)
+    order = list(OPT.NAMES)
 
     def store(rows):
         with open(os.path.join(UNITS, "occupied.lock"), "w") as lock:
@@ -743,16 +747,6 @@ def occupied(names=None):
             every = {**before, **rows}
             O.save(RESULTS, "occupied.json", dict(rows=[every[k] for k in sorted(every, key=lambda k: (order.index(k[0]), k[1]))]))
     with Pool(WORKERS) as pool:
-        if asked is None or DESIGN in asked:
-            y, rows = OPT.KNOWN["D2 clock, EOM"][-1], {}
-            jobs = [("occupied_cloud_design_%g_%d" % (number, k), "D2 clock, EOM", y, k, number) for number in OPT.PARTNERS for k in range(OCCUPIED_CLOUDS)]
-            got = pool.map(_occupied_cloud, jobs, chunksize=1)
-            for number in OPT.PARTNERS:
-                c = [g for g, j in zip(got, jobs) if j[4] == number]
-                n = np.array([v["n_window"] for v in c])
-                rows[DESIGN, number] = dict(name=DESIGN, partners=number, y=y, n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=n.tolist(), **{k: float(np.mean([v[k] for v in c])) for k in ("lost_10ms", "P0", "photons", "home")})
-                print("%s, %g partners: %.4f +- %.4f, in n = 0 %.3f, lost %.3f" % (DESIGN, number, *[rows[DESIGN, number][k] for k in ("n_window", "sem_window", "P0", "lost_10ms")]), flush=True)
-            store(rows)
         for name in names:
             y, found, tag = alone[name]["y"], {}, name.replace(", ", "_").replace(" ", "_")
             for turn in range(2):
@@ -928,25 +922,125 @@ def hot():
     jobs = [(name, found[name, dB]["y"], dB, kept, low, high, k) for name, dB in cases for kept in HOT_KEPT for low, high in groups((name, dB), kept) for k in range(2)]
     with Pool(WORKERS) as pool:
         got, rows = pool.map(_hot, jobs, chunksize=1), []
+    from core import optima as OPT
+    below = {kept: float(OPT.starts("default", kept)[2][:, :HOT_PARTS[0][0]].sum()) for kept in HOT_KEPT}          # the share of the atoms that start below the groups
     for name, dB in cases:
         row, parts = found[name, dB], []
         for kept in HOT_KEPT:
             for low, high in groups((name, dB), kept):
                 c = [g for g, j in zip(got, jobs) if (j[0], j[2], j[3], j[4]) == (name, dB, kept, low)]
-                adds, error = (np.array([g["share"] * g["trapped"] * g[key] / (1 - row["lost_10ms"]) for g in c]) for key in ("n", "sem"))
+                adds, error = (np.array([g["share"] * g["trapped"] * g[key] / (1 - row["lost_10ms"]) for g in c]) for key in ("n", "sem"))          # its part of <n>
                 parts.append(dict(kept=kept, low=low, high=high, share=c[0]["share"], trapped=float(np.mean([g["trapped"] for g in c])), n=float(np.mean([g["n"] for g in c])), radius_um=float(np.mean([g["radius_um"] for g in c])),
                                   adds=float(adds.mean()), sem=float(np.sqrt(np.sum(error ** 2)) / len(c))))
         change = lambda which: (float(sum(q["adds"] * (1 if q["kept"] == HOT_KEPT[1] else -1) for q in which)), float(np.sqrt(sum(q["sem"] ** 2 for q in which))))
-        adds, sem = change([q for q in parts if (q["low"], q["high"]) in HOT_PARTS])
+        _, sem = change([q for q in parts if (q["low"], q["high"]) in HOT_PARTS])
+        group = {(q["kept"], q["low"]): np.array([1.0, q["n"]]) * q["share"] * q["trapped"] for q in parts}          # the atoms of a group that stay trapped, and their quanta
+        cold = (np.array([1.0, row["n_window"]]) * (1 - row["lost_10ms"]) - group[HOT_KEPT[0], HOT_PARTS[0][0]]) * below[HOT_KEPT[1]] / below[HOT_KEPT[0]]          # those that start below the groups, with their share in sites of 24 levels
+        kept, quanta = cold + sum(group[HOT_KEPT[1], low] for low, _ in HOT_PARTS)
+        adds = float(quanta / kept - row["n_window"])
         rows.append(dict(name=name, extinction_dB=dB, n_window=row["n_window"], sem_window=row["sem_window"], parts=parts, adds=adds, sem=sem, **(dict(zip(("lower", "lower_sem"), change([q for q in parts if (q["low"], q["high"]) == HOT_LOWER]))) if (name, dB) in HOT else {})))
         print("%-22s %-5s %.5f +- %.5f, the further levels add %.5f +- %.5f" % (name, dB, row["n_window"], row["sem_window"], adds, sem), flush=True)
     O.save(RESULTS, "hot.json", dict(atoms=2200, rows=rows))
 
 
-STAGES = dict(hot=hot, equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+def headline():
+    """the clock pair with one EOM at an extinction ratio of 20 dB, with every setting optimized for it, for the map of the chapters"""
+    q = next(r for r in O.load(RESULTS, "equal.json")["rows"] if (r["name"], r["extinction_dB"]) == ("D2 clock, EOM", 20.0))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s at 20 dB", start="default", what="D2 line, clock pair with one EOM, every setting optimized at an extinction ratio of 20 dB"))
+
+
+HIGHER = dict(count=12, pairs=(1, 3, 8, 14, 20))                  # of the stage hot_light: the pairs of levels with which the estimate sees the atoms of the highest axial levels
+HOT_LIGHT = [(name, dB) for name in ("D1 stretched, EOM", "D1 clock, laser", WAVES_HIGH[0][0]) for dB in (None,)]          # the lights that hardly cool these atoms
+HOT_GROUPS = ((0, 12, 4), (12, 16, 2), (16, 24, 2))                # of the starting levels, with the clouds of 1,100 atoms for each. The sites keep 24 levels
+
+
+def _higher():
+    from core import optima as OPT
+    OPT.FINE = HIGHER
+
+
+def _grouped(job):
+    from core import optima as OPT
+    key, name, y, k, low, high, dB = job
+    return OPT.drawn(UNITS, "%s_%d_%d" % (key, low, k), name, y, 40 + k, low, high, HOT_KEPT[1], dB, k % 2 if dB is not None else 0)
+
+
+def whole(pool, lights):
+    """{key: (<n> from 7 to 10 ms of a cloud with every axial level, its standard error, the atoms lost)} for lights {key: (name, y, extinction ratio)}: the groups HOT_GROUPS with the weights of the thermal cloud"""
+    jobs = [(key, name, y, k, low, high, dB) for key, (name, y, dB) in lights.items() for low, high, many in HOT_GROUPS for k in range(many)]
+    got, out = pool.map(_grouped, jobs, chunksize=1), {}
+    for key in lights:
+        kept, quanta, error = 0.0, 0.0, 0.0
+        for low, _, many in HOT_GROUPS:
+            c = [g for g, j in zip(got, jobs) if (j[0], j[4]) == (key, low)]
+            a, n = c[0]["share"] * float(np.mean([g["trapped"] for g in c])), float(np.average([g["n"] for g in c], weights=[g["trapped"] for g in c]))
+            kept, quanta, error = kept + a, quanta + a * n, error + (a * float(np.sqrt(np.sum([g["sem"] ** 2 for g in c]))) / many) ** 2
+        out[key] = (quanta / kept, error ** 0.5 / kept, 1 - kept)
+    return out
+
+
+def hot_light():
+    """the lights that hardly cool the atoms of the highest axial levels, searched again with an estimate that sees these atoms, from their own settings and from those of the other extinction ratios. Clouds with every level decide
+    between the light before and the light found"""
+    from core import optima as OPT
+    before = {(r["name"], r["extinction_dB"]): r["y"] for r in O.load(RESULTS, "equal.json")["rows"]}
+    before.update({(HOT_MORE[0][0], r["extinction_dB"]): r["y"] for r in O.load(RESULTS, "high_field.json")["rows"] if r["tag"] == "held" and r["R"] == 0.5})
+    found, tag = {}, lambda name, dB: "%s_%s" % (name.replace(", ", "_").replace(" ", "_"), "pure" if dB is None else "%g" % dB)
+    _higher()
+    with Pool(WORKERS, initializer=_higher) as pool:
+        for turn in range(2):
+            for name, dB in HOT_LIGHT:
+                own = SCANNED if name == HOT_MORE[0][0] else name
+                starts = [found.get((name, dB), dict(y=before[name, dB]))["y"]] + [found.get((name, v), dict(y=before[name, v]))["y"] for v in (None, 20.0, 10.0) if v != dB] + ([] if turn or own == SCANNED else OPT.KNOWN[name])
+                q = keep.unit(UNITS, "hot_light_%s_%d" % (tag(name, dB), turn), [starts, dB, sorted(HIGHER.items())], lambda: OPT.search(own, starts, pool, dB, best=2))
+                if (name, dB) not in found or q["n"] < found[name, dB]["n"]:
+                    found[name, dB] = dict(q, first=q["starts"][0] if (name, dB) not in found else found[name, dB]["first"])
+                print("%s, %s dB, turn %d: %.4f from" % (name, dB, turn, q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 3).tolist(), flush=True)
+        got, rows = whole(pool, {"hot_after_" + tag(*c): (SCANNED if c[0] == HOT_MORE[0][0] else c[0], found[c]["y"], c[1]) for c in HOT_LIGHT}), []
+    known = {(r["name"], r["extinction_dB"]): r for r in O.load(RESULTS, "hot.json")["rows"]}
+    for c in HOT_LIGHT:
+        a, b = (known[c]["n_window"] + known[c]["adds"], float(np.hypot(known[c]["sem_window"], known[c]["sem"]))), got["hot_after_" + tag(*c)]
+        rows.append(dict(name=c[0], extinction_dB=c[1], before=dict(n=a[0], sem=a[1], y=before[c], estimate=found[c]["first"]), after=dict(zip(("n", "sem", "lost"), b), y=found[c]["y"], estimate=found[c]["n"])))
+        print("%-22s %-5s with every level %.4f +- %.4f in the light before, %.4f +- %.4f in the light found" % (*c, *a[:2], *b[:2]), flush=True)
+    O.save(RESULTS, "hot_light.json", dict(atoms=1100 * sum(m for *_, m in HOT_GROUPS), kept=HOT_KEPT[1], rows=rows))
+
+
+ELSEWHERE = (dict(ISOTOPE=85), dict(LATTICE_CIRCULAR=-1.0))         # what config.py holds in the processes of the stage hot_elsewhere
+
+
+def hot_here():
+    """the clouds with every axial level in the lattice and for the isotope of this process, as one line of JSON"""
+    there = lambda chapter, file: O.load(os.path.join(ROOT, chapter, "results"), file)
+    if config.ISOTOPE == 85:
+        pure = next(r for r in there("33_aom_light", "vapors.json")["85"]["D1 stretched"]["rows"] if r["extinction_dB"] is None and not r["partners"] and not r.get("scatter_mG"))
+        cases = {"85 D2 stretched": ("D2 stretched, AOMs", there("24_tolerances", "single.json")["clouds"]["85 D2 stretched, AOMs"]["ideal"]), "85 D1 stretched": ("D1 stretched, toned", dict(pure, y=pure["x"]))}
+    else:
+        circled = there("39_circular_lattice", "stretched.json")["circular"]["%g" % config.LATTICE_CIRCULAR]
+        cases = {key: (name, next(r for r in circled[name]["rows"] if r["extinction_dB"] is None and not r["partners"])) for key, name in (("circular D1 stretched", "D1 stretched, EOM"), ("circular D1 stretched AOMs", "D1 stretched, AOMs"))}
+    with Pool(WORKERS) as pool:
+        got = whole(pool, {"hot_" + key.replace(" ", "_"): (name, r["y"], None) for key, (name, r) in cases.items()})
+    print(json.dumps([dict(case=key, name=name, extinction_dB=None, y=r["y"], n_window=r["n_window"], sem_window=r["sem_window"], **dict(zip(("n", "sem", "lost"), got["hot_" + key.replace(" ", "_")]))) for key, (name, r) in cases.items()]))
+
+
+def hot_elsewhere():
+    rows = []
+    for changed in ELSEWHERE:
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "hot_here"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, RUN_CONFIG=json.dumps(changed)))
+        if r.returncode:
+            raise RuntimeError("hot_here failed with %s" % changed)
+        rows += json.loads(r.stdout.strip().splitlines()[-1])
+    for r in rows:
+        print("%-22s %.4f +- %.4f, with every level %.4f +- %.4f" % (r["case"], r["n_window"], r["sem_window"], r["n"], r["sem"]), flush=True)
+    O.save(RESULTS, "hot_elsewhere.json", dict(atoms=1100 * sum(m for *_, m in HOT_GROUPS), kept=HOT_KEPT[1], rows=rows))
+
+
+STAGES = dict(headline=headline, hot=hot, hot_light=hot_light, hot_elsewhere=hot_elsewhere, equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)
+    if sys.argv[1:] == ["hot_here"]:
+        hot_here()
+        sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:                                   # one line of a stage: pump:D1

@@ -4,7 +4,7 @@
 
 A focused beam overlaps with cold atoms over its Rayleigh length, a millimeter for the mode of this fiber. In a hollow-core fiber the same mode reaches as far as the fiber does. Light and atoms therefore interact over centimeters with little power. This page says what atoms in the axial ground level add to the experiments that use this, what each use takes and what it gives up.
 
-## What the cooling gives
+## Gain from axial cooling
 
 ![The gain of five uses of the cloud over the cloud as loaded, after the cooling and with a further step, and the trade-off of each use](../chapters/40_uses/images/fig1_uses.png)
 
@@ -22,7 +22,7 @@ The number of atoms is the trade-off that all these uses share. A memory takes s
 
 Cold atoms inside hollow-core fibers have shown slow light and all-optical switching at low light levels [1]. They have given Lamb–Dicke spectroscopy toward a fiber-based lattice clock [2]. The sections below name the experiments closest to each use.
 
-## A memory for light
+## Optical memory
 
 A pulse of light can be stored as a coherence of two ground sublevels and called back by the control beam. A memory in a fiber connects directly to a fiber network, where it holds a photon until another one arrives. Light has been stored for more than 50 ms in such a fiber, with 3 percent of it returned [5].
 
@@ -68,7 +68,7 @@ and a lattice that shakes heats at ν_z. Such a measurement tells which part of 
 
 ![The atoms to count for a change of the mean axial occupation against this occupation, and the smallest rate of heating against the number of atoms](../chapters/40_uses/images/fig3_sensing.png)
 
-*__Fig. 5. The cloud as a sensor of heating.__ (a) The atoms to count for a change of ⟨n⟩ by 0.01 equal to the counting error. (b) The smallest rate of heating that one run resolves against its number of atoms, for a cloud of the length of the molasses and for one atom in each site ([chapter 40](../chapters/40_uses/README.md#a-sensor-of-heating)).*
+*__Fig. 5. The cloud as a sensor of heating.__ (a) The atoms to count for a change of ⟨n⟩ by 0.01 equal to the counting error. (b) The smallest rate of heating that one run resolves against its number of atoms, for a cloud of the length of the molasses and for one atom in each site ([chapter 40](../chapters/40_uses/README.md#sensor-of-heating)).*
 
 The trade-off is the number of atoms (Fig. 5b). More of them lower the counting error, but in 10 ms each partner in a site lifts <!--v:use_lift-->5<!--/v--> percent of the atoms above the ground level. The best cloud of 1.1 mm holds about <!--v:use_best_atoms-->2500<!--/v--> atoms. One run with a wait of 100 ms then resolves <!--v:use_best_rate-->0.11<!--/v--> quanta per second of a lattice that shakes. Intensity noise moves an atom by two levels at once, and the limit is <!--v:use_best_noise-->0.20<!--/v--> quanta per second or −<!--v:use_noise_best-->123<!--/v--> dB/Hz. One atom in each site would bring 10⁴ atoms to −<!--v:use_noise-->130<!--/v--> dB/Hz.
 
@@ -88,7 +88,7 @@ The stretched pair moves by 1.4 kHz/mG and measures the field where the atoms ar
 
 What is missing: a measurement of the shifts by collisions and by the wall of the core.
 
-## Uses without an estimate
+## Applications without an estimate
 
 The study computes no figure of merit for the three uses below.
 

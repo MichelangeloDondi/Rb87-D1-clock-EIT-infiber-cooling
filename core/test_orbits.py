@@ -3,6 +3,9 @@ of Eq. (1) against a relaxation curve they must reproduce, the relaxation curve 
 system, the axial populations of the closure, and the integration of Eq. (1) along the orbits against the atoms at rest when every distance
 from the axis has the same site."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from scipy.integrate import quad

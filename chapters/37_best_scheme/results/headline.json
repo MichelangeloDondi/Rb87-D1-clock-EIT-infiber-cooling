@@ -1,9 +1,9 @@
 {
- "n_window": 0.0005123508861842705,
- "sem": 6.189606926209816e-05,
+ "n_window": 0.01574304012472218,
+ "eit": 0.02490928585300251,
  "start": "default",
- "label": "%s, pulses",
- "what": "Raman pulses on |1,-1>, <n> from 7 to 10 ms",
+ "label": "pulses 0.016,\nEIT 0.025",
+ "what": "Raman pulses and EIT cooling with light of one laser through AOMs, medians over 32 sets of conditions",
  "best": {
   "Raman pulses": [
    0.0004340146370668938,

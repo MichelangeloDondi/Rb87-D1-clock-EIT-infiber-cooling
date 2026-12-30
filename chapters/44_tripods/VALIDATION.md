@@ -1,7 +1,7 @@
 # Chapter 44 validation
 
 <!-- begin nav -->
-[← 43. From a reading to a claim](../43_claims/README.md) · [44. Tripods and double EIT](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
+[← 43. Estimators of the axial occupation](../43_claims/README.md) · [44. Tripods and double EIT](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

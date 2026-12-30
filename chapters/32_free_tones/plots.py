@@ -122,7 +122,7 @@ LINES = {"every line": "every line of the modulators", "every line but the F = 1
 
 
 def freed(d):
-    """the steps from the light of the modulators with every setting optimized again, or from the design to build now where they are not computed"""
+    """the steps from the light of the modulators with every setting optimized again, or from the design of chapter 13 where they are not computed"""
     return d.get("steps") or d.get("freedoms") or dict(rows=[], lines=[])
 
 

@@ -1432,8 +1432,15 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=N
 
 
 # the figures of the README of the repository --------------------------------------------------------------------------------------------
+def design_modulators():
+    """what the modulators of the design to build now make (core.optima.modulators), with the settings of chapter 14, and its field"""
+    from . import clouds, optima
+    y = clouds.optimized(clouds.OPTIMIZED[0])
+    return dict(optima.modulators(clouds.OPTIMIZED[0], y), field_G=y[5])
+
+
 def optics_axes(ax2, root):
-    """draws on ax2 the optics of the cooling light of the design to build now (chapter 13, the D2 line) and of the 1064 nm lattice, not to scale, every line as wide as the
+    """draws on ax2 the optics of the cooling light of the design to build now (chapter 14, the D2 line) and of the 1064 nm lattice, not to scale, every line as wide as the
     logarithm of its power there. Returns the frequencies f_EOM, f_2 and f_A (GHz), the back-reflection R and power(n, m), the power of the line n f_EOM + m f_2 over that of
     the laser"""
     from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse, Polygon
@@ -1460,8 +1467,7 @@ def optics_axes(ax2, root):
     head = dict(style.BEAM_HEAD, ms=4.2)
     plate = dict(fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3)
     xm, yr, xe = 0.62, yc + 2.05, 1.24            # the mirrors M1 and M2 above each other, the row of the laser, and the modulator's face
-    source = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
-    mod = O.load(os.path.dirname(source), "final.json")["lines"]["D2"]["modulators"]
+    mod = design_modulators()
     f1, f2, fa, Rb = 1e-3 * mod["eom_MHz"], 1e-3 * mod["second_tone_MHz"], 1e-3 * mod["aom_MHz"], mod["backward_power_ratio"]
     power = lambda n, m: float(jv(n, mod["beta"]) * jv(m, mod["second_beta"])) ** 2         # of the line n f_EOM + m f_2 over that of the laser
     TONES = (("control", "F = 2 repumper", (0, 0), 0.13), ("F = 1 repumper", "probe", (1, 0), 0.22), ("dark-state pump", "dark-state pump", (0, 1), 0.30))   # the tones of
@@ -1472,7 +1478,7 @@ def optics_axes(ax2, root):
     WIDTH_PER_DECADE, NO_WIDTH, LATTICE_PER_DECADE, LATTICE_WIDTH, LATTICE_H = 0.6, 1e-4, 7.0, 2.2, 0.04           # points, and the height of the lattice beams
     width = lambda p: WIDTH_PER_DECADE * np.log10(p / NO_WIDTH)                                  # points
     lattice_width = lambda p: LATTICE_WIDTH + LATTICE_PER_DECADE * np.log10(p)
-    boxes = (("EOM\nf$_{EOM}$, f$_2$", xe, 2.12), ("optical\nisolator", 2.84, 3.5), ("laser\n780 nm", 3.96, 4.62))
+    boxes = (("EOM\n%.2f and\n%.2f GHz" % (f1, f2), xe, 2.12), ("optical\nisolator", 2.84, 3.5), ("laser\n780 nm", 3.96, 4.62))
     for label, x0, x1 in boxes:
         ax2.add_patch(FancyBboxPatch((x0, yr - 0.4), x1 - x0, 0.8, fc="white", **kw))
         ax2.text(0.5 * (x0 + x1), yr, label, va="center", **text)
@@ -1535,10 +1541,10 @@ def optics_axes(ax2, root):
     ax2.scatter(sites[filled], yc + 0.083 * rng.choice((-1, 1), filled.size), s=5, color="#1D2B4A", lw=0, zorder=5)       # the atoms, between the lines
     ax2.text(0.5 * (xf0 + xf1), yc - 0.68, "hollow-core fiber, lattice sites 532 nm apart", va="top", **text)
     ax2.add_patch(style.Arrow((3.85, yc - 1.1), (4.65, yc - 1.1), color=style.INK, lw=0.8))      # the field along the fiber
-    ax2.text(4.75, yc - 1.1, "magnetic field B, along +z", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.text(4.75, yc - 1.1, "magnetic field %.1f G, along +z" % mod["field_G"], ha="left", va="center", fontsize=style.TEXT_MIN_PT)
     ax2.add_patch(Rectangle((xa0, yc - 0.45), xa1 - xa0, 0.9, fc="#E8E8E8", ec=style.INK, lw=0.8))   # the acousto-optic modulator, with its transducer below
     ax2.add_patch(Rectangle((xa0, yc - 0.55), xa1 - xa0, 0.1, fc=style.MUTED, ec="none"))
-    ax2.text(0.5 * (xa0 + xa1), yc - 0.64, "AOM at |f$_A$|/2,\ndouble pass", va="top", **text)
+    ax2.text(0.5 * (xa0 + xa1), yc - 0.64, "AOM at %.0f MHz,\ntwo passes" % (-500.0 * fa), va="top", **text)
     # the cooling light from the modulator to the AOM, through M1 and M2, and back, with an arrowhead on each of its three legs, no two of them side by side
     for i, (forward, backward, order, h) in enumerate(TONES):
         p, near = power(*order), [(xe - pad, yr - h), (xm - h, yr - h), (xm - h, yc + h), (xf0, yc + h)]
@@ -1608,7 +1614,7 @@ def optics_axes(ax2, root):
     ax2.plot([x0, x0 + 0.6], [yc + 3.06] * 2, color=style.INK, lw=0.9)
     words(x0 + 0.75, yc + 3.06, [("forward, +z, σ⁻:", style.INK)] + named((("control", "control"), ("F = 1 repumper", "F = 1 repumper"), ("pump", "dark-state pump"))))
     ax2.plot([x0, x0 + 0.6], [yc + 2.8] * 2, color=style.INK, lw=0.9, ls=style.DASHED)
-    words(x0 + 0.75, yc + 2.8, [("backward, −z, σ⁺, shifted by f$_A$:", style.INK)] + named((("F = 2 repumper", "F = 2 repumper"), ("probe", "probe"))))
+    words(x0 + 0.75, yc + 2.8, [(("backward, −z, σ⁺, shifted by %.0f MHz:" % (1e3 * fa)).replace("-", "−"), style.INK)] + named((("F = 2 repumper", "F = 2 repumper"), ("probe", "probe"))))
     ax2.text(x0 + 0.75, yc + 2.58, "and the returned pump. All end at the optical isolator", **small)
     for i, color in enumerate(ONE_PASS[:2]):
         ax2.plot([x0 + 0.32 * i, x0 + 0.32 * i + 0.28], [yc + 2.32] * 2, color=color, lw=1.4)
@@ -1628,7 +1634,7 @@ def optics_axes(ax2, root):
 
 
 def setup_figure(root):
-    """the apparatus behind the simulation, from config.py: (a) the optics of the cooling light of the design to build now (chapter 13, the D2 line), across the width
+    """the apparatus behind the simulation, from config.py: (a) the optics of the cooling light of the design to build now (chapter 14, the D2 line), across the width
     of the figure, every line as wide as the logarithm of the power of its tone there; (b) the loading of the atoms from the molasses into the fiber by the moving lattice,
     the lattice beams drawn with an opacity proportional to their depth U(x, z) above the fiber tip; (c) the spectra of the forward and backward beams of that design at the
     atoms; (d) the end face of the fiber under my microscope, with its two diameters"""
@@ -1754,7 +1760,7 @@ def setup_figure(root):
     ax2 = fig.add_axes([0.02, A_BOTTOM, 0.96, 0.995 - A_BOTTOM])
     f1, f2, fa, Rb, power = optics_axes(ax2, root)
     style.panel(ax2, "a", x=0.02, y=0.985)
-    source = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
+    source = os.path.join(places.folder(root, "14_polarization"), "results", "equal.json")
     # the spectra of the two beams at the atoms: the lines n f_EOM + m f_2 of the two drives, of power J_n(beta)^2 J_m(beta_2)^2 forward and R times that backward, shifted by f_A,
     # in two windows of one axis, around the control and around the lines near the ground hyperfine splitting
     hw = 0.5 * 20e-3                                     # the half width (GHz) of the resolution, a scanning Fabry-Perot interferometer
@@ -1775,8 +1781,8 @@ def setup_figure(root):
         knots = np.linspace(lo, hi, 209)
         noise = np.interp(grid, knots, FLOOR * np.clip(1 + 0.3 * np.random.default_rng(5 + w).standard_normal(knots.size), 0.1, None))
         ax4.plot(grid, sum(y / (1 + ((grid - x) / hw) ** 2) for _, x, y in lines) + noise, color=style.INK, lw=0.4, zorder=4)
-        for tone, label, x, y, ha in ((("control", "control", 0.06, 1.0, "left"), ("F = 2 repumper", "F = 2\nrepumper", -0.26, 0.45, "right")) if w == 0 else
-                                      (("F = 1 repumper", "F = 1\nrepumper", 7.29, 0.6, "right"), ("probe", "probe", 6.83, 0.045, "center"), ("dark-state pump", "pump", 6.5, 7e-3, "center"))):
+        for tone, label, x, y, ha in ((("control", "control", 0.06, 1.0, "left"), ("F = 2 repumper", "F = 2\nrepumper", fa - 0.06, 0.45, "right")) if w == 0 else
+                                      (("F = 1 repumper", "F = 1\nrepumper", 7.29, 0.6, "right"), ("probe", "probe", f1 + fa, 0.045, "center"), ("dark-state pump", "pump", f2 + 0.5 * fa, 9e-3, "center"))):
             ax4.text(x, y, label, color=style.COLOR[tone], fontsize=style.TEXT_MIN_PT, ha=ha, va="center", linespacing=0.95)
         ax4.set_yscale("log")
         ax4.set(xlim=(lo, hi), ylim=(1e-5, 6.0), xticks=((-0.5, 0.0, 0.5), (6.5, 7.0))[w])
@@ -1821,60 +1827,55 @@ def setup_figure(root):
 
 def modulators_figures(root):
     """the figures of docs/MODULATORS.md, for a reader new to the modulators. Fig. 1, the electro-optic modulator: (a) the power J_n(beta)^2
-    of the carrier and of the first and second sidebands against the modulation index, with the indices of the optima of chapters 7 and 8;
-    (b) the comb at the index of chapter 8, with the tones of the forward beam in their colors and the orders the model omits in gray; (c) the
+    of the carrier and of the first and second sidebands against the modulation index, with the indices of the two drives of the design to build
+    now; (b) the comb of its forward beam, with the tones in their colors and the further lines in gray; (c) the
     comb of a phase modulator seen on a two-photon transition, a photograph from another experiment of mine. Fig. 2, the acousto-optic
     modulator: (a) Bragg diffraction by the sound wave in one pass; (b) the double pass of the back-reflection; (c) the backward components
     of one, two and three radio-frequency tones on the modulator, Eq. (P1) of the planned chapter on these tones"""
     from scipy.special import jv
     from matplotlib.patches import Rectangle, Ellipse
     from PIL import Image
-    from . import optimize as O
     style.setup()
-    sources = [os.path.join(places.folder(root, ch), "results", "optimum.json") for ch in ("07_f1_interference", "08_cloud")]
-    s7, s8 = (O.load(os.path.dirname(s), "optimum.json")["settings"] for s in sources)
-    beta7, beta8 = s7["beta"], s8["beta"]
+    sources, mod = [os.path.join(places.folder(root, "14_polarization"), "results", "equal.json")], design_modulators()
+    b1, b2, f1, f2 = mod["beta"], mod["second_beta"], 1e-3 * mod["eom_MHz"], 1e-3 * mod["second_tone_MHz"]
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.4 * style.CM))
-    ax = fig.add_axes([0.065, 0.17, 0.24, 0.72])
+    ax = fig.add_axes([0.065, 0.17, 0.22, 0.72])
     b = np.linspace(0.0, 3.0, 601)
     for n, ls, label in ((0, "-", "n = 0"), (1, style.DASHED, "n = ±1"), (2, (0, (1.0, 1.5)), "n = ±2")):
         ax.plot(b, jv(n, b) ** 2, color=style.INK, lw=1.0, ls=ls, label=label)
-    for bv, ch in ((beta7, 7), (beta8, 8)):
+    for bv, said, x in ((b2, "f$_2$", -0.02), (b1, "f$_{EOM}$", 0.04)):          # the indices of the two drives
         ax.axvline(bv, color=style.LIGHT, lw=0.8, zorder=0)
-        ax.text(bv + 0.04, 1.02, "ch. %d" % ch, fontsize=style.TEXT_MIN_PT, va="bottom", ha="left",
+        ax.text(bv + x, 1.02, said, fontsize=style.TEXT_MIN_PT, va="bottom", ha="center" if said == "f$_2$" else "left",
                 transform=matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes))
     ax.set(xlim=(0, 3), ylim=(0, 1.0), xlabel="modulation index β", ylabel="power fraction J$_n$(β)$^2$")
     ax.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=2.0, bbox_to_anchor=(1.02, 1.0))
-    style.panel(ax, "a", y=1.07)
-    ax2 = fig.add_axes([0.38, 0.17, 0.2, 0.72])
-    tones = {0: ("control", style.COLOR["control"]), 1: ("F = 1 repumper", style.COLOR["F = 1 repumper"])}
-    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 2c of the README, a scanning interferometer, in units of f_EOM
-    u = np.linspace(-np.arctan(0.6 / hw), np.arctan(0.6 / hw), 4001)          # samples dense near each line, x = n + hw tan(u)
-    for n in range(-4, 5):
-        name, color = tones.get(n, (None, style.LIGHT))
-        y = jv(n, beta8) ** 2
-        ax2.plot(n + hw * np.tan(u), np.maximum(y * np.cos(u) ** 2, 1e-9), color=color, lw=0.9)          # y / (1 + (dx / hw)^2)
-        ax2.fill_between(n + hw * np.tan(u), 1e-9, np.maximum(y * np.cos(u) ** 2, 1e-9), color=color, alpha=0.15, lw=0)
-        if name:
-            ax2.text(n + 0.15, y, name, color=color, fontsize=style.TEXT_MIN_PT, va="center", ha="left")
-    grid = np.unique(np.concatenate([n + hw * np.tan(u) for n in range(-4, 5)] + [np.linspace(-3.6, 3.6, 2001)]))
-    ax2.plot(grid, sum(jv(n, beta8) ** 2 / (1 + ((grid - n) / hw) ** 2) for n in range(-12, 13)), color=style.INK, lw=1.8, alpha=0.12,
-             zorder=1.5, label="total")
-    ax2.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.4)
+    style.panel(ax, "a", x=-0.12, y=1.07)
+    ax2 = fig.add_axes([0.355, 0.17, 0.245, 0.72])
+    tones = {(0, 0): ("control", "control"), (1, 0): ("F = 1 repumper", "F = 1\nrepumper"), (0, 1): ("dark-state pump", "pump")}
+    hw = 0.5 * 20e-3                             # the half width (GHz) of the resolution of Fig. 2c of the README, a scanning interferometer
+    u = np.linspace(-np.arctan(5.0 / hw), np.arctan(5.0 / hw), 8001)          # samples dense near each line, x = x0 + hw tan(u)
+    lines = [((n, m), n * f1 + m * f2, float(jv(n, b1) * jv(m, b2)) ** 2) for n in range(-3, 4) for m in range(-3, 4)]
+    for key, x0, y in sorted(lines, key=lambda q: q[2]):
+        if y < 1e-6 or abs(x0) > 16:
+            continue
+        color = style.COLOR[tones[key][0]] if key in tones else style.LIGHT
+        ax2.plot(x0 + hw * np.tan(u), np.maximum(y * np.cos(u) ** 2, 1e-9), color=color, lw=0.9)          # y / (1 + (dx / hw)^2)
+        ax2.fill_between(x0 + hw * np.tan(u), 1e-9, np.maximum(y * np.cos(u) ** 2, 1e-9), color=color, alpha=0.15, lw=0)
+    for key, x, y, ha in (((0, 0), 0.7, 1.1, "left"), ((1, 0), 7.7, 0.045, "left"), ((0, 1), 6.1, 3.2e-3, "right")):
+        ax2.text(x, y, tones[key][1], color=style.COLOR[tones[key][0]], fontsize=style.TEXT_MIN_PT, va="center", ha=ha, linespacing=0.95)
     ax2.set_yscale("log")
-    ax2.set(xlim=(-3.6, 3.6), ylim=(1e-5, 3.0), xlabel="frequency from the carrier (f$_{EOM}$)", ylabel="power fraction")
+    ax2.set(xlim=(-15.5, 15.5), ylim=(1e-5, 3.0), xlabel="frequency from the control (GHz)", ylabel="power over that of the laser")
     ax2.yaxis.set_major_locator(LogLocator(base=10, numticks=6))
     ax2.yaxis.set_minor_formatter(NullFormatter())
-    ax2.set_xticks(range(-3, 4))
-    ax2.text(-3.4, 2.0, "β = %.2f\nforward beam" % beta8, fontsize=style.TEXT_MIN_PT, va="top")
-    style.panel(ax2, "b", y=1.07)
-    ax3 = fig.add_axes([0.63, 0.1, 0.37, 0.8])
+    ax2.set_xticks((-14, -7, 0, 7, 14))
+    style.panel(ax2, "b", x=-0.12, y=1.07)
+    ax3 = fig.add_axes([0.64, 0.1, 0.36, 0.8])
     ax3.set_gid("decoration")
     ax3.axis("off")
     photo = np.asarray(Image.open(os.path.join(root, "images", "apparatus", "eom_comb_two_photon.jpg")).convert("RGB"))
     ax3.imshow(photo)
     ax3.set_anchor("N")
-    for x, y, k in ((284, 800, "−2"), (560, 190, "−1"), (827, 262, "0"), (1084, 165, "+1"), (1351, 792, "+2")):   # the teeth k
+    for x, y, k in ((284, 800, "−2"), (455, 330, "−1"), (827, 262, "0"), (1185, 330, "+1"), (1351, 792, "+2")):   # the teeth k
         ax3.text(x, y, k, color="white", fontsize=style.TEXT_MIN_PT + 1, ha="center", va="bottom", fontweight="bold")
     style.panel(ax3, "c", x=0.0, y=1.02)
     save(fig, os.path.join(root, "images"), "modulator_eom", sources)

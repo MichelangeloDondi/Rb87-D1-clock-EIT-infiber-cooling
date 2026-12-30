@@ -137,7 +137,7 @@ These errors point along the fiber. [Chapter 7](../07_f1_interference/README.md#
 
 The D1 line cools better, <!--v:ratio_high-->2.1<!--/v--> to <!--v:ratio_low-->3.1<!--/v--> times for one atom on the axis and <!--v:cloud_ratio-->2.8<!--/v--> times in the moving cloud. Its cloud cools best near zero field, where the field must hold to about 20 mG. On the D2 line the cloud cools nearly as well at tens of gauss as near zero field. There |1,0⟩ stays nearly empty without a pump, and the field may err by some tenths of a gauss in place of about 20 mG. The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
 
-[Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ with a further laser, which frees the choice of the field. [Chapter 13](../13_second_drive/README.md) empties it with a second tone on the EOM. On the D2 line that is the design to build now, since one 780 nm laser makes all its light.
+[Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ with a further laser, which frees the choice of the field. [Chapter 13](../13_second_drive/README.md) empties it with a second tone on the EOM. On the D2 line one 780 nm laser then makes all the light, as in the design to build now ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
 
 ## References
 

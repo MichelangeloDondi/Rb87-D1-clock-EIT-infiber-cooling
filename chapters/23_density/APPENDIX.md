@@ -54,7 +54,7 @@ A photon that an atom emits in a random direction crosses a mean column of other
 \bar c = \frac{N}{(2\pi)^{1/2} \sigma_z} \frac{\pi^{1/2}}{8 \sigma_r}, \qquad (A5)
 ```
 
-at the middle of a cloud of the rms radius σ_r. The largest cross section of an atom is that of a resonant photon, (3λ²/2π)a² with a² the squared dipole factor of the probe transition. The photons of the cooling lie at the narrow resonance at best, whose absorption reaches the same height. For 10⁴ atoms at 100 µK the product is <!--v:second_d2_tone-->0.4<!--/v--> percent for the design to build now and <!--v:second_d2_stretched-->2.1<!--/v--> percent for the stretched pair on the same line.
+at the middle of a cloud of the rms radius σ_r. The largest cross section of an atom is that of a resonant photon, (3λ²/2π)a² with a² the squared dipole factor of the probe transition. The photons of the cooling lie at the narrow resonance at best, whose absorption reaches the same height. For 10⁴ atoms at 100 µK the product is <!--v:second_d2_tone-->0.4<!--/v--> percent for the design of [chapter 13](../13_second_drive/README.md) and <!--v:second_d2_stretched-->2.1<!--/v--> percent for the stretched pair on the same line.
 
 ## E. The radial temperature
 

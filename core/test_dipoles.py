@@ -4,6 +4,9 @@ elements between the eigenstates must equal those of the Wigner-Eckart theorem i
 pair of hyperfine levels from a 6j symbol, sign included; the relative strengths of the four hyperfine lines of D1 must be the closed
 values S_FF', and the decay rates out of every excited sublevel must sum to Gamma."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from sympy import Rational, sqrt

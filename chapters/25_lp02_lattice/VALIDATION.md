@@ -1,11 +1,11 @@
 # Chapter 25 validation
 
 <!-- begin nav -->
-[← 24. Tolerances and tuning](../24_tolerances/README.md) · [25. Lattice in the LP₀₂ mode](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [26. An optically thick cloud →](../26_optical_depth/README.md)
+[← 24. Tolerances and tuning](../24_tolerances/README.md) · [25. Lattice in the LP₀₂ mode](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [26. Optically thick cloud →](../26_optical_depth/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [The radius of the modes](#the-radius-of-the-modes) · [The clouds](#the-clouds) · [What the model leaves out](#what-the-model-leaves-out) · [Reproduction](#reproduction)
+**Contents:** [The radius of the modes](#the-radius-of-the-modes) · [The clouds](#the-clouds) · [Omitted effects](#omitted-effects) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## The radius of the modes
@@ -18,7 +18,7 @@ The cloud in LP₀₁ with the cooling light of 19 µm is that of its chapter. T
 
 The atoms start at 200/30 µK in both modes, bound in the lobe. The lobe is narrower than the LP₀₁ lattice, so that the same number of atoms collides more often. The clouds hold one atom in each site.
 
-## What the model leaves out
+## Omitted effects
 
 - Modes that are not centered on the axis, which a beam with an offset or a tilt excites.
 - The transport into the core, where a lattice in LP₀₂ widens into two rings of light below the fiber tip.

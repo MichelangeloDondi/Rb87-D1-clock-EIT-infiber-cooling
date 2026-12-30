@@ -1,6 +1,9 @@
 """Tests of core/free.py, of the further coherent tones of core/d1.py and of core/level_rates.py: the frames of a second control and of a second probe against the time-dependent master equation, and the
 trajectories and the rates of the axial levels against the master equation of an atom at rest."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 import numpy as np

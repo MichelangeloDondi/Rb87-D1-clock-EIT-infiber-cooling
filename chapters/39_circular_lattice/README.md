@@ -1,7 +1,7 @@
-# 39. A lattice of circular light
+# 39. Circularly polarized lattice
 
 <!-- begin nav -->
-[← 38. Light that changes during the cooling](../38_changing_light/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [40. Uses of the cooled cloud →](../40_uses/README.md)
+[← 38. Time-dependent cooling light](../38_changing_light/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [40. Applications of the cooled cloud →](../40_uses/README.md)
 <!-- end nav -->
 
 A memory for light keeps a pulse as a superposition of two ground sublevels in every atom. The lattice shifts the two sublevels by different amounts, and the difference depends on the orbit of the atom. The atoms then lose their common phase within a millisecond, however cold they are along the fiber. In a lattice in free space circular light and a chosen field have removed this difference, and stored light had a lifetime of 0.4 s [1]. This chapter asks what the method gives in the fiber and whether the atoms still cool.
@@ -72,7 +72,7 @@ Two things distinguish the two lattices. Circular light adds vector light shifts
 
 This coupling grows with the depth of the lattice, and so does the gain (Fig. 39.4b). At <!--v:deep_W-->2<!--/v--> W per beam ⟨n⟩ is <!--v:deep_lin-->0.015<!--/v--> in linear and <!--v:deep_plus-->0.0083<!--/v--> in circular light. A lattice this deep holds almost every atom of the cloud.
 
-## What it takes
+## Optical requirements
 
 Both lattice fields have to turn in the same sense about the axis of the fiber, σ⁺ for the clock pair. The standing wave then keeps its full contrast. A half-wave and a quarter-wave plate in each arm of the lattice make this light. They stand before the dichroic mirror that joins the arm with the cooling light, and they also undo the phase that this mirror adds between two polarizations. The cooling light keeps its own plates. An error of their angles changes the shift in second order only. A spectrum of the transition |1,+1⟩ → |2,+1⟩ reads the circular part in the core, since the line moves by <!--v:circle_percent-->2.3<!--/v--> kHz for each percent of it.
 
@@ -84,7 +84,7 @@ The direction of the field decides which sense is the right one. If the memory i
 
 *__Fig. 39.5. The stretched pair in circular lattice light.__ (a) The estimate of ⟨n⟩ against the circular part of the lattice light, with every setting optimized for each point, in a field of 50 G. (b) The offset of the dark resonance on the D₁ line with one laser, as the search finds it and from Eq. (34.2). (c) The moving clouds of the same light in linear and in circular lattice light, optimized for each condition.*
 
-Circular light moves the two sublevels of the stretched pair apart, by <!--v:circle_kHz-->230<!--/v--> kHz on the axis. This shift falls with the intensity of the lattice across the core. With a shift S of this form the narrow resonance follows the red sideband, Eq. (34.2) of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels).
+Circular light moves the two sublevels of the stretched pair apart, by <!--v:circle_kHz-->230<!--/v--> kHz on the axis. This shift falls with the intensity of the lattice across the core. With a shift S of this form the narrow resonance follows the red sideband, Eq. (34.2) of [chapter 34](../34_cooling_channels/README.md#light-shift-by-a-further-tone).
 
 In linear light the search fulfills Eq. (34.2) with S close to zero. It sets the tones <!--v:circle_d_lin-->−0.43<!--/v--> ω_z from the dark resonance (Fig. 39.5b), so that the atoms absorb on the carrier. In circular light S is <!--v:circle_S-->0.77<!--/v--> ω_z and the offset <!--v:circle_d_plus-->0.21<!--/v--> ω_z. The estimate falls from <!--v:circle_est_lin-->0.0048<!--/v--> to <!--v:circle_est_plus-->0.0021<!--/v-->, and a circular part of 0.4 already gives <!--v:circle_est_half-->0.0029<!--/v-->.
 

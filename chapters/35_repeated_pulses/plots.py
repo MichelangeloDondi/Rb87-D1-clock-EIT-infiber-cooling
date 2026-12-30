@@ -159,7 +159,7 @@ def trials_figure(d):
     figures.save(fig, IMAGES, "fig4_trials", path("trials"))
 
 
-AOM_MHz = -198.2                                                   # the shift of the returned light in the design to build now
+AOM_MHz = -198.2                                                   # the shift of the returned light in the design of chapter 13
 EOM_GHz, INDEX = 1e-3 * C.GROUND_HFS_MHZ, 1.0                             # the drive of an electro-optic modulator that makes the second Raman frequency, and its index
 
 

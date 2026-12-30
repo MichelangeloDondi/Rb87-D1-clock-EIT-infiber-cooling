@@ -1,20 +1,6 @@
 {
- "n_10ms": 0.07753917829360223,
+ "n_window": 0.0629425019809828,
  "label": "%s, median",
  "start": "default",
- "what": "D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them",
- "clouds": {
-  "D2 tone": {
-   "median": 0.13599012874098299,
-   "low": 0.07355838184585062,
-   "high": 0.23431049343566598,
-   "coupled": 0.052606264169883954
-  },
-  "D2 stretched": {
-   "median": 0.035918281802878996,
-   "low": 0.023105819026373736,
-   "high": 0.06444691908500999,
-   "coupled": 0.022428682067889567
-  }
- }
+ "what": "D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them"
 }

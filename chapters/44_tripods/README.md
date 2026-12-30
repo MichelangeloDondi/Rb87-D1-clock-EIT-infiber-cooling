@@ -1,7 +1,7 @@
 # 44. Tripods and double EIT
 
 <!-- begin nav -->
-[← 43. From a reading to a claim](../43_claims/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
+[← 43. Estimators of the axial occupation](../43_claims/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
 <!-- end nav -->
 
 A second control on the excited sublevel of the clock pair gives the atom a second dark point and a second narrow resonance. In published proposals and experiments with ions this tripod lowers the final occupation, or it cools several motions at once. This chapter asks what it does for the atoms in the fiber.
@@ -31,7 +31,7 @@ The [appendix](APPENDIX.md) derives both and gives the widths of the two resonan
 - With s = −ω_z the second dark point lies on the blue sideband. For δ₃ = 2(ω_z − δ₂) one resonance stays on the red sideband (Fig. 44.2a). The leading processes that heat the atom then vanish [1].
 - With s between two trap frequencies each resonance lies on the red sideband of its own motion. Ions have been cooled in this way in all three directions at once [2] and in long chains [3].
 
-## An atom at rest
+## Atom at rest
 
 ![The excitation by a weak probe with one control and with two, and the mean occupation of an atom at rest against the share of the second control](images/fig2_dark_points.png)
 
@@ -43,7 +43,7 @@ Two causes add up. The first is that the blue sideband is a small part of the he
 
 The second cause is the light of the second control itself. It is σ⁺ light on F = 2 and drives |2,+1⟩, a part of the dark state, to |2′,+2⟩. Without this path a second control with 3 percent of the shift ends at <!--v:path_less-->0.0024<!--/v--> at 40 MHz, against <!--v:path_whole-->0.0028<!--/v--> with it and <!--v:path_one-->0.0020<!--/v--> with one control.
 
-## Every setting free
+## Optimization of every setting
 
 ![The mean occupation against the detuning of the pair for an atom at rest and for the moving cloud, with each further tone](images/fig3_detuning.png)
 
@@ -65,13 +65,13 @@ The second control puts its dark point near this crossing. The resonance splits 
 
 On the D2 line the resonance of one control stays near the axial frequency from the axis to 14 µm, because the next hyperfine level shifts the pair. A second branch has nothing to add there.
 
-## One more tone
+## Additional tone
 
 ![The mean occupation of the clock pair on both lines without a further tone and with each of three further tones, and the estimate of the D1 line against an error of the field](images/fig5_one_more.png)
 
 *__Fig. 44.5. One more tone, used in three ways.__ (a) ⟨n⟩ of the clock pair in the moving clouds on both lines, with every setting searched for each symbol. The bars are standard errors. (b) The estimate for the D1 line against a steady error of the field, with the settings held.*
 
-One more tone can serve in three ways (Fig. 44.5a). A second control brings ⟨n⟩ of the D1 line from <!--v:more_none-->0.014<!--/v--> to <!--v:more_control-->0.0099<!--/v--> and a second probe to <!--v:more_probe-->0.0074<!--/v-->. A tone far from resonance that shifts the two sublevels brings it to <!--v:more_shift-->0.0049<!--/v--> ([chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)). On the D2 line the second probe takes the place of the first one, which the search turns nearly off. The stretched pair is left and ends at <!--v:more2_probe-->0.0074<!--/v-->, against <!--v:more2_none-->0.012<!--/v--> for the clock pair.
+One more tone can serve in three ways (Fig. 44.5a). A second control brings ⟨n⟩ of the D1 line from <!--v:more_none-->0.014<!--/v--> to <!--v:more_control-->0.0099<!--/v--> and a second probe to <!--v:more_probe-->0.0074<!--/v-->. A tone far from resonance that shifts the two sublevels brings it to <!--v:more_shift-->0.0049<!--/v--> ([chapter 34](../34_cooling_channels/README.md#light-shift-by-a-further-tone)). On the D2 line the second probe takes the place of the first one, which the search turns nearly off. The stretched pair is left and ends at <!--v:more2_probe-->0.0074<!--/v-->, against <!--v:more2_none-->0.012<!--/v--> for the clock pair.
 
 Several further tones at once add nothing on the D1 line. Beside the shifting tone the searches turn a second and a third control off and end at an estimate of <!--v:s_upper_and_shift-->0.0045<!--/v-->, as with that tone alone (<!--v:s_shift-->0.0045<!--/v-->). A second probe beside it ends at <!--v:s_probes_and_shift-->0.0046<!--/v-->. Without the shifting tone two further controls reach <!--v:s_both_controls-->0.0078<!--/v-->, against <!--v:w_d1_upper-->0.0076<!--/v--> with one of them.
 

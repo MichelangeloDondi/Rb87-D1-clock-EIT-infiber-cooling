@@ -6,7 +6,7 @@
 
 The Raman pulses of [chapter 41](../41_sequences/README.md#pulses-from-a-second-laser) take a second laser near the D2 line. The lattice already sends strong light through the same core. This chapter lets it drive the pulses. A modulator makes the line that they need, in a second beam at 1064 nm or in one of the two lattice beams themselves. The same sweeps read the axial levels and cool them. A microwave can replace the modulator when the polarizations of the lattice are turned.
 
-With <!--v:whole-->30<!--/v--> mW in the core one sweep moves <!--v:one-->22<!--/v--> percent of the atoms in n = 1 to the other hyperfine level. Of those in n = 0 it moves fewer than <!--v:none-->0.01<!--/v--> percent. A measurement with 10⁵ atoms then gives the share of the excited atoms within <!--v:limit_light-->7<!--/v--> percent. For the microwave this uncertainty is <!--v:limit_mw-->6<!--/v--> percent, and for the train of [chapter 35](../35_repeated_pulses/README.md) near the D2 line <!--v:limit_train-->4<!--/v--> percent.
+With <!--v:whole-->30<!--/v--> mW in the core one sweep moves <!--v:one-->22<!--/v--> percent of the atoms in n = 1 to the other hyperfine level. Of those in n = 0 it moves fewer than <!--v:none-->0.01<!--/v--> percent. A measurement with 10⁵ atoms then gives the share of the excited atoms within <!--v:limit_light-->10<!--/v--> percent. For the microwave this uncertainty is <!--v:limit_mw-->9<!--/v--> percent, and for the train of [chapter 35](../35_repeated_pulses/README.md) near the D2 line <!--v:limit_train-->5<!--/v--> percent.
 
 ## Two pairs of photons
 
@@ -30,7 +30,7 @@ The atoms sit where the two lattice beams are in phase. The second beam pairs wi
 
 The first term leaves the axial level as it is and doubles the strength of the carrier. The second term drives the sidebands. With the harmonic length z₀ of the site the transition n → n − 1 has the strength 2k<sub>t</sub>z₀√n Ω_R = <!--v:side-->0.16<!--/v-->√n Ω_R. It falls with the distance from the axis nearly as the depth does (Fig. 45.1b).
 
-## One sweep over the red sidebands
+## Frequency sweep over the red sidebands
 
 ![The share of the atoms of each axial level that one sweep moves to F = 2 against the power of the second beam, that of n = 1 against an error of its frequency for three initial temperatures, and the ratio of the two sides of the carrier in elliptical lattice light](images/fig2_sweeps.png)
 
@@ -50,7 +50,7 @@ Light with a circular part shifts |1,−1⟩ and |2,−1⟩ in opposite senses. 
 \delta_C = \kappa C U p, \qquad (45.3)
 ```
 
-with U the depth on the axis. This is <!--v:vec_axis-->234<!--/v--> kHz for C = 1. The two sublevels of the clock pair shift alike, and its EIT cooling hardly feels C. With the light held a circular part of 0.1 raises its estimate by <!--v:felt_clock-->1<!--/v--> percent and that of the stretched pair by <!--v:felt_stretched-->42<!--/v--> percent. The field of the coils can cancel most of the second rise ([chapter 29](../29_field_noise/README.md#a-circular-part-of-the-lattice-light)).
+with U the depth on the axis. This is <!--v:vec_axis-->234<!--/v--> kHz for C = 1. The two sublevels of the clock pair shift alike, and its EIT cooling hardly feels C. With the light held a circular part of 0.1 raises its estimate by <!--v:felt_clock-->1<!--/v--> percent and that of the stretched pair by <!--v:felt_stretched-->42<!--/v--> percent. The field of the coils can cancel most of the second rise ([chapter 29](../29_field_noise/README.md#circular-component-of-the-lattice-light)).
 
 For the reading the shift moves the sidebands on the two sides of the carrier alike. One of them then covers a wider range of frequencies than the other, and the sweep reaches fewer of its atoms.
 
@@ -62,7 +62,7 @@ A field across the fiber removes the error as well. The light then drives |1,−
 
 ![The spectrum before and after the cooling, and the uncertainty of the share of the excited atoms against the number of atoms](images/fig3_reading.png)
 
-*__Fig. 45.3. The measurement.__ (a) The atoms that a pulse of 0.5 ms with a fixed frequency moves, before and after the cooling. (b) The relative uncertainty of the share P(n ≥ 1) of the excited atoms against the number of atoms, for the design to build now with P(n ≥ 1) = <!--v:P1-->0.024<!--/v-->.*
+*__Fig. 45.3. The measurement.__ (a) The atoms that a pulse of 0.5 ms with a fixed frequency moves, before and after the cooling. (b) The relative uncertainty of the share P(n ≥ 1) of the excited atoms against the number of atoms, for the design to build now ([chapter 14](../14_polarization/README.md)) with P(n ≥ 1) = <!--v:P1-->0.013<!--/v-->.*
 
 After the cooling the red sidebands nearly vanish from the spectrum, while the blue ones stay (Fig. 45.3a). The measurement compares the two sides. The same sweep above the carrier moves the atoms of n = 0 to n = 1 with the strength of the red transition n = 1 → 0. Its count therefore gives the share of the atoms that one sweep reaches, without a model.
 
@@ -84,7 +84,7 @@ The heating of the lattice adds to these values. In a conveyor belt for single a
 
 A modulated lattice beam reaches the strength of 100 mW with ξ = 0.5 and β = 1 in Eq. (45.5). A crystal modulator for 9.8 GHz takes 8.3 W of drive for β = 1 at 1064 nm and is rated for 5 W [4]. The reading takes β = 0.42 and 1.5 W.
 
-## A microwave between displaced sites
+## Microwave transitions between displaced sites
 
 ![The intensity and the circular part of the light of two beams whose polarizations stand at 45 degrees, the atoms that a sweep of a microwave moves, and the mean axial occupation after EIT cooling in such lattices](images/fig5_microwave.png)
 
@@ -142,7 +142,7 @@ A part of the second beam always has the polarization of the lattice. With the l
 
 A part of the lattice beam from above runs back toward this modulator, so that an isolator has to stand behind it.
 
-## A second beam from an AOM
+## Second beam from an AOM
 
 In a field across the fiber the two beams also join |1,−1⟩ to |1,0⟩ when their frequencies differ by the Zeeman splitting of a few megahertz. An AOM makes this second beam, and all its power stands in one line. The Rabi frequency
 
@@ -152,9 +152,9 @@ In a field across the fiber the two beams also join |1,−1⟩ to |1,0⟩ when t
 
 is smaller than that of Eq. (45.1) by √6. A beam of <!--v:alone_mW-->120<!--/v--> mW moves <!--v:alone_one-->36<!--/v--> percent of n = 1 in 2 ms, as 20 mW in the line of the modulator would.
 
-The atoms then have to be counted by their sublevel. With the lattice off and the field along the fiber again, the pump of the cooling light brings <!--v:alone_up-->28<!--/v--> percent of the atoms of |1,0⟩ to F = 2. In pure light |1,−1⟩ stays dark. At 20 dB the wrong component also brings <!--v:alone_wrong_20-->0.8<!--/v--> percent of the atoms of |1,−1⟩ there. This is <!--v:alone_over_20-->3<!--/v--> times the signal of the design to build now. The reading without a modulator thus takes a pump of 30 dB or better.
+The atoms then have to be counted by their sublevel. With the lattice off and the field along the fiber again, the pump of the cooling light brings <!--v:alone_up-->28<!--/v--> percent of the atoms of |1,0⟩ to F = 2. In pure light |1,−1⟩ stays dark. At 20 dB the wrong component also brings <!--v:alone_wrong_20-->0.8<!--/v--> percent of the atoms of |1,−1⟩ there. This is <!--v:alone_over_20-->6<!--/v--> times the signal of the design to build now. The reading without a modulator thus takes a pump of 30 dB or better.
 
-## The three ways compared
+## Comparison of the three methods
 
 The pulses near the D2 line are fast and take 0.2 mW in each beam, with a laser of their own. The lattice light needs no further laser, since a modulator at 6.8 GHz in one of its beams makes the line of the pulses. This modulator adds to those of the cooling light. The pulses are slower and take 100 times more power. A microwave takes no light at all and asks for a source, an antenna and turned polarizations.
 

@@ -1,6 +1,9 @@
 """Tests of core/raman_apparatus.py: the photons of light near the line against a second calculation with matrices, for both isotopes in processes of their own, the pulses in an ideal apparatus against core.one_laser, and the light
 shift by circular parts: python core/test_raman_apparatus.py"""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import subprocess
 import sys
 

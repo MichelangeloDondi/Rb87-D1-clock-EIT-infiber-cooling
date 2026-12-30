@@ -38,7 +38,7 @@ INK = {"D1": style.COLOR["master equation"], "D2": style.COLOR["D2 line"]}
 NAMES = {"D1 tone": "D1 line, second EOM tone", "D1 laser": "D1 line, 780 nm pump laser", "D2 tone": "D2 line, second EOM tone",
          "D1": "D1 line, no pump, low field", "D1 high": "D1 line, no pump, high field", "D2 low": "D2 line, no pump, low field",
          "D2 high": "D2 line, no pump, high field"}
-ORDERED = ("D2 tone", "D1 laser", "D1 tone")                       # the pumped clouds, the design to build now first
+ORDERED = ("D2 tone", "D1 laser", "D1 tone")                       # the pumped clouds, the design of chapter 13 first
 PURE_AT = 35.0                                                     # where a figure draws the pure polarization on its axis in decibels
 DASHES = ("-", (0, (5, 1.5)), (0, (3, 1.2)), (0, (1.5, 1.2)), (0, (0.8, 1.4)))
 MARKERS = "osD^v"
@@ -221,7 +221,7 @@ TONES = {"dark-state pump": "pump", "pump laser": "pump", "dark-state pump, retu
 
 
 PATH_TONES = ("probe", "control", "F = 1 repumper", "F = 2 repumper", "pump")
-SHOWN = ("D2 tone", "D2 low", "D2 high", "D1 laser", "D1 tone", "D1", "D1 high")              # the rows of the figures, the design to build now first
+SHOWN = ("D2 tone", "D2 low", "D2 high", "D1 laser", "D1 tone", "D1", "D1 high")              # the rows of the figures, the design of chapter 13 first
 
 
 def by_tone(name):
@@ -368,17 +368,21 @@ def minima_figure(d):
 HOT_SHOWN = [("D2 clock, EOM", "D2, clock pair, one EOM"), ("D2 clock, EOM, 25 G", "D2, clock pair, one EOM, 25 G"), ("D2 clock, AOMs", "D2, clock pair, AOMs"), ("D2 stretched, EOM", "D2, stretched pair, one EOM"), ("D2 stretched, AOMs", "D2, stretched pair, AOMs"),
              ("D1 clock, EOM", "D1, clock pair, one EOM"), ("D1 clock, laser", "D1, clock pair, pump laser"), ("D1 clock, AOMs", "D1, clock pair, AOMs"), ("D1 clock, toned", "D1, clock pair, AOMs, shifting tone"),
              ("D1 stretched, EOM", "D1, stretched pair, one EOM"), ("D1 stretched, AOMs", "D1, stretched pair, AOMs"), ("D1 stretched, toned", "D1, stretched pair, AOMs, shifting tone"),
+             ("circular D1 stretched", "D1, stretched pair, one EOM, circular lattice"), ("circular D1 stretched AOMs", "D1, stretched pair, AOMs, circular lattice"),
+             ("85 D2 stretched", "⁸⁵Rb, D2, stretched pair, AOMs"), ("85 D1 stretched", "⁸⁵Rb, D1, stretched pair, AOMs"),
              ("87 end, far", "pulses on |1,−1⟩, further laser"), ("87 m = 0, far", "pulses on |1,0⟩, further laser"), ("87 end, near", "pulses on |1,−1⟩, AOMs"), ("87 m = 0, near", "pulses on |1,0⟩, AOMs")]          # the rows of Fig. V14.5
 
 
 def with_levels(r):
-    """<n> of a row of results/hot.json with the atoms of the further axial levels, and its error"""
-    return r["n_window"] + r["adds"], float(np.hypot(r["sem_window"], r["sem"]))
+    """<n> of a row of results/hot.json, or of results/hot_elsewhere.json, with the atoms of the further axial levels, and its error"""
+    return (r["n_window"] + r["adds"], float(np.hypot(r["sem_window"], r["sem"]))) if "adds" in r else (r["n"], r["sem"])
 
 
 def hot_figure(d):
-    """<n> of the configurations in pure light for clouds whose sites keep 16 axial levels, and with the atoms of the levels above them"""
-    found, inks = {r["name"]: r for r in d["hot"]["rows"] if r["extinction_dB"] is None}, {"D2": INK["D2"], "D1": INK["D1"], "87": style.OKABE_ITO["vermilion"]}
+    """<n> of the configurations in pure light for clouds whose sites keep 16 axial levels, and with the atoms of the levels above them, also in light searched with these atoms"""
+    found, inks = {r["name"]: r for r in d["hot"]["rows"] if r["extinction_dB"] is None}, {"D2": INK["D2"], "D1": INK["D1"], "ci": INK["D1"], "85": style.OKABE_ITO["bluish_green"], "87": style.OKABE_ITO["vermilion"]}
+    found.update({r["case"]: r for r in d.get("hot_elsewhere", {}).get("rows", [])})
+    again = {r["name"]: r["after"] for r in d.get("hot_light", {}).get("rows", [])}
     rows = [(name, said) for name, said in HOT_SHOWN if name in found]
     tall = 0.46 * len(rows) + 2.1
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
@@ -390,13 +394,16 @@ def hot_figure(d):
             ax.axhspan(k - 0.5, k + 0.5, color=style.LIGHT, alpha=0.25, lw=0, zorder=0)
         for (n, e), face, shift in (((r["n_window"], r["sem_window"]), ink, -0.15), (with_levels(r), "white", 0.15)):
             ax.errorbar([n], [k + shift], xerr=[[e], [e]], ls="none", marker="o", ms=4.2, mfc=face, mec=ink, color=ink, elinewidth=0.9, zorder=3)
+        if name in again:
+            ax.errorbar([again[name]["n"]], [k + 0.15], xerr=[again[name]["sem"]], ls="none", marker="D", ms=4.2, mfc="white", mec=ink, color=ink, elinewidth=0.9, zorder=3)
     ax.set(xscale="log", xlim=(3.5e-4, 0.05), ylim=(len(rows) - 0.5, -0.5), xlabel="⟨n⟩ from 7 to 10 ms")
     ax.set_xticks([0.0005, 0.001, 0.002, 0.005, 0.01, 0.02], ["0.0005", "0.001", "0.002", "0.005", "0.01", "0.02"])
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     figures.row_names(ax, range(len(rows)), [said for _, said in rows])
-    look = dict(ls="none", marker="o", ms=4.2, mec=style.INK, color=style.INK)
-    fig.legend(handles=[Line2D([], [], mfc=style.INK, label="16 axial levels", **look), Line2D([], [], mfc="white", label="with the atoms of the levels above", **look)], loc="upper center", bbox_to_anchor=(0.66, 1.0), ncol=2, frameon=False, fontsize=style.TICK_PT, handletextpad=0.3, columnspacing=1.6)
-    figures.save(fig, IMAGES, "figV5_hot", [os.path.join(RESULTS, "hot.json")])
+    look = dict(ls="none", ms=4.2, mec=style.INK, color=style.INK)
+    fig.legend(handles=[Line2D([], [], marker="o", mfc=style.INK, label="16 axial levels", **look), Line2D([], [], marker="o", mfc="white", label="with the atoms of the levels above", **look)]
+               + [Line2D([], [], marker="D", mfc="white", label="in light searched with them", **look)] * bool(again), loc="upper center", bbox_to_anchor=(0.60, 1.0), ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.4, handletextpad=0.4)
+    figures.save(fig, IMAGES, "figV5_hot", [os.path.join(RESULTS, f + ".json") for f in ("hot", "hot_elsewhere", "hot_light") if f in d])
 
 
 def _axis_names():
@@ -595,13 +602,19 @@ def page_values(d):
             n, e = np.array([(r["lower"], r["lower_sem"]) for (name, _), r in q.items() if "lower" in r and pair in name]).T
             return float((n / e ** 2).sum() / (1 / e ** 2).sum()), float((1 / e ** 2).sum() ** -0.5)
         v.update(pages.hot_content(d["hot"]["rows"]))
+        for r in d.get("hot_elsewhere", {}).get("rows", []):
+            key = {"85 D2 stretched": "hot_85d2", "85 D1 stretched": "hot_85d1", "circular D1 stretched": "hot_circular", "circular D1 stretched AOMs": "hot_circular_free"}[r["case"]]
+            v.update({key + "_from": plain(r["n_window"]), key + "_all": plain(r["n"])})
+        for r in d.get("hot_light", {}).get("rows", []):
+            key = "hot_light_" + pages.HOT_ATOMS[r["name"]]
+            v[key] = "%.4f ± %.4f" % (r["after"]["n"], r["after"]["sem"]) if r["after"]["n"] < 0.02 else "%.3f ± %.3f" % (r["after"]["n"], r["after"]["sem"])
         v.update(hot_radius="%.0f" % part(clock)["radius_um"], hot_trapped="%.0f" % (100 * part(clock)["trapped"]), hot_n="%.2f" % part(clock)["n"], hot_atoms="{:,}".format(d["hot"]["atoms"]), hot_clock=said(clock["adds"], clock["sem"]),
                  hot_lower_clock=said(*lower("clock")), hot_near_low="%.4f" % min(near), hot_near_high="%.4f" % max(near), hot_pulses="%.4f" % max(r["adds"] for r in pulses))
     return v
 
 
 def page_content():
-    d = load("axis", "beams", "further", "followed", "pump", "plain", "high_field", "search", "final", "equal", "waves", "minima", "component", "hot")
+    d = load("axis", "beams", "further", "followed", "pump", "plain", "high_field", "search", "final", "equal", "waves", "minima", "component", "hot", "hot_elsewhere", "hot_light")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -610,7 +623,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    data = load("axis", "further", "pump", "plain", "high_field", "final", "equal", "waves", "minima", "hot")
+    data = load("axis", "further", "pump", "plain", "high_field", "final", "equal", "waves", "minima", "hot", "hot_elsewhere", "hot_light")
     paths_figure()
     pump_figure(data)
     configurations_figure(data)

@@ -4,6 +4,9 @@ Fig. 42.1 (images/fig1_budget.png): what each scheme bears of every kind of nois
 Fig. 42.2 (images/fig2_mains.png): the stretched pair in the field of the mains, with a trigger, with the light set to it and with a coil that cancels it.
 Fig. 42.3 (images/fig3_phase.png): the relative phase of two beams, <n> against the linewidth of their beat and the noise that a common laser leaves between two paths."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

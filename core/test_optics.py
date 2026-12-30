@@ -3,6 +3,9 @@ two drives against the Bessel products, the present optics against chapter 7's f
 selection rule that keeps |1,-1> dark to the pump through F' = 1, and the detection of near-resonant Raman pairs. Each check is run
 on a passing and on a failing input."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from scipy.special import jv

@@ -1,7 +1,7 @@
 # Appendix 43. The velocities, the uncertainties and the drifts
 
 <!-- begin nav -->
-[← 42. Noise and its mitigation](../42_noise/README.md) · [43. From a reading to a claim](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [44. Tripods and double EIT →](../44_tripods/README.md)
+[← 42. Noise and its mitigation](../42_noise/README.md) · [43. Estimators of the axial occupation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [44. Tripods and double EIT →](../44_tripods/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -58,7 +58,7 @@ The count per atom is S = c P(n ≥ 1) + b, with c the counted share of the exci
 
 For the train a₁ is 0.60, a₂ is 0.35 and the third term is absent. For the velocities a₁ is 0.48, a₂ is 0.35 and the part a₃ = 0.12 is counted after a step of the lattice. In both 5 percent of the atoms go to the count of all atoms. The last term lets the background change by 5 percent between the runs.
 
-The spread σ_c of the train is that of Fig. 43.3. For the velocities it joins three errors of Fig. 43.2b as independent ones. They are 15 percent less light, 0.3 kHz in the frequency and 40 µK in the temperature. The result is <!--v:spread_design-->2<!--/v--> percent for the design to build now and <!--v:spread_after-->14<!--/v--> percent after the pulses. The mean of both measurements has the weights of their inverse variances.
+The spread σ_c of the train is that of Fig. 43.3. For the velocities it joins three errors of Fig. 43.2b as independent ones. They are 15 percent less light, 0.3 kHz in the frequency and 40 µK in the temperature. The result is <!--v:spread_design-->3<!--/v--> percent for the design to build now ([chapter 14](../14_polarization/README.md)) and <!--v:spread_after-->14<!--/v--> percent after the pulses. The mean of both measurements has the weights of their inverse variances.
 
 ## E. The drifts
 

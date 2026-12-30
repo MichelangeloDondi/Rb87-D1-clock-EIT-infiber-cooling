@@ -1,7 +1,7 @@
 # Chapter 16 validation
 
 <!-- begin nav -->
-[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [16. Returned light and lattice power](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [17. A stretched pair in a tilted field →](../17_stretched_pair/README.md)
+[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [16. Returned light and lattice power](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [17. Stretched pair in a tilted field →](../17_stretched_pair/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -12,7 +12,7 @@
 
 The solid lines of Fig. 16.2 have every setting of the light and of the field free, as for the configurations of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike). At each R a search starts from the settings of R = 0.5 and from those of chapters 13, 17 and 38. Two further turns start from the settings found at the neighboring values. The search lowers the estimate of `core/optima.py`, and two clouds of 2200 atoms follow at each point.
 
-The design to build now keeps its settings of [chapter 13](../13_second_drive/README.md). Its clouds hold the whole tensor light shift and 2200 atoms.
+The design of [chapter 13](../13_second_drive/README.md) keeps its settings. Its clouds hold the whole tensor light shift and 2200 atoms.
 
 The settings of this design were also searched near its own at 0.25, 1 and 2 W per beam, with the shift of the AOM and the field held. At 1 W a further round of 600 atoms holds the whole tensor light shift, with the field free in steps of 3 G. It takes ⟨n⟩ from <!--v:tensor_full-->0.065<!--/v--> to <!--v:n_d2_tone_P1-->0.043<!--/v-->. The free search of [chapter 28](../28_lattice_map/README.md) ends lower at every power, so that Fig. 16.4 shows its clouds.
 

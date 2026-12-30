@@ -86,7 +86,7 @@ def lowered_to(time_us=RAMP_US, T_uK=200.0):
 
 
 def held_atoms():
-    """P(n >= 1) of the atoms that the guide holds over that of all the atoms, for the cloud of the design to build now at each temperature across the core: from the levels of its atoms at each distance from the axis (chapter 13)
+    """P(n >= 1) of the atoms that the guide holds over that of all the atoms, for the cloud of the design of chapter 13 at each temperature across the core: from the levels of its atoms at each distance from the axis
     and the part of the atoms at this distance that stays"""
     from core import ensemble as EN, storage
     tone = next(q for q in O.load(folder(13), "final.json")["lines"]["D2"]["rows"] if q["name"] == "second tone on the EOM")
@@ -147,15 +147,14 @@ def tail(n, P0):
 
 
 def clouds():
-    """{name: (<n>, the share in the ground level)} of the clouds that the chapter reads: that of the design to build now, those of chapter 38 and that after ten cycles of Raman pulses"""
-    tone = next(q for q in O.load(folder(13), "final.json")["lines"]["D2"]["rows"] if q["name"] == "second tone on the EOM")
+    """{name: (<n>, the share in the ground level)} of the clouds that the chapter reads: that of the design to build now (chapter 14), that of a program of chapter 38 and that after ten cycles of Raman pulses"""
+    now = next(q for q in O.load(folder(14), "equal.json")["rows"] if q["name"] == DESIGN and q["extinction_dB"] is None)
     later = O.load(folder(38), "clouds.json")
     after = next(q for q in O.load(folder(37), "after.json")["rows"] if q["case"] == "modulators" and q["eit_us"] == 1e4)
     n_after = after["n"][after["times_us"].index(200.0)]
-    out = {"design to build now": (tone["n_window"], tone["P0"])}
-    for name, case, kind in (("later settings", "modulators", "constant"), ("stretched pair with a program", "D2 stretched", "ramp")):
-        q = later[case]["default, " + kind]
-        out[name] = (q["n_window"], q["P0"])
+    out = {"design to build now": (now["n_window"], now["P0"])}
+    q = later["D2 stretched"]["default, ramp"]
+    out["stretched pair with a program"] = (q["n_window"], q["P0"])
     out["after ten cycles of pulses"] = (n_after, 1 - n_after)
     return out
 

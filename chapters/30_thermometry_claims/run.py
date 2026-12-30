@@ -304,9 +304,10 @@ def causes():
 
 
 def headline():
-    """the design to build now at an extinction ratio of 20 dB, in the worse of the two orientations of the ellipse"""
-    q = max((r["cloud"] for r in O.load(RESULTS, "clouds.json")["clouds"]["D2 tone"] if r["extinction_dB"] == 20.0), key=lambda c: c["n_window"])
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s at 20 dB", start="default", what="D2 line, clock pair with the second EOM tone, at an extinction ratio of 20 dB"))
+    """<n> of all the atoms over the reading after the clean-up, in light of at least 20 dB, for the map of the chapters"""
+    q = [r["n"] / r["reads"] for r in O.load(RESULTS, "trials.json")["clouds"]["D2 tone"] if r["extinction_dB"] is None or r["extinction_dB"] >= 20]
+    mean, half = float(np.mean(q)), float(0.5 * (max(q) - min(q)))
+    O.save(RESULTS, "headline.json", dict(n_window=mean, sem=half, label="⟨n⟩ is %.2f ± %.2f\ntimes the reading" % (mean, half), start="default", what="<n> of all the atoms over the reading after the clean-up, in light of at least 20 dB"))
 
 
 STAGES = dict(sequence=sequence, clouds=clouds, readings=readings, removal=removal, trials=trials, causes=causes, headline=headline)

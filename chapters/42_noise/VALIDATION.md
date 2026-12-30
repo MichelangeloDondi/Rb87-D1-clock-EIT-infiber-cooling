@@ -1,7 +1,7 @@
 # Chapter 42 validation
 
 <!-- begin nav -->
-[← 41. The sequences of the experiment](../41_sequences/README.md) · [42. Noise and its mitigation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. From a reading to a claim →](../43_claims/README.md)
+[← 41. Experimental sequences](../41_sequences/README.md) · [42. Noise and its mitigation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. Estimators of the axial occupation →](../43_claims/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -14,7 +14,7 @@ Without a linewidth the generator with the jump operator of Eq. (A42.1) gives th
 
 ## B. The mains
 
-At a tenth of the amplitude the mean over the phases exceeds the steady value by less than two percent up to 30 mG. The clouds of [chapter 29](../29_field_noise/README.md#a-field-that-changes-during-the-cooling) for the stretched pair in 29 G rise in the same way. They have 0.012 at 10 mG and 0.033 at 30 mG, against 0.011 in a steady field.
+At a tenth of the amplitude the mean over the phases exceeds the steady value by less than two percent up to 30 mG. The clouds of [chapter 29](../29_field_noise/README.md#field-drift-during-the-cooling) for the stretched pair in 29 G rise in the same way. They have 0.012 at 10 mG and 0.033 at 30 mG, against 0.011 in a steady field.
 
 ## Reproduction
 

@@ -30,7 +30,7 @@ The clock pair of the D2 line gains a factor of <!--v:gain_d2_clock-->1.4<!--/v-
 
 Such light also suits ⁸⁵Rb, whose tones AOMs can make without an EOM. [Chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor) searches both isotopes alike in it.
 
-## Which freedom counts
+## Contribution of each free tone
 
 ![The mean occupation from the light of the modulators to free tones, and the rate of cooling against the distance from the axis](images/fig3_freedoms.png)
 

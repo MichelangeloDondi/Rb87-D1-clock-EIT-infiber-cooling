@@ -1,7 +1,7 @@
 {
- "n_window": 0.011754436642227998,
- "sem": 0.0005045345360192769,
- "P0_10ms": 0.9904801671199401,
+ "n_window": 0.010948821796998751,
+ "sem": 0.0002745545372404749,
+ "P0_10ms": 0.9907032903335805,
  "start": "default",
  "what": "D2 line, clock pair, with the tones of acousto-optic modulators alone, <n> from 7 to 10 ms",
  "label": "%s, from AOMs"

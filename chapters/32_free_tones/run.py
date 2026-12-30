@@ -234,7 +234,7 @@ def searched_design():
 
 
 def modulators(searched=False):
-    """the coordinates of core.free for the tones that matter of the design to build now, whose light comes from one laser with its modulators (chapter 13), or of this light searched again: the control, the probe, the pump
+    """the coordinates of core.free for the tones that matter of the design of chapter 13, whose light comes from one laser with its modulators, or of this light searched again: the control, the probe, the pump
     and the returned carrier, which empties F = 2"""
     p, x = searched_design() if searched else (CL.problem("D2 tone"), CL.design("D2 tone"))
     s = p.settings(x)
@@ -260,7 +260,7 @@ LINES = ("every line", "every line but the F = 1 repumper", "four tones")       
 
 
 def _modulated(job):
-    """a cloud of the design to build now, or of its light searched again, with these lines of the modulators, on the atoms of this chapter. Its number gives it atoms and random numbers of its own"""
+    """a cloud of the design of chapter 13, or of its light searched again, with these lines of the modulators, on the atoms of this chapter. Its number gives it atoms and random numbers of its own"""
     from dataclasses import replace
     from core.lattices import Serial
     which, searched, k = job
@@ -275,7 +275,7 @@ def _modulated(job):
 
 
 def freedoms(searched=False):
-    """each step frees more coordinates and searches them again, the others held where the modulators put them, in the design to build now or with its light searched again. Then several clouds of each step"""
+    """each step frees more coordinates and searches them again, the others held where the modulators put them, in the design of chapter 13 or with its light searched again. Then several clouds of each step"""
     y, (lower, upper), rows, head = modulators(searched), bounds("D2", "clock 2"), [], "searched_" if searched else ""
     with Pool(WORKERS) as pool:
         x = np.array(y)
@@ -496,7 +496,8 @@ def revalue():
 
 
 def headline():
-    q = next(rows[0] for case, rows in O.load(RESULTS, "clouds.json")["87"].items() if case.startswith("D2 clock"))
+    """the clock pair with independent tones, from the common search of chapter 14, for the map of the chapters"""
+    q = next(r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if (r["name"], r["extinction_dB"]) == ("D2 clock, AOMs", None))
     O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones, <n> from 7 to 10 ms"))
 
 

@@ -37,6 +37,7 @@
   "../results/minima.json": "9ca1aaa937a8dd8049a436468c089cd7494a77c9db787bab5affbe270012aead"
  },
  "figV5_hot": {
-  "../results/hot.json": "699fe91e7be0d08b65852186f5a872471b0060efc3206da9cf6c136cf5b0c7fb"
+  "../results/hot.json": "6e39ec97a26674ba3268b0cd02b70b16a8234e2ab3c6e97972b3a0c6c8846bc5",
+  "../results/hot_elsewhere.json": "94906435aee39cf8f49ca0a709fa5bddc44e4d19ac3a950a3f3805c45a6fbb38"
  }
 }

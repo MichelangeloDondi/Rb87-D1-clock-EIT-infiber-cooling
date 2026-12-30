@@ -1,6 +1,9 @@
 """Tests of core/lindblad.py: the stationary state of a driven two-level atom against its closed form, the resolvent and the time evolution
 against a dense construction of the same generator, and the population lost by a recoil out of the kept levels."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from scipy.linalg import expm, solve

@@ -28,7 +28,7 @@ For ⁸⁵Rb two passes at <!--v:giga_85-->1.50<!--/v--> GHz bridge the ground s
 
 The plan follows a change of the lattice. The lines of the trapped atoms lie <!--v:line_shift-->29<!--/v--> MHz above those of the free ones and move in proportion to the depth. Every tone can move by <!--v:margin-->8<!--/v--> MHz within the range of its AOM, enough for a change of the depth by <!--v:depth_margin-->25<!--/v--> percent.
 
-## From the laser to the fiber
+## Path from the laser to the fiber
 
 ![The path of the light from the laser through the modulators to the two ends of the fiber](images/fig2_layout.png)
 
@@ -72,7 +72,7 @@ The harm depends on where the laser stands. Light <!--v:worst_above-->56<!--/v--
 
 *__Fig. 33.4. Light beside the four tones.__ The estimate of ⟨n⟩ on the D2 line over that of the four tones alone. (a) With light of the laser itself in the fiber, <!--v:share-->0.1<!--/v--> percent of the control, against its frequency. The diamond marks the plan. (b) With light of the laser left in the arm of an electro-optic modulator, as strong as the sideband (solid) or ten times weaker (dashed), against the drive of the modulator. (c) With a part of one tone that runs back along the fiber at its own frequency, in the colors of (a).*
 
-## An electro-optic modulator in one arm
+## Electro-optic modulator in one arm
 
 One electro-optic modulator (EOM) can take the place of the gigahertz AOMs. Its first sideband then stands at the lines of the lower ground level. Every tone still has an AOM and a beam of its own.
 
@@ -80,7 +80,7 @@ The arm of the EOM also holds the light of the laser itself. It reaches the atom
 
 The gigahertz AOM is a free-space optic with a focus of tens of micrometers and takes a source near 1.5 GHz. The EOM is a fiber component and takes a source at the full splitting. It serves both isotopes without a change of the optics.
 
-## An electro-optic modulator for each beam
+## Electro-optic modulator in each beam
 
 Two EOMs need no AOM for each tone. In each beam the carrier is the tone on the upper ground level and the first sideband that on the lower one (Fig. 33.5a). For the clock pair of ⁸⁷Rb the EOM of the control takes a drive of <!--v:two_pump-->6587<!--/v--> MHz for the pump, and that of the other beam <!--v:two_probe-->7060<!--/v--> MHz for the probe. Their indices are <!--v:two_index_pump-->0.065<!--/v--> and <!--v:two_index_probe-->0.17<!--/v-->. One AOM sets the <!--v:two_apart-->225<!--/v--> MHz between the two carriers.
 
@@ -92,7 +92,7 @@ For the stretched pair the carrier beside the probe has no task (Fig. 33.5b). A 
 
 Every further line of both modulators lies gigahertz from a transition. With all of them the estimate of ⟨n⟩ of either pair changes by at most <!--v:two_change-->0.4<!--/v--> percent, in pure light, at 20 dB and at 10 dB. The values of this study for independent tones therefore hold for two EOMs as well as for AOMs alone.
 
-## Light that runs back
+## Back-reflected light
 
 No tone has to return through the fiber. A surface behind the fiber can still send a share ρ of one back at its own frequency. The two directions then form a standing wave, whose phase φ differs from site to site,
 
@@ -106,7 +106,7 @@ The light that leaves one end of the fiber runs into the collimator of the other
 
 ## Both isotopes from the same vapor
 
-Natural rubidium holds 72 percent of ⁸⁵Rb and 28 percent of ⁸⁷Rb [9]. The same vapor thus gives <!--v:more-->2.6<!--/v--> times more atoms of ⁸⁵Rb. Every pair of both isotopes was searched in the same way, with the shifting tone of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels) beside the four tones. The searches cover one atom in a site and the clouds that this vapor gives. Where the clouds of ⁸⁷Rb stand in chapters [14](../14_polarization/README.md), [34](../34_cooling_channels/README.md) and [37](../37_best_scheme/README.md) they are taken from there. Searches from other starts agree with them within 8 percent in the estimate.
+Natural rubidium holds 72 percent of ⁸⁵Rb and 28 percent of ⁸⁷Rb [9]. The same vapor thus gives <!--v:more-->2.6<!--/v--> times more atoms of ⁸⁵Rb. Every pair of both isotopes was searched in the same way, with the shifting tone of [chapter 34](../34_cooling_channels/README.md#light-shift-by-a-further-tone) beside the four tones. The searches cover one atom in a site and the clouds that this vapor gives. Where the clouds of ⁸⁷Rb stand in chapters [14](../14_polarization/README.md), [34](../34_cooling_channels/README.md) and [37](../37_best_scheme/README.md) they are taken from there. Searches from other starts agree with them within 8 percent in the estimate.
 
 ![The mean axial occupation of both isotopes for one atom in a site and in the clouds from the same vapor, and the atoms that end in the axial ground level](images/fig6_isotopes.png)
 

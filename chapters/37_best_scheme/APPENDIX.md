@@ -1,7 +1,7 @@
 # Appendix 37. The conditions of the comparison
 
 <!-- begin nav -->
-[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [37. The best scheme for each condition](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
+[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [37. Cooling schemes under equal conditions](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [38. Time-dependent cooling light →](../38_changing_light/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -24,11 +24,11 @@ The pulses on |1,0⟩ and the clock pair of EIT cooling move by less than 0.4 kH
 
 ![The mean occupation when Raman pulses follow EIT cooling of 3 and of 10 ms](images/figa1_after.png)
 
-*__Fig. A37.1. Raman pulses on |1,−1⟩ after EIT cooling__ with (a) the light of the design to build now and (b) free tones, from 200/30 µK.*
+*__Fig. A37.1. Raman pulses on |1,−1⟩ after EIT cooling__ with (a) the light of the design of [chapter 13](../13_second_drive/README.md) and (b) free tones, from 200/30 µK.*
 
 The cloud at the end of the EIT cooling gives the population of each axial level for every trajectory. The pulses act on the same atoms from the levels n = 0 to 5, each in a simulation of its own. ⟨n⟩ after the pulses is the sum over these levels with their populations. The atoms outside the dark state are counted with their axial level.
 
-After 10 ms in the light of the design to build now 0.2 ms of pulses lower ⟨n⟩ from <!--v:after0_eom_10-->0.025<!--/v--> to <!--v:after02_eom_10-->0.0020<!--/v--> (Fig. A37.1a). After 3 ms they need 1 ms to reach <!--v:after1_eom_3-->0.0024<!--/v-->. With free tones the pulses start from a lower ⟨n⟩ and end at the same value.
+After 10 ms in the light of the design of chapter 13 0.2 ms of pulses lower ⟨n⟩ from <!--v:after0_eom_10-->0.025<!--/v--> to <!--v:after02_eom_10-->0.0020<!--/v--> (Fig. A37.1a). After 3 ms they need 1 ms to reach <!--v:after1_eom_3-->0.0024<!--/v-->. With free tones the pulses start from a lower ⟨n⟩ and end at the same value.
 
 ## C. The noise of the lattice
 
@@ -50,7 +50,7 @@ with ω_r the recoil frequency of a lattice photon. ⟨n⟩ then grows by Γ_φ.
 
 ## D. The laboratories
 
-Each of the <!--v:laboratories-->64<!--/v--> laboratories has the errors of Table 37.1, drawn from a scrambled Sobol sequence. In Fig. 37.5b the first four are twice as large. The power of the shifting tone of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels) has an error of its own. The circular lattice light of [chapter 39](../39_circular_lattice/README.md) keeps its polarization.
+Each of the <!--v:laboratories-->64<!--/v--> laboratories has the errors of Table 37.1, drawn from a scrambled Sobol sequence. In Fig. 37.5b the first four are twice as large. The power of the shifting tone of [chapter 34](../34_cooling_channels/README.md#light-shift-by-a-further-tone) has an error of its own. The circular lattice light of [chapter 39](../39_circular_lattice/README.md) keeps its polarization.
 
 *__Table 37.1. The errors of a laboratory.__ A normal error is given by its standard deviation.*
 

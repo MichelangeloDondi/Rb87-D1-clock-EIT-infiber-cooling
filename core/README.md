@@ -37,13 +37,13 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`level_rates.py`](level_rates.py) and [`optima.py`](optima.py): a quick estimate of ⟨n⟩ and the configurations that are optimized alike.
 - [`aom.py`](aom.py) and [`vapor.py`](vapor.py): the frequency plans with acousto-optic modulators and the lines of a vapor cell.
 - [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`raman_apparatus.py`](raman_apparatus.py): pulses that cool a cloud.
-- [`one_laser.py`](one_laser.py) and [`lattice_raman.py`](lattice_raman.py): the light of these pulses from one modulated laser, from a second laser or from the lattice.
+- [`one_laser.py`](one_laser.py) and [`lattice_raman.py`](lattice_raman.py): the light of these pulses from one laser, a second one or the lattice.
 - [`shelving.py`](shelving.py) and [`band_mapping.py`](band_mapping.py): two ways to count the atoms of each axial level.
-- [`sequence.py`](sequence.py) and [`experiment.py`](experiment.py): the sequence of a run as a table, and [the run itself](../docs/TESTING.md#the-whole-experiment-in-one-command) with simulated atoms.
+- [`sequence.py`](sequence.py) and [`experiment.py`](experiment.py): the sequence of a run as a table, and [the run itself](../docs/TESTING.md#simulation-of-the-experiment) with simulated atoms.
 - [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): two further programs for the pulses.
 - [`quantum_3d.py`](quantum_3d.py) and [`eit_3d.py`](eit_3d.py): one atom whose whole motion is a wave function, for pulses and for EIT cooling.
 - [`waves_and_orbits.py`](waves_and_orbits.py): the same atoms as wave functions and on classical orbits.
-- [`lattice_eit.py`](lattice_eit.py) and [`tweezer.py`](tweezer.py): EIT cooling in the light of published experiments, in lattices and in an optical tweezer.
+- [`lattice_eit.py`](lattice_eit.py) and [`tweezer.py`](tweezer.py): EIT cooling in published experiments, in lattices and in a tweezer.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the [optics on the fiber axis](../docs/OPTICS.md) and the Raman pulse.
 
 ## Numerical methods
@@ -52,6 +52,7 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`optimize.py`](optimize.py), [`manifold.py`](manifold.py) and [`search.py`](search.py): the searches of the chapters.
 - [`lattices.py`](lattices.py): clouds in many lattices and from many starts.
 - [`keep.py`](keep.py): slow tables and finished parts of runs.
+- [`inputs.py`](inputs.py): the ranges of the inputs of the programs.
 
 ## Figures, pages and checks
 

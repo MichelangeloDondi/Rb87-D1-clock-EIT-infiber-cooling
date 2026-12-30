@@ -1,8 +1,8 @@
 {
- "n_10ms": 0.027115905974962135,
- "sem": 0.001765622213560123,
+ "n_window": 0.02709230964106581,
+ "sem": 0.000739605387020485,
  "P0_10ms": 0.9762342135975036,
  "label": "%s from 100/17",
  "start": "default",
- "what": "D2 line, second tone on the EOM, from the atoms carried into the core"
+ "what": "D2 line, the design of chapter 13, from the atoms carried into the core"
 }

@@ -16,7 +16,7 @@ Outputs & Kind & Needs \\
 light of the trap and the molasses, cooling light, both lights of the counts, counter & switch & edges within 1~$\mu$s \\
 two lattice beams & synthesizers near 110~MHz & a common clock, a difference up to 1.9~MHz that changes by 190~kHz per millisecond without a jump of the phase \\
 coils & current & settles to 0.1~percent of the field within the transport, to $2\times10^{-4}$ for the stretched pair \\
-two drives of the EOM, AOM of the returned light & synthesizers near 7.0, 6.6 and 0.1~GHz & constant frequencies on the common clock, a ramp of the first drive within 20~$\mu$s \\
+two drives of the EOM, AOM of the returned light & synthesizers near 7.1, 6.6 and 0.13~GHz for the clock pair & constant frequencies on the common clock, a ramp of the first drive within 20~$\mu$s \\
 Raman beams & amplitude and frequency & the Blackman shape in steps of 1~$\mu$s, a new frequency within 2~$\mu$s with a continuous phase \\
 \bottomrule
 \end{tabularx}
@@ -36,7 +36,7 @@ The coordinates of the light stay fixed, and the field errs by $B$ exp($-$($t + 
 
 \section{The simulated laboratories}\label{chapters:41_sequences_appendix:c-the-simulated-laboratories}
 
-Each laboratory starts with an error in every knob of its light, drawn from normal distributions with the widths of Table~\ref{tab:41.2}. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10~percent and 12~kHz, then half as large. A parabola through ln$\langle n\rangle$ gives the new setting, as in \hyperref[chapters:24_tolerances:finding-the-settings]{chapter 24}.
+Each laboratory starts with an error in every parameter of its light, drawn from normal distributions with the widths of Table~\ref{tab:41.2}. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10~percent and 12~kHz, then half as large. A parabola through ln$\langle n\rangle$ gives the new setting. If it has no minimum within the scan, the lowest of the five points gives it. The two parameters move the two resonances that decide the cooling (\hyperref[chapters:24_tolerances:resonance-positions]{chapter 24}).
 
 \begin{table}[tbp]
 \centering\small

@@ -66,7 +66,7 @@ The arms and the tones travel through separate fibers. Their relative phase drif
 
 ## D. The parts
 
-*__Table 33.3. What the cooling light takes__ beside the laser at 780 nm and its lock, for the design to build now ([chapter 13](../13_second_drive/README.md)) and for the two ways of this chapter.*
+*__Table 33.3. What the cooling light takes__ beside the laser at 780 nm and its lock, for the design of [chapter 13](../13_second_drive/README.md) and for the two ways of this chapter.*
 
 | Part | One beam with an EOM | Gigahertz AOMs in one arm | An EOM in one arm |
 |---|---|---|---|

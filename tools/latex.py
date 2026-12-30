@@ -5,8 +5,12 @@
     python tools/latex.py --self-test   the conversion of the marks of the pages, and that latex/ holds the present pages
 
 Each page becomes one file that \\input reads into another document. The figures are the PDF files beside the images of the pages. Equations, figures and tables keep the numbers of the
-pages through the three commands \\pageeq, \\pagefig and \\pagetab of latex/preamble.tex, whose other definition there hands the numbering to the document that reads the file."""
+pages through the three commands \\pageeq, \\pagefig and \\pagetab of latex/commands.tex, whose other definition there hands the numbering to the document that reads the file. This file is all that a document
+with packages of its own needs, and latex/preamble.tex holds the packages of study.tex."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import re
 import shutil
 import subprocess
@@ -35,7 +39,7 @@ SIGNS = {"−": "-", "×": r"\times", "±": r"\pm", "∓": r"\mp", "≈": r"\app
          "√": r"\surd", "∂": r"\partial", "∞": r"\infty", "←": r"\leftarrow", "▲": r"\blacktriangle", "▼": r"\blacktriangledown", "·": r"\cdot", "†": r"^\dagger", "‖": r"\|", "≲": r"\lesssim", "⊗": r"\otimes", "°": r"^\circ", "′": "'", "ħ": r"\hbar", "ℓ": r"\ell",
          "𝒩": r"\mathcal{N}", "𝒜": r"\mathcal{A}", "𝓛": r"\mathcal{L}", "𝓥": r"\mathcal{V}", "ℰ": r"\mathcal{E}", "½": r"\tfrac{1}{2}", "⟨": r"\langle ", "⟩": r"\rangle", "ṙ": r"\dot r", "Ĥ": r"\hat H", "Ŝ": r"\hat S"}
 LETTER = "A-Za-zα-ωΑ-Ωϑħℓ𝒩𝒜𝓛𝓥ℰĤŜṙ"
-TAIL = r"(?:′|_(?:\{[^}]{1,12}\}|[A-Za-z0-9]+|[α-ω])′?|[₀-₉₊₋ₘₙ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+|†)"
+TAIL = r"(?:′|_(?:\{[^}]{1,12}\}|[A-Za-z0-9]+|[α-ωΑ-Ω])′?|[₀-₉₊₋ₘₙ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+|†)"
 MARK = {"\u0302": r"\hat", "\u0303": r"\tilde", "\u0304": r"\bar"}                                              # the signs that stand above a letter
 ATOM = (r"⟨[^⟩|]{1,16}\|(?:[^|⟩]{1,40}\|)?[^⟩|]{1,16}⟩"                                                      # a matrix element or an overlap
         + r"|\|[^|⟩\s][^|⟩]{0,36}⟩(?:⟨[^|⟩]{1,36}\|)?|⟨[^⟩|]{1,24}⟩(?:%s)*" % TAIL                           # a ket, a projector, a mean value
@@ -213,18 +217,23 @@ CAPTION = re.compile(r"^\*(__.+?__)(.*)\*$", re.S)
 TABLE, TITLED = re.compile(r"^\|[-:| ]+\|$", re.M), re.compile(r"^\*(__)?Table ((?:[A-Z]+\.?)?\d+(?:\.\d+)?)\.? ?(.*)\*$", re.S)
 
 
+LONG = 30                                                          # the rows of a table with paragraphs that fit on a page
+
+
 def grid(body, tex):
-    """a table of a page as tabular, with the columns of long text as paragraphs, and as wide as the line where it would be wider"""
+    """a table of a page as tabular, with the columns of long text as paragraphs, and as wide as the line where it would be wider. A long one with paragraphs becomes several with the same head, between which a page can end"""
     rows = [[c.replace("\x03", r"\|").strip() for c in r.replace(r"\|", "\x03").strip().strip("|").split("|")] for r in body.split("\n")]
     head, rest = rows[0], rows[2:]
     plain = lambda c: re.sub(r"\]\([^)]*\)|[*`$_]|\\[a-z]+", "", c)
     longest = [max(len(plain(r[k])) if k < len(r) else 0 for r in rows) for k in range(max(len(r) for r in rows))]
     columns = "".join("X" if v > 34 else "l" for v in longest)
-    lines = (" & ".join(tex(c) for c in head) + " \\\\\n" if any(head) else "") + "\\midrule\n" + "".join(" & ".join(tex(c) for c in r) + " \\\\\n" for r in rest)
+    lined = lambda rest: (" & ".join(tex(c) for c in head) + " \\\\\n" if any(head) else "") + "\\midrule\n" + "".join(" & ".join(tex(c) for c in r) + " \\\\\n" for r in rest)
+    lines = lined(rest)
     if "X" in columns and sum(v for v, c in zip(longest, columns) if c == "l") + 2 * len(longest) > 55:
         columns = "l" * len(longest)
     if "X" in columns:
-        return "\\begin{tabularx}{\\linewidth}{%s}\n\\toprule\n%s\\bottomrule\n\\end{tabularx}" % (columns, lines)
+        each = -(-len(rest) // -(-len(rest) // LONG)) if len(rest) > LONG else max(len(rest), 1)
+        return "\n\n\\medskip\n".join("\\begin{tabularx}{\\linewidth}{%s}\n\\toprule\n%s\\bottomrule\n\\end{tabularx}" % (columns, lined(rest[k:k + each])) for k in range(0, max(len(rest), 1), each))
     table = "\\begin{tabular}{%s}\n\\toprule\n%s\\bottomrule\n\\end{tabular}" % (columns, lines)
     return "\\resizebox{\\linewidth}{!}{%%\n%s}" % table if sum(longest) + 2 * len(longest) > 92 else table
 
@@ -348,8 +357,8 @@ def convert(page, name, kind, marks, bib):
                 path = os.path.normpath(os.path.join(os.path.dirname(page), m.group(1) or m.group(2))).replace(os.sep, "/")
                 vector = os.path.splitext(path)[0] + ".pdf"
                 shown.append(vector if os.path.exists(os.path.join(ROOT, vector)) else path)
-            width = r"\linewidth" if len(shown) == 1 else "%.2f\\linewidth" % (0.98 / min(2, len(shown)))
-            images = "\n".join(r"  \includegraphics[width=%s,height=0.72\textheight,keepaspectratio]{%s}" % (width, r"\pageroot/" + s) for s in shown)
+            width = "" if len(shown) == 1 else "[%.2f\\linewidth]" % (0.98 / min(2, len(shown)))          # the largest one: a figure keeps its own size where the text is wider
+            images = "\n".join(r"  \pagegraphics%s{%s}" % (width, r"\pageroot/" + s) for s in shown)
             m = CAPTION.match(follow[2]) if follow[0] == "text" else None
             if m:
                 bold = re.sub(r"^\[[^\]]*\]\([^)]*\), ", "", m.group(1)[2:-2])
@@ -412,6 +421,38 @@ def study():
                      ["", r"\bibliographystyle{unsrtnat}", r"\bibliography{references}", r"\end{document}", ""])
 
 
+OWN = r"""\documentclass[12pt,a4paper,twoside]{book}
+\usepackage[protrusion=true]{microtype}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{titlesec,graphicx,xcolor}
+\usepackage[textfont=it]{caption}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage[colorlinks=true]{hyperref}
+\newcommand{\pageroot}{%s}
+\input{%s/latex/commands}
+\addbibresource{%s/latex/references.bib}
+\begin{document}
+\input{%s/latex/%s}
+\printbibliography
+\end{document}
+"""
+
+
+def pasted(name):
+    """the first fault of the page name of latex/ in a document with packages of its own, such as a thesis with biblatex, or an empty text"""
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        root = os.path.join(folder, "clone")                       # a path without spaces, whatever that of the repository
+        os.symlink(ROOT, root)
+        with open(os.path.join(folder, "own.tex"), "w", encoding="utf-8") as f:
+            f.write(OWN % (root, root, root, root, name))
+        r = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "own.tex"], cwd=folder, capture_output=True, text=True, errors="replace")
+        with open(os.path.join(folder, "own.log"), encoding="utf-8", errors="replace") as f:
+            log = f.read()
+        faults = re.findall(r"^! .*", log, re.M) + re.findall(r"Citation '[^']*' .*undefined", log)
+        return (faults or ["latexmk ends with %d" % r.returncode])[0] if faults or r.returncode else ""
+
+
 def version():
     with open(os.path.join(ROOT, "CITATION.cff"), encoding="utf-8") as f:
         return re.search(r'^version: "?([\d.]+)', f.read(), re.M).group(1)
@@ -465,9 +506,12 @@ def self_test():
         if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
             old.append(name)
     report("latex/ holds the present pages (python tools/latex.py writes them again)", not old, ", ".join(old[:5]))
-    images = {os.path.join(ROOT, m) for text in want.values() for m in re.findall(r"\\includegraphics\[[^\]]*\]\{\\pageroot/([^}]+)\}", text)}
+    images = {os.path.join(ROOT, m) for text in want.values() for m in re.findall(r"\\pagegraphics(?:\[[^\]]*\])?\{\\pageroot/([^}]+)\}", text)}
     lost = sorted(i for i in images if not os.path.exists(i))
     report("every figure of latex/ exists", not lost, "%d figures, %d of them as PDF" % (len(images), sum(i.endswith(".pdf") for i in images)) if not lost else ", ".join(lost[:5]))
+    if all(shutil.which(q) for q in ("latexmk", "pdflatex", "biber")):
+        fault = pasted("chapters/17_stretched_pair")
+        report("a page compiles in a document with packages of its own", not fault, fault)
     left = sorted({c for text in want.values() for c in re.sub(r"\\begin\{pagecode\}.*?\\end\{pagecode\}", "", text, flags=re.S) if ord(c) > 127 and c not in "öäüéèôçćæøíãÖÄÜ"})
     report("no sign is left that LaTeX does not know", not left, " ".join(left))
     finish()

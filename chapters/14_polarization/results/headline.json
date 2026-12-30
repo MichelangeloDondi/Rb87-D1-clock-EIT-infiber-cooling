@@ -1,7 +1,8 @@
 {
- "n_10ms": 0.03674788826918654,
- "sem": 0.0011674310274392228,
- "P0_10ms": 0.9678518565202828,
+ "n_window": 0.023139968989931058,
+ "sem": 0.00035707207256628854,
+ "P0_10ms": 0.9797824833874875,
+ "label": "%s at 20 dB",
  "start": "default",
- "what": "D2 line, second tone, extinction ratio of 20 dB"
+ "what": "D2 line, clock pair with one EOM, every setting optimized at an extinction ratio of 20 dB"
 }

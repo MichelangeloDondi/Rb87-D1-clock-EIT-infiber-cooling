@@ -78,3 +78,7 @@ The code uses rad/µs and µs. Pages and figures quote frequencies as ω/2π. Eq
 | f_A | frequency shift of the backward beam by the acousto-optic modulator |
 | R | power of the backward beam at the atoms relative to that of the forward beam |
 | J_n | Bessel function of the first kind of order n |
+| X, ε in Eqs. (14.1) and (24.3) | extinction ratio of a beam in decibels, and the share 10^{−X/10} of its power in the opposite circular polarization |
+| x₀₂, M | share of the light in the LP₀₂ mode, and mean number of other atoms in the site of an atom |
+| c_R, n₀, n_ε, n₀₂, n_M | exponent and coefficients of the empirical formula for a measured apparatus, Eq. (24.3) |
+| S_i | first-order Sobol index of the property i, its part in the variance of ln⟨n⟩, Eq. (24.5) |

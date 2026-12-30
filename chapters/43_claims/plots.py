@@ -7,6 +7,9 @@ Fig. 43.4 (images/fig4_limits.png): the uncertainty of the share of the excited 
 Fig. 43.5 (images/fig5_tone.png): the design with a further tone that shifts the two sublevels of its pair apart, across the core and in the clouds.
 Fig. 43.6 (images/fig6_order.png): the error of a difference between two settings for five orders of the runs."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,7 +25,7 @@ STEP_RAD = 0.2                             # the step of the lattice in the meas
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order", "tone", "free", "again")
 LEVEL = ((style.INK, "-"), (style.OKABE_ITO["vermilion"], "-"), (style.OKABE_ITO["blue"], style.DASHED), (style.OKABE_ITO["bluish_green"], style.DOTTED))
-CLOUDS = {"design to build now": (style.OKABE_ITO["blue"], "o"), "later settings": (style.OKABE_ITO["bluish_green"], "^"), "stretched pair with a program": (style.OKABE_ITO["vermilion"], "s"), "after ten cycles of pulses": (style.OKABE_ITO["reddish_purple"], "D")}
+CLOUDS = {"design to build now": (style.OKABE_ITO["blue"], "o"), "stretched pair with a program": (style.OKABE_ITO["vermilion"], "s"), "after ten cycles of pulses": (style.OKABE_ITO["reddish_purple"], "D")}
 two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
 
 

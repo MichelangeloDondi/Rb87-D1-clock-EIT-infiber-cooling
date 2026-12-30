@@ -12,16 +12,18 @@ import argparse
 import json
 import os
 
+from core.inputs import between
+
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(variable, "1")                           # one thread of linear algebra for each process
 
-parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
 parser.add_argument("--purity", type=float, metavar="DB", choices=(20.0, 15.0, 10.0), default=20.0, help="the extinction ratio of every cooling beam: 20, 15 or 10 dB (default %(default)g)")
-parser.add_argument("--partners", type=float, metavar="N", default=1.4, help="the mean number of other atoms in the site of an atom (default %(default)s, for 10^4 atoms)")
-parser.add_argument("--heating", type=float, metavar="RATE", default=28.0, help="the quanta per second that the noise of the lattice phase adds (default %(default)g)")
-parser.add_argument("--field-spread", type=float, metavar="MG", default=10.0, help="the rms of the field from one run to the next in mG (default %(default)g)")
-parser.add_argument("--atoms", type=int, metavar="N", default=960, help="the number of atoms, in runs of 96 (default %(default)s)")
-parser.add_argument("--processes", type=int, metavar="N", default=min(8, os.cpu_count() or 1), help="the processes that share the runs (default %(default)s)")
+parser.add_argument("--partners", type=between(0, 100), metavar="N", default=1.4, help="the mean number of other atoms in the site of an atom (default %(default)s, for 10^4 atoms)")
+parser.add_argument("--heating", type=between(0, 1000, "quanta/s"), metavar="RATE", default=28.0, help="the quanta per second that the noise of the lattice phase adds (default %(default)g)")
+parser.add_argument("--field-spread", type=between(0, 1000, "mG"), metavar="MG", default=10.0, help="the rms of the field from one run to the next in mG (default %(default)g)")
+parser.add_argument("--atoms", type=between(96, 10 ** 6, kind=int), metavar="N", default=960, help="the number of atoms, in runs of 96 (default %(default)s)")
+parser.add_argument("--processes", type=between(1, 256, kind=int), metavar="N", default=min(8, os.cpu_count() or 1), help="the processes that share the runs (default %(default)s)")
 
 
 def _loaded(runs):

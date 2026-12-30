@@ -102,6 +102,6 @@ A search looks for the lowest ⟨n⟩ between 7 and 10 ms. Its coordinates are t
 
 with the settings of the other tones and the field beside them. Thousands of settings are compared with an estimate that takes a second. It solves a rate equation for the axial levels, with rates from Eq. (6) in second order of the recoil and averaged over the orbit of each atom ([Appendix 32A](../chapters/32_free_tones/APPENDIX.md#a-the-estimate)). The moving clouds then give the value at the settings found. `Estimate` in [`core/level_rates.py`](../core/level_rates.py) and `search` in [`core/optima.py`](../core/optima.py) do this for every configuration that the study compares.
 
-## What the model leaves out
+## Omitted effects
 
 The motion across the core is classical and is not cooled. The excited atom moves in the potential of the ground state, and one atom does not absorb the light of another. The light, the field and the lattice have no noise unless a chapter adds it. [Limitations](LIMITATIONS.md) gives the weight of each approximation, and [the tests](TESTING.md#second-programs-and-published-experiments) compare the model with second programs and with experiments.

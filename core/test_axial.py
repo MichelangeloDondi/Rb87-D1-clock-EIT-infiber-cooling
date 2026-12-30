@@ -5,6 +5,9 @@ They sum to one, they equal those of an independent propagation, their mean leve
 P_n over an orbit's atoms still trapped has the <n> of the orbit as its mean level, since the ratio estimator is linear in what it
 averages."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

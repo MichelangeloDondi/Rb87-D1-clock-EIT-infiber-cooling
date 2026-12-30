@@ -4,7 +4,7 @@
     python run.py map        results/map.json        the Raman pulses of chapter 36 for the same conditions together
     python run.py one_laser  results/one_laser.json  the stretched pair of the D2 line in the light of one laser with an EOM, in impure light and in a field that scatters, with settings searched for each point
     python run.py steady     results/steady.json     the schemes whose settings of a steady field serve every scatter, with the largest scatter
-    python run.py after      results/after.json      Raman pulses that follow EIT cooling, in the light of the design to build now and with free tones
+    python run.py after      results/after.json      Raman pulses that follow EIT cooling, in the light of the design of chapter 13 and with free tones
     python run.py noise      results/noise.json      the four schemes with a lattice whose depth fluctuates
     python run.py shared     results/shared.json     the four schemes with several atoms in each site, which collide
     python run.py removal    results/removal.json    for the four schemes the occupation that an atom of each axial level has over the time until it is cold, and the quanta that a collision gives
@@ -839,13 +839,15 @@ def longer_own():
 
 
 def headline():
-    """for the first page: the cloud of the pulses on |1,-1>, the lowest and the highest of the best <n> of both methods over the conditions, and <n> with the partners that an atom has in clouds of 1e4 (shared)
-    and of 1e5 atoms (many) and the light optimized for them"""
+    """for the map of the chapters: the medians of the lower scheme of each method over the 32 likely sets of conditions, both with light of the 780 nm laser through AOMs. For the pages: the lowest and the highest of the best <n> of
+    both methods over the conditions of this chapter, and <n> with the partners that an atom has in clouds of 1e4 (shared) and of 1e5 atoms (many) and the light optimized for them"""
     import plots
-    d = plots.load()
-    t, r = plots.table(d), O.load(PULSES, "pairs.json")["87"]["end"][0]
+    from core import overview
+    d, both = plots.load(), overview.both_methods(os.path.dirname(os.path.dirname(HERE)))
+    pulses, eit = (min(both[n]["sets"][0] for n in names) for names in (("87 m = 0, near", "87 end, near"), ("87 D2 clock, AOMs", "87 D2 stretched, AOMs")))
+    t = plots.table(d)
     lows = {f: [plots.best_of(t, names, c)[1]["n_window"] for c in ((s, dB, mG) for s in plots.STARTS for dB in plots.PURITIES for mG in plots.SCATTERS) if any(c in t[n] for n in names)] for f, names in plots.FAMILIES}
-    O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s, pulses", what="Raman pulses on |1,-1>, <n> from 7 to 10 ms",
+    O.save(RESULTS, "headline.json", dict(n_window=pulses, eit=eit, start="default", label="pulses %.3f,\nEIT %.3f" % (pulses, eit), what="Raman pulses and EIT cooling with light of one laser through AOMs, medians over 32 sets of conditions",
                                           best={f: [min(v), max(v)] for f, v in lows.items()}, partners=plots.partners_of(1e4), shared={n: rows[0]["n_window"] for n, rows in d["together"].items()},
                                           many={n: r["n_window"] for n, rows in d["together"].items() for r in rows if r["partners"] == TOGETHER[-1]}))
 

@@ -147,9 +147,8 @@ ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "
         ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair, shifting tone", ("vapor", "87", "D1 stretched"), (1, 1, 0, 0), "2 mG"),
         ("D1 line, clock pair, shifting tone", ("toned",), (1, 1, 0, 0), "0.2 G"), ("D1 line, stretched pair, circular lattice", ("circled", "AOMs"), (1, 1, 0, 0), "5 mG"),
         ("⁸⁵Rb, D2 line, stretched pair", ("vapor", "85", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("⁸⁵Rb, D1 line, stretched pair, shifting tone", ("vapor", "85", "D1 stretched"), (1, 1, 0, 0), "4 mG"),
-        ("EIT cooling, one laser with an EOM", None), ("D2 line, stretched pair, 50 G", ("alike", "D2 stretched, EOM"), (0, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("alike", "D2 clock, EOM"), (0, 0, 0, 0), "0.3 G"),
-        ("D1 line, stretched pair, circular lattice", ("circled", "EOM"), (0, 1, 0, 0), "7 mG"),
-        ("the design to build now", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"))
+        ("EIT cooling, one laser with an EOM", None), ("D2 line, stretched pair, 50 G", ("alike", "D2 stretched, EOM"), (0, 0, 0, 0), "10 mG"), ("D2 line, clock pair, design to build now", ("alike", "D2 clock, EOM"), (0, 0, 0, 0), "1 G"),
+        ("D1 line, stretched pair, circular lattice", ("circled", "EOM"), (0, 1, 0, 0), "7 mG"))
 
 
 LATER = {"toned": ("34_cooling_channels", "toned.json"), "toned_field": ("34_cooling_channels", "toned_field.json"), "circled": ("39_circular_lattice", "stretched.json")}          # results of other chapters, once they exist
@@ -175,7 +174,7 @@ def values_of(d, where):
     if where[0] == "vapor":                                        # both isotopes in the light of AOMs, from chapter 33
         rows = overview.lone_rows(os.path.dirname(ROOT), *where[1:])
         return pick([dict(r, scatter_mG=r.get("scatter_mG") or 0.0) for r in rows])
-    if where[0] not in d and where[0] != "modulators":
+    if where[0] not in d:
         return {}
     if where[0] == "pulses":
         return pick(d["pulses"].get(where[1], {}).get(where[2], []), where[2] == "m = 0")

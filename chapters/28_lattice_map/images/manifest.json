@@ -1,12 +1,12 @@
 {
  "fig1_optimized": {
   "../results/equal.json": "ac6b0608d50dead003b89f55dd992fae514d3f2c29ff2d6b19d77ae7232b50c1",
-  "../results/held.json": "6ad6f31b3073a32d671e58444a64ac49881edb583519678c48dfcfe2c33a2e27",
+  "../results/held.json": "45a9db93d4b459c7f6ff48f64421aec5e513467b358f39e760dadc6bb8b79c57",
   "../results/pulses.json": "691ccf33e9f03a9b3a953afe254fd38738219acb0d19d4b314aff73c13d057db"
  },
  "fig2_held": {
   "../results/equal.json": "ac6b0608d50dead003b89f55dd992fae514d3f2c29ff2d6b19d77ae7232b50c1",
-  "../results/held.json": "6ad6f31b3073a32d671e58444a64ac49881edb583519678c48dfcfe2c33a2e27",
+  "../results/held.json": "45a9db93d4b459c7f6ff48f64421aec5e513467b358f39e760dadc6bb8b79c57",
   "../results/pulses.json": "691ccf33e9f03a9b3a953afe254fd38738219acb0d19d4b314aff73c13d057db"
  },
  "fig3_map": {

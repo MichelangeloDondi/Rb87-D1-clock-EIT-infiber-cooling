@@ -5,6 +5,9 @@
     python tools/sequence.py measurement_red run.csv        the same table as a file, as CSV or JSON by its ending
     python tools/sequence.py --self-test            the checks of every sequence"""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

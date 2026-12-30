@@ -120,7 +120,7 @@ def final(lines=LINES):
 
 
 def headline(lines):
-    """the row of the README: the design to build now, on the D2 line with the second tone"""
+    """the row of the README: the design of this chapter, on the D2 line with the second tone"""
     q = next(r for r in lines["D2"]["rows"] if r["name"] == "second tone on the EOM")
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, second tone on the EOM, clock field"))
 

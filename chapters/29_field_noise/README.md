@@ -18,7 +18,7 @@ The atoms that |2′,+2⟩ sends to |2,+2⟩ have to return. On the D2 line pure
 
 An independent program confirms these rates and the cooling of both pairs. It holds the spins and the orbit of the electron as product states, with the field as a vector and without any selection rule ([validation of chapter 13](../13_second_drive/VALIDATION.md#d-the-interference-of-the-paths)).
 
-## A field that errs or scatters
+## Constant error and scatter of the field
 
 ![The mean occupation of the clouds against an error of the field and against its scatter from run to run](images/fig2_slow.png)
 
@@ -28,7 +28,7 @@ An error of the field shifts the two-photon resonance of the stretched pair by 1
 
 A field that scatters from run to run by 10 mG rms gives a mean ⟨n⟩ of <!--v:scatter_10_d2_stretched-->0.017<!--/v--> on the D2 line and <!--v:scatter_10_d1_stretched-->0.013<!--/v--> on the D1 line (Fig. 29.2b). At 20 mG these values are <!--v:scatter_20_d2_stretched-->0.058<!--/v--> and <!--v:scatter_20_d1_stretched-->0.020<!--/v-->. The D2 cloud is then warmer than that of the clock pair. Most of its mean comes from the runs in which the field is too weak.
 
-## A field that changes during the cooling
+## Field drift during the cooling
 
 ![The mean occupation of the clouds against the amplitude of a field at 50 Hz, against the frequency of an oscillation and against the spectral density of a flat noise](images/fig3_noise.png)
 
@@ -40,7 +40,7 @@ The frequency hardly matters. An amplitude of 10 mG leaves ⟨n⟩ of the D2 clo
 
 A flat noise dephases the two sublevels at a rate that grows with the square of its spectral density ([appendix](APPENDIX.md#b-the-noise-in-the-trajectories)), and ⟨n⟩ grows about in the same way (Fig. 29.3c). On the D2 line it is <!--v:white_20_d2_stretched-->0.012<!--/v--> at 20 µG/Hz^1/2, <!--v:white_50_d2_stretched-->0.023<!--/v--> at 50 and <!--v:white_100_d2_stretched-->0.066<!--/v--> at 100 µG/Hz^1/2. The clock pair of this line stays cold at all of them. That of the D1 line, near zero field, rises to <!--v:white_100_d1-->0.027<!--/v-->.
 
-## A circular part of the lattice light
+## Circular component of the lattice light
 
 ![The mean occupation of the clouds against the circular part of the lattice light](images/fig4_lattice.png)
 
@@ -66,7 +66,7 @@ The cloud of the D1 line follows the map. It has ⟨n⟩ = <!--v:cloud_own_d1_st
 
 ## Demands on the laboratory
 
-The two pairs ask different things of the laboratory. The clock pair needs its field of 3.23 G within a gauss, which any pair of coils gives. The stretched pair of the D2 line needs <!--v:field_d2_stretched-->29<!--/v--> G that repeat within some ten milligauss. From run to run a scatter of <!--v:equal_mG-->14<!--/v--> mG rms, <!--v:equal_part-->5 × 10⁻⁴<!--/v--> of the field, raises its mean ⟨n⟩ to the <!--v:n_clock-->0.027<!--/v--> of the design to build now.
+The two pairs ask different things of the laboratory. The clock pair needs its field of 3.23 G within a gauss, which any pair of coils gives. The stretched pair of the D2 line needs <!--v:field_d2_stretched-->29<!--/v--> G that repeat within some ten milligauss. From run to run a scatter of <!--v:equal_mG-->14<!--/v--> mG rms, <!--v:equal_part-->5 × 10⁻⁴<!--/v--> of the field, raises its mean ⟨n⟩ to the <!--v:n_clock-->0.027<!--/v--> of the design of [chapter 13](../13_second_drive/README.md).
 
 ![The error of the field at which the mean occupation rises by half, for four clouds and four kinds of error](images/fig6_tolerance.png)
 

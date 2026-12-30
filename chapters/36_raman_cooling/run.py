@@ -272,7 +272,8 @@ def tolerance():
 PLACES_um, CYCLES, FEW = (0.0, 7.0, 11.0), 12, 4                    # the distances from the axis, the cycles and the axial levels
 
 
-def _whole(job):
+def _by_matrix(job):
+    """a pulse sequence with the whole density matrix of an atom held at a distance from the axis, beside the chain of the study"""
     from core import full_pulses as FP
     name, x, dB, r, start, light = job
     pumps = None
@@ -286,7 +287,7 @@ def whole():
     x = {n: O.load(RESULTS, "pairs.json")["87"][n][0]["x"] for n in ("end", "m = 0")}
     jobs = [(n, x[n], None, r, start, False) for n in x for r in PLACES_um for start in (1, 0)] + [(n, x[n], 20.0, 0.0, start, False) for n in x for start in (1, 0)] + [("m = 0", x["m = 0"], None, 0.0, 1, True)]
     with Pool(min(WORKERS, len(jobs))) as pool:
-        got = [pool.apply_async(keep.unit, (UNITS, "whole_%s_%s_%g_%d_%s" % (j[0].replace(" ", "").replace("=", ""), j[2], j[3], j[4], "one" if j[5] else "0"), [list(map(str, j)), CYCLES, FEW], partial(_whole, j))) for j in jobs]
+        got = [pool.apply_async(keep.unit, (UNITS, "whole_%s_%s_%g_%d_%s" % (j[0].replace(" ", "").replace("=", ""), j[2], j[3], j[4], "one" if j[5] else "0"), [list(map(str, j)), CYCLES, FEW], partial(_by_matrix, j))) for j in jobs]
         got = [g.get() for g in got]
     rows = [dict(name=j[0], extinction_dB=j[2], start=j[4], one_frequency=j[5], **g) for j, g in zip(jobs, got)]
     for r in rows:
@@ -516,9 +517,9 @@ def remaining():
 
 
 def headline():
-    """the cloud from 200/30 uK with pulses of one frequency and pumping light on the D2 line"""
+    """the cloud from 200/30 uK with pulses of one frequency and pumping light on the D2 line, for the map of the chapters"""
     q = O.load(RESULTS, "final.json")["clouds"]["one frequency; default"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_t"][-1], sem=q["sem_t"][-1], P0_10ms=q["P0"], label="%s, pulses", start="default", what="Raman sideband cooling, pulses of one frequency, pumping light on the D2 line"))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s, pulses", start="default", what="Raman sideband cooling, pulses of one frequency, pumping light on the D2 line"))
 
 
 STAGES = dict(search=search, final=final, errors=errors, pairs=pairs, tolerance=tolerance, whole=whole, across=across, motion=motion, published=published, remaining=remaining, headline=headline)

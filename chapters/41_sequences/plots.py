@@ -7,6 +7,9 @@ Fig. 41.4 (images/fig4_others.png): the outputs of the other sequences after the
 Fig. 41.5 (images/fig5_pulses.png): the pulses of a second laser and the cooling by them.
 Fig. 41.6 (images/fig6_one_laser.png): the cooling laser as Raman light."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +21,7 @@ from core import curves, figures, optimize as O, pages, sequence as S, style, tr
 import run                                                         # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("settling", "tuning", "one_laser", "second_laser", "near", "trains", "pumped")
+FILES = ("settling", "tuning", "found", "one_laser", "second_laser", "near", "trains", "pumped")
 WINE = style.OKABE_ITO["reddish_purple"]
 COLORS = {"trap and molasses light": style.OKABE_ITO["vermilion"], "upper lattice beam": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000", "lower lattice beam": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000",
           "lattice frequency difference": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000", "field along the fiber": style.INK, "cooling light": style.COLOR["control"], "first drive of the EOM": style.COLOR["probe"],
@@ -57,7 +60,7 @@ def draw(ax, s, names, window, per_us, height=0.62, zero_us=None):
 
 
 SHORT = {"trap and molasses light": "trap and molasses light", "lattice frequency difference": "lattice frequency difference, %.2f MHz" % (2 * S.SPEED / (config.TRAP_WAVELENGTH_NM * 1e-3)), "upper lattice beam": "upper lattice beam, 0.5 W", "lower lattice beam": "lower lattice beam, 0.5 W",
-         "field along the fiber": "field along the fiber, 3.23 G", "first drive of the EOM": "EOM, first drive", "second drive of the EOM": "EOM, second drive", "Raman detuning": "Raman detuning, 280 to 160 kHz"}
+         "field along the fiber": "field along the fiber, %.1f G" % S.FIELD_G, "first drive of the EOM": "EOM, first drive", "second drive of the EOM": "EOM, second drive", "Raman detuning": "Raman detuning, 280 to 160 kHz"}
 
 
 SOURCES = True                          # the chapter that gives each duration, below the titles of Fig. 41.1
@@ -109,7 +112,7 @@ def settling_figure(d):
     figures.save(fig, IMAGES, "fig2_settling", path("settling"))
 
 
-DESIGNS = {"D2 tone": "clock pair, 3.23 G", "D2 stretched": "stretched pair, 29 G"}
+DESIGNS = {run.DESIGNS[0]: "clock pair, 4.4 G", run.DESIGNS[1]: "stretched pair, 50 G"}
 
 
 def tuning_figure(d):
@@ -130,7 +133,8 @@ def tuning_figure(d):
         a.set_xticks(range(len(names)), names, fontsize=style.TEXT_MIN_PT)
         a.title.set_fontsize(style.LABEL_PT)
         style.panel(a, letter, x=0.0, y=1.02)
-    axs[0].set_yticks([0.01, 0.02, 0.05, 0.1], ["0.01", "0.02", "0.05", "0.1"])
+    axs[0].set_yticks([0.005, 0.01, 0.02, 0.05, 0.1], ["0.005", "0.01", "0.02", "0.05", "0.1"])
+    axs[0].set_ylim(0.0045, 0.15)
     axs[0].yaxis.set_minor_formatter(style.plt.NullFormatter())
     axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
     fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT)
@@ -325,10 +329,18 @@ def page_values(d):
         v.update(near_GHz="%.1f" % rows[0]["below_GHz"], near_photons_low="%.2g" % min(r["pulse_photons"] for r in rows), near_photons_high="%.2g" % max(r["pulse_photons"] for r in rows), near_uW="%.1f" % max(r["power_uW"] for r in rows))
         both = {r["extinction_dB"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 stretched, AOMs"}
         v.update(near_eit_pure=two(both[None]), near_eit_10=two(both[10.0]))
+    if "found" in d:                                               # moving clouds at the settings that the first laboratories find: the lowest and the highest of each pair, beside the design
+        rows, light = d["found"]["rows"], {r["name"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["extinction_dB"] is None}
+        for design, k in zip(run.DESIGNS, ("clock", "stretched")):
+            n = [r["n_window"] for r in rows if r["design"] == design]
+            v.update({"found_count": pages.number_word(len(n)), "found_" + k: "%s to %s" % (two(min(n)), two(max(n))), "eq_" + k: two(light[design])})
     if "tuning" in d:
         q = d["tuning"]
-        v.update(tuning_runs="%d" % (2 * q["points"]), counted="%.0f" % (10 * round(0.1 * q["atoms"] * (0.94 * q["designs"]["D2 tone"]["exact"] / (1 + q["designs"]["D2 tone"]["exact"]) + 0.006))), laboratories="%d" % len(q["designs"]["D2 tone"]["runs"]["3"]), atoms_run="10⁴")
-        for design, k in (("D2 tone", "clock"), ("D2 stretched", "stretched")):
+        n = q["designs"][run.DESIGNS[0]]["exact"]
+        seen = q["atoms"] * run.COUNTED * n / (1 + n)                  # the atoms above the ground level that the train counts, over a known background
+        counted = seen + q["atoms"] * run.BACKGROUND
+        v.update(tuning_runs="%d" % (2 * q["points"]), counted="%.0f" % (10 * round(0.1 * counted)), count_error="%.0f" % (100 * np.sqrt(counted) / seen), laboratories="%d" % len(q["designs"][run.DESIGNS[0]]["runs"]["3"]), atoms_run="10⁴")
+        for design, k in zip(run.DESIGNS, ("clock", "stretched")):
             r = q["designs"][design]
             v["design_" + k] = two(r["exact"])
             for runs in ("1", "3", "10"):

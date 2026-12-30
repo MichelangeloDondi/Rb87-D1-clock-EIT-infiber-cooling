@@ -1,4 +1,4 @@
-"""The two designs of the D2 line as a laboratory sets them (chapter 24): one laser, one electro-optic modulator (EOM) with two drives, one acousto-optic modulator (AOM) and a field.
+"""The clouds of the D2 line that one laser cools, as a laboratory sets them (chapter 24): one laser, one electro-optic modulator (EOM) with two drives, one acousto-optic modulator (AOM) and a field.
 
 The coordinates of the searches keep the narrow resonance and the dark state in place while one of them moves. A knob of the laboratory moves both. Bench and BenchStretched take the
 settings of a design, read the frequencies and the powers that the laser and the modulators have there, and move the knobs KNOBS away from them. Every tone then follows from the lines
@@ -8,10 +8,25 @@ from dataclasses import replace
 import numpy as np
 from scipy.special import jv
 
-from . import d1, optics as OP, pumping as PU, stretched as ST
+from . import clouds as CL, d1, optima, optics as OP, pumping as PU, stretched as ST
 
 KNOBS = {"laser frequency": "MHz", "laser power": "%", "first drive, frequency": "kHz", "first drive, power": "%", "second drive, frequency": "MHz", "second drive, power": "%",
          "field along the fiber": "mG"}
+
+
+def second_drive_MHz(name, x):
+    """the frequency of the second drive of the EOM at the settings x of a clock pair of core.clouds, in the lattice of this process. Where the pump meets another tone at a two-photon resonance the settings 40 MHz
+    beside give it, since the drive follows the setting x[7]"""
+    for away in (0.0, 40.0):
+        try:
+            y = np.array(x, float)
+            y[7] -= away
+            p = CL.problem(name)
+            s = p.settings(y)
+            return float(s.modulators(p.model_at(s.B_G))["second_tone_MHz"]) + away
+        except d1.SecularError:
+            continue
+    raise ValueError("no settings beside a two-photon resonance")
 
 
 def lines(f_c, A, f1, b1, f2, b2, f_A, R, floor=OP.FLOOR):
@@ -24,7 +39,7 @@ def lines(f_c, A, f1, b1, f2, b2, f_A, R, floor=OP.FLOOR):
 
 
 class Bench(PU.PumpProblem):
-    """the design to build now, the clock pair on the D2 line with the second drive of the EOM, with its knobs moved by errors, a dict of KNOBS"""
+    """the clock pair on the D2 line with the second drive of the EOM, with its knobs moved by errors, a dict of KNOBS"""
 
     def __init__(self, errors=(), line="D2"):
         super().__init__(line, "eom")
@@ -66,5 +81,12 @@ class BenchStretched(ST.StretchedProblem):
 
 
 def bench(name, errors=()):
-    """the problem of a cloud of core.clouds, "D2 tone" or "D2 stretched", with its knobs moved"""
-    return Bench(errors) if name == "D2 tone" else BenchStretched(errors)
+    """the problem of a cloud of core.clouds in the light of one EOM on the D2 line, with its knobs moved: that of chapter 14 for the names of core.clouds.OPTIMIZED, "D2 tone" of chapter 13 or "D2 stretched" of chapter 17"""
+    if name not in CL.OPTIMIZED:
+        return Bench(errors) if name == "D2 tone" else BenchStretched(errors)
+    if CL.kind(name) == "stretched":
+        y = CL.optimized(name)
+        return BenchStretched(errors, pump=optima.WEAK["D2"] + (y[7], float(10 ** y[8])))
+    p = Bench(errors)
+    p.scheme, p.coherent = optima.scheme(name), True
+    return p

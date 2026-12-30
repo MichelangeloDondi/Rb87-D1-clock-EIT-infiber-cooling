@@ -6,7 +6,7 @@ This page states the model that gives $\langle n\rangle$ of a moving cloud, from
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/model.pdf}
+  \pagegraphics{\pageroot/images/model.pdf}
   \caption{\pagefig{1}{fig:docs:model:1}\textbf{The five steps of the model,} each with its equation and its files in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/README.md}{\texttt{core/\allowbreak{}}}.}
 \end{figure}
 
@@ -104,6 +104,6 @@ A search looks for the lowest $\langle n\rangle$ between 7 and 10~ms. Its coordi
 
 \noindent with the settings of the other tones and the field beside them. Thousands of settings are compared with an estimate that takes a second. It solves a rate equation for the axial levels, with rates from Eq.~\eqref{eq:docs:model:6} in second order of the recoil and averaged over the orbit of each atom (\hyperref[chapters:32_free_tones_appendix:a-the-estimate]{Appendix 32A}). The moving clouds then give the value at the settings found. \texttt{Estimate} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/level_rates.py}{\texttt{core/\allowbreak{}level\_\allowbreak{}rates.\allowbreak{}py}} and \texttt{search} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/optima.py}{\texttt{core/\allowbreak{}optima.\allowbreak{}py}} do this for every configuration that the study compares.
 
-\section{What the model leaves out}\label{docs:model:what-the-model-leaves-out}
+\section{Omitted effects}\label{docs:model:omitted-effects}
 
 The motion across the core is classical and is not cooled. The excited atom moves in the potential of the ground state, and one atom does not absorb the light of another. The light, the field and the lattice have no noise unless a chapter adds it. \hyperref[docs:limitations]{Limitations} gives the weight of each approximation, and \hyperref[docs:testing:second-programs-and-published-experiments]{the tests} compare the model with second programs and with experiments.

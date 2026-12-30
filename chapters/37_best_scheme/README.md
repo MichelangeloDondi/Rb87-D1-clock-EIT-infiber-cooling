@@ -1,7 +1,7 @@
-# 37. The best scheme for each condition
+# 37. Cooling schemes under equal conditions
 
 <!-- begin nav -->
-[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
+[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [38. Time-dependent cooling light →](../38_changing_light/README.md)
 <!-- end nav -->
 
 This chapter compares EIT cooling and Raman pulses on equal terms. Both have free tones, the same moving clouds, the same impurity of the polarization and the same scatter of the field. Three initial temperatures, three extinction ratios and five scatters of the field give <!--v:conditions-->45<!--/v--> conditions.
@@ -48,9 +48,9 @@ Among the EIT schemes the stretched pair is the lowest in a field that repeats w
 
 *__Fig. 37.3. The schemes__ from 200/30 µK. (a) ⟨n⟩ in pure light and a steady field, at 20 dB and with a field that scatters by 20 mG from run to run. (b) What each scheme adds to the laser at 780 nm with its modulators, and the field that it tolerates.*
 
-With one atom in a site ⁸⁵Rb ends hotter than ⁸⁷Rb with both methods. Its pulses on |2,−2⟩ → |3,−2⟩ reach <!--v:n_heavy_pure-->0.0034<!--/v-->. On the D1 line two probes give EIT cooling a second channel, and the cloud ends at <!--v:n_probes_pure-->0.0074<!--/v--> ([chapter 34](../34_cooling_channels/README.md)). A tone that shifts the two sublevels brings the clock pair of this line to <!--v:n_toned-->0.0049<!--/v--> ([chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)). Circular lattice light brings the stretched pair to <!--v:n_circled-->0.0034<!--/v--> with one laser and to <!--v:n_circled_free-->0.0026<!--/v--> with free tones, the lowest value of EIT cooling ([chapter 39](../39_circular_lattice/README.md#the-stretched-pair-in-circular-light)). The stretched pair of this line has <!--v:n_d1stretched_20-->0.0092<!--/v--> at 20 dB and <!--v:n_d1stretched_10-->0.016<!--/v--> at 10 dB. With the light of the EOM in place of free tones the stretched pair of the D2 line reaches <!--v:own_pair_pure-->0.0068<!--/v--> in pure light and <!--v:own_pair_10-->0.0085<!--/v--> at 10 dB ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
+With one atom in a site ⁸⁵Rb ends hotter than ⁸⁷Rb with both methods. Its pulses on |2,−2⟩ → |3,−2⟩ reach <!--v:n_heavy_pure-->0.0034<!--/v-->. On the D1 line two probes give EIT cooling a second channel, and the cloud ends at <!--v:n_probes_pure-->0.0074<!--/v--> ([chapter 34](../34_cooling_channels/README.md)). A tone that shifts the two sublevels brings the clock pair of this line to <!--v:n_toned-->0.0049<!--/v--> ([chapter 34](../34_cooling_channels/README.md#light-shift-by-a-further-tone)). Circular lattice light brings the stretched pair to <!--v:n_circled-->0.0034<!--/v--> with one laser and to <!--v:n_circled_free-->0.0026<!--/v--> with free tones, the lowest value of EIT cooling ([chapter 39](../39_circular_lattice/README.md#the-stretched-pair-in-circular-light)). The stretched pair of this line has <!--v:n_d1stretched_20-->0.0092<!--/v--> at 20 dB and <!--v:n_d1stretched_10-->0.016<!--/v--> at 10 dB. With the light of the EOM in place of free tones the stretched pair of the D2 line reaches <!--v:own_pair_pure-->0.0068<!--/v--> in pure light and <!--v:own_pair_10-->0.0085<!--/v--> at 10 dB ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
 
-The pulses take light far from the D2 line, here from a second laser 500 GHz away, and a generator that times and shapes every one of them (Fig. 37.3b). The thermometry of [chapter 35](../35_repeated_pulses/README.md) takes both as well. EIT cooling takes one laser and constant light. The two methods combine. After 10 ms of EIT cooling in the light of the design to build now ten cycles of pulses, 0.2 ms, lower ⟨n⟩ from <!--v:after0_eom_10-->0.025<!--/v--> to <!--v:after02_eom_10-->0.0020<!--/v--> ([Appendix B](APPENDIX.md#b-pulses-after-eit-cooling)).
+The pulses take light far from the D2 line, here from a second laser 500 GHz away, and a generator that times and shapes every one of them (Fig. 37.3b). The thermometry of [chapter 35](../35_repeated_pulses/README.md) takes both as well. EIT cooling takes one laser and constant light. The two methods combine. After 10 ms of EIT cooling in the light of the design of [chapter 13](../13_second_drive/README.md) ten cycles of pulses, 0.2 ms, lower ⟨n⟩ from <!--v:after0_eom_10-->0.025<!--/v--> to <!--v:after02_eom_10-->0.0020<!--/v--> ([Appendix B](APPENDIX.md#b-pulses-after-eit-cooling)).
 
 ## The speed
 
@@ -108,7 +108,7 @@ In a cloud of 10⁵ atoms an atom has 14 partners. With the light optimized for 
 
 The same vapor gives 2.6 times more ⁸⁵Rb, whose atoms heat each other less ([chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor)). In place of 10⁴ and of 10⁵ atoms of ⁸⁷Rb it gives clouds in which the pulses on ⁸⁵Rb end at <!--v:vapor_small-->0.0062<!--/v--> and <!--v:vapor_large-->0.019<!--/v-->, with light optimized for each. In the denser cloud ⁸⁵Rb is thus the colder isotope for the pulses as well.
 
-Light can also excite two atoms of a site together, after which they can leave it ([chapter 23](../23_density/VALIDATION.md#what-the-model-leaves-out)). These clouds leave this loss out. In the lattice of ref. [5] EIT cooling kept the sites with several atoms for 10 ms.
+Light can also excite two atoms of a site together, after which they can leave it ([chapter 23](../23_density/VALIDATION.md#omitted-effects)). These clouds leave this loss out. In the lattice of ref. [5] EIT cooling kept the sites with several atoms for 10 ms.
 
 The [appendix](APPENDIX.md) gives the conditions, the pulses after EIT cooling and the model of the noise. The [validation](VALIDATION.md) holds a second program for the pulses and the published experiments.
 

@@ -2,6 +2,9 @@
 same arguments ends where the search never stopped ends, with the same path and the same count of evaluations, a state written for other
 arguments is not used, and run_optimum leaves no state file behind."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import tempfile
 import numpy as np

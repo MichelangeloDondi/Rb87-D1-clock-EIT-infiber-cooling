@@ -1,35 +1,35 @@
 % written by tools/latex.py from docs/RESULTS.md
 
-\chapter{The results in full}\label{docs:results}
+\chapter{Results}\label{docs:results}
 
 \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/README.md}{The first page} gives the design to build now and what limits it. This page follows every configuration through the conditions of the apparatus and compares EIT cooling with Raman pulses.
 
-\section{The best configurations}\label{docs:results:the-best-configurations}
+\section{Optimized configurations}\label{docs:results:optimized-configurations}
 
 Fig.~\ref{fig:docs:results:1} compares the configurations of the study by the mean $\langle n\rangle$ between 7 and 10~ms of cooling. Every row has all its settings optimized for each case within its own constraints (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The light of one EOM has tones at fixed intervals, and a part of it returns through an AOM. Two EOMs with one beam each make independent tones, and so do AOMs alone (\hyperref[chapters:33_aom_light]{chapter 33}). The Raman pulses that read $\langle n\rangle$ with the light of the lattice take one more EOM (\hyperref[chapters:45_lattice_light]{chapter 45}).
 
 Every prediction starts from a thermal cloud at 200/30~$\mu$K (radial/axial). It assumes that half of the light of an EOM returns and that all the light is in the LP$_{01}$ mode. Except in Fig.~\ref{fig:docs:results:1}$b$ each site holds one atom. The lasers and the lattice have no noise. \hyperref[docs:limitations:main-assumptions]{Limitations} gives a test of each assumption.
 
-The clouds start at 200/30~$\mu$K and leave out the hottest 0.8~percent of the atoms. Most lights cool these atoms as well, and they add at most 0.002 to $\langle n\rangle$. Three lights hardly cool them. With these atoms the clock pair at 25~G ends at 0.018 in pure light, the stretched pair of the D1 line with one EOM at 0.015 and the long-term design at 0.034 (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#f-the-axial-levels}{chapter 14}). From 100/15~$\mu$K only 0.01~percent of the atoms start as high.
+The clouds start at 200/30~$\mu$K and leave out the hottest 0.8~percent of the atoms. Most lights cool these atoms as well, and they add at most 0.002 to $\langle n\rangle$. Three lights hardly cool them. With these atoms the clock pair at 25~G ends at 0.018 in pure light, the stretched pair of the D1 line with one EOM at 0.015 and the long-term design at 0.034. In circular lattice light the stretched pair of the D1 line keeps its value (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#f-the-axial-levels}{chapter 14}). From 100/15~$\mu$K only 0.01~percent of the atoms start as high.
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/results.pdf}
-  \caption{\pagefig{1}{fig:docs:results:1}\textbf{The configurations} by the EOMs of their cooling light, each with its pair of ground sublevels $|F,m_F\rangle$. (a) $\langle n\rangle$ of the moving cloud with one atom in a site, in pure light and at extinction ratios of 20 and 10~dB. The bars hold 68~percent of 32 likely sets of conditions and their median, in a field that repeats (upper bar) or varies by 10~mG (lower bar). (b) The same in pure light with several atoms in a site. (c) What each configuration takes, with the EOM of the reading pulses counted and the field for pure light. The field may err by the value given before $\langle n\rangle$ rises by half.}
+  \pagegraphics{\pageroot/images/results.pdf}
+  \caption{\pagefig{1}{fig:docs:results:1}\textbf{The configurations} by the EOMs of their cooling light, each with its pair of ground sublevels $|F,m_F\rangle$. (a) $\langle n\rangle$ of the moving cloud with one atom in a site, in pure light and at extinction ratios of 20 and 10~dB. The open symbols are clouds that start in every axial level. The bars hold 68~percent of 32 likely sets of conditions and their median, in a field that repeats (upper bar) or varies by 10~mG (lower bar). (b) The same in pure light with several atoms in a site. (c) What each configuration takes, with the EOM of the reading pulses counted. The field may err by the value given before $\langle n\rangle$ rises by half.}
 \end{figure}
 
 \begin{itemize}
   \item The design to build now is made for the clock pair $|1,-1\rangle$, $|2,+1\rangle$ on the D2 line, with a second tone on the EOM (Fig.~\ref{fig:docs:results:2}a). It reaches $\langle n\rangle = 0.016$, with 96~percent of the atoms in the axial ground level. The returned light, the LP$_{02}$ mode and one sideband of the EOM limit it (chapters \hyperref[chapters:16_light_powers]{16}, \hyperref[chapters:19_guided_mode]{19} and \hyperref[chapters:32_free_tones]{32}). At 20~dB it ends at 0.023. The AOM works at 134~MHz (\hyperref[chapters:24_tolerances:the-aom-of-the-returned-beam]{chapter 24}).
-  \item One more pair of coils gives a field of 25~G. The same light sources cool the clock pair to 0.013 in pure light and to 0.028 at 10~dB (\hyperref[chapters:14_polarization:the-field-as-a-remedy]{chapter 14}). The field may err by 0.3~G or tilt by 13$^\circ$.
-  \item The stretched pair $|1,+1\rangle$, $|2,+1\rangle$ on the D2 line takes the same parts and a tilted field of 50~G that repeats within 10~mG (\hyperref[chapters:29_field_noise]{chapter 29}). It reaches 0.0068, and 0.0085 at 10~dB. Its AOM works at 206~MHz.
+  \item One more pair of coils gives a field of 25~G, which helps in impure light. At 10~dB the same light sources then cool the clock pair to 0.028 in place of 0.053 (\hyperref[chapters:14_polarization:the-field-as-a-remedy]{chapter 14}). The field may err by 0.3~G or tilt by 13$^\circ$.
+  \item The stretched pair $|1,+1\rangle$, $|2,+1\rangle$ takes the same parts and a tilted field of 50~G that repeats within 10~mG (\hyperref[chapters:29_field_noise]{chapter 29}). It reaches 0.0068, and 0.0085 at 10~dB. Its AOM works at 206~MHz.
   \item An EOM for each beam or AOMs alone free every tone (\hyperref[chapters:33_aom_light]{chapter 33}). On the D2 line the clock pair reaches 0.011 and the stretched pair 0.0058. At 10~dB they reach 0.023 and 0.0086. They take fields of 23 to 50~G.
-  \item A laser at 795~nm with one EOM brings the clock pair to 0.020 and the stretched pair to 0.0064. Independent tones bring them to 0.0049 and 0.0044. Without a pump the clock pair, the model system (Fig.~\ref{fig:docs:results:2}$b$), reaches 0.018 (\hyperref[chapters:10_trajectories]{chapter 10}).
+  \item A laser at 795~nm with one EOM brings the clock pair to 0.020 and the stretched pair to 0.0064. Independent tones bring them to 0.0049 and 0.0044. Without a pump the clock pair (Fig.~\ref{fig:docs:results:2}$b$) reaches 0.018 (\hyperref[chapters:10_trajectories]{chapter 10}).
   \item The long-term design takes its pump from the 780~nm laser. Fig.~\ref{fig:docs:results:2}$c$ shows it at the clock field. Optimized over all fields it reaches 0.016 in pure light and 0.018 at 20~dB in a reversed field of 24~G (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}).
 \end{itemize}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/designs.pdf}
+  \pagegraphics{\pageroot/images/designs.pdf}
   \caption{\pagefig{2}{fig:docs:results:2}\textbf{Three designs.} (a) The design to build now, with two drives on the EOM. (b) The model system, without a pump. (c) The long-term design, with a pump laser at 780~nm. (d) $\langle n\rangle$ of the moving cloud against the error of the field along the fiber.}
 \end{figure}
 
@@ -37,14 +37,14 @@ Further cases follow.
 
 \begin{itemize}
   \item On the D1 line a second probe brings the clock pair to 0.0074 (\hyperref[chapters:34_cooling_channels]{chapter 34}), and a second control to 0.0099 (\hyperref[chapters:44_tripods]{chapter 44}).
-  \item Without the further tone of the D1 line, which lets the narrow resonance follow the red sideband, the two pairs end at 0.015 and 0.0086 (\hyperref[chapters:34_cooling_channels:a-tone-that-shifts-the-two-sublevels]{chapter 34}).
+  \item Without the further tone of the D1 line, which lets the narrow resonance follow the red sideband, the two pairs end at 0.015 and 0.0086 (\hyperref[chapters:34_cooling_channels:light-shift-by-a-further-tone]{chapter 34}).
   \item Circular lattice light gives the stretched pair the same shift. With one laser and an EOM it ends at 0.0034, and with independent tones at 0.0026, the lowest value of EIT cooling in this study (\hyperref[chapters:39_circular_lattice:the-stretched-pair-in-circular-light]{chapter 39}).
   \item Light that changes during the cooling takes the two pairs of the D2 line to 0.0093 and 0.0040 with independent tones (\hyperref[chapters:38_changing_light]{chapter 38}).
   \item The same vapor gives 2.6 times more $^{85}$Rb, whose atoms heat each other less. AOMs alone make its light. In place of $10^{4}$ atoms of $^{87}$Rb it gives a cloud whose stretched pair $|2,+2\rangle$, $|3,+2\rangle$ ends at 0.010 on the D1 line and at 0.022 on the D2 line. The stretched pair of $^{87}$Rb has 0.010 and 0.011 (\hyperref[chapters:33_aom_light:both-isotopes-from-the-same-vapor]{chapter 33}).
   \item With independent tones at 895 and 852~nm the stretched pair of cesium ends at 0.0029 and 0.0042 (\hyperref[chapters:46_cesium]{chapter 46}).
 \end{itemize}
 
-Over 32 likely sets of conditions, with light optimized for each, the clock pair with one EOM has a median $\langle n\rangle$ of 0.063 near 4~G and 0.063 at 25~G (\hyperref[chapters:24_tolerances:light-optimized-for-each-apparatus]{chapter 24}). The stronger field helps in impure light.
+Over 32 likely sets of conditions, with light optimized for each, the clock pair with one EOM has a median $\langle n\rangle$ of 0.063 near 4~G and 0.063 at 25~G (\hyperref[chapters:24_tolerances:unmeasured-properties-of-the-apparatus]{chapter 24}). The stronger field helps in impure light.
 
 The atoms should reach the core at about 100/17~$\mu$K, with 98~percent on bound orbits inside it (\hyperref[chapters:20_transport]{chapter 20}).
 
@@ -54,13 +54,13 @@ Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/clouds.pdf}
+  \pagegraphics{\pageroot/images/clouds.pdf}
   \caption{\pagefig{3}{fig:docs:results:3}\textbf{The predicted clouds after 10~ms of cooling.} (a) $\langle n\rangle$ of all the atoms still trapped, and of those that a Raman pulse addresses, in $|1,-1\rangle$ or for the stretched pair in $|1,+1\rangle$. The open markers give the value that the pulse reads. (b) The share of the atoms that end trapped in the axial ground level. Every cloud starts at 200/30~$\mu$K (radial/axial).}
 \end{figure}
 
 A Raman pulse from one further laser near 781~nm can test these predictions inside the fiber (\hyperref[chapters:15_raman_thermometry]{chapter 15}). It addresses the atoms in $|1,-1\rangle$ and reads 0.8 times the $\langle n\rangle$ of the D2 design. When the cooling light first cleans the sublevels, $\langle n\rangle$ is 1.02 $\pm$ 0.05 times the reading in light of at least 20~dB (\hyperref[chapters:30_thermometry_claims]{chapter 30}). The next measurements are the transport of the atoms into the core and their number and temperature there (\hyperref[docs:applications:experimental-steps]{experimental steps}).
 
-\section{One condition at a time}\label{docs:results:one-condition-at-a-time}
+\section{Sensitivity to single conditions}\label{docs:results:sensitivity-to-single-conditions}
 
 The energy of the clock pair hardly moves with the field. A stretched pair, $|1,+1\rangle$ and $|2,+1\rangle$, gives this up and cools further on both lines (\hyperref[chapters:17_stretched_pair]{chapter 17}). Both beams are then $\sigma^{+}$, and on the D2 line the field stands at 11$^\circ$ from the fiber. With one EOM on the D2 line its cloud is 2.3 times colder than that of the clock pair in pure light and 6.2 times at 10~dB (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). Impure light gives this pair a second dark state, which the optimized light empties (\hyperref[chapters:27_dark_states]{chapter 27}).
 
@@ -68,33 +68,35 @@ Fig.~\ref{fig:docs:results:4} changes one condition of the apparatus at a time a
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/conditions.pdf}
+  \pagegraphics{\pageroot/images/conditions.pdf}
   \caption{\pagefig{4}{fig:docs:results:4}\textbf{One condition at a time.} $\langle n\rangle$ of the moving cloud from 200/30~$\mu$K (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The EOMs are those of the cooling light. The clouds of $^{85}$Rb hold 2.6 times the atoms, as they come from the same vapor.}
 \end{figure}
 
-\hyperref[chapters:24_tolerances:light-optimized-for-each-apparatus]{Chapter 24} draws all these conditions together, with light of 10 to 35~dB and a field that scatters by 10~mG. For the best launch and in light optimized for each set of conditions the medians are 0.063 for the clock pair and 0.029 for the stretched pair with one EOM, and 0.037 and 0.025 with two EOMs. The clock pair needs no stable field and comes first.
+\hyperref[chapters:24_tolerances:unmeasured-properties-of-the-apparatus]{Chapter 24} draws all these conditions together, with light of 10 to 35~dB and a field that scatters by 10~mG. For the best launch and in light optimized for each set of conditions the medians are 0.063 for the clock pair and 0.029 for the stretched pair with one EOM, and 0.037 and 0.025 with two EOMs. The clock pair needs no stable field and comes first. An iris in front of each launch lens brings 68~percent of its sets to between 0.038 and 0.067, in place of 0.041 and 0.085 (\hyperref[chapters:47_launch:the-likely-sets-of-conditions]{chapter 47}).
+
+The returned light, its purity, the light in LP$_{02}$ and the number of atoms decide most of the spread. \hyperref[chapters:24_tolerances:empirical-formula-for-a-measured-apparatus]{An empirical formula} gives $\langle n\rangle$ of optimized light from these four within about 15~percent.
 
 \section{The lattice and the number of atoms}\label{docs:results:the-lattice-and-the-number-of-atoms}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/depth.pdf}
+  \pagegraphics{\pageroot/images/depth.pdf}
   \caption{\pagefig{5}{fig:docs:results:5}\textbf{Robustness to the lattice.} $\langle n\rangle$ from 200/30~$\mu$K (a) and (b) against the depth at 1064~nm and (c) against the wavelength at the depth of the study. The thick lines have every setting of the light optimized in each lattice, and the thin lines keep the tones of the study. (d) The depths within which $\langle n\rangle$ with the light held stays below 1.5 times its value at the depth of the study.}
 \end{figure}
 
 With its light optimized a deeper lattice cools as well or better (Fig.~\ref{fig:docs:results:5}a and $b$). From 0.25 to 2~W per beam $\langle n\rangle$ of the clock pair on the D2 line stays between 0.015 and 0.018. The pulses on $|1,-1\rangle$ are the exception and rise from 0.00034 at 0.125~W to 0.0011 at 2~W.
 
-With its light held the design to build now tolerates a depth lower by 17 or higher by 27~percent (Fig.~\ref{fig:docs:results:5}$d$). The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it (\hyperref[chapters:28_lattice_map]{chapter 28}).
+With its light held the design to build now tolerates a depth lower by 16 or higher by 41~percent (Fig.~\ref{fig:docs:results:5}$d$). The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it (\hyperref[chapters:28_lattice_map]{chapter 28}).
 
 A lattice shallower than expected raises $\langle n\rangle$ more than a deeper one. The clock pair of the D1 line with one EOM hardly depends on the depth, and the stretched pair of this line is the most sensitive scheme (\hyperref[chapters:28_lattice_map:the-light-held-while-the-depth-changes]{chapter 28}).
 
 Fig.~\ref{fig:docs:results:6} follows both pairs of the D2 line in lattices of other wavelengths and powers, with the light of one EOM optimized in each of them. At 1064~nm $\langle n\rangle$ of the clock pair lies between 0.015 and 0.018 from 0.25 to 2~W per beam, and that of the stretched pair between 0.0051 and 0.0075. At the depth of the study both fall toward the $D$ lines, to 0.011 and 0.0047 at 852~nm.
 
-The deeper lattices keep more atoms of a cloud at 200/30~$\mu$K (Fig.~\ref{fig:docs:results:6}$c$). The atoms carried into the core arrive colder, and nearly all of them are bound in every lattice. A lattice at 852~nm with 0.25~W per beam then gains by capturing 1.3 times as many atoms from the molasses. It needs another laser. A lattice lowered after the capture brings no gain once the light is optimized for it (\hyperref[chapters:16_light_powers:a-lattice-lowered-after-the-capture]{chapter 16}).
+The deeper lattices keep more atoms of a cloud at 200/30~$\mu$K (Fig.~\ref{fig:docs:results:6}$c$). The atoms carried into the core arrive colder, and nearly all of them are bound in every lattice. A lattice at 852~nm with 0.25~W per beam then gains by capturing 1.3 times as many atoms from the molasses. It needs another laser. A lattice lowered after the capture brings no gain once the light is optimized for it (\hyperref[chapters:16_light_powers:lower-lattice-power-after-the-capture]{chapter 16}).
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/lattice.pdf}
+  \pagegraphics{\pageroot/images/lattice.pdf}
   \caption{\pagefig{6}{fig:docs:results:6}\textbf{Lattices of other wavelengths and powers.} $\langle n\rangle$ between 7 and 10~ms of (a) the clock pair and (b) the stretched pair, both on the D2 line in the light of one EOM. (c) The share of the atoms in the core, of a thermal cloud at 200/30~$\mu$K, that end trapped in the axial ground level of the clock pair. The dots are the lattices computed.}
 \end{figure}
 
@@ -104,23 +106,23 @@ A cloud with an optical depth of 100, as a good memory needs, absorbs the probe 
 
 \section{The polarization of the lattice}\label{docs:results:the-polarization-of-the-lattice}
 
-The lattice shifts the two sublevels of the clock pair by different amounts, which depend on the orbit of each atom. Circular lattice light at 5.25~G removes this shift, which limits \hyperref[docs:applications:a-memory-for-light]{a memory for light}. In this light the clock pair reaches $\langle n\rangle = 0.014$ with the EOM, slightly less than in linear light. The gain grows with the depth. At 2~W per beam the pair ends at 0.0083, against 0.015 in linear light (\hyperref[chapters:39_circular_lattice]{chapter 39}).
+The lattice shifts the two sublevels of the clock pair by different amounts, which depend on the orbit of each atom. Circular lattice light at 5.25~G removes this shift, which limits \hyperref[docs:applications:optical-memory]{a memory for light}. In this light the clock pair reaches $\langle n\rangle = 0.014$ with the EOM, slightly less than in linear light. The gain grows with the depth. At 2~W per beam the pair ends at 0.0083, against 0.015 in linear light (\hyperref[chapters:39_circular_lattice]{chapter 39}).
 
-\section{The tuning of a laboratory}\label{docs:results:the-tuning-of-a-laboratory}
+\section{Tuning in the laboratory}\label{docs:results:tuning-in-the-laboratory}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig3_tuning.pdf}
-  \caption{\pagefig{7}{fig:docs:results:7}\textbf{From errors in every knob to the design.} $\langle n\rangle$ of 24 simulated laboratories for each pair, at the start and after each scan of five values, with the median and 68~percent of them. The dashed line is the design.}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig3_tuning.pdf}
+  \caption{\pagefig{7}{fig:docs:results:7}\textbf{From errors in every parameter to the design.} $\langle n\rangle$ of 24 simulated laboratories for each pair, at the start and after each scan of five values, with the median and 68~percent of them. The dashed line is the design.}
 \end{figure}
 
-A laboratory begins with settings that err. With rms errors of 2~MHz for the laser, 10~percent for its power and 15~kHz for the modulation frequency the median $\langle n\rangle$ is 0.045 for the clock pair and 0.014 for the stretched pair. Two scans of five values bring them to 0.028 and 0.011, close to the designs at 0.025 and 0.010 in the same estimate. These are ten runs of about a second (\hyperref[chapters:41_sequences:finding-the-settings]{chapter 41}).
+A laboratory begins with settings that err. With rms errors of 2~MHz for the laser, 10~percent for its power and 15~kHz for the modulation frequency the median $\langle n\rangle$ is 0.030 for the clock pair and 0.013 for the stretched pair. Two scans of five values bring them to 0.016 and 0.0076, close to the designs at 0.014 and 0.0064 in the same estimate. These are ten runs of about a second (\hyperref[chapters:41_sequences:finding-the-settings]{chapter 41}).
 
-\section{Noise and what removes it}\label{docs:results:noise-and-what-removes-it}
+\section{Noise mitigation}\label{docs:results:noise-mitigation}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/42_noise/images/fig1_budget.pdf}
+  \pagegraphics{\pageroot/chapters/42_noise/images/fig1_budget.pdf}
   \caption{\pagefig{8}{fig:docs:results:8}\textbf{What each scheme tolerates.} The amplitude of ten kinds of noise at which $\langle n\rangle$ rises by half, over that of the most sensitive scheme, which the row names. The gray arrows lead from a laboratory without the technique to one with it, both assumed.}
 \end{figure}
 
@@ -130,13 +132,13 @@ The field of the mains may reach 16~mG for the stretched pair without a trigger 
 
 \section{The guided mode}\label{docs:results:the-guided-mode}
 
-One percent of the light in the LP$_{02}$ mode raises $\langle n\rangle$ of the design by 42~percent. My photographs of the guided light need at least 0.8 and 1.3~percent, and a slightly larger beam at the entry of the fiber would avoid it (\hyperref[chapters:19_guided_mode]{chapter 19}). The two cooling beams enter at opposite ends. \hyperref[chapters:19_guided_mode:the-launch-of-the-two-cooling-beams]{Their launch} puts the clock pair with one EOM between 0.020 and 0.094 at this share. \hyperref[docs:limitations:main-assumptions]{Limitations} gives a test of each assumption.
+One percent of the light in the LP$_{02}$ mode raises $\langle n\rangle$ of the clock pair with one EOM from 0.016 to 0.020, with the light optimized for it. My photographs of the guided light need at least 0.8 and 1.3~percent, and a slightly larger beam at the entry of the fiber would avoid it (\hyperref[chapters:19_guided_mode]{chapter 19}). \hyperref[chapters:19_guided_mode:the-launch-of-the-two-cooling-beams]{The launch of the two beams} puts the pair between 0.020 and 0.094 at this share. An iris in front of each launch lens brings it to 0.019 on average (\hyperref[chapters:47_launch]{chapter 47}).
 
 \section{EIT cooling and Raman pulses}\label{docs:results:eit-cooling-and-raman-pulses}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig1_against.pdf}
+  \pagegraphics{\pageroot/chapters/37_best_scheme/images/fig1_against.pdf}
   \caption{\pagefig{9}{fig:docs:results:9}\textbf{Both methods in the same conditions,} with every setting optimized for each condition. A full symbol is the lowest $\langle n\rangle$ of a method. The open circles are the clock pair, in (c) at 25~G, which tolerates a field error of 0.3~G. (a) $^{87}$Rb and (b) $^{85}$Rb with light from the 780~nm laser through AOMs. (c) $^{87}$Rb with one EOM for EIT cooling and a laser 500~GHz from the line for pulses. The first row holds pure light, one atom in a site and a steady field, and the next six change one condition. In the first shaded row light of 15~dB, 1~percent in LP$_{02}$, $10^{4}$ atoms and a scatter of 10~mG act together. The last row holds the medians and 68~percent of 32 sets of conditions.}
 \end{figure}
 

@@ -1,5 +1,5 @@
 {
- "n_10ms": 0.03295446603886373,
+ "n_10ms": 0.04706350450076095,
  "start": "default",
  "label": "error %s",
  "what": "the relative uncertainty of the share of the excited atoms of the design to build now from two measurements with 1e5 atoms"

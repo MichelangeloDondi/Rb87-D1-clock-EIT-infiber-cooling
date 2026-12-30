@@ -16,8 +16,7 @@ LABELS_NM = 960.0                                                  # where the c
 STUDY_NM, STUDY_W = 1064.0, 0.5
 BLUE, RED, GREEN = style.OKABE_ITO["blue"], style.OKABE_ITO["vermilion"], style.OKABE_ITO["bluish_green"]
 # scheme: its column, its name within the column and its look. The color tells the pair, and the line and the filling tell the light
-DESIGN = "the design to build now"
-SCHEMES = {DESIGN: ("D2", DESIGN, dict(color=style.MUTED, marker="v", ls=style.DOTTED)), "D2 clock, EOM": ("D2", "clock pair, EOM", dict(color=BLUE, marker="s", ls="-")), "D2 stretched, EOM": ("D2", "stretched pair, EOM", dict(color=RED, marker="o", ls="-")),
+SCHEMES = {"D2 clock, EOM": ("D2", "clock pair, EOM", dict(color=BLUE, marker="s", ls="-")), "D2 stretched, EOM": ("D2", "stretched pair, EOM", dict(color=RED, marker="o", ls="-")),
            "D2 clock, AOMs": ("D2", "clock pair, AOMs", dict(color=BLUE, marker="s", ls=style.DASHED, mfc="white")), "D2 stretched, AOMs": ("D2", "stretched pair, AOMs", dict(color=RED, marker="o", ls=style.DASHED, mfc="white")),
            "D1 clock, EOM": ("D1", "clock pair, EOM", dict(color=BLUE, marker="s", ls="-")), "D1 stretched, EOM": ("D1", "stretched pair, EOM", dict(color=RED, marker="o", ls="-")),
            "pulses, |1,-1>": ("pulses", "|1,−1⟩", dict(color=style.INK, marker="^", ls="-")), "pulses, |1,0>": ("pulses", "|1,0⟩", dict(color=GREEN, marker="D", ls=style.DASHED, mfc="white"))}
@@ -29,7 +28,7 @@ def series(path, name, held):
     """the rows of a scheme in the folder path with the light optimized in each lattice, or with the tones of the study held. The lattice of the study, with its searched light, belongs to both"""
     file = "pulses.json" if name.startswith("pulses") else "held.json" if held else "equal.json"
     rows = [q for q in O.load(path, file)["rows"] if q["name"] == name and q["held"] == held] if os.path.exists(os.path.join(path, file)) else []
-    if held and rows and name != DESIGN:
+    if held and rows:
         rows += [q for q in series(path, name, False) if (q["wavelength_nm"], q["power_W"]) == (STUDY_NM, STUDY_W)]
     return rows
 
@@ -63,7 +62,7 @@ def tolerance_bars(ax, path, names, size=style.TICK_PT):
         for x, beyond, m in ((low, open_low, "<"), (high, open_high, ">")):
             if beyond:
                 ax.plot([x], [y], marker=m, ms=5.0, color=look["color"], ls="none")
-        ax.text(-0.02, y, said if name == DESIGN else "%s, %s" % (dict(D2="D2 line", D1="D1 line", pulses="pulses")[column], said), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=size)
+        ax.text(-0.02, y, "%s, %s" % (dict(D2="D2 line", D1="D1 line", pulses="pulses")[column], said), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=size)
     ax.axvline(1.0, color=style.LIGHT, lw=0.8, zorder=0)
     ax.set(xscale="log", xlim=(0.57, 1.58), ylim=(len(names) - 0.4, -0.6), yticks=[])
     ax.set_xticks([0.6, 0.8, 1.0, 1.25, 1.5], ["0.6", "0.8", "1", "1.25", "1.5"])
@@ -76,7 +75,7 @@ def columns(path, held):
     return {c: [n for n, (column, _, _) in SCHEMES.items() if column == c and series(path, n, held)] for c in COLUMNS}
 
 
-TAGS = {DESIGN: "now", "D2 clock, EOM": "d2c", "D2 stretched, EOM": "d2s", "D2 clock, AOMs": "d2ca", "D2 stretched, AOMs": "d2sa", "D1 clock, EOM": "d1c", "D1 stretched, EOM": "d1s", "pulses, |1,-1>": "end", "pulses, |1,0>": "zero"}
+TAGS = {"D2 clock, EOM": "d2c", "D2 stretched, EOM": "d2s", "D2 clock, AOMs": "d2ca", "D2 stretched, AOMs": "d2sa", "D1 clock, EOM": "d1c", "D1 stretched, EOM": "d1s", "pulses, |1,-1>": "end", "pulses, |1,0>": "zero"}
 
 
 def values(path):
@@ -113,13 +112,14 @@ def values(path):
     return v
 
 
-def scheme_key(fig, now=False, thin=None, **place):
-    """the legend of the schemes, with the design to build now if it is drawn and with what the thin lines show. In four columns each holds one pair of entries"""
+def scheme_key(fig, thin=None, thick=None, **place):
+    """the legend of the schemes, with what the thin and the thick lines show"""
     line = lambda label, **look: Line2D([], [], ms=3.8, lw=1.2, label=label, **look)
-    first = [line(DESIGN, **SCHEMES[DESIGN][2])] * now + ([Line2D([], [], color=style.MUTED, lw=0.7, alpha=0.8, label=thin)] if thin else [Line2D([], [], ls="none", label=" ")] * (now and place.get("ncol") == 4))
+    first = [Line2D([], [], color=style.MUTED, lw=0.7, alpha=0.8, label=thin)] if thin else []
+    first += [Line2D([], [], color=style.MUTED, lw=2.0, label=thick)] if thick else []
     fig.legend(handles=first + [line("clock pair", **SCHEMES["D2 clock, EOM"][2]), line("stretched pair", **SCHEMES["D2 stretched, EOM"][2]), line("light of an EOM", color=style.MUTED),
                                 line("an AOM for each tone", color=style.MUTED, ls=style.DASHED), line("pulses on |1,−1⟩", **SCHEMES["pulses, |1,-1>"][2]), line("pulses on |1,0⟩", **SCHEMES["pulses, |1,0>"][2])],
-               **dict(dict(loc="upper center", ncol=6 + now + bool(thin), frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.5, handlelength=2.3), **place))
+               **dict(dict(loc="upper center", ncol=6 + bool(thin) + bool(thick), frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.5, handlelength=2.3), **place))
 
 
 def best(q):

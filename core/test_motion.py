@@ -1,6 +1,9 @@
 """Tests of core/motion.py: the spectrum of the site against perturbation theory and the semiclassical count of its bound levels, the recoil
 operator of the position grid against the exact one, and the thermal populations."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

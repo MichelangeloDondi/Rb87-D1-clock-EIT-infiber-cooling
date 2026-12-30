@@ -1,20 +1,20 @@
 % written by tools/latex.py from chapters/41_sequences/README.md
 
-\chapter{The sequences of the experiment}\label{chapters:41_sequences}
+\chapter{Experimental sequences}\label{chapters:41_sequences}
 
 The chapters before compute the parts of an experiment one by one. This chapter puts them into the order of a run, from the trap above the fiber to the last count. Every output of the control system stands in one table, from which the figures and a file for the controller are made. The chapter also computes two numbers that a sequence needs. These are the wait after the coils switch and the runs that a laboratory takes to find its settings.
 
-A run takes 56~ms after the loading of the trap. The clock pair can cool as soon as the atoms arrive, whatever the field still does. The stretched pair waits for 7 time constants of the coils. From errors in every knob a laboratory with $10^{4}$ atoms in a run finds its settings with 10 runs, two scans of five values each.
+A run takes 56~ms after the loading of the trap. The clock pair can cool as soon as the atoms arrive, whatever the field still does. The stretched pair waits for 7 time constants of the coils. From errors in every parameter a laboratory with $10^{4}$ atoms in a run finds its settings with 10 runs, two scans of five values each.
 
-\section{One run}\label{chapters:41_sequences:one-run}
+\section{Sequence of one run}\label{chapters:41_sequences:sequence-of-one-run}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig1_run.pdf}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig1_run.pdf}
   \caption{\pagefig{41.1}{fig:41.1}\textbf{One run.} Each row is an output of the control system, over its largest value. The five windows have times of their own, and the line below each title names the source of its duration. The loading of the trap before the first window takes a second, which is assumed.}
 \end{figure}
 
-The lattice is on while the molasses cools, so that the atoms settle in its sites (Fig.~\ref{fig:41.1}a). A difference of the two lattice frequencies then moves it. It rises smoothly within 10~ms to 1.32~MHz, which is 0.7 m/$s$, and falls to zero within 0.2~ms at the end. This keeps the atoms cold if a surface reflects a small part of a lattice beam (\hyperref[chapters:20_transport:a-stray-reflection-of-a-lattice-beam]{chapter 20}). After 23.7~ms the atoms rest inside the core. The field along the fiber is switched at the start of this motion.
+The lattice is on while the molasses cools, so that the atoms settle in its sites (Fig.~\ref{fig:41.1}a). A difference of the two lattice frequencies then moves it. It rises smoothly within 10~ms to 1.32~MHz, which is 0.7 m/$s$, and falls to zero within 0.2~ms at the end. This keeps the atoms cold if a surface reflects a small part of a lattice beam (\hyperref[chapters:20_transport:stray-reflection-of-a-lattice-beam]{chapter 20}). After 23.7~ms the atoms rest inside the core. The field along the fiber is switched at the start of this motion.
 
 The cooling is one switch of the light. The laser, the two drives of the EOM and the AOM of the returned light go on together, and their frequencies and powers stay constant for 10~ms. A program of the light replaces this switch by a ramp of the power and the frequency of the tones (\hyperref[chapters:38_changing_light]{chapter 38}).
 
@@ -26,33 +26,33 @@ The train of Raman pulses follows, with three detunings in each of its sixteen c
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig2_settling.pdf}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig2_settling.pdf}
   \caption{\pagefig{41.2}{fig:41.2}\textbf{The wait for the field.} The estimate of $\langle n\rangle$ (\hyperref[chapters:32_free_tones_appendix:a-the-estimate]{chapter 32}) for (a) the clock pair and (b) the stretched pair, in the light of the EOM, against the time between the switching of the coils and the start of the cooling. The error of the field decays with the time constant of the coils and of the currents in the chamber. The dashed line is a steady field.}
 \end{figure}
 
-The clock pair needs no wait (Fig.~\ref{fig:41.2}a). Its two sublevels move together, by 4.5~kHz at most between zero field and 3.23~G. $\langle n\rangle$ stays within 1~percent of 0.016 when the coils switch at the start of the cooling itself.
+The clock pair needs no wait (Fig.~\ref{fig:41.2}a). Its two sublevels move together, by 4.5~kHz at most between zero field and 4.4~G. $\langle n\rangle$ stays within 5~percent of 0.014 when the coils switch at the start of the cooling itself.
 
-The transition of the stretched pair moves by 1.4~kHz/mG and by 70~MHz over its 50~G (Fig.~\ref{fig:41.2}$b$). With a time constant of 1~ms $\langle n\rangle$ comes within 10~percent of that in a steady field after a wait of 6.7~ms. The error of the field is then 59~mG and disappears during the first milliseconds of the cooling. With 3~ms the wait is 25~ms, longer than the transport. The coils, their supply and the metal around the fiber should therefore settle with a time constant below 2.9~ms.
+The transition of the stretched pair moves by 1.4~kHz/mG and by 70~MHz over its 50~G (Fig.~\ref{fig:41.2}$b$). With a time constant of 1~ms $\langle n\rangle$ comes within 10~percent of that in a steady field after a wait of 6.7~ms. The error of the field is then 63~mG and disappears during the first milliseconds of the cooling. With 3~ms the wait is 24~ms, longer than the transport. The coils, their supply and the metal around the fiber should therefore settle with a time constant below 3.0~ms.
 
 \section{Finding the settings}\label{chapters:41_sequences:finding-the-settings}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig3_tuning.pdf}
-  \caption{\pagefig{41.3}{fig:41.3}\textbf{Tuning with counting noise.} The estimate of $\langle n\rangle$ for 24 simulated laboratories for each pair, at the start and after each scan of five values (median and 68~percent of them). Every knob of the light starts with an error. The dashed line is the design.}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig3_tuning.pdf}
+  \caption{\pagefig{41.3}{fig:41.3}\textbf{Tuning with counting noise.} The estimate of $\langle n\rangle$ for 24 simulated laboratories for each pair, at the start and after each scan of five values (median and 68~percent of them). Every parameter of the light starts with an error. The dashed line is the design.}
 \end{figure}
 
-Each laboratory starts with an error in every knob of its light. The rms values are 2~MHz for the laser, 10~percent for its power and 15~kHz for the first drive (\hyperref[chapters:41_sequences_appendix:c-the-simulated-laboratories]{Appendix C}). The median of $\langle n\rangle$ is then 0.045 for the clock pair and 0.014 for the stretched pair. The laboratory reads $\langle n\rangle$ with the train at five values of a knob, sets the knob to the lowest point and goes on with the next one.
+Each laboratory starts with an error in every parameter of its light. The rms values are 2~MHz for the laser, 10~percent for its power and 15~kHz for the first drive (\hyperref[chapters:41_sequences_appendix:c-the-simulated-laboratories]{Appendix C}). The median of $\langle n\rangle$ is then 0.030 for the clock pair and 0.013 for the stretched pair. The laboratory reads $\langle n\rangle$ with the train at five values of a parameter, sets it to the lowest point and goes on with the next one.
 
-One scan of the power brings the clock pair to 0.029. The stretched pair needs the first drive as well, which puts back the two-photon resonance that an error of the field has moved. After two scans the medians are 0.028 and 0.011, within 12 and 5~percent of the designs. The scans with half the steps narrow the spread further.
+One scan of the power brings the medians to 0.018 and 0.0077. After one of the first drive they are 0.016 and 0.0076, within 17 and 18~percent of the designs. This scan puts back the two-photon resonance, which errors of the drive and of the field have moved. The scans with half the steps narrow the spread further.
 
-One run in each point is enough. With $10^{4}$ atoms it counts about 290, an error of 6~percent and less than the differences between the points. Ten runs in each point lead to the same medians. The ten runs of two scans take about ten seconds, so that a laboratory can repeat them whenever it suspects a drift.
+One run in each point is enough. With $10^{4}$ atoms it counts about 190, which gives $\langle n\rangle$ of the clock pair within 11~percent, less than the differences between the points. Ten runs in each point lead to the same medians. The ten runs of two scans take about ten seconds, so that a laboratory can repeat them whenever it suspects a drift.
 
 \section{Storage, release and heating}\label{chapters:41_sequences:storage-release-and-heating}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig4_others.pdf}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig4_others.pdf}
   \caption{\pagefig{41.4}{fig:41.4}\textbf{Other sequences after the same cooling.} (a) Three pulses of light stored for 10~ms each in one cloud. (b) The writing of a pulse. (c) The release into the guide of one beam, with three pulses of an interferometer.}
 \end{figure}
 
@@ -68,7 +68,7 @@ The pulses that read $\langle n\rangle$ take light far below the D2 line. A seco
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig5_pulses.pdf}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig5_pulses.pdf}
   \caption{\pagefig{41.5}{fig:41.5}\textbf{The pulses of a second laser.} (a) The lines of the two beams. The arrow joins the pair in two-photon resonance. (b) The Rabi frequency of a pulse for two beams with opposite circular parts and the light shift for equal ones, in units of the largest Rabi frequency $\Omega_{0}$. (c) The atoms in $n = 1$ that a train counts against its length, with this laser and with the light of the lattice. (d) $\langle n\rangle$ of the clouds after cooling by pulses and by EIT.}
 \end{figure}
 
@@ -84,7 +84,7 @@ The pulses also cool, with pumping light from the cooling laser (Fig.~\ref{fig:4
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig6_one_laser.pdf}
+  \pagegraphics{\pageroot/chapters/41_sequences/images/fig6_one_laser.pdf}
   \caption{\pagefig{41.6}{fig:41.6}\textbf{The cooling laser as Raman light.} (a) The photons that an atom scatters in the pulse of the measurement, against the distance of the laser from the D2 line. The dash-dotted line belongs to two beams of one line each. The gray line marks 34~GHz, which the other panels use. (b) The strength of the pulse against the position of the returning mirror. (c) What the sidebands read for clouds of the clock pair, cooled in light of each purity. (d) $\langle n\rangle$ of clouds cooled by pulses of this light, beside those of pulses 500~GHz below the line and of light from the cooling laser through AOMs, 3.4~GHz from the line.}
 \end{figure}
 
@@ -98,7 +98,7 @@ These pulses cool as well (Fig.~\ref{fig:41.6}$d$). In pure light those on $|1,-
 
 Through AOMs the cooling laser gives one line in each beam (\hyperref[chapters:33_aom_light]{chapter 33}). Halfway between the two ground levels this light stands 3.4~GHz from the D2 line, and an atom scatters 0.014 to 0.021 photons in each pulse. The pulses on $|1,-1\rangle$ then end at 0.0024 in pure light, and those on $|1,0\rangle$ at 0.0055 and at 10~dB at 0.0083. \hyperref[chapters:37_best_scheme:the-same-conditions-for-both-methods]{Chapter 37} compares them with EIT cooling.
 
-\section{A file for the control system}\label{chapters:41_sequences:a-file-for-the-control-system}
+\section{File for the control system}\label{chapters:41_sequences:file-for-the-control-system}
 
 The table of a sequence holds the time, the value and the length of the ramp of each change of an output, as CSV or as JSON.
 

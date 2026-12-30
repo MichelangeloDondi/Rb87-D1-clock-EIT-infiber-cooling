@@ -1,7 +1,7 @@
-# Appendix 17. A stretched pair in a tilted field
+# Appendix 17. Stretched pair in a tilted field
 
 <!-- begin nav -->
-[← 16. Returned light and lattice power](../16_light_powers/README.md) · [17. A stretched pair in a tilted field](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [18. Initial temperature and a second drive tone →](../18_initial_temperature/README.md)
+[← 16. Returned light and lattice power](../16_light_powers/README.md) · [17. Stretched pair in a tilted field](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [18. Initial temperature and a second drive tone →](../18_initial_temperature/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -4,7 +4,7 @@
 
 The scheme of this study can be built in several ways. This page goes through the parts of the setup one after the other. It says what each choice changes in the cooling, what it takes in the laboratory and which chapter computes it.
 
-## From one laser to the coldest cloud
+## Configurations of the cooling light
 
 ![The mean axial occupation of eight ways to build the setup in light of three purities, and what each adds to the laboratory](../images/implementations.png)
 
@@ -18,9 +18,9 @@ Wave plates give the lattice circular light, and a second pair of coils gives th
 
 One laser with an EOM and an AOM makes all the tones of the design ([modulators](MODULATORS.md)). The probe is a sideband that returns through the fiber, so that the coupling of the returned light decides the result ([chapter 16](../chapters/16_light_powers/README.md)).
 
-Two EOMs, one for each beam, make independent tones from the same laser ([chapter 33](../chapters/33_aom_light/README.md#an-electro-optic-modulator-for-each-beam)). The second beam then enters at the other end of the fiber. AOMs alone make the same tones, with one of them in the gigahertz range. ⁸⁵Rb takes five AOMs for its four tones, and the same vapor gives 2.6 times more of its atoms ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). All radio-frequency sources share a clock ([chapter 33](../chapters/33_aom_light/README.md#noise)).
+Two EOMs, one for each beam, make independent tones from the same laser ([chapter 33](../chapters/33_aom_light/README.md#electro-optic-modulator-in-each-beam)). The second beam then enters at the other end of the fiber. AOMs alone make the same tones, with one of them in the gigahertz range. ⁸⁵Rb takes five AOMs for its four tones, and the same vapor gives 2.6 times more of its atoms ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). All radio-frequency sources share a clock ([chapter 33](../chapters/33_aom_light/README.md#noise)).
 
-A laser at 795 nm gives the D1 line. The dark state scatters less there, so that one probe cools <!--v:od_more-->12<!--/v--> times more atoms ([chapter 26](../chapters/26_optical_depth/README.md)). One more tone far from resonance then brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
+A laser at 795 nm gives the D1 line. The dark state scatters less there, so that one probe cools <!--v:od_more-->12<!--/v--> times more atoms ([chapter 26](../chapters/26_optical_depth/README.md)). One more tone far from resonance then brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#light-shift-by-a-further-tone)).
 
 Raman pulses take a second laser at 781.25 nm, about 500 GHz from the D2 line, or the light of the lattice ([chapter 45](../chapters/45_lattice_light/README.md)). An EOM or the two arms of the AOM light make its second frequency, and its beams share the path of the cooling light ([chapter 35](../chapters/35_repeated_pulses/README.md#the-raman-beams-and-the-returned-light)).
 
@@ -34,7 +34,7 @@ The lattice at 1064 nm uses strong and cheap lasers and scatters 1.9 photons per
 
 With the light optimized in each lattice ⟨n⟩ of the clock pair falls from <!--v:lat_at_0.5_d2c-->0.015<!--/v--> at 1064 nm to <!--v:lat_nm_852_d2c-->0.011<!--/v--> at 852 nm for the same depth, which needs a third of the power there. It takes another laser, other dichroic mirrors and a fiber with low loss there.
 
-The two lattice beams can differ in frequency. The lattice then moves and carries the atoms from the molasses into the fiber. A difference of 1.3 MHz moves it at 0.7 m/s, which keeps the atoms cold when a surface reflects a small part of one beam ([chapter 20](../chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam)). The same control lowers the lattice in free fall for the release of [chapter 40](../chapters/40_uses/README.md#release-and-interferometers).
+The two lattice beams can differ in frequency. The lattice then moves and carries the atoms from the molasses into the fiber. A difference of 1.3 MHz moves it at 0.7 m/s, which keeps the atoms cold when a surface reflects a small part of one beam ([chapter 20](../chapters/20_transport/README.md#stray-reflection-of-a-lattice-beam)). The same control lowers the lattice in free fall for the release of [chapter 40](../chapters/40_uses/README.md#release-and-interferometers).
 
 ## The fiber
 
@@ -48,7 +48,7 @@ A smaller mode gives each atom more optical depth, as 1/w². Its lattice also wi
 
 The polarization inside the core matters more for the cooling than the loss. With optimized light ⟨n⟩ of the clock pair rises from <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> at 20 dB and to <!--v:eq_d2_clock_eom_10-->0.053<!--/v--> at 10 dB ([chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike)). In a field of 25 G it ends at <!--v:fair_dB20_ch-->0.015<!--/v--> and <!--v:fair_dB10_ch-->0.028<!--/v--> there. The atoms can measure it ([measurements](MEASUREMENT.md#polarization-purity)). Fibers with a low birefringence, short and without bends, keep it best.
 
-A second guided mode does as much harm. One percent of the light in LP₀₂ raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent ([chapter 19](../chapters/19_guided_mode/README.md)).
+A second guided mode adds to it. One percent of the light in LP₀₂ raises ⟨n⟩ of the design to build now from <!--v:fair_ideal_cn-->0.016<!--/v--> to <!--v:fair_lp1_cn-->0.020<!--/v-->, with the light optimized for it ([chapter 19](../chapters/19_guided_mode/README.md)).
 
 ## The field and its control
 
@@ -56,13 +56,13 @@ The clock pair works at 2 to 7 G and tolerates an error of a gauss. At 25 G impu
 
 ## The control system
 
-The cooling itself is one switch. Its tones are constant, so that the control system only turns them on. A ramp of the light lowers ⟨n⟩ further ([chapter 38](../chapters/38_changing_light/README.md)). The thermometry needs timed pulses, with steps of a microsecond and a phase that stays fixed from pulse to pulse ([chapter 35](../chapters/35_repeated_pulses/README.md)). A programmable logic array with direct digital synthesizers gives both.
-
 ![The outputs of the control system during one run with the train, and one cycle of it](../chapters/35_repeated_pulses/images/fig1_sequence.png)
 
 *__Fig. 4. The sequence of a run.__ (a) The outputs of the control system after the cooling, during the measurement of ⟨n⟩. (b) One cycle of its train of pulses ([chapter 35](../chapters/35_repeated_pulses/README.md)).*
 
-## A sealed fiber
+The cooling itself is one switch. Its tones are constant, so that the control system only turns them on. A ramp of the light lowers ⟨n⟩ further ([chapter 38](../chapters/38_changing_light/README.md)). The thermometry needs timed pulses, with steps of a microsecond and a phase that stays fixed from pulse to pulse ([chapter 35](../chapters/35_repeated_pulses/README.md)). A programmable logic array with direct digital synthesizers gives both.
+
+## Sealed fiber
 
 The European project CRYST³ aims at cold atoms hermetically sealed inside a microstructured fiber, for compact quantum sensors [3]. One laser, two modulators and continuous light suit such a device. No beam may enter from the side, and none of the schemes of this study needs one. The length of the fiber then replaces the vacuum chamber, and the number of atoms that enter the core becomes the first quantity to improve.
 

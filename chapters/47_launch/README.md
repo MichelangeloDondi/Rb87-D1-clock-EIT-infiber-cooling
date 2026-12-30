@@ -6,9 +6,9 @@
 
 The light at the atoms depends on how it enters the fiber. A Gaussian beam fills several modes of the core, and [chapter 19](../19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) shows that these modes decide how cold the clock pair gets. This chapter follows the light from the launch lens to the atoms, for beams on the axis of the core and beside it.
 
-A round iris in front of each launch lens lowers the light outside the mode LP₀₁ from <!--v:gauss_other-->1.1<!--/v--> to <!--v:iris_other-->0.16<!--/v--> percent of the guided power. It brings <!--v:iris_power-->53<!--/v--> percent of the incident light into this mode, in place of <!--v:gauss_power-->97<!--/v-->. The clock pair then ends at ⟨n⟩ = <!--v:iris_mean-->0.0189 ± 0.0008<!--/v--> on average over five sets of phases of the modes. With Gaussian beams it ends between <!--v:gauss_low-->0.027<!--/v--> and <!--v:gauss_high-->0.048<!--/v-->. A focus that lies 1 µm beside the axis gives <!--v:one_low-->0.019<!--/v--> to <!--v:one_high-->0.024<!--/v-->, and one at 2 µm <!--v:two_low-->0.024<!--/v--> to <!--v:two_high-->0.039<!--/v-->. Two scans of the launch center the beam within <!--v:half_error-->0.2<!--/v--> µm and <!--v:width_error-->0.3<!--/v--> mrad.
+A round iris in front of each launch lens lowers the light outside the mode LP₀₁ from <!--v:gauss_other-->1.1<!--/v--> to <!--v:iris_other-->0.16<!--/v--> percent of the guided power. It brings <!--v:iris_power-->53<!--/v--> percent of the incident light into this mode, in place of <!--v:gauss_power-->97<!--/v-->. The clock pair then ends at ⟨n⟩ = <!--v:iris_mean-->0.0189 ± 0.0008<!--/v--> on average over five sets of phases of the modes. With Gaussian beams it ends between <!--v:gauss_low-->0.027<!--/v--> and <!--v:gauss_high-->0.048<!--/v-->. A focus that lies 1 µm beside the axis gives <!--v:one_low-->0.019<!--/v--> to <!--v:one_high-->0.024<!--/v-->, and one at 2 µm <!--v:two_low-->0.024<!--/v--> to <!--v:two_high-->0.039<!--/v-->. Over 32 likely sets of conditions the irises lower the median of ⟨n⟩ from <!--v:sets_before-->0.063<!--/v--> to <!--v:sets_iris-->0.051<!--/v-->. Two scans of the launch center the beam within <!--v:half_error-->0.2<!--/v--> µm and <!--v:width_error-->0.3<!--/v--> mrad.
 
-## An iris in front of the lens
+## Iris in front of the launch lens
 
 ![A beam that passes an iris and a lens into the core, the field of three beams at the end of the fiber, and the light outside the first mode against the radius of the iris](images/fig1_iris.png)
 
@@ -40,7 +40,7 @@ With an iris for every beam ⟨n⟩ stays close to the <!--v:alone-->0.016<!--/v
 
 An iris that is too large raises ⟨n⟩ more than one that is too small (Fig. 47.2b). At 3 percent below the best radius the estimate gives at most <!--v:size3_small-->0.022<!--/v-->, and at 3 percent above it <!--v:size3_large-->0.029<!--/v-->. The large iris fills LP₀₂, which then holds <!--v:large_02-->0.21<!--/v--> percent of the guided light. With LP₀₂ taken out of the cooling beams the estimate there is at most <!--v:without_large-->0.014<!--/v-->. Behind the small iris this mode holds less than 0.01 percent.
 
-## A beam beside the axis
+## Transverse offset of a beam
 
 ![The light in the mode LP11 and the power lost from LP01 against the displacement of the focus, the tilt of the beam and the displacement of the iris](images/fig3_beside.png)
 
@@ -50,7 +50,7 @@ A focus beside the axis excites the mode LP₁₁, whose field changes its sign 
 
 The power hardly shows these errors. At 1 µm LP₀₁ loses <!--v:focus1_lost-->0.4<!--/v--> percent of its power. Most of it travels on in LP₁₁. The transmitted power falls by 1 percent at <!--v:all_um-->5.6<!--/v--> µm when the fiber carries every mode, and at <!--v:blind_um-->1.6<!--/v--> µm when it carries LP₀₁ alone. An alignment for the largest transmission can therefore end several micrometers from the axis.
 
-## The cooling in such light
+## Cooling in light of higher modes
 
 ![The center of the forward beam and of the returned beam along the fiber near the atoms, and the mean axial occupation against the displacement of the focus](images/fig4_cooling.png)
 
@@ -64,7 +64,7 @@ At 1 µm the clouds end between <!--v:one_low-->0.019<!--/v--> and <!--v:one_hig
 
 The depth of the cloud in the fiber could make the two centers agree. Behind a cat's eye they coincide at multiples of <!--v:half_11-->3.9<!--/v--> mm. With the cloud at <!--v:deeper_mm-->7.7<!--/v--> mm in place of 6 mm the mean of the estimate for 2 µm falls by only <!--v:deeper_gain-->10<!--/v--> percent, since the atoms spread over a third of a beat length.
 
-## How the launch is set
+## Alignment of the launch
 
 ![The light at the end of the fiber for four phases between LP11 and LP01, and the centers of the near and of the far field against this phase](images/fig5_images.png)
 
@@ -90,7 +90,19 @@ The launch of each cooling beam is then set in this order.
 4. The centers of the near and of the far field are noted. A later change of them shows a drift of the launch.
 5. The returned light is set in the same way, with the power and the far field at the other end of the fiber.
 
-## What the model leaves out
+## The likely sets of conditions
+
+![The distribution of the mean axial occupation over 32 sets of conditions with light in the second mode, behind irises and with the first mode alone, and its rise against the light outside the first mode](images/fig6_sets.png)
+
+*__Fig. 47.6. Irises in the 32 likely sets of conditions.__ (a) The share of the sets of [chapter 24](../24_tolerances/README.md#unmeasured-properties-of-the-apparatus) whose ⟨n⟩ lies below a value, for the clock pair with the light searched for each set. (b) ⟨n⟩ over that of the same set with all the light in LP₀₁, against the light outside this mode.*
+
+The sets of chapter 24 hold impure light, less returned light, atoms that share a site and up to 3 percent of the light in LP₀₂. Here an iris in front of every launch lens takes the place of the light in LP₀₂. The irises have the best size for a mode of 19 µm. The mode of each set has its own radius between 18.2 and 19.8 µm, and each set its own length of the fiber.
+
+Behind the irises the median of ⟨n⟩ is <!--v:sets_iris-->0.051<!--/v--> ± <!--v:sets_iris_err-->0.004<!--/v-->, against <!--v:sets_before-->0.063<!--/v--> ± <!--v:sets_before_err-->0.007<!--/v--> with the light in LP₀₂ (Fig. 47.6a). In 68 percent of the sets ⟨n⟩ lies between <!--v:sets_iris_from-->0.038<!--/v--> and <!--v:sets_iris_to-->0.067<!--/v-->, and <!--v:sets_lower-->27<!--/v--> of the <!--v:sets_count-->32<!--/v--> sets end lower than before. The irises leave <!--v:sets_out_low-->0.14<!--/v--> to <!--v:sets_out_high-->0.41<!--/v--> percent of the guided light outside LP₀₁. This raises ⟨n⟩ by <!--v:sets_over-->11<!--/v--> percent in the median over that of LP₀₁ alone, whose median is <!--v:sets_alone-->0.048<!--/v--> ± <!--v:sets_alone_err-->0.003<!--/v-->. The other conditions make the rest.
+
+Chapter 24 gives both cooling beams the same profile, as in the best launch. Gaussian beams of other phases end higher (Fig. 47.2a), so that the irises gain more than Fig. 47.6 shows.
+
+## Omitted effects
 
 The modes are those of a round wall at which the field vanishes. A fiber whose first mode differs from J₀ keeps the light that this difference excites, and two radii of the iris show it. The modes keep their power along the fiber in the model. In a real core a mode loses power about as the square of its zero u ([Appendix D](APPENDIX.md#d-the-loss-of-the-higher-modes)), so that the highest ones reach the atoms weakened. Bends of the fiber mix the modes and are left out. A lattice beam beside the axis would also move the trap, which stays centered here.
 

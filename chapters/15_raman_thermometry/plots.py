@@ -145,7 +145,7 @@ def setup_figure():
 
 
 def spectra_figure(d):
-    """the transfer of the propagated pulse against its detuning, before the cooling and for the atoms in |1,-1> of (a) the design to build now on the D2 line and (b) the cloud
+    """the transfer of the propagated pulse against its detuning, before the cooling and for the atoms in |1,-1> of (a) the design of chapter 13 on the D2 line and (b) the cloud
     of the D1 line without a pump, with the points at which the measurement samples the sidebands and the background of the Raman beams"""
     s, b = d["spectra"], d["design"]["budget"]
     x = np.array(s["delta_kHz"])

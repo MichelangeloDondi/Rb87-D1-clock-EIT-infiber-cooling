@@ -17,6 +17,9 @@
 The isotope is a value of config.py, set here before core is loaded. A stage runs for some cases as search:D2, whose names begin so. Every part is stored in units/ and read back by a run that was stopped."""
 import importlib.util
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 import json

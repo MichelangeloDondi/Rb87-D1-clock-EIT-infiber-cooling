@@ -44,7 +44,7 @@ At the settings of Table T.1 δ₊⁽²⁾/2π = <!--v:narrow2-->201<!--/v--> kH
 
 The second system also heats. Only one system can have its dark resonance at the frequency of the probe. The second one lies δ_Z below its dark resonance, where its spectrum does not vanish. Its atoms therefore also scatter photons on the carrier. This is <!--v:S2_carrier-->1.5 × 10⁻⁵<!--/v--> of its own S₀ at the settings of Table T.1, against none for the clock pair. Each of these photons heats through its recoil. The optimum balances this heating against the cooling the second system gives ([Fano profile in chapter 6](../chapters/06_second_dark_state/README.md#the-two-λ-systems)).
 
-**Discussion.** Near zero field the magnetic field is a fine tuning knob. It moves the dark resonance of the second system against that of the clock pair by <!--v:dz_slope-->1.40<!--/v--> kHz per mG. An offset of about ω_z/3 puts both narrow resonances on the red sideband. The atoms that leak into |1,0⟩ are then cooled where they land.
+**Discussion.** Near zero field the magnetic field is a fine tuning parameter. It moves the dark resonance of the second system against that of the clock pair by <!--v:dz_slope-->1.40<!--/v--> kHz per mG. An offset of about ω_z/3 puts both narrow resonances on the red sideband. The atoms that leak into |1,0⟩ are then cooled where they land.
 
 ## T.22 The sign of the field
 

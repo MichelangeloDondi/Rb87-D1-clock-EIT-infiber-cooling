@@ -6,7 +6,7 @@ This page collects the conventions of the pages and of the code, and the symbols
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig1_scheme.pdf}
+  \pagegraphics{\pageroot/chapters/07_f1_interference/images/fig1_scheme.pdf}
   \caption{\pagefig{1}{fig:docs:notation:1}\textbf{A level scheme,} here that of \hyperref[chapters:07_f1_interference]{chapter 7}. Each tone is an arrow of its color, the same in every chapter, with a width proportional to its Rabi frequency. It is solid when the tone travels forward and dashed when it travels backward. The dark state of each $\Lambda$ system is shaded in its color. The populations after 10~ms stand above the sublevels, and the panels at the right enlarge each hyperfine level on a megahertz scale.}
 \end{figure}
 
@@ -66,7 +66,15 @@ a, $a^{\dagger}$ & annihilation and creation operators of the axial motion \\
 $\langle n\rangle$ & mean axial occupation \\
 $N$ & number of axial levels retained \\
 $\delta_{+}$, $\gamma_{+}$ & light shift and width of the narrow dressed state \\
-G\_$\Omega$($E$) & propagator of the excited state dressed by a control of Rabi frequency $\Omega$, theory \\
+$G_{\Omega}$($E$) & propagator of the excited state dressed by a control of Rabi frequency $\Omega$, theory \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+symbol & meaning \\
+\midrule
 S($\delta$), $S_{0}$ & excitation rate of an atom in $|g_{1}\rangle$ by a weak probe, and its peak $S_{0} = \Omega_p^{2}/\Gamma$ without the control \\
 $\nu$ & offset of the probe frequency from its value at the optimum, in the Fano profile of each chapter \\
 $A_{-}$, $A_{+}$, $W$ & cooling and heating rates of the closed forms, and the relaxation rate $W = A_{-} - A_{+}$ \\
@@ -83,6 +91,10 @@ $f_{\mathrm{EOM}}$, $\beta$ & modulation frequency and modulation index of the e
 $f_A$ & frequency shift of the backward beam by the acousto-optic modulator \\
 $R$ & power of the backward beam at the atoms relative to that of the forward beam \\
 $J_n$ & Bessel function of the first kind of order $n$ \\
+$X$, $\varepsilon$ in Eqs.~\eqref{eq:14.1} and \eqref{eq:24.3} & extinction ratio of a beam in decibels, and the share $10^{-X/10}$ of its power in the opposite circular polarization \\
+$x_{02}$, $M$ & share of the light in the LP$_{02}$ mode, and mean number of other atoms in the site of an atom \\
+$c_R$, $n_{0}$, $n_{\varepsilon}$, $n_{02}$, $n_M$ & exponent and coefficients of the empirical formula for a measured apparatus, Eq.~\eqref{eq:24.3} \\
+$S_i$ & first-order Sobol index of the property $i$, its part in the variance of ln$\langle n\rangle$, Eq.~\eqref{eq:24.5} \\
 \bottomrule
 \end{tabularx}
 \end{center}

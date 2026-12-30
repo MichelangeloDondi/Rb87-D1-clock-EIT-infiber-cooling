@@ -6,6 +6,9 @@ Fig. 44.3 (images/fig3_detuning.png): <n> against the detuning for an atom at re
 Fig. 44.4 (images/fig4_across.png): the rate of cooling across the core for any axial frequency, with one control, with two and with a second probe.
 Fig. 44.5 (images/fig5_one_more.png): <n> of the clock pair with one more tone used in three ways, and its estimate against an error of the field."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -1,6 +1,8 @@
 """The clouds that several chapters compare, by name: the problem of each, its settings in the chapter that found them, and the sublevel in which its atoms start and end.
 
-    D2 tone        the design to build now, the clock pair on the D2 line with a second tone on the EOM (chapter 13)
+    D2 clock, EOM       the design to build now, the clock pair on the D2 line in the light of one EOM with every setting optimized (chapter 14)
+    D2 stretched, EOM   the stretched pair in the light of the same parts, optimized alike (chapter 14)
+    D2 tone        the design of chapter 13, the clock pair on the D2 line with a second tone on the EOM as this chapter found it
     D1             the clock pair on the D1 line without a pump (chapter 10)
     D1 laser       the same with a pump laser at 780 nm (chapter 12)
     D1 stretched   the stretched pair on the D1 line (chapter 17)
@@ -12,11 +14,12 @@ from functools import partial
 
 import numpy as np
 
-from . import d1, ensemble as EN, optimize as O, pumping as PU, stretched as ST
+from . import d1, ensemble as EN, optima as OP, optimize as O, pumping as PU, stretched as ST
 
 CHAPTERS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chapters")
 WEAK_LINE = ((1, -1), (0, 0), -15.0, 0.4)                          # on |1,-1> -> |0',0>: its transition, its detuning on the axis and its reduced Rabi frequency (MHz)
 STEPS = {"clock": (0.08, 0.1, 20.0, 15.0, 25.0, 0.0, 0.2, 5.0, 0.25), "stretched": (0.08, 0.1, 20.0, 15.0, 12.0, 0.0, 10.0, 3.0)}      # of a round of a search
+OPTIMIZED = ("D2 clock, EOM", "D2 stretched, EOM")                  # the names that core.optima gives to the light of one EOM on the D2 line, with the settings of chapter 14
 SEARCHED = {"D2 tone": (0, 1, 2, 3, 8), "D1": (0, 1, 2, 3, 6), "D1 laser": (0, 1, 2, 3, 8), "D1 stretched": (0, 1, 2, 3, 6, 7), "D2 stretched": (0, 1, 2, 3, 6, 7)}
 
 
@@ -25,6 +28,11 @@ def second():
     y = next(r["y"] for r in O.load(os.path.join(CHAPTERS, "17_stretched_pair", "results"), "own.json")["pairs"]["D2 stretched"] if r["extinction_dB"] is None)
     first = O.load(os.path.join(CHAPTERS, "17_stretched_pair", "results"), "final.json")["pairs"]["D2 along"]["x"]
     return np.array(y[:4] + list(first[4:6]) + y[4:6], float), (y[6], 10 ** y[7])
+
+
+def optimized(name):
+    """the settings that chapter 14 finds in pure light for a name of OPTIMIZED, in the order of core.optima.box"""
+    return next(r["y"] for r in O.load(os.path.join(CHAPTERS, "14_polarization", "results"), "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] is None)
 
 
 def line(name):
@@ -55,6 +63,10 @@ def problem(name, quick=False, every_path=None):
 
 
 def _problem(name, quick):
+    if name in OPTIMIZED:
+        if quick:
+            raise ValueError("the settings of chapter 14 hold for the whole tensor light shift")
+        return OP.point(name, optimized(name))[0]
     tensor = "diagonal" if quick and line(name) == "D2" else None
     if kind(name) == "stretched":
         return ST.StretchedProblem("along", line(name), tensor, coherent=not quick, pump=WEAK_LINE[:2] + second()[1] if name.endswith("50 G") else WEAK_LINE if line(name) == "D2" else None)
@@ -65,8 +77,23 @@ def _problem(name, quick):
     return EN.problem(line(name), tensor)
 
 
+def in_light(name, dB=None, angles=(0.0, 0.0), field_mG=0.0):
+    """the problem of a cloud of the D2 line in light of the extinction ratio dB, with the ellipses of the two beams at these angles (degrees), and in a field that errs by field_mG along its direction"""
+    more = dict(extinction_dB=dB, field_error_G=1e-3 * field_mG)
+    if kind(name) == "stretched":
+        y = optimized(name) if name in OPTIMIZED else None
+        pump = OP.WEAK["D2"] + (y[7], float(10 ** y[8])) if y else WEAK_LINE[:2] + second()[1] if name.endswith("50 G") else WEAK_LINE
+        return ST.StretchedProblem("along", "D2", None, phase_deg=2 * angles[0], pump=pump, **more)
+    p = PU.PumpProblem("D2", "eom", angles_deg=tuple(angles), **more)
+    if name in OPTIMIZED:
+        p.scheme, p.coherent = OP.scheme(name), True
+    return p
+
+
 def design(name):
     """the settings of the cloud in its chapter"""
+    if name in OPTIMIZED:
+        return OP.point(name, optimized(name))[1]
     read = lambda chapter, file="final.json": O.load(os.path.join(CHAPTERS, chapter, "results"), file)
     if name == "D1":
         return np.array(read("10_trajectories", "optimum.json")["refinement"]["x"], float)[:7]

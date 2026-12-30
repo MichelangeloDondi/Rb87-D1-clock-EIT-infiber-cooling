@@ -1,66 +1,11 @@
 {
- "n_10ms": 0.015485612190413146,
- "sem": 0.000971271091818677,
- "P0_10ms": 0.9852214989658881,
- "label": "%s, best lattice",
+ "n_window": 0.009091124064432136,
+ "sem": 0.0002550889064133693,
+ "P0_10ms": 0.9919720618168423,
+ "label": "%s at its minimum",
  "start": "default",
- "what": "D2 line, second tone on the EOM, in the lattice of the map where it cools best",
- "clouds": {
-  "D1 stretched": {
-   "study": {
-    "wavelength_nm": 1064.0,
-    "power_W": 0.5,
-    "depth_uK": 536.922776931213,
-    "n_window": 0.010627513583860219
-   },
-   "best": {
-    "wavelength_nm": 810.0,
-    "power_W": 0.25,
-    "depth_uK": 2213.2543035789777,
-    "n_window": 0.004431353122311389
-   }
-  },
-  "D1": {
-   "study": {
-    "wavelength_nm": 1064.0,
-    "power_W": 0.5,
-    "depth_uK": 536.922776931213,
-    "n_window": 0.01576510860843452
-   },
-   "best": {
-    "wavelength_nm": 810.0,
-    "power_W": 0.25,
-    "depth_uK": 2213.2543035789777,
-    "n_window": 0.00870716238463713
-   }
-  },
-  "D2 stretched": {
-   "study": {
-    "wavelength_nm": 1064.0,
-    "power_W": 0.5,
-    "depth_uK": 536.922776931213,
-    "n_window": 0.010048300409361149
-   },
-   "best": {
-    "wavelength_nm": 830.0,
-    "power_W": 0.25,
-    "depth_uK": 1180.5015231286318,
-    "n_window": 0.005364966855514972
-   }
-  },
-  "D2 tone": {
-   "study": {
-    "wavelength_nm": 1064.0,
-    "power_W": 0.5,
-    "depth_uK": 536.922776931213,
-    "n_window": 0.026596373028137756
-   },
-   "best": {
-    "wavelength_nm": 810.0,
-    "power_W": 0.125,
-    "depth_uK": 1106.6271517894888,
-    "n_window": 0.01604658246852959
-   }
-  }
- }
+ "what": "D2 line, clock pair, one laser with an EOM, in the lattice of the map where it cools best",
+ "wavelength_nm": 852.0,
+ "power_W": 0.4682,
+ "depth_uK": 1520.1037008225153
 }

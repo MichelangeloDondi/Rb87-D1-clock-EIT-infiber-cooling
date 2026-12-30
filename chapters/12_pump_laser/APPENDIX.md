@@ -22,7 +22,7 @@ The code names the strength of the pump by its reduced Rabi frequency, which the
 
 ## B. The photons that empty |1,0⟩ and |1,+1⟩
 
-[Chapter 12](README.md#a-pump-that-leaves-11-dark) follows an atom of |1,0⟩ or |1,+1⟩ under the pump alone. Let Q be the matrix of the probabilities that one pump photon takes the atom from one of these two sublevels to the other, or back to the same one. Let R′ be that of the probabilities that it takes the atom to one of the other six. The mean number of photons until the atom leaves, and the probability of each sublevel in which it then sits, are
+[Chapter 12](README.md#transition-and-dark-state-of-the-pump) follows an atom of |1,0⟩ or |1,+1⟩ under the pump alone. Let Q be the matrix of the probabilities that one pump photon takes the atom from one of these two sublevels to the other, or back to the same one. Let R′ be that of the probabilities that it takes the atom to one of the other six. The mean number of photons until the atom leaves, and the probability of each sublevel in which it then sits, are
 
 ```math
 N = (1 - Q)^{-1}\begin{pmatrix}1\\ 1\end{pmatrix}, \qquad P = (1 - Q)^{-1} R'. \qquad (12.2)

@@ -1,5 +1,5 @@
 {
- "n_10ms": 0.027619052945319328,
+ "n_10ms": 0.015574797067638778,
  "start": "default",
  "label": "%s, tuned",
  "what": "the design to build now after a tuning of 60 runs from errors in every knob, estimate",

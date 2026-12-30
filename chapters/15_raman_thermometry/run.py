@@ -28,7 +28,7 @@ from core.raman import (AREA_SCAN, BACKGROUND_POINTS, BIAS_LIMIT, BLUE_TRANSFER,
 RESULTS = os.path.join(HERE, "results")
 OPTIMUM = os.path.join(ROOT, "10_trajectories", "results", "optimum.json")
 WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
-SPECTRA = (("D2", "second tone, clock field"), ("D1", "no pump, near zero field"))          # the design to build now and the model system
+SPECTRA = (("D2", "second tone, clock field"), ("D1", "no pump, near zero field"))          # the design of chapter 13 and the model system
 
 
 def design():
@@ -227,8 +227,13 @@ def clouds():
         rows.append(dict(line=line, name=name, nbar=q["n_10ms"], sem=q["sem"], share=g["pop"], nbar_1m1=g["n"], nbar_R=read["nbar_R"], moving_over_held=moving, delayed_over_now=delayed,
                          atoms_per_point=float((count["sigma_unit"] / (PRECISION * count["nbar_R"])) ** 2)))
     write("clouds.json", dict(pulse_area=A, moving_atoms=MOVING_ATOMS, delay_us=DELAY_US, rows=rows))
-    now = next(r for r in rows if (r["line"], r["name"]) == SPECTRA[0])                     # the row of the README
-    write("headline.json", dict(n_10ms=now["nbar_R"], label="reads %s", start="default", what="the Raman reading of the D2 line, second tone on the EOM"))
+    headline()
+
+
+def headline():
+    """what the pulse reads over <n> of all the atoms, for the map of the chapters"""
+    now = next(r for r in O.load(RESULTS, "clouds.json")["rows"] if (r["line"], r["name"]) == SPECTRA[0])
+    O.save(RESULTS, "headline.json", dict(n_10ms=now["nbar_R"], over=now["nbar_R"] / now["nbar"], label="reads %.1f ⟨n⟩" % (now["nbar_R"] / now["nbar"]), start="default", what="the Raman reading over <n> of all the atoms, D2 line, the design of chapter 13"))
 
 
 SCAN_KHZ = np.arange(-360.0, 361.0, 6.0)
@@ -259,7 +264,7 @@ def write(name, out):
         f.write("\n")
 
 
-STAGES = dict(design=design, clouds=clouds, spectra=spectra)
+STAGES = dict(design=design, clouds=clouds, spectra=spectra, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

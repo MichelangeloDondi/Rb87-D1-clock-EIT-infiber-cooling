@@ -1,9 +1,9 @@
 {
- "n_10ms": 0.0412278776181301,
- "sem": 0.0008003733423944219,
+ "n_window": 0.021921738670509113,
+ "sem": 0.0034133659979176697,
  "label": "%s, 10\u2074 atoms",
  "start": "default",
- "what": "D2 line, second tone on the EOM, in a cloud of 10^4 atoms",
+ "what": "D2 line, clock pair with one EOM, in a cloud of 10^4 atoms, every setting optimized for it",
  "atoms": 10000.0,
  "partners": 1.3643129929427558,
  "clouds": {

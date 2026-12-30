@@ -8,7 +8,7 @@ This page tests the model of the study, from one command that takes a minute to 
 
 *__Fig. 1. The model.__ The light, the atom and the lattice site give the couplings of an atom at every distance from the axis. Each atom then crosses the core as a quantum trajectory, and the mean over a thermal cloud is ⟨n⟩. Every step names its equation and its files in [`core/`](../core/README.md).*
 
-## One command
+## Simulation of one apparatus
 
 ```bash
 .venv/bin/python simulate.py --purity 10
@@ -54,7 +54,7 @@ in the laboratory:
   the field                4.39 G along the fiber
 ```
 
-## Whether the light is the best one
+## Test of the optimum
 
 A search ends in the nearest minimum, so that its result depends on the settings that it starts from. This command tests the light of the study:
 
@@ -73,7 +73,7 @@ elsewhere  1024 other settings tried, of which 784 cool. Searches from the best 
 
 The sixth of these settings is a field of 27 G. [Chapter 14](../chapters/14_polarization/README.md#the-field-as-a-remedy) follows this minimum to the light for 25 G, which `--high-field` takes. With `--high-field` the same test finds no lower end. The [validation of chapter 14](../chapters/14_polarization/VALIDATION.md#e-searches-from-other-settings) holds such searches for every configuration, and others that start from further fields and pumps.
 
-## The whole experiment in one command
+## Simulation of the experiment
 
 ```bash
 .venv/bin/python experiment.py
@@ -109,9 +109,9 @@ for any share of the atoms that a sweep moves. The lattice heats the atoms until
 
 At 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the counts give <!--v:run_read_20-->0.039 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_n_15-->0.049 ± 0.002<!--/v--> and <!--v:run_read_15-->0.045 ± 0.002<!--/v-->, and at 10 dB <!--v:run_n_10-->0.086 ± 0.002<!--/v--> and <!--v:run_read_10-->0.068 ± 0.003<!--/v-->.
 
-The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. With partners a model factor corrects them to <!--v:run_true_20-->0.043 ± 0.002<!--/v--> and <!--v:run_true_10-->0.085 ± 0.004<!--/v--> ([chapter 45](../chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run)). [The measurement](MEASUREMENT.md#from-a-reading-to-a-claim) compares this ratio with two that need no factor.
+The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. With partners a model factor corrects them to <!--v:run_true_20-->0.043 ± 0.002<!--/v--> and <!--v:run_true_10-->0.085 ± 0.004<!--/v--> ([chapter 45](../chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run)). [The measurement](MEASUREMENT.md#second-reading-and-statistical-claims) compares this ratio with two that need no factor.
 
-## One program to read from top to bottom
+## Minimal program
 
 [`minimal.py`](../minimal.py) solves the smallest version of the problem with NumPy alone and without `core/`. An atom of three levels oscillates in a harmonic site, and 80 lines hold its master equation, the stationary state and the cooling:
 
@@ -143,7 +143,7 @@ The model takes the light of each experiment as the paper states it, and no para
 
 Two values of ⟨n⟩ disagree. In a flat lattice in free space the model ends <!--v:ex_flat-->4 to 7<!--/v--> times above the measured ⟨n⟩. The experiment lowered its probe at the end, which the model leaves out, and quotes the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion ended well above the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are the next step.
 
-## From a number to its source
+## Sources of the numbers
 
 [`sources.py`](../sources.py) names the file of results behind every computed number of a page, and the command that computes this file:
 
@@ -161,11 +161,11 @@ hed pair to 0.0064, and independent tones with one more bring them to  >0.0049< 
 
 The programs write these numbers into the pages, and a check refuses a page whose number differs from the results.
 
-## From an equation to its function
+## Functions of the equations
 
 [The model](MODEL.md) states every equation from the light to the mean over the cloud on one page, with the chapter that derives it and the function that computes it.
 
-## The complete checks
+## Complete checks
 
 ```bash
 .venv/bin/python run_checks.py
@@ -173,6 +173,6 @@ The programs write these numbers into the pages, and a check refuses a page whos
 
 The checks recompute ⟨n⟩ at the stored optima, repeat the tests of `core/` and compare every page and figure with the results. They take between 20 minutes and an hour. `run_checks.py 14` runs those of one chapter. They also run on Linux and on Windows at every change of the repository. [Reproduction](REPRODUCTION.md) gives the time and the memory of a full computation of each chapter.
 
-## What the tests leave open
+## Limits of the tests
 
 The tests compare programs and published light. The atoms in the core and the light that reaches them have to be measured in the apparatus itself. [The open questions](OPEN_QUESTIONS.md#in-the-apparatus) begin with these measurements. [Limitations](LIMITATIONS.md#main-assumptions) gives the weight of each of them on ⟨n⟩, and [the approximations](LIMITATIONS.md#approximations-and-initial-temperatures) those of the model.

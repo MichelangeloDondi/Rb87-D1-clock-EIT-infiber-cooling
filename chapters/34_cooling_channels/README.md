@@ -8,7 +8,7 @@ The light of the earlier chapters cools through one Λ system. Its control shift
 
 On the D1 line a second probe lowers ⟨n⟩ of the clock pair from <!--v:n_clock_d1-->0.014<!--/v--> to <!--v:n_both_d1-->0.0074<!--/v-->. The stretched pair alone reaches <!--v:n_stretched_d1-->0.0093<!--/v--> there. On the D2 line the stretched pair alone stays the best, and the search turns every further tone off. A second control helps only through F′ = 1 of the D1 line, and a third one adds nothing.
 
-## Which channels exist
+## Available cooling channels
 
 ![The light of two channels, the clock pair and the stretched pair with one control and two probes](images/fig1_scheme.png)
 
@@ -66,7 +66,7 @@ The second channel uses |2,−1⟩, which moves with the field against |1,−1�
 
 With settings optimized for a field that scatters by 20 mG the two clouds with two channels end at <!--v:n_both_d1_mG20-->0.011<!--/v--> and <!--v:n_mirror_d1_mG20-->0.0095<!--/v-->, below the clock pair at <!--v:n_clock_d1-->0.014<!--/v--> (Fig. 34.4b). At 20 dB they end at <!--v:n_both_d1_20dB-->0.0082<!--/v--> and <!--v:n_mirror_d1_20dB-->0.0090<!--/v-->. Two channels are the best EIT cooling of the D1 line under each of these conditions. With several atoms in a site the two probes on |1,−1⟩ end at <!--v:n_both_1.4-->0.015<!--/v--> in a cloud of 10⁴ atoms and at <!--v:n_both_14-->0.050<!--/v--> in one of 10⁵, with light optimized for their collisions.
 
-## A tone that shifts the two sublevels
+## Light shift by a further tone
 
 ![The narrow resonance of the clock pair of the D1 line with a shifting tone beside the red sideband, its cooling rate across the core, and the mean occupation of the pairs without and with the tone](images/fig5_shifting.png)
 

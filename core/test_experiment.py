@@ -1,6 +1,9 @@
 """Test of the steps of experiment.py that core/experiment.py adds to the shared models: the noise of the lattice phase adds the stated number of quanta per second, during the cooling and between the cooling and the sweep, the draws from
 the state of an atom follow its populations, and the analysis of ideal counts gives the ratio of the excited atoms to those in the ground level at the end of the cooling. core/test_programs.py runs the whole program."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from types import SimpleNamespace                                       # noqa: E402

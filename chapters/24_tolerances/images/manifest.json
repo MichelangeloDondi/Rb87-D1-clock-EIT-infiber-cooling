@@ -1,12 +1,19 @@
 {
- "fig1_knobs": {},
- "fig2_resonances": {},
- "fig3_tuning": {},
- "fig4_apparatus": {},
- "fig5_optimized": {
-  "../results/optimized.json": "90ac59284b0456424e0d077ce34afa7149c557a2621b3061a050cda5728af882"
+ "fig1_knobs": {
+  "../results/knobs.json": "e65275d00997ca6bba711b8417741079706a4150b46f3019ed54cd62e7b1957a"
  },
- "fig6_drives": {
+ "fig2_resonances": {
+  "../results/knobs.json": "e65275d00997ca6bba711b8417741079706a4150b46f3019ed54cd62e7b1957a"
+ },
+ "fig3_apparatus": {
+  "../results/law.json": "61c60b8b462684e6fa68b752601e36777535e37c48446b58a06b8a5e6435b277",
+  "../results/optimized.json": "90ac59284b0456424e0d077ce34afa7149c557a2621b3061a050cda5728af882",
+  "../results/unchanged.json": "b5f34422d020c2dbd4a3625dd961cba5a4fd9a8b91203faa16bf72646d947078"
+ },
+ "fig4_law": {
+  "../results/law.json": "61c60b8b462684e6fa68b752601e36777535e37c48446b58a06b8a5e6435b277"
+ },
+ "fig5_drives": {
   "../results/drives.json": "a8a864989ad90a5fdce6efc5de25376a4a5e99637b4cf5614531755ce0b856d0",
   "../results/now.json": "97738a25ca52f224b06a517ae7320f49487c2123e3c82d77aa7d493794b410f5"
  }

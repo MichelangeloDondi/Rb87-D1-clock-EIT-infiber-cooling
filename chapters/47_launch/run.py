@@ -6,20 +6,40 @@
                                                          estimate against the size of the iris. Three hours on eight cores
     python run.py displaced     results/displaced.json   the same pair with the launch of the cooling light beside the axis: the estimate against the displacement for two images of the returned light, clouds on the
                                                          axis and for two displacements, and one cloud in cooling beams of equal profiles. Two hours on eight cores
+    python run.py sets          results/sets.json        the same pair in the 32 likely sets of conditions of chapter 24 with an iris of fixed size for every beam and with all the light in LP01, the light searched again for each.
+                                                         Four hours on eight cores
     python run.py headline      results/headline.json    the mean of the clouds with an iris for every beam, for the map of the chapters
 
 The light is that for one mode (chapter 14), in pure light with half of it returned. The returned beam is the image of the end of the fiber near the atoms, as the double pass through the acousto-optic modulator makes it. Every
 part is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 8). A process of the clouds of displaced takes 1.1 GB of memory."""
+import contextlib
+import importlib.util
+import io
+import json
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import get_context
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
+
+
+def tolerances():
+    """the program of chapter 24. In a process with an apparatus in APPARATUS_DRAW it sets the lattice and the start of this apparatus, before core loads"""
+    spec = importlib.util.spec_from_file_location("tolerances_run", os.path.join(ROOT, "chapters", "24_tolerances", "run.py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+TOLERANCES = tolerances() if "APPARATUS_DRAW" in os.environ else None
 import numpy as np                                                 # noqa: E402
 from scipy.integrate import trapezoid                              # noqa: E402
 from scipy.special import erfinv, j0, jn_zeros                     # noqa: E402
@@ -39,6 +59,9 @@ SIZES = (0.92, 0.95, 0.97, 1.0, 1.03, 1.05, 1.08)                  # the radius 
 SHIFTS_UM, FOLLOWED_UM = (0.0, 0.5, 1.0, 2.0, 3.0), (0.0, 1.0, 2.0)          # displacements of the focus, and those of the clouds
 IMAGES = ("same side", "opposite side")                            # where the returned light of a point of the fiber end arrives: a cat's eye returns it to the point, a flat mirror behind one lens to the opposite one
 EQUAL, DEEPER_MM = "equal profiles", 7.74                          # two tests: both cooling beams with the profile of the forward one, and the cloud one beat length of LP11 below the end, where a cat's eye gives both beams the same center
+
+
+SET_ATOMS, SET_PLACES, SPREAD_MM = 896, (16, 4), 23.2             # of the stage sets: the atoms of a cloud, the places along it with the irises and with LP01 alone, and the range of the lengths of the fiber beyond 1.5 m
 
 
 def settings():
@@ -215,6 +238,65 @@ def displaced():
     O.save(RESULTS, "displaced.json", dict(name=NAME, lengths_mm=LENGTHS_MM, places=PLACES, atoms=EACH_BESIDE * PLACES, rows=rows, tests=tests, clouds=clouds))
 
 
+class Kept(Centered):
+    """the light of centered beams whose irises have the best size for the mode of config.py, in a core grown times as wide"""
+
+    def __init__(self, what, length_mm, grown):
+        super().__init__(what, length_mm, "iris")
+        self.grown = grown
+
+    def __repr__(self):
+        return "fixed iris, core %.4f, " % self.grown + super().__repr__()
+
+    def __call__(self, k):
+        up, down = self.length_mm - self.below_mm - height(k), self.below_mm + height(k)
+        edge = lambda nm: (LATTICE_EDGE * self.grown, LATTICE_RADIUS / LATTICE_EDGE, self.modes, 0.0, nm) if nm > 1000 else (EDGE * self.grown, RADIUS / EDGE, self.modes)
+        beam = lambda nm, way: M.further(M.Several(tuple(M.of_iris(*edge(nm)))), nm, way)
+        if self.what == "lattice":
+            return M.Crossed(beam(1064.0, up), beam(1064.0, down))
+        return beam(780.24, up if self.what == "forward" else self.length_mm + down)
+
+
+def one_set():
+    """in a process of its own: the light searched for one apparatus with all the light in LP01, the cloud behind the irises and the one in LP01 alone, as one line of JSON"""
+    from core.collisions import Partners
+    q, said = TOLERANCES.DRAW, io.StringIO()
+    with contextlib.redirect_stdout(said):
+        TOLERANCES.optimized_case()
+    found = json.loads(said.getvalue().strip().splitlines()[-1])
+    p, x = TOLERANCES.own_problem(NAME, found["y"], q, 0.0)
+    p.partners = Partners(q["partners"], q["T_uK"]) if q["partners"] else None
+    grown = q["radius_um"] / 19.0
+    shares = M.shares_of(M.of_iris(EDGE * grown, RADIUS / EDGE, 24))
+    out = dict(y=found["y"], estimate=found["estimate"], start=found["start"], outside=float(1 - shares[0] / shares.sum()))
+    for tag, light, places_along in (("iris", [Kept(what, q["length_mm"], grown) for what in ("lattice", "forward", "returned")], SET_PLACES[0]), ("alone", (0.0, 0.0), SET_PLACES[1])):
+        s = M.evaluate([(p, x, *light)], SET_ATOMS, "iris sets", TOLERANCES._Serial(), dict(TOLERANCES.NUMERICS, levels=24), places_along, (1, -1))[0]
+        out[tag] = {k: s[k] for k in ("n_window", "sem_window", "lost_10ms", "P0")}
+    print(json.dumps(out))
+
+
+def sets():
+    t = tolerances()
+    name = "87 " + NAME
+    drawn, known = t.draws(), O.load(t.RESULTS, "optimized.json")["clouds"][name]          # drawn once, before the threads start: the Sobol sequence of scipy is not made for several threads
+
+    def of(k):
+        q = dict(drawn[k], share=0.0, scatter_mG=t.SCATTER_OWN_MG, isotope="87", cloud=NAME, rounds=8, cloudless=True, length_mm=1500.0 + SPREAD_MM * ((0.5 + 0.6180339887 * k) % 1.0))
+
+        def compute():
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "one_set"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(q, starts=[known[str(k)]["y"]] + t.own_starts(name, q)[:4]))))
+            if r.returncode:
+                raise RuntimeError("the set %d failed" % k)
+            return json.loads(r.stdout.strip().splitlines()[-1])
+        s = keep.unit(UNITS, "set_%02d" % k, [q, SET_ATOMS, SET_PLACES, EDGE, RADIUS, LATTICE_EDGE, LATTICE_RADIUS, BELOW_MM, RMS_MM], compute)
+        print("set %2d: %.4f +- %.4f behind the irises, %.4f +- %.4f in LP01 alone, %.4f with %.1f percent in LP02" % (k, s["iris"]["n_window"], s["iris"]["sem_window"], s["alone"]["n_window"], s["alone"]["sem_window"], known[str(k)]["n_window"],
+              100 * known[str(k)]["share"]), flush=True)
+        return dict(set=k, length_mm=q["length_mm"], radius_um=q["radius_um"], **s, before=dict({n: known[str(k)][n] for n in ("n_window", "sem_window")}, share=known[str(k)]["share"]))
+    with ThreadPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(of, range(len(drawn))))
+    O.save(RESULTS, "sets.json", dict(name=NAME, atoms=SET_ATOMS, rows=rows))
+
+
 def headline():
     """the clock pair behind the irises with the focus on the axis, over the five lengths, for the map of the chapters"""
     rows = [r for r in O.load(RESULTS, "displaced.json")["clouds"] if r["um"] == 0]
@@ -222,9 +304,12 @@ def headline():
                                           what="D2 line, clock pair with one EOM, an iris in front of the launch lens of every beam, mean over five lengths of the fiber, moving clouds, 7 to 10 ms"))
 
 
-STAGES = dict(optics=optics, centered=centered, displaced=displaced, headline=headline)
+STAGES = dict(optics=optics, centered=centered, displaced=displaced, sets=sets, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["one_set"]:
+        one_set()
+        sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

@@ -5,9 +5,9 @@
     python run.py cause         results/cause.json     the clouds at 852 nm with the polarizabilities of 1064 nm, and with its wave number
     python run.py searched      results/searched.json  the clouds at 852 nm with the settings searched again, at the depth of the design
     python run.py deeper        results/deeper.json    the same at the power of the design, from the settings of the stage searched
-    python run.py rest          results/rest.json      atoms at rest at several distances from the axis, with the design to build now at 1064 nm and at 852 nm, before and after the
+    python run.py rest          results/rest.json      atoms at rest at several distances from the axis, with the design of chapter 13 at 1064 nm and at 852 nm, before and after the
                                                          search, from the master equation of the site
-    python run.py headline      results/headline.json  the cloud of the design to build now in this lattice, for the first page
+    python run.py headline      results/headline.json  the cloud of the design of chapter 13 in this lattice, for the first page
 
 The wavelength and the power of the lattice are parameters of config.py. Every lattice has a process of its own, which sets them before core loads. The clouds are those of
 core.clouds, in the model of the final clouds. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10)."""
@@ -158,8 +158,10 @@ def rest(name="D2 tone"):
 
 
 def headline():
-    q = next(r for r in O.load(RESULTS, "searched.json")["rows"] if "D2 tone" in r["clouds"])["clouds"]["D2 tone"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s at %.0f nm" % BEST_NM, start="default", what="D2 line, second tone on the EOM, in a lattice at %.0f nm" % BEST_NM))
+    """the clock pair in the light of one EOM at the wavelength BEST_NM and the depth of the study, with every setting optimized there (chapter 28), for the map of the chapters"""
+    rows = [r for r in O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "equal.json")["rows"] if (r["name"], r["wavelength_nm"]) == ("D2 clock, EOM", BEST_NM)]
+    q = min(rows, key=lambda r: abs(r["depth_uK"] - trap.depth_uK()))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%%s at %.0f nm" % BEST_NM, start="default", what="D2 line, clock pair with one EOM, in a lattice at %.0f nm with the depth of the study, every setting optimized" % BEST_NM))
 
 
 STAGES = dict(held=held, cause=cause, searched=searched, deeper=deeper, rest=rest, headline=headline)

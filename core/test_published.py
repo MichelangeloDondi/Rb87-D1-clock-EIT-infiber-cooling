@@ -1,6 +1,9 @@
 """The independent master equations of core.published against the study: the stationary state of chapter 6 with ten axial levels. checks.py of chapter 1 compares that of
 chapter 1 and the two published results."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
