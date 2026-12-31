@@ -21,7 +21,7 @@ The design and the apparatus:
 
 Applications and extensions:
 
-- [Applications](APPLICATIONS.md): the gain from the axial ground level in hollow-core fibers and the trade-off of each use.
+- [Applications](APPLICATIONS.md): the gain from the axial ground level in hollow-core fibers and the limit of each use.
 - [Open questions](OPEN_QUESTIONS.md): eleven of them, each with the place to begin.
 - [Reproduction](REPRODUCTION.md): how to recompute every chapter, with its time and memory.
 - [Index](INDEX.md): every figure of the chapters and the pages that answer common questions.

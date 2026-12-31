@@ -40,15 +40,13 @@ The reference run is a second estimate of ⟨n⟩ after 10 ms at the optimum. It
 
 ## Losses and the highest levels
 
-A site on the axis binds <!--v:loss_bound-->48<!--/v--> axial levels. The model keeps the <!--v:loss_kept-->46<!--/v--> that converge in its basis of <!--v:loss_basis0-->240<!--/v--> oscillator states, and an atom above them counts as lost. The table compares the cloud with one whose basis of <!--v:loss_basis-->480<!--/v--> states holds every bound level, on the same atoms with the same random numbers. It also follows the cloud without the cooling light.
+A site on the axis binds <!--v:loss_bound-->48<!--/v--> axial levels. The model keeps the <!--v:loss_kept-->46<!--/v--> that converge in its basis of <!--v:loss_basis0-->240<!--/v--> oscillator states, and an atom above them counts as lost. A second cloud has a basis of <!--v:loss_basis-->480<!--/v--> states, which holds every bound level. It has the same atoms and the same random numbers. A third one follows the atoms without the cooling light.
 
-<!-- begin losses -->
-| cloud | trajectories | ⟨n⟩ after 10 ms | atoms lost (percent) | on the wall | into a shallower site | by a recoil |
-|---|---|---|---|---|---|---|
-| as in this chapter | 10137 | (1.71 ± 0.09) × 10⁻² | 1.95 | 0.71 | 1.16 | 0.08 |
-| every bound level | 10137 | (1.75 ± 0.09) × 10⁻² | 1.95 | 0.75 | 1.12 | 0.08 |
-| without the cooling light | 2960 | 2.36 | 1.10 | 0.01 | 1.09 | 0.00 |
-<!-- end losses -->
+![Atoms lost within 10 ms with the cooling light and without it, by the way in which they are lost](images/figV3_losses.png)
+
+*__Fig. V10.3. Losses.__ Simulated share of the atoms that is lost within 10 ms with the cooling light and without it, with its statistical error. An atom is lost in a site that no longer binds its axial level, on the wall of the core or through a recoil above the bound levels.*
+
+Of the <!--v:loss_atoms-->10,137<!--/v--> trajectories of this chapter <!--v:loss_all-->1.9<!--/v--> percent are lost within 10 ms (Fig. V10.3). The atoms that enter a site which no longer binds their level are <!--v:loss_spill-->1.2<!--/v--> percent, those that reach the wall <!--v:loss_wall-->0.7<!--/v--> and those that a recoil lifts above the bound levels <!--v:loss_recoil-->0.1<!--/v-->.
 
 With every bound level ⟨n⟩ changes by <!--v:loss_change-->(+0.04 ± 0.08) × 10⁻²<!--/v--> and the atoms lost by <!--v:loss_moved-->0.00<!--/v--> percentage points. Without the light <!--v:loss_dark-->1.1<!--/v--> percent of the atoms are lost in the same time. These are hot atoms that move outward, where the site is shallower and no longer binds their axial level. The light therefore adds about <!--v:loss_light-->0.8<!--/v--> percentage points.
 

@@ -5,9 +5,9 @@
 Fig. 38.1 (images/fig1_ramps.png): the power and the frequency of each tone against the time, for both pairs of the D2 line.
 Fig. 38.2 (images/fig2_held.png): the light of the start and that of the end held, against the ramp between them.
 Fig. 38.3 (images/fig3_time.png): <n> of the moving clouds in constant and in changing light from three initial temperatures.
-Fig. 38.4 (images/fig4_knobs.png): the programs of a few knobs of the laboratory.
+Fig. 38.4 (images/fig4_parameters.png): the programs of a few parameters of the laboratory.
 Fig. 38.5 (images/fig5_gains.png): what a program gains in each light, and with several atoms in a site.
-Fig. 38.6 (images/fig6_servo.png): <n> with one knob of the laboratory off.
+Fig. 38.6 (images/fig6_servo.png): <n> with one parameter of the laboratory off.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -26,7 +26,7 @@ from core import figures, free as F, optimize as O, overview, pages, style      
 CHAPTER, ROOT = 38, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "clouds", "frozen", "held", "lab", "robust", "servo", "shared", "tests", "design", "aom")
+FILES = ("searches", "clouds", "frozen", "held", "lab", "servo", "shared", "tests", "design", "aom")
 SCHEMES = {"D2 clock": F.clock(2), "D2 stretched": F.stretched(), "D1 two probes": F.clock(2, second=True), "D1 stretched": F.stretched()}
 SAID = {"D2 clock": "D2 line, clock pair", "D2 stretched": "D2 line, stretched pair", "D1 two probes": "D1 line, two probes", "D1 stretched": "D1 line, stretched pair",
         "modulators": "clock pair with the EOM", "pair of the modulators": "stretched pair with the EOM"}
@@ -123,7 +123,7 @@ PROGRAMS = (("constant", "constant light"), ("laser", "frequency of the laser"),
 
 
 def program_rows(d, case, start):
-    """[(name, estimate, mean cloud or None)] of constant light, of the programs of a few knobs and of that of every setting"""
+    """[(name, estimate, mean cloud or None)] of constant light, of the programs of a few parameters and of that of every setting"""
     s, clouds, lab = d["searches"][case][start], d["clouds"].get(case, {}), d["lab"].get(case, {})
     out = []
     for name, _ in PROGRAMS:
@@ -136,8 +136,8 @@ def program_rows(d, case, start):
     return out
 
 
-def knobs_figure(d):
-    """<n> with programs of a few knobs, in moving clouds and in the estimate, for both pairs of the D2 line"""
+def parameters_figure(d):
+    """<n> with programs of a few parameters, in moving clouds and in the estimate, for both pairs of the D2 line"""
     cases = [c for c in ("D2 stretched", "D2 clock") if c in d["lab"]]
     fig, axs = style.figure("two", 7.4, ncols=len(cases), sharey=True, squeeze=False)
     fig.subplots_adjust(left=0.225, right=0.985, bottom=0.145, top=0.83, wspace=0.06)
@@ -159,7 +159,7 @@ def knobs_figure(d):
         style.panel(ax, letter, x=0.0, y=1.02)
     figures.row_names(axs[0, 0], range(len(PROGRAMS)), [q for _, q in PROGRAMS])
     fig.legend(*axs[0, 0].get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
-    figures.save(fig, IMAGES, "fig4_knobs", path("lab", "searches", "clouds"))
+    figures.save(fig, IMAGES, "fig4_parameters", path("lab", "searches", "clouds"))
 
 
 GAINS = {"D2 stretched": "stretched pair,\nfree tones, D2 line", "D2 clock": "clock pair,\nfree tones, D2 line", "pair of the modulators": "stretched pair in 50 G,\nEOM, D2 line", "modulators": "clock pair,\nEOM, D2 line",
@@ -217,19 +217,19 @@ FOUR = {"end": ("pulses on |1,−1⟩", "#882255", "o", "-"), "m = 0": ("pulses 
 
 
 def servo_figure(d):
-    """<n> of the four schemes with one knob of the laboratory off, over that with exact light, at 20 dB"""
+    """<n> of the four schemes with one parameter of the laboratory off, over that with exact light, at 20 dB"""
     fig, axs = style.figure("two", 9.8, nrows=2, ncols=3, sharey=True)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.115, top=0.89, wspace=0.08, hspace=0.58)
     s = d["servo"]
-    for ax, (knob, said, scale), letter in zip(axs.flat, ERRORS, "abcdef"):
-        q = s["knobs"][knob]
+    for ax, (parameter, said, scale), letter in zip(axs.flat, ERRORS, "abcdef"):
+        q = s["parameters"][parameter]
         for name, (label, color, marker, ls) in FOUR.items():
             x = [scale * v for v in q["offset"]] + [0.0]
             y = [np.nan if v is None else v / s["exact"][name] for v in q["n"][name]] + [1.0]
             order = np.argsort(x)
             ax.plot(np.array(x)[order], np.array(y)[order], color=color, marker=marker, ls=ls, ms=3.6, lw=style.DATA_PT, label=label)
         ax.axhline(1, color=style.FRAME, lw=0.5, zorder=0)
-        ax.set(yscale="log", ylim=(0.8, 5), xlabel=said, yticks=[1, 2, 4], yticklabels=["1", "2", "4"], xticks=[scale * v for v in q["offset"] if scale == 100 or abs(v) != 5 or knob == "laser"] + [0])
+        ax.set(yscale="log", ylim=(0.8, 5), xlabel=said, yticks=[1, 2, 4], yticklabels=["1", "2", "4"], xticks=[scale * v for v in q["offset"] if scale == 100 or abs(v) != 5 or parameter == "laser"] + [0])
         ax.minorticks_off()
         style.panel(ax, letter, x=0.0, y=1.02)
     for ax in axs[:, 0]:
@@ -299,7 +299,7 @@ def page_values(d):
         if "tests" in d:
             v.update({"zero_" + k: two(d["tests"][case]["zero"]["n_window"]), "fine_" + k: two(d["tests"][case]["fine"]["n_window"]), "same_c_" + k: two(d["tests"][case].get("constant", d["clouds"][case]["default, constant"])["n_window"]), "same_r_" + k: two(d["tests"][case].get("ramp", d["clouds"][case]["default, ramp"])["n_window"]), "known_" + k: two(d["tests"]["known"][case]["default"])})
     brief = {"laser": "chirp", "probe power": "probe", "laser and probe": "laser", "laser, probe and control": "three", "powers of probe and pumps": "pumps"}
-    for case, rows in d.get("lab", {}).items():                    # the programs of a few knobs: <n> of the clouds, the estimates, and the knobs at the start
+    for case, rows in d.get("lab", {}).items():                    # the programs of a few parameters: <n> of the clouds, the estimates, and the parameters at the start
         for name, q in rows.items():
             start, name = name.split(", ", 1)
             if start != "default" or name not in brief:
@@ -308,7 +308,7 @@ def page_values(d):
             if "cloud" in q:
                 v["lab_" + k] = two(q["cloud"]["n_window"])
             v.update({"labe_" + k: two(q["n"]), "labp_" + k: "%.0f" % np.exp(q["y"][1]), "labl_" + k: "%.0f" % abs(q["y"][0]), "labc_" + k: "%.0f" % (100 * abs(np.exp(q["y"][5]) - 1)), "labt_" + k: "%.1f" % q["tau_ms"], "labf_" + k: "%.0f" % abs(q["y"][2])})
-    if "frozen" in d:                                              # what one setting held at its last value costs
+    if "frozen" in d:                                              # the effect of one setting held at its last value
         cost = lambda case, start: {n: w / d["frozen"][case][start]["ramp"] for n, w in zip(d["frozen"][case][start]["names"], d["frozen"][case][start]["without"])}
         three = [100 * (w - 1) for n, w in cost("D2 stretched", "default").items() if w > 1.1]
         v.update(hold_repumper_clock="%.1f" % max(cost("D2 clock", "default").values()), hold_repumper_clock_hot="%.0f" % max(cost("D2 clock", "hotter").values()), hold_stretched="%.0f to %.0f" % (min(three), max(three)))
@@ -333,8 +333,8 @@ def page_values(d):
         v.update({"sh_" + n: two(q[k]["cloud"]["n_window"]) for n, k in (("c1", "constant, alone"), ("r1", "ramp, alone"), ("c", "constant, together"), ("r", "ramp, together")) if "cloud" in q[k]})
     if "servo" in d:
         s = d["servo"]
-        off = lambda knob, scheme, low, high: [q / s["exact"][scheme] for x, q in zip(s["knobs"][knob]["offset"], s["knobs"][knob]["n"][scheme]) if low <= abs(x) <= high]
-        most = lambda knobs, schemes, low, high: max(abs(q - 1) for k in knobs for n in schemes for q in off(k, n, low, high))
+        off = lambda parameter, scheme, low, high: [q / s["exact"][scheme] for x, q in zip(s["parameters"][parameter]["offset"], s["parameters"][parameter]["n"][scheme]) if low <= abs(x) <= high]
+        most = lambda parameters, schemes, low, high: max(abs(q - 1) for k in parameters for n in schemes for q in off(k, n, low, high))
         pair = lambda q: "%.1f to %.1f" % (min(q), max(q))
         v.update(err_lattice="%.0f" % (100 * most(("lattice",), FOUR, 0, 1)), err_weak="%.0f" % (100 * most(("second", "third"), ("D2 clock 2", "D2 stretched"), 0.1, 0.1)), err_control=pair(off("first", "D2 clock 2", 0.1, 0.1)),
                  err_repumper=pair(off("fourth", "D2 clock 2", 0.1, 0.1)), err_common="%.0f" % (100 * most(("all",), ("D2 clock 2",), 0.1, 0.1)), err_laser_2="%.0f" % (100 * most(("laser",), FOUR, 2, 2)),
@@ -353,7 +353,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"ramps": (ramps_figure, ("searches",)), "time": (time_figure, ("clouds",)), "held": (held_figure, ("held",)), "knobs": (knobs_figure, ("lab", "searches", "clouds")),
+FIGURES = {"ramps": (ramps_figure, ("searches",)), "time": (time_figure, ("clouds",)), "held": (held_figure, ("held",)), "parameters": (parameters_figure, ("lab", "searches", "clouds")),
            "servo": (servo_figure, ("servo",)), "gains": (gains_figure, ("clouds", "shared")), "aom": (aom_figure, ("aom",))}
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@
 
 ## A. Local parameters
 
-An atom at the distance r from the fiber axis sees the intensity profile p(r) = J₀²(j₀₁r/a_c) of the LP01 mode in the lattice and in every cooling beam. Here a_c is the radius of that profile, as in chapter 1 ([`core/trap.py`](../../core/trap.py)). Its lattice site is that of a lattice of p(r) times the power, with
+An atom at the distance r from the fiber axis experiences the intensity profile p(r) = J₀²(j₀₁r/a_c) of the LP01 mode in the lattice and in every cooling beam. Here a_c is the radius of that profile, as in chapter 1 ([`core/trap.py`](../../core/trap.py)). Its lattice site is that of a lattice of p(r) times the power, with
 
 ```math
 U(r) = U p(r), \qquad \omega_z(r) = \omega_z p(r)^{1/2}, \qquad \eta(r) = \eta p(r)^{-1/4}.

@@ -24,7 +24,7 @@ from core import constants as C, curves, figures, free as F, motion as MO, narro
 CHAPTER, ROOT = 34, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied", "one_laser", "on_axis")
+FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied", "one_laser", "on_axis", "closer")
 INK = {"D1": style.INK, "D2": style.COLOR["D2 line"]}
 # the cases in the order of the figures: (name in the results, what it holds, number of channels, marker)
 SHOWN = (("F'2 one", "clock pair", 1), ("stretched one", "stretched pair", 1), ("F'2 second", "clock pair and stretched pair, |1,−1⟩", 2), ("stretched second", "stretched pair and clock pair, |1,+1⟩", 2),
@@ -164,8 +164,13 @@ def rule(q, p=None):
 
 
 def shift(q):
-    """S in units of the axial frequency"""
-    return q["others_kHz"] / q["axial_kHz"]
+    """S in units of the axial frequency as it counts at the edge of the cloud (Appendix 34B)"""
+    return narrow.counted(q)
+
+
+def on_axis(q):
+    """S on the axis in the same units"""
+    return (q["others_kHz"] + q.get("lattice_kHz", 0.0)) / q["axial_kHz"]
 
 
 def page_values(d):
@@ -222,14 +227,21 @@ def page_values(d):
     if "asked" in d:                                                   # the standard deviation of S from the value of Eq. (34.2) over the lights of the D2 line, their number, and the range of S on the D1 line
         gap = [shift(r["terms"]) - rule(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D2")]
         rms = lambda e: "%.2f" % np.sqrt(np.mean(np.square(e)))
-        S1 = [shift(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D1")]
+        S1 = [on_axis(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D1")]
         deep = d["asked"]["87"]["depths"]                              # the same in the other depths of the lattice, with p_e of each
         off = [shift(r["terms"]) - rule(r["terms"], q["edge"]["p"]) for q in deep for r in q["rows"] if r["name"].startswith("D2")]
         v.update(deep_count="%d" % len(off), deep_rms=rms(off), deep_lo="%.2f" % (1e-3 * deep[0]["depth_uK"]), deep_hi="%.1f" % (1e-3 * deep[-1]["depth_uK"]), deep_um_lo="%.0f" % deep[-1]["edge"]["r_um"], deep_um_hi="%.0f" % deep[0]["edge"]["r_um"])
         for key, name in (("near", "D2 clock, EOM"), ("high", "D2 clock, EOM, 25 G")):          # S of the clock pair with one EOM in its two fields
-            S2, S3 = ([f(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"] == name] for f in (shift, rule))
+            S2, S3 = ([f(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"] == name] for f in (on_axis, rule))
             if S2:
                 v.update({"asked_%s_lo" % key: "%.2f" % min(S2), "asked_%s_hi" % key: "%.2f" % max(S2), "asked_%s_eq_lo" % key: "%.2f" % min(S3), "asked_%s_eq_hi" % key: "%.2f" % max(S3)})
+        near = [r for r in d["asked"]["87"].get("shares", []) if 0.79 < r["share"] < 0.91]
+        if near:
+            v.update(share_most="%.2f" % (np.ceil(100 * max(r["rms"] for r in near)) / 100), share_best="%.0f" % (100 * min(near, key=lambda r: r["rms"])["share"]))
+        far = [(shift(r["terms"]) - rule(r["terms"])) * r["terms"]["axial_kHz"] * (1 - EDGE["p"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D2")]
+        v.update(asked_kHz="%.0f" % np.sqrt(np.mean(np.square(far))))  # the standard deviation of the resonance from the sideband at the edge of the cloud
+        v.update(asked_spread="%.2f" % np.std([shift(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D2")]))
+        v.update(less_87="%.2f" % max(on_axis(r["terms"]) - shift(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D2")))
         v.update(asked_all="%d" % len(d["asked"]["87"]["rows"]), asked_rms=rms(gap), asked_count="%d" % len(gap), asked_d1_lo=("%.2f" % min(S1)).replace("-", "−"), asked_d1_hi=("%.2f" % max(S1)).replace("-", "−"))
     if "on_axis" in d:                                                 # an atom at rest on the axis (rest_) and the moving clouds (rested_) in the light that is best for this atom
         for r in d["on_axis"]["rows"]:
@@ -238,7 +250,7 @@ def page_values(d):
             v.update({"rest_" + key: low(r["rest"]), "rest_est_" + key: low(r["estimate"]), "rest_own_" + key: low(r["rest_in_the_light_of_the_cloud"]), "rested_" + key: two(r["n_window"])})
         others = [r["n_window"] for r in d["on_axis"]["rows"] if r["name"] != "D1 clock, AOMs"]
         v.update(rested_least=two(min(others)), rested_most=two(max(others)), rested_count=("no", "one", "two", "three", "four")[len(others)])
-    if "wide" in d:                                                    # the clouds of the clock pair in light much wider than the lattice and in guided light, the detunings of the lowest estimate, the light shift of the line by the lattice and the detuning of Eq. (A34.4)
+    if "wide" in d:                                                    # the clouds of the clock pair in light much wider than the lattice and in guided light, the detunings of the lowest estimate, the light shift of the line by the lattice and the detuning of Eq. (A34.5)
         for c in d["wide"]["87"]["clouds"]:
             key, q = "wide_%s_%s" % (c["line"].lower(), c["light"]), c["terms"]
             v.update({key: two(c["n_window"]), key + "_MHz": "%.0f" % c["MHz"]})
@@ -249,9 +261,19 @@ def page_values(d):
     if "still" in d:                                                   # the lowest estimate in wide light while the lattice leaves the line unshifted, beside those with its shift in wide and in guided light
         low = lambda light: min(r["n"] for r in d["wide"]["87"]["rows"] if (r["line"], r["light"]) == ("D1", light))
         v.update(still_n=two(min(r["n"] for r in d["still"]["87"]["rows"])), wide_low=two(low("uniform")), guided_low=two(low("guided")))
+    if "closer" in d:                                                  # 85Rb: S_e less the shift of Eq. (34.2) in linear lattice light and at the lowest estimate, this circular part, and the estimates and clouds of both
+        rows = sorted(d["closer"]["rows"], key=lambda r: r["circular"])
+        line, best = next(r for r in rows if r["circular"] == 0), min(rows, key=lambda r: r["n"])
+        x, y = curves.through(np.array([r["circular"] for r in rows]), np.array([r["n"] for r in rows]))
+        over = np.array(sorted((r["counted"] - r["asked"], r["n"]) for r in rows)).T
+        meet = np.interp(0.0, *curves.through(*over))              # the estimate where Eq. (34.2) is fulfilled
+        v.update(closer_more="%.0f" % (100 * (meet / y.min() - 1)), closer_linear="%.0f" % (100 * (line["n"] / y.min() - 1)))
+        v.update(closer_over="%.2f" % (line["counted"] - line["asked"]), closer_part="%.1f" % x[np.argmin(y)], closer_left=("%.2f" % (best["counted"] - best["asked"])).replace("-", "−"), closer_line=two(line["n"]), closer_low=two(best["n"]),
+                 less_85="%.2f" % (line["S"] - line["counted"]), closer_meet="%.1f" % np.interp(0.0, *zip(*sorted((r["counted"] - r["asked"], r["circular"]) for r in rows))))
+        v.update({key: two(r["n_window"]) for key, r in (("closer_cloud_line", line), ("closer_cloud_low", best)) if "n_window" in r})
     if "strength" in d:                                                # the lowest estimate and the shift there, the range of S within a tenth of it, and where the tone gives the shift of Eq. (34.2)
         rows = sorted(d["strength"]["87"]["rows"], key=lambda r: r["terms"]["others_kHz"])
-        s, n, asked = (np.array(a) for a in zip(*[(r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], r["n"], rule(r["terms"])) for r in rows]))
+        s, n, asked = (np.array(a) for a in zip(*[(shift(r["terms"]), r["n"], rule(r["terms"])) for r in rows]))
         u, w = curves.through(s, n)
         flat = u[w < 1.1 * w.min()]
         v.update(strong_lo="%.1f" % flat.min(), strong_hi="%.1f" % flat.max(), strong_meet="%.1f" % np.interp(0.0, s - asked, s))
@@ -355,6 +377,16 @@ def settings_block(d):
                       row("ratio of the second probe", lambda q: "%.3f" % 10 ** q[9]), row("two-photon detuning of the second pair", lambda q: "%+.0f kHz" % q[10])])
 
 
+OTHER = style.OKABE_ITO["reddish_purple"]                          # 85Rb
+
+
+def met(ax, S, n, asked):
+    """a star on the smooth curve n(S) where S is the one given by Eq. (34.2)"""
+    u, w = curves.through(S, n)
+    at = float(np.interp(0.0, S - asked, S))
+    ax.plot([at], [np.interp(at, u, w)], ls="none", marker="*", ms=9, mfc="white", color=style.INK, mew=0.9, zorder=6)
+
+
 def strength_figure(d):
     """the estimate of the clock pair of the D1 line (a) against the shift S that the tone gives it, with every other setting searched at each point, and (b) against an error of the power of one tone or of all of them, with every setting held"""
     rows, q = d["strength"]["87"]["rows"], d["followed"]["87"]
@@ -368,24 +400,31 @@ def strength_figure(d):
     for key in ("shifting tone", "dense"):
         g = q["D1 F'2 one"][key]["terms"]
         sx.plot([rule(g)], [share(g)], ls="none", marker=TONED["marker"], ms=5.6, color=TONED["color"], zorder=4)
-    sx.set(xlim=(-0.27, 1.32), ylim=(-0.27, 1.05), xticks=(0, 0.5, 1), yticks=(0, 0.5, 1), xlabel="S/ω$_z$ from Eq. (34.2)", ylabel="S/ω$_z$ of the optimized light")
+    closer = d["closer"]["rows"] if "closer" in d else []          # the stretched pair of 85Rb in linear lattice light and with the circular part of the lowest estimate
+    for r in [r for r in closer if "n_window" in r]:
+        sx.plot([r["asked"]], [r["counted"]], ls="none", marker="v", ms=5.4, color=OTHER, mfc="white" if r["circular"] == 0 else OTHER, mew=1.0, zorder=5)
+    sx.set(xlim=(-0.27, 1.32), ylim=(-0.27, 1.05), xticks=(0, 0.5, 1), yticks=(0, 0.5, 1), xlabel="S/ω$_z$ from Eq. (34.2)", ylabel="S$_e$/ω$_z$ of the optimized light")
     line2 = style.plt.Line2D
     fig.legend([line2([], [], ls="none", marker="o", ms=4.4, color=INK["D2"]), line2([], [], ls="none", marker="s", ms=4.4, color=INK["D2"]), line2([], [], ls="none", marker="o", ms=4.4, color=INK["D1"], mfc="white"), line2([], [], ls="none", marker="s", ms=4.4, color=INK["D1"], mfc="white"),
-                line2([], [], ls="none", marker=TONED["marker"], ms=5.6, color=TONED["color"])], ["D2 line, clock pair", "D2 line, stretched pair", "D1 line, clock pair", "D1 line, stretched pair", "D1 line, clock pair with the shifting tone"], loc="upper left", bbox_to_anchor=(0.055, 1.0), ncol=3, frameon=False,
+                line2([], [], ls="none", marker=TONED["marker"], ms=5.6, color=TONED["color"]), line2([], [], ls="none", marker="v", ms=5.4, color=OTHER)], ["D2 line, clock pair", "D2 line, stretched pair", "D1 line, clock pair", "D1 line, stretched pair", "D1 line, clock pair with the shifting tone", "⁸⁵Rb, D2 line, stretched pair"], loc="upper left", bbox_to_anchor=(0.055, 1.0), ncol=3, frameon=False,
                fontsize=style.TEXT_MIN_PT, columnspacing=1.6, handletextpad=0.3)
-    S, n, asked = (np.array(a) for a in zip(*[(r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], r["n"], rule(r["terms"])) for r in rows]))
+    S, n, asked = (np.array(a) for a in zip(*[(shift(r["terms"]), r["n"], rule(r["terms"])) for r in rows]))
     order = np.argsort(S)
     S, n, asked = S[order], n[order], asked[order]
     curves.draw(ax, S, n, color=TONED["color"], marker=TONED["marker"], ls="-", lw=1.5, ms=5.0)
-    meet = float(np.interp(0.0, S - asked, S))                     # where the shift is the one that Eq. (34.2) asks for
-    ax.axvline(meet, color=style.MUTED, ls=":", lw=1.2, zorder=0)
-    ax.text(meet + 0.02, 0.965, "Eq. (34.2)", transform=ax.get_xaxis_transform(), ha="left", va="top", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
-    ax.set(ylim=(0, 1.08 * n.max()), xlabel="light shift S/ω$_z$ of the pair", ylabel="⟨n⟩, estimate")
+    met(ax, S, n, asked)
+    if closer:
+        S2, n2, asked2 = (np.array(a) for a in zip(*sorted((r["counted"], r["n"], r["asked"]) for r in closer)))
+        curves.draw(ax, S2, n2, color=OTHER, marker="v", ls=style.DASHED, lw=1.5, ms=5.0)
+        met(ax, S2, n2, asked2)
+    ax.plot([], [], ls="none", marker="*", ms=9, mfc="white", color=style.INK, mew=0.9, label="Eq. (34.2) fulfilled")
+    ax.legend(loc="upper center", frameon=False, fontsize=style.TEXT_MIN_PT, handletextpad=0.3)
+    ax.set(ylim=(0, 1.2 * n.max()), xlabel="light shift S$_e$/ω$_z$ of the pair", ylabel="⟨n⟩, estimate")
     bx.set(yscale="log", xticks=(-10, -5, 0, 5, 10), xlabel="error of the power (%)", ylabel="⟨n⟩, estimate")
     e = 100 * (np.array(q["factors"]) - 1)
     for (name, y), color, ls, m in zip(q["D1 F'2 one"]["shifting tone"]["errors"].items(), (style.OKABE_ITO["blue"], TONED["color"], style.INK), ("-", style.DASHED, "-."), ("o", "D", "s")):
         curves.draw(bx, e, y, color=color, ls=ls, marker=m, lw=1.4, ms=4.4, label=dict(control="the control alone").get(name, {"shifting tone": "the shifting tone alone", "every tone": "every tone"}.get(name)))
-    bx.set_ylim(bx.get_ylim()[0], 6 * bx.get_ylim()[1])            # room for the legend
+    bx.set_ylim(bx.get_ylim()[0], 6 * bx.get_ylim()[1])            # space for the legend
     ticks = [t for t in (0.005, 0.01, 0.02, 0.05) if bx.get_ylim()[0] < t < bx.get_ylim()[1]]
     bx.set_yticks(ticks, ["%g" % t for t in ticks])
     bx.legend(loc="upper center", frameon=False, fontsize=style.TEXT_MIN_PT)
@@ -400,7 +439,7 @@ def wide_figure(d):
     fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.155, top=0.83, wspace=0.24)
     shift_MHz = clouds["D1", "uniform"]["terms"]["moved_MHz"]
-    ax.axvspan(np.log10(shift_MHz * (1 + np.sqrt(EDGE["p"])) * np.sqrt(EDGE["p"])), np.log10(2 * shift_MHz), color=style.LIGHT, alpha=0.45, lw=0, zorder=0)          # from Eq. (A34.4) with d = 0, for p_e of the cloud and for p_e = 1
+    ax.axvspan(np.log10(shift_MHz * (1 + np.sqrt(EDGE["p"])) * np.sqrt(EDGE["p"])), np.log10(2 * shift_MHz), color=style.LIGHT, alpha=0.45, lw=0, zorder=0)          # from Eq. (A34.5) with d = 0, for p_e of the cloud and for p_e = 1
     for line in ("D2", "D1"):
         for light, ls in (("guided", style.DASHED), ("uniform", "-")):
             q = sorted((r["MHz"], r["n"]) for r in rows if (r["line"], r["light"]) == (line, light))

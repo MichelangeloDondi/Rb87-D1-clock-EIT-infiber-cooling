@@ -46,15 +46,17 @@ CASES = (dict(name="as designed"),
          dict(name="excited sublevels in their own potential", own=True))
 CLOUDS = CL.OPTIMIZED + ("D2 tone", "D2 stretched")                # the design to build now and the stretched pair (chapter 14), and the clouds of chapters 13 and 17
 COUNT = 1100                                                       # the atoms of a cloud, and four times as many in the cases below, where the change is small or a few hot atoms decide it
-MANY = {CL.OPTIMIZED[0]: ("mode radius 17 µm", "mode radius 21 µm", "lattice power × 0.8", "lattice power × 1.25", "field off by 10 mG", "start at 100/15 µK", "start at 400/60 µK"),
-        CL.OPTIMIZED[1]: ("mode radius 21 µm", "field off by 10 mG", "start at 400/60 µK")}
-CAMPAIGN, PHASES, ANGLES = "cloud cases", 4, (0.0, 90.0)           # the phases of a standing wave at the center of the site and of the two guided modes, and the angles of the ellipses of impure light, whose mean is the value at an extinction ratio
+MANY = {CL.OPTIMIZED[0]: ("mode radius 17 µm", "mode radius 21 µm", "lattice power × 0.8", "lattice power × 1.25", "field off by 10 mG", "start at 100/15 µK", "start at 400/60 µK", "1 percent in LP02"),
+        CL.OPTIMIZED[1]: ("mode radius 21 µm", "field off by 10 mG", "start at 400/60 µK", "1 percent in LP02")}
+MOST = {(CL.OPTIMIZED[0], "1 percent in LP02"): 8}                 # and eight times as many where the hot atoms carry the largest part of <n>
+PAIRS = 8                                                          # of the phases of the two guided modes in the lattice and in the cooling light (core.modes.phases)
+CAMPAIGN, PHASES, ANGLES = "cloud cases", 4, (0.0, 90.0)           # the phases of a standing wave at the center of the site, and the angles of the ellipses of impure light, whose mean is the value at an extinction ratio
 STATES = {"even": {(F, m): 1.0 for F in (1, 2) for m in range(-F, F + 1)}, "F = 2": {(2, m): 1.0 for m in range(-2, 3)}}
 
 
 def atoms(c, name):
     """the atoms of a cloud in a case"""
-    return COUNT * (4 if c["name"] in MANY.get(name, ()) else 1)
+    return COUNT * MOST.get((name, c["name"]), 4 if c["name"] in MANY.get(name, ()) else 1)
 
 
 def settings(name):
@@ -84,7 +86,7 @@ def cloud(name):
         numerics["levels"] = 24
     more = dict(state=STATES.get(CASE.get("state"), CL.home(name)), start=CASE.get("start", "default"), numerics=numerics)
     if "share" in CASE:                                             # every beam with a share of its power in the LP02 mode, both cooling beams with the same profile (chapter 19)
-        return M.evaluate([(CL.problem(name), x, CASE["share"], CASE["share"])], count, CAMPAIGN, pool, CL.numerics(name), PHASES, CL.home(name))[0]
+        return M.evaluate([(CL.problem(name), x, CASE["share"], CASE["share"])], count, CAMPAIGN, pool, CL.numerics(name), PAIRS, CL.home(name))[0]
     if "reflected" in CASE:                                         # a part of the control runs back at its own frequency (chapter 27)
         p = [CL.standing(name, CASE["reflected"], 2 * np.pi * (k + 0.5) / PHASES) for k in range(PHASES)]
         return EN.evaluate(None, [(p, x)], count, CAMPAIGN, pool, state=CL.home(name), numerics=numerics)[0]
@@ -106,7 +108,7 @@ def case():
     """the cloud that CASE names under "only", printed as one line of JSON"""
     from core import trap
     name, s = CASE["only"], cloud(CASE["only"])
-    line = dict({k: float(s[k]) for k in ("n_10ms", "sem", "n_window", "sem_window", "lost_10ms", "P0")}, x=CL.design(name).tolist(), atoms=CASE.get("atoms", COUNT), **{k: CASE[k] for k in ("second_MHz",) if k in CASE})
+    line = dict({k: float(s[k]) for k in ("n_10ms", "sem", "n_window", "sem_window", "lost_10ms", "P0")}, x=CL.design(name).tolist(), atoms=CASE.get("atoms", COUNT), **{k: CASE[k] for k in ("second_MHz",) if k in CASE}, **({"pairs": PAIRS} if "share" in CASE else {}))
     print(json.dumps(dict(name=CASE["name"], radius_um=config.MODE_RADIUS_UM, power_W=config.TRAP_POWER_W, depth_uK=trap.depth_uK(), axial_kHz=trap.axial_frequency_kHz(), lines={name: line})))
 
 
@@ -133,7 +135,7 @@ def _process(c, name):
 def run(only=None):
     """every cloud in every case, in a process of its own. The clouds that the file holds already at the settings of the chapters are kept"""
     order, have = [c["name"] for c in CASES], stored()
-    there = lambda c, k: (lambda v: v and v.get("x") == CL.design(k).tolist() and v.get("atoms") == atoms(c, k) and v.get("second_MHz") == held(c, k).get("second_MHz"))(have.get(c["name"], {}).get("lines", {}).get(k))
+    there = lambda c, k: (lambda v: v and v.get("x") == CL.design(k).tolist() and v.get("atoms") == atoms(c, k) and v.get("second_MHz") == held(c, k).get("second_MHz") and v.get("pairs") == (PAIRS if "share" in c else None))(have.get(c["name"], {}).get("lines", {}).get(k))
     jobs = sorted(((c, k) for k in (CL.OPTIMIZED if only == "new" else CLOUDS) for c in CASES if not there(c, k)), key=lambda j: (-atoms(*j), -CLOUDS.index(j[1])))          # the longest clouds first
     failed = []
     with ThreadPoolExecutor(WORKERS) as pool:

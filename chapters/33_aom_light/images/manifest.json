@@ -30,5 +30,8 @@
  },
  "figV1_pump": {
   "../results/vapor.json": "3e6e7afd9474c13284f98e5eab8cc06ea447dd1b7372f3d868f59cfc4b2ed54d"
+ },
+ "figV2_beside": {
+  "../results/clouds.json": "2215a9dcaecb6ebdd99bbc1de059c003b4517123a505edd5a2fd6d4b40022064"
  }
 }

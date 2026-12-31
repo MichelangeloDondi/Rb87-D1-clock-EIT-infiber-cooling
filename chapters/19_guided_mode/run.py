@@ -1,9 +1,11 @@
 """The computations of chapter 19. Each stage writes a file in results/, which plots.py and checks.py read:
 
     python run.py shares        results/shares.json     four clouds against the share of the power in the LP02 mode, in the lattice beams, in the cooling light and in both
-    python run.py optimized     results/optimized.json  the configurations of chapter 14 with one percent in the LP02 mode of every beam, at their settings and with every setting searched for this light
+    python run.py optimized     results/optimized.json  the configurations of chapter 14, and two of chapters 33 and 34, with one percent in the LP02 mode of every beam, at their settings and with every setting searched for
+                                                        this light
     python run.py launch        results/launch.json     two configurations of chapter 14 for the launch of the beams at the two ends of the fiber: several shares of LP02 against the sum of the phases of the two cooling beams, and Gaussian
                                                         beams with all their modes in fibers of five lengths, in the light for one mode
+    python run.py launches      results/launches.json   the configurations of the stage optimized at the least favorable launch of the two cooling beams, with every setting searched for it, and the light shift by the returned repumper
     python run.py lengths       results/lengths.json    the estimate for these Gaussian beams in fibers of about 0.1, 1 and 1.5 m
     python run.py tones         results/tones.json      the estimate at the least favorable launch when the returned profile acts on every returned tone, on one of them or on none
     python run.py headline      results/headline.json   the cloud of the design to build now with this light, for the first page
@@ -34,6 +36,7 @@ WHERE = {"lattice": lambda s: (s, 0.0), "cooling light": lambda s: (0.0, s), "bo
 LAUNCHED, IN_LP02 = ("D2 clock, EOM", "D2 stretched, EOM"), {"D2 clock, EOM": (0.01, 0.002, 0.03), "D2 stretched, EOM": (0.01, 0.03)}          # of the stage launch: the configurations, and the shares of every beam in LP02
 SEARCH_SHARE = 0.01                                                # of every beam in the stage optimized
 COUNT, MANY, BATCHES = 2200, 6600, 10                              # atoms of a point, those of a cloud of the stage optimized, and the pairs of phases of the two modes that share them
+SUM_ATOMS = {"D2 clock, EOM": 8800}                                # atoms for one sum of the phases in the stage launch, where a few hot atoms carry much of <n>. The other configuration has COUNT
 
 
 def short(s, name):
@@ -62,7 +65,15 @@ def shares(names=CLOUDS):
     save("shares.json", out)
 
 
-OPTIMIZED = ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs")          # of chapter 14, the light of one laser and of independent tones on the D2 line
+OPTIMIZED = OPT.NAMES + ("D1 clock, toned", "D1 stretched, toned")          # of chapter 14, the light of one laser, with a pump laser and of independent tones on both lines, and that with the tone that shifts the two sublevels
+
+
+def one_mode():
+    """{configuration: its settings for one mode in pure light}, from chapter 14, and from chapters 34 and 33 for the light with the shifting tone"""
+    there = lambda chapter, name: O.load(os.path.join(os.path.dirname(HERE), chapter, "results"), name)
+    plain = lambda rows: next(r["x"] for r in rows if r.get("extinction_dB") is None and not r.get("partners"))
+    return dict({q["name"]: q["y"] for q in there("14_polarization", "equal.json")["rows"] if q["extinction_dB"] is None},
+                **{"D1 clock, toned": plain(there("34_cooling_channels", "toned.json")["87"]["rows"]), "D1 stretched, toned": plain(there("33_aom_light", "vapors.json")["87"]["D1 stretched"]["rows"])})
 
 
 def _brief(s, home):
@@ -82,8 +93,8 @@ def _estimate(job):
 
 
 def optimized(names=OPTIMIZED):
-    """the configurations of chapter 14 with SEARCH_SHARE of every beam in the LP02 mode: at their settings for one mode, and with every setting searched for this light along the estimate of core.modes"""
-    found = {q["name"]: q["y"] for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if q["extinction_dB"] is None}
+    """the configurations of OPTIMIZED with SEARCH_SHARE of every beam in the LP02 mode: at their settings for one mode, and with every setting searched for this light along the estimate of core.modes"""
+    found = one_mode()
     out, s = {}, SEARCH_SHARE
     with Pool(WORKERS) as pool:
         for name in (n.replace("_", " ") for n in names):
@@ -154,7 +165,7 @@ def launch(names=LAUNCHED):
                 turns = M.launched_phases(BATCHES, s * np.pi)
                 return tuple((lambda k, i=i: M.Two(share, turns[k][i])) for i in range(3))
             inside, cases = (lambda length: tuple(Place(w, length) for w in ("lattice", "forward", "returned"))), [(share, s) for share in IN_LP02[name] for s in SUMS]
-            jobs = [("sum_%g" % s + ("" if share == 0.01 else "_%g" % share), x, one_sum(share, s), COUNT, BATCHES) for share, s in cases]
+            jobs = [("sum_%g" % s + ("" if share == 0.01 else "_%g" % share), x, one_sum(share, s), SUM_ATOMS.get(name, COUNT), BATCHES) for share, s in cases]
             jobs += [("length_%g" % length, x, inside(length), COUNT // PLACES * PLACES, PLACES) for length in LENGTHS_MM]
             with ThreadPoolExecutor(4) as several:                 # four clouds at a time fill the pool
                 got = list(several.map(lambda job: cloud(*job), jobs))
@@ -209,9 +220,64 @@ def tones(name="D2 clock, EOM"):
     print({who: round(float(v), 4) for who, v in zip(RETURNED, n)}, flush=True)
 
 
-STAGES = dict(shares=shares, optimized=optimized, launch=launch, lengths=lengths, tones=tones, headline=headline)
+WORST, LAUNCHED_SUMS, LAUNCHED_ATOMS = 1.0, (0.0, 0.5, 1.0), 4400          # of the stage launches: the least favorable sum of the phases of the two cooling beams over pi, the sums of its estimates, and the atoms of a cloud
+
+
+def _launched(job):
+    """the estimate at the settings y for one sum of the phases of the two cooling beams, over TRIED places along a beat length"""
+    name, y, total = job
+    try:
+        p, x = OPT.point(name, y)
+        if hasattr(p, "accepts") and not p.accepts(x):
+            return np.nan
+        return min(M.estimate_in(p, x, [tuple(M.Two(SEARCH_SHARE, v) for v in phases) for phases in M.launched_phases(TRIED, total * np.pi)]), 5.0)
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def returned_shift_kHz(name, y):
+    """the light shift (kHz) of |2,+1> on the axis by the returned F = 2 repumper"""
+    p, x = OPT.point(name, y)
+    q = p.settings(x)
+    model = p.model_at(q.B_G)
+    tones_ = q.tones(model)[0]
+    return float(1e3 / (2 * np.pi) * sum(abs(rabi) ** 2 * D / (model.S.gamma ** 2 + 2 * abs(rabi) ** 2 + 4 * D ** 2) for j, sublevel, _, rabi, D in model.couplings(tones_) if tones_[j].name == "F = 2 repumper" and sublevel == (2, 1)))
+
+
+def launches(names=OPTIMIZED):
+    """the configurations of the stage optimized for other launches of the two cooling beams with SEARCH_SHARE of every beam in LP02: the estimate for LAUNCHED_SUMS in the light searched for equal profiles, the light searched for the sum
+    WORST from this light, from that for one mode and from both with 1.6 times the ratio of the two Rabi frequencies, and the cloud at this sum"""
+    known, out = O.load(RESULTS, "optimized.json")["clouds"], {}
+    turns = M.launched_phases(BATCHES, WORST * np.pi)
+    lights = tuple((lambda k, i=i: M.Two(SEARCH_SHARE, turns[k][i])) for i in range(3))
+    with Pool(WORKERS) as pool:
+        for name in (n.replace("_", " ") for n in names):
+            _, lower, upper, steps = OPT.box(name)
+            lower, upper, key, q = np.array(lower, float), np.array(upper, float), name.replace(", ", "_").replace(" ", "_"), known[name]
+            value = lambda points, total=WORST: np.array(pool.map(_launched, [(name, [float(v) for v in y], total) for y in points], chunksize=1))
+            starts = [np.clip([y[0], y[1] + more, *y[2:]], lower, upper).tolist() for y in (q["y_two"], q["y"]) for more in (0.0, 0.2)]
+
+            def search():
+                n = value(starts)
+                ends = [descent(lambda points: np.log(value(points)), np.array(starts[i]), lower, upper, steps, rounds=20) for i in np.argsort(np.where(np.isfinite(n), n, np.inf))[:2]]
+                y, n, record = min(ends, key=lambda e: e[1])
+                return [y.tolist(), float(np.exp(n)), sum(e[2]["evaluations"] for e in ends)]
+            y, n, _ = keep.unit(UNITS, "launches_" + key, [starts, SEARCH_SHARE, WORST, TRIED], search)
+            held = keep.unit(UNITS, "launches_held_" + key, [q["y_two"], SEARCH_SHARE, LAUNCHED_SUMS, TRIED], lambda: [float(value([q["y_two"]], total)[0]) for total in LAUNCHED_SUMS])
+            p, x = OPT.point(name, y)
+            cloud = keep.unit(UNITS, "launches_cloud_" + key, [y, SEARCH_SHARE, WORST, LAUNCHED_ATOMS, BATCHES], lambda: _brief(M.evaluate([(p, x, *lights)], LAUNCHED_ATOMS, CAMPAIGN, pool, EN.FAST_TENSOR, BATCHES, OPT.home(name))[0], OPT.home(name)))
+            out[name] = dict(y=y, estimate=n, held=held, cloud=cloud, returned_kHz=returned_shift_kHz(name, q["y_two"]))
+            print("%-20s estimate %s for the sums %s of the phases over pi, %.4f searched at the last one. Cloud %.4f +- %.4f. The returned repumper shifts |2,+1> by %.0f kHz" % (
+                name, ["%.4f" % v for v in held], LAUNCHED_SUMS, n, cloud["n_window"], cloud["sem_window"], out[name]["returned_kHz"]), np.round(y, 2).tolist(), flush=True)
+            before = O.load(RESULTS, "launches.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "launches.json")) else {}
+            O.save(RESULTS, "launches.json", dict(share=SEARCH_SHARE, sum_over_pi=WORST, sums=LAUNCHED_SUMS, atoms=LAUNCHED_ATOMS, clouds={**before, **out}))
+
+
+STAGES = dict(shares=shares, optimized=optimized, launch=launch, launches=launches, lengths=lengths, tones=tones, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

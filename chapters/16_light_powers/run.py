@@ -48,7 +48,7 @@ ROUNDS = 3
 
 
 def problem(name, tensor=None):
-    """the problem of a cloud, on the D2 line with the whole tensor light shift unless tensor asks for the block model"""
+    """the problem of a cloud, on the D2 line with the whole tensor light shift unless tensor selects the block model"""
     return PU.PumpProblem(name[:2], "eom", tensor=tensor) if "tone" in name else EN.problem(name, tensor)
 
 
@@ -328,6 +328,8 @@ def headline():
 STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, lowered=lowered, returned=returned, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] in (["power_case"], ["tensor_case"], ["whole_case"], ["lowered_case"], ["returned_case"]):
         dict(power_case=power_case, tensor_case=tensor_case, whole_case=whole_case, lowered_case=lowered_case, returned_case=returned_case)[sys.argv[1]]()
     else:

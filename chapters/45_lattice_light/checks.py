@@ -56,13 +56,9 @@ def place_nm(F, mF, angle):
     def energy(z):
         phase, a = 4 * np.pi * z / config.TRAP_WAVELENGTH_NM, np.radians(angle)
         light = 0.5 * (1 + np.cos(a) * np.cos(phase))
-        config.LATTICE_CIRCULAR = 0.5 * np.sin(a) * np.sin(phase) / light
-        E, _, _ = S.eigenstates("5S1/2", 4.1, trap.depth_MHz() * light)
+        E, _, _ = S.eigenstates("5S1/2", 4.1, trap.depth_MHz() * light, 0.5 * np.sin(a) * np.sin(phase) / light)
         return E[list(S.STATES).index((F, mF))]
-    try:
-        return minimize_scalar(energy, bounds=(-30.0, 30.0), method="bounded", options=dict(xatol=1e-5)).x
-    finally:
-        config.LATTICE_CIRCULAR = 0.0
+    return minimize_scalar(energy, bounds=(-30.0, 30.0), method="bounded", options=dict(xatol=1e-5)).x
 
 
 apart = [abs(place_nm(1, -1, a) - place_nm(2, -2, a)) for a in (30.0, 45.0)]

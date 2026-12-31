@@ -12,7 +12,7 @@ from . import constants as k, trap, structure, motion
 # the choices of config.py, under the names the modules use
 R_MAX, EOM_MAX_GHZ, STARTS, COOLING_TIME_MS = config.R_MAX, config.EOM_MAX_GHZ, config.STARTS, config.COOLING_TIME_MS
 T_RADIAL_UK, T_AXIAL_UK = STARTS["default"]
-CLOCK_FIELD_G = structure.clock_field(trap.depth_MHz())
+CLOCK_FIELD_G = structure.clock_field(trap.depth_MHz(), vars(config)["LATTICE_CIRCULAR"])          # vars() leaves the polarization of the lattice light free for a process that sets it after this import (core.trap)
 
 
 @dataclass(frozen=True)

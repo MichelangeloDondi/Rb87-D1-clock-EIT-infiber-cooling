@@ -9,7 +9,7 @@ Fig. 11.4 (images/fig4_couplings.png): <n> after 10 ms on the D2 line with one f
 Fig. 11.5 (images/fig5_rf.png): <n> after 10 ms against steps of the frequencies of the two modulators.
 Fig. 11.6 (images/fig6_cloud.png): <n> and the atoms lost against the cooling time, for the moving cloud on both lines.
 Fig. 11.7 (images/fig7_sublevels.png): where the atoms of the four clouds are, and which of them carry <n>.
-Fig. 11.8 (images/fig8_tolerance.png): <n> of the four clouds when the field errs.
+Fig. 11.8 (images/fig8_tolerance.png): <n> of the four clouds with an error of the field.
 Fig. V11.1 (images/figV1_numerics.png): <n> at the optima on the axis for other numerical parameters.
 Fig. V11.2 (images/figV2_random.png): the ends of the searches from random settings against the sweep of the field.
 Fig. V11.3 (images/figV3_low.png): the map with which the search of the D2 cloud near zero field begins.
@@ -235,7 +235,7 @@ def sublevels_figure(d):
 
 
 def tolerance_figure(d):
-    """<n> of the four clouds between 7 and 10 ms when the field errs and every tone is held, over its value without an error, with the standard error of the pairs"""
+    """<n> of the four clouds between 7 and 10 ms with an error of the field and every tone held, over its value without an error, with the standard error of the pairs"""
     fig, axs = style.figure("two", 6.4, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.985, bottom=0.185, top=0.84, wspace=0.25)
     for ax, keys, letter in zip(axs, (("D1", "D2 low"), ("D1 high", "D2 high")), "ab"):
@@ -348,7 +348,7 @@ pm = lambda v, e: "(%.2f ± %.2f) × 10⁻²" % (100 * v, 100 * e)
 
 
 def relative(rows, e):
-    """the change of the mean <n> between 7 and 10 ms and its standard error, in percent, of the cloud whose field errs by e"""
+    """the change of the mean <n> between 7 and 10 ms and its standard error, in percent, of the cloud in a field with the error e"""
     here, q = next(r for r in rows if r["error_G"] == 0.0)["n_window"], next(r for r in rows if r["error_G"] == e)
     return 100 * q["difference"] / here, 100 * q["difference_sem"] / here
 

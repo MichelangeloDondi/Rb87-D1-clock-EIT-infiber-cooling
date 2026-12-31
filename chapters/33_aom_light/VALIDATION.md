@@ -10,7 +10,7 @@
 
 ## A. The lines
 
-The hyperfine lines follow from the diagonalization of the hyperfine interaction with the constants of `core/constants.py`. The lines of the two ground levels lie the measured ground splitting apart, within 1 Hz for both isotopes. The closed transitions stand within 0.2 MHz of the values of the tables [1, 2]. The frequencies of ⁸⁷Rb include the isotope shift of 78 MHz.
+The hyperfine lines follow from the diagonalization of the hyperfine interaction with the constants of `core/constants.py`. The lines of the two ground levels lie the measured ground splitting apart, within 1 Hz for both isotopes. The closed transitions lie within 0.2 MHz of the values of the tables [1, 2]. The frequencies of ⁸⁷Rb include the isotope shift of 78 MHz.
 
 ## B. The spectrum of the vapor
 
@@ -27,7 +27,7 @@ Both closed lines grow with the pump beam (Fig. V33.1). At the saturation intens
 
 ## C. The plans
 
-The frequency of the laser and the passes of the AOMs add up to every tone within 1 Hz. Every drive stays 8 MHz or more inside the range of its AOM. The laser of each plan stands at a line with at least a fifth of the strongest signal, and one reference alone takes the fewest AOMs for each isotope.
+The frequency of the laser and the passes of the AOMs add up to every tone within 1 Hz. Every drive stays 8 MHz or more inside the range of its AOM. The laser of each plan lies at a line with at least a fifth of the strongest signal, and one reference alone takes the fewest AOMs for each isotope.
 
 ## D. The noise
 
@@ -35,13 +35,11 @@ The frequency of the laser and the passes of the AOMs add up to every tone withi
 
 ## E. The light beside the tones
 
-The curves of [Fig. 33.4](README.md#light-of-the-laser-in-the-fiber) come from the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). Moving clouds of 4400 atoms test it with light of the laser at 0.1 percent of the control. They use the same atoms with and without this light, in its worst polarization and direction.
+![The rise of the mean axial occupation of three clouds by light of the laser beside the tones, in moving clouds and in the estimate](images/figV2_beside.png)
 
-| Rise of ⟨n⟩ | clouds | estimate |
-|---|---|---|
-| ⁸⁷Rb, clock pair | <!--v:rise_cloud_clock_87-->29 ± 5<!--/v--> % | <!--v:rise_estimate_clock_87-->12<!--/v--> % |
-| ⁸⁷Rb, stretched pair | <!--v:rise_cloud_stretched_87-->38 ± 19<!--/v--> % | <!--v:rise_estimate_stretched_87-->40<!--/v--> % |
-| ⁸⁵Rb, stretched pair | <!--v:rise_cloud_stretched_85-->13 ± 7<!--/v--> % | <!--v:rise_estimate_stretched_85-->16<!--/v--> % |
+*__Fig. V33.2. Light of the laser beside the tones.__ The rise of ⟨n⟩ by light of 0.1 percent of the control, in its worst polarization and direction, in moving clouds with their standard errors and in the estimate.*
+
+The curves of [Fig. 33.4](README.md#light-of-the-laser-in-the-fiber) come from the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). Moving clouds of 4400 atoms test it with light of the laser at 0.1 percent of the control. They use the same atoms with and without this light, in its worst polarization and direction. The two agree within two standard errors, except for the clock pair, whose clouds rise more (Fig. V33.2).
 
 ## F. The collisions of both isotopes
 

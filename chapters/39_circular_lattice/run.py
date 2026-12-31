@@ -18,8 +18,9 @@
     python run.py waves      results/waves.json      the same pair in circular light with the whole motion of every atom as a wave function
     python run.py fields     results/fields.json     the stretched pair of the D1 line with one laser in circular light, with every setting searched at weaker fields
     python run.py second     results/second.json     an atom of the stretched pair of the D1 line held at a distance from the axis, in linear and in circular light, in two programs
-    python run.py two_modes  results/two_modes.json  the same pair with a share of every beam in the second guided mode, in linear and in circular light
-    python run.py shield     results/shield.json     the fields that the cooling and the memory ask for, beside those measured without and with a magnetic shield
+    python run.py two_modes  results/two_modes.json  the same pair with a share of every beam in the second guided mode, in linear and in circular light, and with one percent in the lattice or in the cooling light alone,
+                                                     with a cloud in circular light for one percent in this mode
+    python run.py shield     results/shield.json     the fields that the cooling and the memory require, beside those measured without and with a magnetic shield
     python run.py headline   results/headline.json   the cloud that the first page quotes
 
 The polarization of the lattice is a value of config.py that core reads when it loads. The stages search and clouds therefore start a process for each polarization, with RUN_CIRCULAR in its environment. Every
@@ -440,6 +441,12 @@ def _best(name, A):
     return min((q for q in (_circle(name, A, turn) for turn in (0, 1)) if q), key=lambda q: q["n"], default=None)
 
 
+def _settings(name, A):
+    """the best settings of a stretched pair in the lattice light with the circular part A, for the stages after stretched: those of the searches in units/, or those of results/stretched.json in a copy of the repository without units/"""
+    q = _best(name, A) or O.load(RESULTS, "stretched.json")["circular"]["%g" % A][name]["rows"][0]
+    return dict(y=q["y"], n=q["n"])
+
+
 def circle_part():
     """the stretched pairs in lattice light with the circular part of this process, with every setting searched: from the settings of chapter 14, from those of the neighbors in the circular part, and from both with the dark
     resonance moved"""
@@ -516,7 +523,7 @@ def sense_part():
     A, out = config.LATTICE_CIRCULAR, {}
     with Pool(WORKERS) as pool:
         for name in ("D1 stretched, EOM",):
-            q = _best(name, A)
+            q = _settings(name, A)
             got = pool.starmap(OPT.cloud, [(UNITS, "circle_%s_%g_None_0_cloud_0_%d" % (tag(name), A, j), name, q["y"], j, None, 0, 0.0, COUNT, None, "chapter 39", "default", 0.0, None, 0.0) for j in range(MANY(name))], chunksize=1)
             n = np.array([c["n_window"] for c in got])
             out[name] = dict(y=q["y"], n=q["n"], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), **{k_: float(np.mean([c[k_] for c in got])) for k_ in ("lost_10ms", "P0", "photons", "home")})
@@ -535,7 +542,7 @@ def waves_part():
     from core import waves_and_orbits as WO
     name = "D1 stretched, EOM"
     with Pool(WORKERS) as pool:
-        out = WO.compare(pool, os.path.join(UNITS, "waves_%g" % config.LATTICE_CIRCULAR), {name: (name, _best(name, config.LATTICE_CIRCULAR)["y"], None)})
+        out = WO.compare(pool, os.path.join(UNITS, "waves_%g" % config.LATTICE_CIRCULAR), {name: (name, _settings(name, config.LATTICE_CIRCULAR)["y"], None)})
     O.save(RESULTS, "waves.json", dict(circular=config.LATTICE_CIRCULAR, times_us=list(WO.TIMES_US), configurations=out))
 
 
@@ -550,9 +557,9 @@ def fields_part():
     """the stretched pair of the D1 line with one laser in circular lattice light, with the field held and every other setting searched from the field before"""
     name, rows = "D1 stretched, EOM", []
     with Pool(WORKERS) as pool:
-        y = _best(name, config.LATTICE_CIRCULAR)["y"]
+        y = first = _settings(name, config.LATTICE_CIRCULAR)["y"]
         for G in FIELDS_G:
-            more = [y, _best(name, config.LATTICE_CIRCULAR)["y"]] + [y[:2] + [y[2] + d, y[3] + d] + y[4:] for d in (-60.0, 60.0)]
+            more = [y, first] + [y[:2] + [y[2] + d, y[3] + d] + y[4:] for d in (-60.0, 60.0)]
             q = keep.unit(UNITS, "field_%g" % G, [more], lambda: _search_one(name, None, -G, pool, more))
             y = q["x"]
             rows.append(dict(B_G=G, y=y, n=q["n"]))
@@ -571,7 +578,7 @@ def _held(r_um):
     """<n> after 10 ms of an atom of the pair held at a distance from the axis, from the model and from core.product_states, whose vector light shift comes from the two D lines alone. The probe follows the pair on the axis"""
     from dataclasses import replace
     from core import cloud, manifold as MF, product_states as PS
-    p, x = OPT.point(HELD, _best(HELD, config.LATTICE_CIRCULAR)["y"])
+    p, x = OPT.point(HELD, _settings(HELD, config.LATTICE_CIRCULAR)["y"])
     p.every_path = True
     s, site, N, along = p.settings(x), cloud.Site(p, r_um), 6, np.array([0.0, 0.0, 1.0])
     M = p.model_at(s.B_G)
@@ -588,34 +595,46 @@ def _held(r_um):
 
 
 LP02_SHARES = (0.0, 0.003, 0.01)                                   # of the power of every beam in the second guided mode (chapter 19)
+LP02_ATOMS, LP02_LATTICE = 4400, -1.0                                # of the cloud in this light, over ten pairs of phases of the two modes, and the circular part of its lattice light
 
 
 def _in_two_modes(job):
+    """the estimate for the settings y with the share in LP02 of the lattice and of the cooling light"""
     from core import modes as M
-    name, y, share = job
-    return M.estimate(*OPT.point(name, y), share)
+    name, y, lattice, cooling = job
+    return M.estimate_in(*OPT.point(name, y), [(M.Two(lattice, a), M.Two(cooling, b), None) for a, b in M.phases(5)])
 
 
 def modes_part():
-    """the estimate of the stretched pairs of the D1 line with a share of every beam in the LP02 mode, at the settings of one mode. The vector shift then changes along the fiber with the depth of the lattice"""
+    """the estimate of the stretched pairs of the D1 line with a share of every beam in the LP02 mode, at the settings of one mode, and with the largest share in the lattice alone and in the cooling light alone. The depth of the
+    lattice, its vector shift and the light shift of the cooling light then change along the fiber. In circular light a cloud of the pair with one laser follows for the largest share in this mode. That without this light is in stretched.json"""
+    from core import ensemble as EN, modes as M
     A = config.LATTICE_CIRCULAR
-    with Pool(min(WORKERS, 6)) as pool:
+    with Pool(WORKERS) as pool:
         names = STRETCHED[:2]
-        jobs = [(name, _best(name, A)["y"], share) for name in names for share in LP02_SHARES]
+        jobs = [(name, _settings(name, A)["y"], *each) for name in names for each in [(s, s) for s in LP02_SHARES] + [(LP02_SHARES[-1], 0.0), (0.0, LP02_SHARES[-1])]]
         n = keep.unit(UNITS, "modes_%g" % A, [jobs], lambda: pool.map(_in_two_modes, jobs, chunksize=1))
-    print("S3/S0 = %+g:" % A, {(j[0], j[2]): round(v, 5) for j, v in zip(jobs, n)}, flush=True)
+        print("S3/S0 = %+g:" % A, {(j[0], *j[2:]): round(v, 5) for j, v in zip(jobs, n)}, flush=True)
+        if A != LP02_LATTICE:
+            return
+        y, share = _settings(names[0], A)["y"], LP02_SHARES[-1]
+        cloud = keep.unit(UNITS, "modes_cloud", [names[0], y, share, LP02_ATOMS], lambda: (lambda s: {k_: float(s[k_]) for k_ in ("n_window", "sem_window", "lost_10ms")})(
+            M.evaluate([(*OPT.point(names[0], y), share, share)], LP02_ATOMS, "chapter 39, two modes", pool, EN.FAST_TENSOR, 10, OPT.home(names[0]))[0]))
+        print("S3/S0 = %+g, the cloud of %s with %g percent: %.4f +- %.4f, lost %.3f" % (A, names[0], 100 * share, *cloud.values()), flush=True)
 
 
 def two_modes():
     for A in (0.0, -1.0):
         subprocess.run([sys.executable, "-u", os.path.abspath(__file__), "modes_part"], cwd=HERE, env=dict(os.environ, RUN_CIRCULAR="%g" % A), check=True)
-    read = lambda A: np.reshape(json.load(open(os.path.join(UNITS, "modes_%g.json" % A), encoding="utf-8"))["value"], (2, -1)).tolist()
-    O.save(RESULTS, "two_modes.json", dict(shares=LP02_SHARES, names=STRETCHED[:2], n={"%g" % A: read(A) for A in (0.0, -1.0)}))
+    of = lambda part: json.load(open(os.path.join(UNITS, part + ".json"), encoding="utf-8"))["value"]
+    read, count = {"%g" % A: np.reshape(of("modes_%g" % A), (2, -1)) for A in (0.0, -1.0)}, len(LP02_SHARES)
+    O.save(RESULTS, "two_modes.json", dict(shares=LP02_SHARES, names=STRETCHED[:2], n={A: v[:, :count].tolist() for A, v in read.items()}, lattice_alone={A: v[:, count].tolist() for A, v in read.items()}, cooling_alone={A: v[:, count + 1].tolist() for A, v in read.items()},
+                                            cloud=dict(circular=LP02_LATTICE, share=LP02_SHARES[-1], atoms=LP02_ATOMS, **of("modes_cloud"))))
 
 
 def second_part():
     with Pool(min(WORKERS, len(HELD_UM))) as pool:
-        rows = keep.unit(UNITS, "second_%g" % config.LATTICE_CIRCULAR, [_best(HELD, config.LATTICE_CIRCULAR)["y"], HELD_UM], lambda: pool.map(_held, HELD_UM, chunksize=1))
+        rows = keep.unit(UNITS, "second_%g" % config.LATTICE_CIRCULAR, [_settings(HELD, config.LATTICE_CIRCULAR)["y"], HELD_UM], lambda: pool.map(_held, HELD_UM, chunksize=1))
     for r in rows:
         print("S3/S0 = %+g, held at %g um: model %.5f, second program %.5f" % (config.LATTICE_CIRCULAR, r["r_um"], r["model"], r["second"]), flush=True)
 
@@ -701,6 +720,8 @@ STAGES = dict(shifts=shifts, storage=storage, echo=echo, published=published, se
 PARTS = dict(modes_part=modes_part, fields_part=fields_part, second_part=second_part, circle_part=circle_part, circle_end=circle_end, sense_part=sense_part, waves_part=waves_part, causes_part=causes_part, deep_part=deep_part, search_part=search_part, cloud_part=cloud_part, experiment=experiment)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(UNITS, exist_ok=True)
     for name in " ".join(sys.argv[1:]).split() or list(STAGES):
         (PARTS.get(name) or STAGES[name])()

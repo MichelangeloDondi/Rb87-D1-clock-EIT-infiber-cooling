@@ -10,7 +10,7 @@
 
 ## A. The excitation by a weak probe
 
-The probe couples |1⟩ to |e⟩ with the Rabi frequency Ω₁, and the controls couple |2⟩ and |3⟩ to |e⟩ with Ω₂ and Ω₃. The first control stands Δ above its transition. The probe stands x above the two-photon resonance of |1⟩ with |2⟩, and the second control places the resonance with |3⟩ at x = s. For a weak probe the amplitude of |1⟩ stays one, and the stationary amplitudes of the others obey
+The probe couples |1⟩ to |e⟩ with the Rabi frequency Ω₁, and the controls couple |2⟩ and |3⟩ to |e⟩ with Ω₂ and Ω₃. The first control lies Δ above its transition. The probe lies x above the two-photon resonance of |1⟩ with |2⟩, and the second control places the resonance with |3⟩ at x = s. For a weak probe the amplitude of |1⟩ stays one, and the stationary amplitudes of the others obey
 
 ```math
 \left( \Delta + x + \frac{i\Gamma}{2} \right) c_e = \frac{\Omega_1}{2} + \frac{\Omega_2}{2} c_2 + \frac{\Omega_3}{2} c_3, \qquad x c_2 = \frac{\Omega_2}{2} c_e, \qquad (x - s) c_3 = \frac{\Omega_3}{2} c_e. \qquad (\text{A}44.1)

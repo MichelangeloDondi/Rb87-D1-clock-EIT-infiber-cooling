@@ -42,12 +42,19 @@ An atom is lost in three ways, each counted with its cause. It reaches the wall 
 
 \section{Statistics}\label{chapters:10_trajectories_appendix:d-statistics}
 
-The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights $w_a$. Atom a receives $N_a$ trajectories in proportion to $w_a$ and at least two. The later chapters quote the number of trajectories asked for. With at least two for each of the 768 atoms a cloud holds 2,705 of them when it asks for 2,200, and 1,824 when it asks for 1,100. Let $S_{\mathrm{aj}}$ be 1 while the trajectory $j$ of atom a is still trapped and 0 after its loss. Let $X_{\mathrm{aj}}$ be its $\langle n\rangle$ while it is trapped and 0 after. The $\langle n\rangle$ of the cloud at the time $t$ is the ratio of two stratified means \cite{Cochran1977},
+The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights $w_a$. Atom a receives $N_a$ trajectories in proportion to $w_a$ and at least two. The later chapters quote the requested number of trajectories. With at least two for each of the 768 atoms a cloud holds 2,705 of them for 2,200 requested trajectories, and 1,824 for 1,100. Let $S_{\mathrm{aj}}$ be 1 while the trajectory $j$ of atom a is still trapped and 0 after its loss. Let $X_{\mathrm{aj}}$ be its $\langle n\rangle$ while it is trapped and 0 after. The $\langle n\rangle$ of the cloud at the time $t$ is the ratio of two stratified means \cite{Cochran1977},
 \begin{equation*}
 \bar n(t) = \frac{1}{D}\sum_a w_a \bar X_a, \qquad D = \sum_a w_a \bar S_a, \qquad \sigma^2(t) = \sum_a \frac{w_a^2 s_a^2(Z)}{N_a}, \qquad Z_{aj} = \frac{X_{aj} - \bar n S_{aj}}{D}.
 \end{equation*}
 
 The bars are means over the $N_a$ trajectories of atom a. The variance $s_a^{2}$($Z$) runs over the same trajectories, the lost ones included. The standard error $\sigma$ follows from the first-order expansion of the ratio. It includes the fluctuation of the number of atoms still trapped. Every mean of the cloud stored in this chapter uses this estimator and this standard error.
+
+A few hot atoms carry much of $\langle n\rangle$ of a cold cloud. The mean of $N$ atoms and the variance $s^{2}$ estimated from the same atoms then vary together,
+\begin{equation*}
+\mathrm{Cov}(\bar n, s^2) = \frac{\mu_3}{N}, \qquad \rho \simeq \frac{\gamma_1}{(\gamma_2 + 2)^{1/2}},
+\end{equation*}
+
+\noindent with $\mu_{3}$ the third central moment of the distribution of the atoms, $\gamma_{1}$ its skewness and $\gamma_{2}$ its excess kurtosis. Their correlation $\rho$ is one for atoms that are either cold or hot. A cloud that holds few of the hot atoms by chance therefore has too low a $\langle n\rangle$ with too small an error. A mean of many clouds weighted with 1/$\sigma^{2}$ lies too low by $\mu_{3}$/(Ns$^{2}$), or 7~percent for 440 atoms of which 3~percent are hot. Weights in proportion to the numbers of atoms give no such error.
 
 Two runs A and $B$ of the same trajectories are compared by the difference of their means. Each mean is over the atoms still trapped in its own run. The difference has the paired standard error
 \begin{equation*}

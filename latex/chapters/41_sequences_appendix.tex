@@ -2,13 +2,13 @@
 
 \pageappendix{chapters:41_sequences_appendix}
 
-\section{What the control system provides}\label{chapters:41_sequences_appendix:a-what-the-control-system-provides}
+\section{Requirements for the control system}\label{chapters:41_sequences_appendix:a-requirements-for-the-control-system}
 
 A sequence uses at most 17 outputs. A field programmable gate array with direct digital synthesizers provides all of them. Its demands follow from the phases of Fig.~\ref{fig:41.1}.
 
 \begin{table}[tbp]
 \centering\small
-\caption{\pagetab{41.1}{tab:41.1}\textbf{The outputs and what they need.} The first column groups outputs of one kind.}
+\caption{\pagetab{41.1}{tab:41.1}\textbf{Requirements of the outputs.} The first column groups outputs of one kind.}
 \begin{tabularx}{\linewidth}{XXX}
 \toprule
 Outputs & Kind & Needs \\
@@ -24,9 +24,9 @@ Raman beams & amplitude and frequency & the Blackman shape in steps of 1~$\mu$s,
 
 One run with the train has 219 events, most of them in its 1.8~ms of pulses. A step of the program of \hyperref[chapters:38_changing_light]{chapter 38} changes four powers and four frequencies. Eight steps in 10~ms are enough for it (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/38_changing_light/VALIDATION.md\#b-the-number-of-intervals}{validation of chapter 38}).
 
-\section{The field that settles}\label{chapters:41_sequences_appendix:b-the-field-that-settles}
+\section{Settling of the field}\label{chapters:41_sequences_appendix:b-settling-of-the-field}
 
-The coordinates of the light stay fixed, and the field errs by $B$ exp($-$($t + t_w$)/$\tau_B$) at the time $t$ of the cooling, with $B$ the field of the pair and $t_w$ the wait. In each of eight intervals the error has its mean,
+The coordinates of the light stay fixed, and the error of the field is $B$ exp($-$($t + t_w$)/$\tau_B$) at the time $t$ of the cooling, with $B$ the field of the pair and $t_w$ the wait. In each of eight intervals the error has its mean,
 \begin{equation}
 \delta B_{12} = B e^{-t_w/\tau_B} \frac{\tau_B}{t_2 - t_1}\left(e^{-t_1/\tau_B} - e^{-t_2/\tau_B}\right),
 \pageeq{A41.1}{eq:A41.1}
@@ -36,7 +36,7 @@ The coordinates of the light stay fixed, and the field errs by $B$ exp($-$($t + 
 
 \section{The simulated laboratories}\label{chapters:41_sequences_appendix:c-the-simulated-laboratories}
 
-Each laboratory starts with an error in every parameter of its light, drawn from normal distributions with the widths of Table~\ref{tab:41.2}. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10~percent and 12~kHz, then half as large. A parabola through ln$\langle n\rangle$ gives the new setting. If it has no minimum within the scan, the lowest of the five points gives it. The two parameters move the two resonances that decide the cooling (\hyperref[chapters:24_tolerances:resonance-positions]{chapter 24}).
+Each laboratory starts with an error in every parameter of its light, drawn from normal distributions with the widths of Table~\ref{tab:41.2}. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10~percent and 12~kHz, then half as large. A parabola through ln$\langle n\rangle$ gives the new setting. If it has no minimum within the scan, the lowest of the five points gives it. The two parameters move the two resonances that determine the cooling (\hyperref[chapters:24_tolerances:resonance-positions]{chapter 24}).
 
 \begin{table}[tbp]
 \centering\small
@@ -65,7 +65,7 @@ Let $a \pm$ and $b \pm$ be the amplitudes of the $\sigma \pm$ components of the 
 
 \section{The Raman light of one modulated laser}\label{chapters:41_sequences_appendix:e-the-raman-light-of-one-modulated-laser}
 
-The forward beam holds the lines $k$ of the modulator with the amplitudes $J_k$($\beta$) at the frequencies $\nu_{0}$ + kf. The returned beam holds them with $\surd R$ $J_k$($\beta$) $e^{ik\theta}$ at $\nu_{0}$ + kf + $f_A$, where $\theta$ is the phase of its modulation at the atoms. With $f = \nu_{\mathrm{hfs}} - f_A$ the line $k$ + 1 of the returned beam stands the ground splitting above the line $k$ of the forward one. Every pair of this kind drives $|1,-1\rangle \to |2,-1\rangle$.
+The forward beam holds the lines $k$ of the modulator with the amplitudes $J_k$($\beta$) at the frequencies $\nu_{0}$ + kf. The returned beam holds them with $\surd R$ $J_k$($\beta$) $e^{ik\theta}$ at $\nu_{0}$ + kf + $f_A$, where $\theta$ is the phase of its modulation at the atoms. With $f = \nu_{\mathrm{hfs}} - f_A$ the line $k$ + 1 of the returned beam lies the ground splitting above the line $k$ of the forward one. Every pair of this kind drives $|1,-1\rangle \to |2,-1\rangle$.
 
 Far below the excited levels all pairs have nearly the same detuning, and the two-photon Rabi frequency is that of two lasers of the same powers times
 \begin{equation}

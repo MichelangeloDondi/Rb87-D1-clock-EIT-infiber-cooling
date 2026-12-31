@@ -55,6 +55,41 @@ def save(fig, images, name, sources, scheme_drawing=None, margin_inch=0.25):
         json.dump(manifest, f, indent=1, sort_keys=True)
 
 
+def agreement_figure(rows, images, sources, name, said=("this chapter", "earlier chapter"), xlabel="⟨n⟩ from 7 to 10 ms", log=False, xlim=None, ticks=None, line=None):
+    """two values of the same quantities beside each other, with their standard errors: rows = [(name, (value, error), (value, error))], one row for each quantity. The closed symbols are the first of the two. A pair (value, None) is drawn
+    without an error, and a pair (low, high, "range") as a bar. A second value of None leaves one series, without a legend. line marks the value of perfect agreement"""
+    blue, vermillion = style.OKABE_ITO["blue"], style.OKABE_ITO["vermilion"]
+    names, height = [r[0] for r in rows], 1.75 + 0.62 * len(rows)
+    fig, ax = style.figure("one", height)
+    longest = max(len(line) for n in names for line in n.split("\n"))
+    fig.subplots_adjust(left=min(0.052 + 0.0131 * longest, 0.56), right=0.975, bottom=1.02 / height, top=1 - 0.50 / height)
+    if line is not None:
+        ax.axvline(line, color="0.6", lw=0.8, zorder=0)
+    alone = all(r[2] is None for r in rows)
+    for i, (_, first, second) in enumerate(rows):
+        for q, shift, look in ((first, 0.0 if alone else -0.15, dict(color=blue, mfc=blue)), (second, 0.15, dict(color=vermillion, mfc="white"))):
+            if q is None:
+                continue
+            if len(q) == 3:
+                ax.plot(q[:2], [i + shift] * 2, color=look["color"], lw=3.0, solid_capstyle="butt")
+            else:
+                ax.errorbar([q[0]], [i + shift], xerr=[q[1]] if q[1] else None, ls="none", marker="o" if shift <= 0 else "s", ms=3.6, mew=0.9, elinewidth=0.9, capsize=1.6, **look)
+    row_names(ax, range(len(rows)), names)
+    ax.set(ylim=(len(rows) - 0.5, -0.5), xlabel=xlabel)
+    if log:
+        ax.set_xscale("log")
+    if xlim:
+        ax.set_xlim(*xlim)
+    if ticks:
+        ax.set_xticks(ticks, ["%g" % v for v in ticks])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+    handles = [] if alone else [Line2D([], [], ls="none", marker=m, ms=3.6, mew=0.9, color=c, mfc=f, label=s) for m, c, f, s in (("o", blue, blue, said[0]), ("s", vermillion, "white", said[1]))]
+    if handles:
+        fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncols=2, frameon=False, handletextpad=0.2, columnspacing=1.4, borderaxespad=0.1)
+    save(fig, images, name, sources)
+    style.plt.close(fig)
+
+
 def check_manifest(images):
     """the problems of a folder of figures: an image without a record, or a record whose sources changed"""
     problems = []
@@ -653,7 +688,7 @@ def sites_figure(sites, images, sources, name, mark=None):
         ax3.plot(g, sites["distributions"][start]["P"], color=ME, lw=1.0, ls=styles.get(start, "-"), label="%g/%g µK" % par.STARTS[start])
     ax3.axvline(sites["r_cut_um"], **cut)
     top = max(max(d["P"]) for d in sites["distributions"].values())
-    ax3.set(xlabel="distance from the axis r (µm)", ylabel="P(r) (1/µm)", xlim=xlim, ylim=(0, 1.75 * top))  # room for the legend
+    ax3.set(xlabel="distance from the axis r (µm)", ylabel="P(r) (1/µm)", xlim=xlim, ylim=(0, 1.75 * top))  # space for the legend
     ax3.legend(loc="upper left", handlelength=1.8)                          # the starts, left of the cut
     for ax, letter in zip((ax1, ax2, ax3), "abc"):
         style.panel(ax, letter)
@@ -671,7 +706,7 @@ def sites_figure(sites, images, sources, name, mark=None):
     if mark:
         key, entry, handler = style.legend_entry(wrap=70)
         right.append((key, entry))
-        fig.subplots_adjust(top=0.66)                     # room for the fourth row of the legend
+        fig.subplots_adjust(top=0.66)                     # space for the fourth row of the legend
     while len(left) < len(right):                         # an empty entry, so that each row still pairs an entry with its counterpart
         left.append((Line2D([], [], lw=0), ""))
     handles, labels = zip(*(left + right))
@@ -977,7 +1012,7 @@ def trajectories_figure(tr, images, sources, name="fig6_trajectories", mark=None
     if mark:
         key, entry, handler = style.legend_entry(wrap=44)
         handles, labels = handles + [key], labels + [entry]
-        fig.subplots_adjust(top=0.7)                                   # room for the second row of the legend, in two columns
+        fig.subplots_adjust(top=0.7)                                   # space for the second row of the legend, in two columns
     fig.legend(handles, labels, loc="upper center", ncol=2 if mark else 3, bbox_to_anchor=(0.5, 1.0), columnspacing=1.2, handler_map=handler)
     if mark:                       # the earliest jump of a single trajectory by more than a factor of 100, from one sample to the next
         fig.canvas.draw()
@@ -2114,7 +2149,7 @@ def designs(root):
 
 
 def headline_figure(root):
-    """what each refinement of the model costs and what optimizing the settings again recovers: <n> after 10 ms from the default start at
+    """the effect of each refinement of the model on <n> and what optimizing the settings again recovers: <n> after 10 ms from the default start at
     the optimum of each chapter (filled), and at the optimum of the previous chapter evaluated in the model of the chapter (open), with the
     factor gained by optimizing again; drawn from the optimum of every chapter into images/ of the repository"""
     import textwrap
@@ -2322,7 +2357,7 @@ def tracking_figure(root):
 
 
 # the figures that take the place of tables on a split page (core.pages: processes_block, starts_block, start_states_block and
-# convergence_blocks), which a chapter asks for in its plots.py ------------------------------------------------------------------------------
+# convergence_blocks), which a chapter requests in its plots.py ------------------------------------------------------------------------------
 HATCH = "////"                                  # the second bar of a pair, beside its fill, as in the bars of the two Lambda systems
 STARTS = ("colder", "default", "hotter")
 START_MARK = {"colder": "v", "default": "o", "hotter": "s"}         # with the line styles START_STYLE, so that color is never the only cue
@@ -2376,7 +2411,7 @@ def processes_figure(rows, images, sources, name):
             a.text(v + (gap if v >= 0 or zero else -gap), y[i] + (0.5 - k) * h, "0" if zero else _signed_text(v, 2),
                    fontsize=style.TEXT_MIN_PT, ha="left" if v >= 0 or zero else "right", va="center")
     lo, hi = min(v for p in shifts for v in p), max(v for p in shifts for v in p)
-    a.set(xlim=(min(lo, 0.0) - 0.35 * span, max(hi, 0.0) + 0.35 * span), xlabel="light shift/2π (kHz)", ylabel="tone")   # room for the values
+    a.set(xlim=(min(lo, 0.0) - 0.35 * span, max(hi, 0.0) + 0.35 * span), xlabel="light shift/2π (kHz)", ylabel="tone")   # space for the values
     floor = 10 ** np.floor(np.log10(min(v for p in rates for v in p if v > 0)) - 1)
     top = max(v for p in rates for v in p)
     _pair_bars(b, y, rates, colors, h, log_floor=floor, horizontal=True)
@@ -2779,7 +2814,7 @@ def deviations_figure(rows, images, sources, name, significance=None, xlabel="di
 
 
 def table_figures(problem, results, images, spec):
-    """the figures that take the place of tables, for a chapter on the D1 manifold that asks for them in spec (core.pages.table_figure_blocks,
+    """the figures that take the place of tables, for a chapter on the D1 manifold that requests them in spec (core.pages.table_figure_blocks,
     which writes their captions): processes_figure, starts_figure, start_states_figure, truncation_figure and routes_figure, each from the
     results files that it draws"""
     from . import optimize as O, pages

@@ -2,7 +2,7 @@
  "pairs": {
   "D2 stretched": [
    {
-    "knob": "power",
+    "parameter": "power",
     "by": 10.0,
     "phases": [
      0.01078166573051021,
@@ -10,7 +10,7 @@
     ]
    },
    {
-    "knob": "power",
+    "parameter": "power",
     "by": -10.0,
     "phases": [
      0.011779560713301504,
@@ -18,7 +18,7 @@
     ]
    },
    {
-    "knob": "probe",
+    "parameter": "probe",
     "by": 10.0,
     "phases": [
      0.01099522483473537,
@@ -26,7 +26,7 @@
     ]
    },
    {
-    "knob": "probe",
+    "parameter": "probe",
     "by": -10.0,
     "phases": [
      0.009836730515345596,
@@ -34,7 +34,7 @@
     ]
    },
    {
-    "knob": "weak",
+    "parameter": "weak",
     "by": 30.0,
     "phases": [
      0.011252622315746629,
@@ -42,7 +42,7 @@
     ]
    },
    {
-    "knob": "weak",
+    "parameter": "weak",
     "by": -30.0,
     "phases": [
      0.01580505845400924,
@@ -50,7 +50,7 @@
     ]
    },
    {
-    "knob": "angle",
+    "parameter": "angle",
     "by": 2.0,
     "phases": [
      0.009358709109518554,
@@ -58,7 +58,7 @@
     ]
    },
    {
-    "knob": "angle",
+    "parameter": "angle",
     "by": -2.0,
     "phases": [
      0.012050505922403119,
@@ -66,7 +66,7 @@
     ]
    },
    {
-    "knob": "laser",
+    "parameter": "laser",
     "by": 3.0,
     "phases": [
      0.009370748328757441,
@@ -74,7 +74,7 @@
     ]
    },
    {
-    "knob": "laser",
+    "parameter": "laser",
     "by": -3.0,
     "phases": [
      0.010280079874401132,

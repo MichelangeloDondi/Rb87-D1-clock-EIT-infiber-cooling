@@ -19,8 +19,8 @@ from scipy.special import jv
 
 from . import collisions as CO, modes as M, one_laser as ONE, raman as RA, raman_cooling as RC, raman_schemes as RS, structure, trajectories as TR
 
-NODES, PAIRS, SHARED_LEVELS = 12, 3, 24                            # of the search: the distances from the axis and the pairs of phases of the two modes, and the axial levels with several atoms in a site
-EACH, PHASES = 275, 4                                              # the atoms of a cloud for each pair of phases, and the pairs
+NODES, PAIRS, SHARED_LEVELS = 12, 4, 24                            # of the search: the distances from the axis and the pairs of phases of the two modes, and the axial levels with several atoms in a site
+EACH, PHASES = 138, 8                                              # the atoms of a cloud for each pair of phases, and the pairs
 SIDES = ((-1.0, 0.5), (1.0, 0.5))                                  # the errors of a field that scatters, in units of its standard deviation, with their weights (Gauss and Hermite)
 
 
@@ -60,7 +60,7 @@ def pumping(name, x, dB, angle_deg):
 
 
 def setup(name, source, below_GHz, x, q, error_mG):
-    """(pumping light, pulse, what the Raman beams do beside the pulse) at the settings x in the apparatus q, in a field that errs by error_mG"""
+    """(pumping light, pulse, what the Raman beams do beside the pulse) at the settings x in the apparatus q, with the error error_mG of the field"""
     n = ONE.NEAR[name]["settings"]
     light = raman_light(name, source, below_GHz, 10 ** x[n + 1] if source == "near" else 1.0, q["dB"], q["angles"])
     pulse = replace(RS.pulse(name, x[:n], RS.F.Condition(), error_mG), shift=light["shift"], follow=x[n])

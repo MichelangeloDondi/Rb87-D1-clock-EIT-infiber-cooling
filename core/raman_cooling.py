@@ -87,14 +87,14 @@ class Pulse:
 
 @lru_cache(maxsize=512)
 def _structure(B_G, U_MHz, tilt, line):
-    """the sublevels of a line at one field and depth, which every tone of a search asks for again"""
+    """the sublevels of a line at one field and depth, which every tone of a search requires again"""
     return d1.Structure(B_G, U_MHz, tilt, line, TENSOR[line])
 
 
 @lru_cache(maxsize=512)
 def _motion(p, levels):
     """the axial levels of a site where the lattice has the share p of its power on the axis: their number n, their energies E, the depth operator S, the recoil of the two Raman beams (raman) and that of
-    a pumping photon absorbed along +z, along -z or from the side and emitted into each of the DIRECTIONS (kick). They do not depend on the light, and a search asks for the same sites again and again"""
+    a pumping photon absorbed along +z, along -z or from the side and emitted into each of the DIRECTIONS (kick). They do not depend on the light, and a search uses the same sites repeatedly"""
     eta, m = trap.lamb_dicke(config.TRAP_POWER_W) * ETA_RATIO * p ** -0.25, MO.Lattice(config.TRAP_POWER_W * p)
     n, u = min(levels, m.bound), np.polynomial.legendre.leggauss(DIRECTIONS)[0]
     E = np.zeros(levels)

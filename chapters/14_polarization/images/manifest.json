@@ -17,7 +17,8 @@
  },
  "fig5_field": {
   "../results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a",
-  "../results/high_field.json": "e48f1636273e081f1162b775d5ea3024caba1ed9befb2df2c68cd65df888bf1b"
+  "../results/high_field.json": "81c3c8a7028c696e63d5137389b6ae6c2bb0483669300f1664bb25f5d681a56a",
+  "../results/transitions.json": "33e261950149df72f6f997287777252a9354ea0bf6db1c5505ce3fd4a637bf49"
  },
  "fig6_alike": {
   "../results/equal.json": "07610eefbe98b7a5c3721c84b576e1bce4a314592e3c0e91a437d3a7f435214a"
@@ -38,6 +39,7 @@
  },
  "figV5_hot": {
   "../results/hot.json": "6e39ec97a26674ba3268b0cd02b70b16a8234e2ab3c6e97972b3a0c6c8846bc5",
-  "../results/hot_elsewhere.json": "94906435aee39cf8f49ca0a709fa5bddc44e4d19ac3a950a3f3805c45a6fbb38"
+  "../results/hot_elsewhere.json": "94906435aee39cf8f49ca0a709fa5bddc44e4d19ac3a950a3f3805c45a6fbb38",
+  "../results/hot_light.json": "b0ccceef36a91c86e1c071f87fadc7ca2832a2cb2111e4dd4e971133d35d2e4d"
  }
 }

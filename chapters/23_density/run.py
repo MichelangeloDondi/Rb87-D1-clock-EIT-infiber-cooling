@@ -207,6 +207,8 @@ def headline():
 STAGES = dict(clouds=clouds, response=response, probe=probe, long=long, few=few, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

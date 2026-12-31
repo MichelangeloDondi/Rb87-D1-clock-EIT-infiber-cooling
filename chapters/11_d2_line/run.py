@@ -19,6 +19,9 @@
     python run.py emptying      results/emptying.json       how fast an atom on the axis leaves |1,-1> and |1,0> at the settings of the clouds near zero field, on both
                                                         lines and with single features of the D2 line left out
     python run.py beyond        results/beyond.json         fields up to 65 G: one atom on the axis searched again at each, and the clouds at high field
+    python run.py random        results/random.json         searches of the block model from settings drawn over their whole range, in each range of the field
+    python run.py mirrored      results/mirrored.json       searches with the shift of the AOM of opposite sign, which brings the F = 1 repumper near F = 1 -> F' = 1
+    python run.py cloud_numerics results/cloud_numerics.json the clouds of the D2 line with finer numerical parameters, on the same atoms
 
 The model of the axis is that of chapter 7, on the D1 line and on the D2 line (core.d1.FieldProblem). The first
 search of the D2 line starts from the optima of the D1 line (block), and block then refines the lowest points of the sweep. The sweep solves the master equation on
@@ -59,7 +62,7 @@ def problem(line, tensor="diagonal"):
     p = d1.FieldProblem(trap.depth_MHz(), blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK), line=line, tensor=tensor)
     p.sidebands, p.bounded, p.B_RANGE_G = True, (5,), 50.0
     p.lower[6], p.upper[6] = -50.0, 50.0
-    p.lower[2], p.upper[2] = -200.0, 200.0                # epsilon: at high field the D2 line asks for more than the +-50 kHz of chapter 7
+    p.lower[2], p.upper[2] = -200.0, 200.0                # epsilon: at high field the D2 line requires more than the +-50 kHz of chapter 7
     if line == "D2":
         p.upper[0] = np.log10(D2_DELTA_MAX_MHZ)
         p.steps = list(p.steps)
@@ -714,7 +717,7 @@ LOW_STEPS, LOW_ROUNDS = (0.08, 0.12, 30.0, 30.0, 20.0, 0.0), 4
 
 def cloud_low():
     """the moving cloud of the D2 line near zero field. The tensor light shift mixes there |2',0> with |2',-2> and |2',+2>, and the control shifts |2,+1> through three
-    excited eigenstates instead of one, so that the ends of the block model are no starts. The search begins with the whole term: 600 trajectories at each point of a map
+    excited eigenstates in place of one, so that the ends of the block model are no starts. The search begins with the whole term: 600 trajectories at each point of a map
     around the optimum of one atom on the axis, with R at its bound, and then rounds of core.ensemble.search_rounds"""
     from itertools import product
     from core import pumping as PU                                  # its problem has the ninth coordinate, the pump, which is off here
@@ -856,6 +859,8 @@ STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=ran
               cloud_field=cloud_field, beyond=beyond)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

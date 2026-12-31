@@ -34,7 +34,7 @@ quanta to an atom in the axial ground level, <!--v:quanta_study-->0.0027<!--/v--
 
 ## B. The searches
 
-Figs. 28.1 to 28.3 follow the configurations of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) and the Raman pulses of [chapter 36](../36_raman_cooling/README.md). In every lattice each setting of the light and of the field is free, and a search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate).
+Figs. 28.1 to 28.3 follow the configurations of [chapter 14](../14_polarization/README.md#optimized-light-at-each-purity) and the Raman pulses of [chapter 36](../36_raman_cooling/README.md). In every lattice each setting of the light and of the field is free, and a search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate).
 
 A first search starts from the settings of the study, with the offsets scaled by the axial frequency. The next ones start from the settings of the four nearest lattices, until none of them gains one percent. At 1064 nm neighboring lattices can still end in different families of settings. There the best of the settings of all lattices start up to five further searches each, until no lattice gains one percent.
 
@@ -48,4 +48,4 @@ The estimate can also change one effect of the depth alone. The lines shift as i
 
 ## D. The searches with trajectories
 
-Figs. 28.4 to 28.6 and the clouds of [chapter 16](../16_light_powers/README.md) at other powers take the four clouds of chapters 10, 13 and 17. Their settings were searched with trajectories in eight lattices, at the shift f_A of each chapter, and lie between these in the others. These clouds therefore end hotter than those of Fig. 28.1.
+Figs. 28.4 to 28.6 and the clouds of [chapter 16](../16_light_powers/README.md) at other powers take the four clouds of chapters 10, 13 and 17. Their settings were searched with trajectories in eight lattices, at the shift f_A of each chapter, and lie between these in the others. These clouds therefore reach a higher ⟨n⟩ than those of Fig. 28.1.

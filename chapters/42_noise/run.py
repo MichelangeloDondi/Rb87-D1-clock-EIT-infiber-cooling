@@ -4,7 +4,7 @@
                                                     most of the oscillation cancelled by a coil
     python run.py beat       results/beat.json      both pairs with a relative phase of the probe and the control that diffuses, as between beams without a common path or from two lasers
     python run.py common     results/common.json    the phase noise that a laser of a given linewidth leaves between two beams, against the difference of their paths
-    python run.py bearing    results/bearing.json   for each kind of noise the amplitude at which <n> of each scheme rises by half, from this chapter and from the chapters before
+    python run.py tolerances    results/tolerances.json   for each kind of noise the amplitude at which <n> of each scheme rises by half, from this chapter and from the chapters before
     python run.py headline   results/headline.json  the stretched pair in the field of the mains with a trigger, for the figure of the chapters
 
 Every part is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 8)."""
@@ -99,7 +99,7 @@ def common():
     O.save(RESULTS, "common.json", dict(widths_kHz=WIDTHS_kHz, paths_m=PATHS_M, **out))
 
 
-# what each scheme bears --------------------------------------------------------------------------------------------------------------------------------------
+# what each scheme tolerates --------------------------------------------------------------------------------------------------------------------------------------
 FOUR, RISE = ("D2 clock 2", "D2 stretched", "end", "m = 0"), 1.5          # the schemes of chapter 37, and the rise of <n> that sets a tolerance
 
 
@@ -117,12 +117,12 @@ def reaches(size, n, base):
     return float(np.interp(np.log(RISE), np.log([max(n[i - 1], 1.0), n[i]]), [size[i - 1], size[i]]))
 
 
-def bearing():
+def tolerances():
     servo, noise = O.load(folder(38), "servo.json"), O.load(folder(37), "noise.json")
     out = {}
-    for name, knob, unit in (("field", "field", 1.0), ("laser frequency", "laser", 1.0), ("two-photon frequency", "split", 1.0), ("power of every tone", "all", 100.0), ("control alone", "first", 100.0), ("repumper on F = 2 alone", "fourth", 100.0),
+    for name, parameter, unit in (("field", "field", 1.0), ("laser frequency", "laser", 1.0), ("two-photon frequency", "split", 1.0), ("power of every tone", "all", 100.0), ("control alone", "first", 100.0), ("repumper on F = 2 alone", "fourth", 100.0),
                              ("power of the lattice", "lattice", 100.0)):
-        q = servo["knobs"][knob]
+        q = servo["parameters"][parameter]
         out[name] = {}
         for s in FOUR:
             both = [reaches([0.0] + [abs(x) for x in q["offset"] if x * sign > 0], [servo["exact"][s]] + [n for x, n in zip(q["offset"], q["n"][s]) if x * sign > 0], servo["exact"][s]) for sign in (1, -1)]
@@ -143,18 +143,20 @@ def bearing():
         print("%-32s" % name, {s: None if v["at"] is None else round(v["at"], 2) for s, v in q.items()}, flush=True)
     best = reaches([0.0] + list(m["amplitudes_mG"]), [m["steady"]] + np.min(m["n"], axis=1).tolist(), m["steady"])          # with a trigger at the best phase of the mains
     print("field at 50 Hz with a trigger: %.1f mG" % best, flush=True)
-    O.save(RESULTS, "bearing.json", dict(rise=RISE, rows=out, trigger_mG=best))
+    O.save(RESULTS, "tolerances.json", dict(rise=RISE, rows=out, trigger_mG=best))
 
 
 def headline():
     """the error of the laser frequency at which <n> of any scheme rises by half, for the map of the chapters"""
-    least = min(q["at"] for q in O.load(RESULTS, "bearing.json")["rows"]["laser frequency"].values() if q["at"] is not None)
+    least = min(q["at"] for q in O.load(RESULTS, "tolerances.json")["rows"]["laser frequency"].values() if q["at"] is not None)
     O.save(RESULTS, "headline.json", dict(n_window=least, label="laser within\n%.1f MHz" % least, start="default", what="the error of the laser frequency (MHz) at which <n> of the most sensitive scheme rises by half"))
 
 
-STAGES = dict(mains=mains, beat=beat, common=common, bearing=bearing, headline=headline)
+STAGES = dict(mains=mains, beat=beat, common=common, tolerances=tolerances, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

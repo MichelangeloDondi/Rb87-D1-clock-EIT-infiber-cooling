@@ -64,6 +64,8 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
 ONCE = {"map", "transfer", "sidebands", "previous"}
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for arg in sys.argv[1:] or ["optimum:default", "map", "optimum:colder", "optimum:hotter", "validation", "transfer", "sidebands", "previous"]:
         stage, _, start = arg.partition(":")
         for st in [start] if start else (["default"] if stage in ONCE else STARTS):

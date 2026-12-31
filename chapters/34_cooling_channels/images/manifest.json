@@ -14,16 +14,16 @@
   "../results/field.json": "f765940ac5da95593b52bf110a90076802d25467452ccbec20717e9c77fbe7b1"
  },
  "fig5_shifting": {
-  "../results/followed.json": "bc5d48ff9e31c18c2a28edb385d2e9f109d8781abdc7611f25a8c835cab4351b",
+  "../results/followed.json": "4ed2e48afe5c387f3af013c106906a251fdea52c40b98e2b5d291b0fb16243cb",
   "../results/shifting.json": "3e895560489317c31cac362daa61a96a4778e0f1bc6f208fd10891b2bbb2d3a9"
  },
  "fig6_strength": {
-  "../results/asked.json": "1e2c13e0ed4c7242a733656ed5ad223e7a701ae7c3fd0a6719808584761b3d75",
-  "../results/followed.json": "bc5d48ff9e31c18c2a28edb385d2e9f109d8781abdc7611f25a8c835cab4351b",
-  "../results/strength.json": "dccc3dccbdb26a0ac4ed161eec4081dddd146a53c5b70cf0fc9ed6b05817ebea"
+  "../results/asked.json": "e4159959e94423008cf04862378812c77f4f9b4df111486cfd51d38b1da50f46",
+  "../results/followed.json": "4ed2e48afe5c387f3af013c106906a251fdea52c40b98e2b5d291b0fb16243cb",
+  "../results/strength.json": "6314ccaf353a6cab34a6357d7bf2bcd9ae0c3f540256cb247c35b33b388216dc"
  },
  "figA1_wide": {
-  "../results/asked.json": "1e2c13e0ed4c7242a733656ed5ad223e7a701ae7c3fd0a6719808584761b3d75",
+  "../results/asked.json": "e4159959e94423008cf04862378812c77f4f9b4df111486cfd51d38b1da50f46",
   "../results/wide.json": "1274f34f11c520110dca168e735a464c0f290e59d93efdb13735f4e02308f05c"
  },
  "figV1_again": {

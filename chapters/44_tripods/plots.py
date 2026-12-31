@@ -19,7 +19,7 @@ from core import curves, figures, free as F, optimize as O, pages, style, trap, 
 import run                                                         # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("theory", "share", "paths", "rest", "moving", "wide", "clouds", "across", "field", "several")
+FILES = ("theory", "share", "paths", "rest", "moving", "wide", "clouds", "hot", "across", "field", "several")
 C, line = style.OKABE_ITO, style.plt.Line2D
 LOOK = {"one": (C["blue"], "o", "-", "one control and one probe"), "upper": (C["vermilion"], "s", style.DASHED, "a second control"), "probes": (C["bluish_green"], "D", "-.", "a second probe")}
 SHOWN = (80.0, 0.25)                                               # the detuning (MHz) and the share of the second control in Figs. 44.1 and 44.2a
@@ -153,12 +153,25 @@ def one_more(d, line="D1"):
     return {kind: (rows[kind]["n_window"], rows[kind]["sem_window"]) for kind, _ in FURTHER}
 
 
+def every_atom(d):
+    """{kind: (<n>, its standard error)} on the D1 line of clouds that start in every axial level: with a second control and with a second probe from the stage hot, in the light searched for them where that is lower, without a further tone and with
+    the shifting tone from chapter 14"""
+    rows = {r["name"]: r for r in O.load(os.path.join(run.ROOT, "chapters", "14_polarization", "results"), "hot.json")["rows"] if r["extinction_dB"] is None}
+    v = {kind: (rows[name]["n_window"] + rows[name]["adds"], float(np.hypot(rows[name]["sem_window"], rows[name]["sem"]))) for kind, name in (("one", "D1 clock, AOMs"), ("shift", "D1 clock, toned"))}
+    for r in d["hot"]["rows"]:
+        best = min((q for q in (r["before"], r["after"]) if q), key=lambda q: q["n"])
+        v[r["kind"]] = best["n"], best["sem"]
+    return v
+
+
 def one_more_figure(d):
     fig, (ax, bx) = style.figure("two", 6.2, ncols=2)
     fig.subplots_adjust(left=0.145, right=0.985, bottom=0.18, top=0.86, wspace=0.26)
     for line, color, m, up in (("D1", C["vermilion"], "o", 0.12), ("D2", C["blue"], "s", -0.12)):
         q = one_more(d, line)
         ax.errorbar([q[k][0] for k, _ in FURTHER], [3 - i + up for i in range(4)], xerr=[q[k][1] for k, _ in FURTHER], ls="none", marker=m, ms=4.6, color=color, elinewidth=0.9, label="%s line" % line)
+    whole = every_atom(d)
+    ax.errorbar([whole[k][0] for k, _ in FURTHER], [3 - i + 0.12 for i in range(4)], xerr=[whole[k][1] for k, _ in FURTHER], ls="none", marker="o", ms=4.6, mfc="white", color=C["vermilion"], elinewidth=0.9, zorder=2, label="D1, all levels")
     for y in range(4):
         ax.axhline(y, color=style.LIGHT, lw=0.6, zorder=0)
     ax.set(xscale="log", xlim=(0.004, 0.02), ylim=(-0.5, 3.5), xlabel="⟨n⟩ of the clock pair after the cooling", ylabel="light with a further tone")
@@ -166,7 +179,7 @@ def one_more_figure(d):
     ax.set_xticks([0.005, 0.01, 0.02], ["0.005", "0.01", "0.02"])
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     ax.tick_params(axis="y", length=0)
-    ax.legend(loc="lower left", bbox_to_anchor=(0.12, 1.0), ncol=2, frameon=False, fontsize=style.TICK_PT)
+    ax.legend(loc="lower left", bbox_to_anchor=(0.06, 1.0), ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.2, handletextpad=0.4)
     q = d["field"]
     for (kind, name), color, ls in zip(FURTHER, (C["blue"], C["vermilion"], C["bluish_green"], C["reddish_purple"]), ("-", style.DASHED, (0, (5, 1.5, 1, 1.5)), style.DOTTED)):
         n = np.array(q["n"][kind])                                 # the radii of the estimate leave ripples of a few percent
@@ -178,7 +191,7 @@ def one_more_figure(d):
     bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handlelength=2.0)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1.03)
-    figures.save(fig, IMAGES, "fig5_one_more", path("clouds", "field"))
+    figures.save(fig, IMAGES, "fig5_one_more", path("clouds", "field", "hot"))
 
 
 def page_values(d):
@@ -189,7 +202,7 @@ def page_values(d):
         v.update(peak_gap="%.0f" % np.ceil(max(apart)), width_gap="%.0f" % np.ceil(max(100 * abs(a / b - 1) for r in q for a, b in zip(r["width_kHz"], r["half_kHz"]))), density_gap="%.0f" % np.ceil(max(100 * abs(x - 1) for r in q for x in r["density"])))
         four = {(r["MHz"], r["part"]): r for r in d["theory"]["four"]}
         gain = [four[m, 0.0]["n"] / four[m, 0.5]["n"] for m in (10.0, 20.0, 40.0, 80.0)]
-        v.update(four_lo="%.0f" % min(gain), four_hi="%.0f" % max(gain), four_one=pages.times_ten(four[80.0, 0.0]["n"]) if hasattr(pages, "times_ten") else "%.1e" % four[80.0, 0.0]["n"])
+        v.update(four_lo="%.0f" % min(gain), four_hi="%.0f" % max(gain), four_one=pages.sci(four[80.0, 0.0]["n"], 1))
     if "share" in d:
         r = lambda part, MHz=80.0: row(d["share"]["rows"], MHz=MHz, share=part)
         v.update(rest_one=two(r(0.0)["rubidium"]), rest_quarter=two(r(0.25)["rubidium"]), rest_most=two(r(0.8)["rubidium"]), limit_80="%.5f" % ((T.GAMMA / 320.0) ** 2), blue_part="%.0f" % (100 * (T.GAMMA / 320.0) ** 2 / r(0.0)["rubidium"]))
@@ -215,6 +228,9 @@ def page_values(d):
             v.update({"%s_%s" % (tag, key): two(q[kind][0]) for key, kind in (("none", "one"), ("control", "upper"), ("probe", "probes"), ("shift", "shift"))})
         r = row(d["clouds"]["rows"], line="D1", kind="one")
         v.update(less="%.0f" % (100 * (1 - one_more(d)["upper"][0] / one_more(d)["one"][0])), again=pages.pm(r["n_window"], r["sem_window"]), known=pages.pm(*one_more(d)["one"]))
+    if "hot" in d:                                                # with every axial level of the start on the D1 line
+        q = every_atom(d)
+        v.update({"whole_" + key: two(q[kind][0]) for key, kind in (("none", "one"), ("control", "upper"), ("probe", "probes"), ("shift", "shift"))})
     if "wide" in d:
         w = {(r["line"], r["kind"]): r for r in d["wide"]["rows"]}
         for l in ("D1", "D2"):
@@ -260,7 +276,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"scheme": (scheme_figure, ("share",)), "dark_points": (dark_points_figure, ("share",)), "detuning": (detuning_figure, ("rest", "moving")), "across": (across_figure, ("across",)), "one_more": (one_more_figure, ("clouds", "field"))}
+FIGURES = {"scheme": (scheme_figure, ("share",)), "dark_points": (dark_points_figure, ("share",)), "detuning": (detuning_figure, ("rest", "moving")), "across": (across_figure, ("across",)), "one_more": (one_more_figure, ("clouds", "field", "hot"))}
 
 if __name__ == "__main__":
     d = load()

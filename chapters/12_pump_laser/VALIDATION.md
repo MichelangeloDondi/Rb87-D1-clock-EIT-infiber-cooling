@@ -18,11 +18,11 @@ With the pump at the clock field the finer parameters of chapter 10 change ⟨n�
 
 The tests of the module hold an atom at rest 6 µm from the axis and compare 400 trajectories with the master equation of its site. With a pump on either line and an even start over the ground sublevels, the populations agree within their sampling error on both cooling lines ([`core/test_ensemble.py`](../../core/test_ensemble.py)).
 
-A second model checks the cloud of the D2 line with the pump. The block model of [chapter 11](../11_d2_line/README.md) keeps the part of the tensor light shift that is diagonal in m_J, and it adds the paths of a photon as rates. It gives ⟨n⟩ = <!--v:block_d2-->(2.73 ± 0.06) × 10⁻²<!--/v--> between 7 and 10 ms, against <!--v:whole_d2-->(2.46 ± 0.05) × 10⁻²<!--/v--> in the whole model. The two simplifications act in opposite directions. The interference of the paths lowers ⟨n⟩ ([chapter 13](../13_second_drive/README.md#interference-of-the-scattering-paths)), and the rest of the tensor term raises it ([chapter 28](../28_lattice_map/README.md)).
+A second model checks the cloud of the D2 line with the pump. The block model of [chapter 11](../11_d2_line/README.md) keeps the part of the tensor light shift that is diagonal in m_J, and it adds the paths of a photon as rates. It gives ⟨n⟩ = <!--v:block_d2-->(2.73 ± 0.06) × 10⁻²<!--/v--> between 7 and 10 ms, compared with <!--v:whole_d2-->(2.46 ± 0.05) × 10⁻²<!--/v--> in the whole model. The two simplifications act in opposite directions. The interference of the paths lowers ⟨n⟩ ([chapter 13](../13_second_drive/README.md#interference-of-the-scattering-paths)), and the rest of the tensor term raises it ([chapter 28](../28_lattice_map/README.md)).
 
 ## C. The search with the pump
 
-The rounds of the search begin at the settings without the pump. For one atom on the axis the pump asks for a larger detuning and a weaker probe ([optics](../../docs/OPTICS.md#cooling-at-each-optimum)). Fig. V12.1 follows the cloud of the D1 line on the straight way from the settings of this chapter to those of that atom. The latter are moved first by the step that the optimum without the pump takes from the axis to the cloud.
+The rounds of the search begin at the settings without the pump. For one atom on the axis the pump requires a larger detuning and a weaker probe ([optics](../../docs/OPTICS.md#cooling-at-each-optimum)). Fig. V12.1 follows the cloud of the D1 line on the straight way from the settings of this chapter to those of that atom. The latter are moved first by the step that the optimum without the pump takes from the axis to the cloud.
 
 ![The mean occupation of the pumped cloud on the way to the settings of one atom on the axis](images/figV1_direction.png)
 
@@ -32,7 +32,7 @@ The rounds of the search begin at the settings without the pump. For one atom on
 
 ## D. The noise of the map
 
-A trajectory spends most of the time in the ground level and is hot for a short while after a photon has heated it. Its ⟨n⟩ at one time therefore fluctuates strongly. The map and the search rank their points by the mean of ⟨n⟩ between 7 and 10 ms, whose standard error is <!--v:window_sem-->0.6<!--/v--> times that of ⟨n⟩ after 10 ms. The cloud still cools a little in this interval. The mean over the points of the map is <!--v:window_bias-->1.06<!--/v--> times that of ⟨n⟩ after 10 ms, so that the ranking follows the quantity of Fig. 12.3.
+A trajectory is in the ground level for most of the time and leaves it for a short interval after a photon has heated the atom. Its ⟨n⟩ at one time therefore fluctuates strongly. The map and the search rank their points by the mean of ⟨n⟩ between 7 and 10 ms, whose standard error is <!--v:window_sem-->0.6<!--/v--> times that of ⟨n⟩ after 10 ms. The cloud still cools a little in this interval. The mean over the points of the map is <!--v:window_bias-->1.06<!--/v--> times that of ⟨n⟩ after 10 ms, so that the ranking follows the quantity of Fig. 12.3.
 
 The rounding of the computer grows along a trajectory. A repeated run of the same 700 trajectories changed the number of photons in about 7 percent of them after 10 ms. The mean ⟨n⟩ then moves by a small fraction of its standard error. The comparisons of this chapter follow the same atoms with the same random numbers, and their errors come from the differences that the runs show.
 

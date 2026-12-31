@@ -167,6 +167,8 @@ def headline():
 STAGES = dict(held=held, cause=cause, searched=searched, deeper=deeper, rest=rest, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] in (["held_case"], ["searched_case"], ["rest_case"]):
         dict(held_case=held_case, searched_case=searched_case, rest_case=rest_case)[sys.argv[1]]()
     else:

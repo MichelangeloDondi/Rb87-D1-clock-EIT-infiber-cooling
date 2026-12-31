@@ -17,10 +17,10 @@ from core.checks import report, finish                        # noqa: E402
 import plots                                                  # noqa: E402
 import run                                                    # noqa: E402
 
-d = plots.load("budget", "transitions")
+d = plots.load("photons", "transitions")
 root = os.path.dirname(HERE)
 q23 = O.load(os.path.join(root, "23_density", "results"), "probe.json")
-names = list(d["budget"]["clouds"])
+names = list(d["photons"]["clouds"])
 five = {n: (np.interp(5.0, plots.at_power(d, n, 1.0)["times_ms"], plots.at_power(d, n, 1.0)["photons"]), np.interp(5.0, q23["times_ms"], q23["clouds"][n][0]["photons"])) for n in names if n in q23["clouds"]}
 report("the atoms of the clouds of chapter 23 scatter as many photons in 5 ms as there, within 10 percent", max(abs(a / b - 1) for a, b in five.values()) < 0.10,
        ", ".join("%.1f and %.1f" % q for q in five.values()))
@@ -29,7 +29,7 @@ report("between a fifth and four fifths of the photons end in F = 1", 0.2 < min(
 twice = [((lambda W: W[0][-1] + W[1][-1] / 2)(plots.taken(d, n)), plots.at_power(d, n, 2.0)["lower"][-1]) for n in names]
 report("the photons at twice the power of the probe are those of Eq. (26.1), within 8 percent", max(abs(a / b - 1) for a, b in twice) < 0.08, ", ".join("%.1f and %.1f" % q for q in twice))
 # an atom that takes photons at a constant rate: Beer's law
-constant = dict(budget=dict(clouds={"D2 tone": [dict(power=f, times_ms=(k * run.TIMES_MS).tolist(), n=np.full(len(run.TIMES_MS), 1.0).tolist(), n_late=1.0, lower=(2.0 * run.TIMES_MS).tolist(),
+constant = dict(photons=dict(clouds={"D2 tone": [dict(power=f, times_ms=(k * run.TIMES_MS).tolist(), n=np.full(len(run.TIMES_MS), 1.0).tolist(), n_late=1.0, lower=(2.0 * run.TIMES_MS).tolist(),
                                                      photons=(4.0 * run.TIMES_MS).tolist()) for f, k in run.POWERS.items()]}))
 atoms = plots.flux("D2 tone") / 2.0
 end = plots.march(constant, "D2 tone", atoms, end_ms=2.0)[1][-1, -1]

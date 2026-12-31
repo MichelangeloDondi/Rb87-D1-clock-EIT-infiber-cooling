@@ -8,7 +8,7 @@
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py sites         results/sites.json          <n> after 10 ms against the distance from the axis, at the default optimum
                                                             and at the optimum of chapter 7, with the narrow resonance at each radius
-    python run.py quadrature    results/quadrature.json     <n> at the default optimum with twelve radii instead of six
+    python run.py quadrature    results/quadrature.json     <n> at the default optimum with twelve radii in place of six
     python run.py start_states  results/start_states.json  <n>(t) at the default optimum from four internal states: |1,-1> and
                                                             equal mixtures over F = 1, F = 2 and all eight ground sublevels
     python run.py highfield     results/optimum.json        the default start searched again from the optimum at high field of
@@ -47,7 +47,7 @@ PROBLEM.sidebands = True
 PROBLEM.bounded = (5,)                            # the back-reflection may sit at its engineering bound R = 0.5
 PROBLEM.frozen = ()                               # every setting free: the cloud moves the best acousto-optic shift away from chapter 7
 PROBLEM.tolerances = [4 * t for t in PROBLEM.tolerances]   # the optimum to the precision that the comparison of methods needs
-PROBLEM.upper[1], PROBLEM.lower[2], PROBLEM.upper[2] = 0.0, -500.0, 500.0   # the cloud asks for a stronger probe and a larger light
+PROBLEM.upper[1], PROBLEM.lower[2], PROBLEM.upper[2] = 0.0, -500.0, 500.0   # the cloud requires a stronger probe and a larger light
                                                                            # shift than an atom on the axis: r up to 1, epsilon +-500 kHz
 PROBLEM.steps = list(PROBLEM.steps)
 PROBLEM.steps[2] = 20.0                           # epsilon moves by hundreds of kHz from the axis optimum: steps of up to 40 kHz
@@ -91,6 +91,8 @@ ORDER = ["optimum:default", "resume:default", "map", "validation:default", "prev
          "highfield", "continue", "populations"]
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for arg in sys.argv[1:] or ORDER:
         stage, _, start = arg.partition(":")
         for st in [start] if start else (["default"] if stage in ONCE else STARTS):

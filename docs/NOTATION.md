@@ -16,7 +16,7 @@ Every atom starts in |F = 1, m_F = −1⟩, as after a complete optical pumping.
 
 ### Trapped atoms
 
-⟨n⟩ is the mean axial occupation after 10 ms of the atoms still bound in their site. A recoil above the bound levels removes an atom. Up to chapter 7 every atom sits on the fiber axis, where ω_z/2π ≈ <!--v:start_wz-->301<!--/v--> kHz. From chapter 8 the atoms fill the core.
+⟨n⟩ is the mean axial occupation after 10 ms of the atoms still bound in their site. A recoil above the bound levels removes an atom. Up to chapter 7 every atom is on the fiber axis, where ω_z/2π ≈ <!--v:start_wz-->301<!--/v--> kHz. From chapter 8 the atoms fill the core.
 
 ### Comparison of chapters
 

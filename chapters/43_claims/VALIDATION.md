@@ -28,7 +28,7 @@ The uncertainty of the counting is that of 20000 simulated measurements within 3
 
 ## D. The further tone
 
-The program moves the frequency of the probe and keeps every power. The clouds with the tone end at <!--v:tone_over_low-->1.0<!--/v--> to <!--v:tone_over_high-->1.3<!--/v--> times the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). For an atom held on the axis and at 8.5 and 13 µm from it a second program gives the same ⟨n⟩ within <!--v:tone_again-->18<!--/v--> percent.
+The program moves the frequency of the probe and keeps every power. The clouds with the tone reach <!--v:tone_over_low-->1.0<!--/v--> to <!--v:tone_over_high-->1.3<!--/v--> times the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). For an atom held on the axis and at 8.5 and 13 µm from it a second program gives the same ⟨n⟩ within <!--v:tone_again-->18<!--/v--> percent.
 
 With S at zero 1030 settings are tried, and six searches follow.
 

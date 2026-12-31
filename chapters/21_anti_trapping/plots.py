@@ -119,7 +119,7 @@ def rest_block(d):
     """Table 21.1: <n> after 10 ms of the atoms at rest, in the potential of the ground state and in their own"""
     rows, radii = {(r["name"], r["r_um"], r["scale"]): r["n_10ms"] for r in d["rest"]["rows"]}, run.RADII_UM
     out = ["| Cloud | Excited potential | " + " | ".join("%g µm" % r for r in radii) + " |", "|" + "---|" * (len(radii) + 2)]
-    two = lambda x: "%.1f" % x if x >= 1 else "%.2f" % x if x >= 0.095 else "%.3f" % x if x >= 0.0095 else "%.4f" % x
+    two = pages.plain
     for name in NAMES:
         for scale, label in ((0.0, "of the ground state"), (1.0, "own")):
             out.append("| %s | %s | " % (NAMES[name].replace(" line,", ","), label) + " | ".join(two(rows[name, r, scale]) for r in radii) + " |")

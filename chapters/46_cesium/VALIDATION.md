@@ -20,9 +20,9 @@ The sums over the levels give two published wavelengths (`core/test_polarizabili
 
 With 64 radii in place of 40, 20 axial levels in place of 16 and half the time step four clouds of each pair were repeated.
 
-On the D1 line the stretched pair then ends at <!--v:finer_d1_stretched-->0.0034 ± 0.0002<!--/v--> and the end pair at <!--v:finer_d1_clock-->0.0054 ± 0.0013<!--/v-->. The numerics of the study give <!--v:base_d1_stretched-->0.0032 ± 0.0003<!--/v--> and <!--v:base_d1_clock-->0.0039 ± 0.0001<!--/v--> for the same atoms, and the two results agree within 1.2 standard errors.
+On the D1 line the stretched pair then reaches <!--v:finer_d1_stretched-->0.0034 ± 0.0002<!--/v--> and the end pair <!--v:finer_d1_clock-->0.0054 ± 0.0013<!--/v-->. The numerics of the study give <!--v:base_d1_stretched-->0.0032 ± 0.0003<!--/v--> and <!--v:base_d1_clock-->0.0039 ± 0.0001<!--/v--> for the same atoms, and the two results agree within 1.2 standard errors.
 
-On the D2 line the end pair stays at <!--v:finer_d2_clock-->0.0108 ± 0.0003<!--/v-->, against <!--v:base_d2_clock-->0.0108 ± 0.0001<!--/v-->. The stretched pair goes from <!--v:base_d2_stretched-->0.0041 ± 0.0001<!--/v--> to <!--v:finer_d2_stretched-->0.0046 ± 0.0001<!--/v-->, which is <!--v:finer_rise-->12 ± 3<!--/v--> percent more.
+On the D2 line the end pair stays at <!--v:finer_d2_clock-->0.0108 ± 0.0003<!--/v-->, compared with <!--v:base_d2_clock-->0.0108 ± 0.0001<!--/v-->. The stretched pair goes from <!--v:base_d2_stretched-->0.0041 ± 0.0001<!--/v--> to <!--v:finer_d2_stretched-->0.0046 ± 0.0001<!--/v-->, which is <!--v:finer_rise-->12 ± 3<!--/v--> percent more.
 
 ## D. The collisions
 

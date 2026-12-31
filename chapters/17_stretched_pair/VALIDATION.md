@@ -26,7 +26,7 @@ The final clouds follow <!--v:num_count-->4,400<!--/v--> atoms with 16 axial lev
 
 ## D. The plane of the tilt
 
-The model tilts the field in the plane that contains the polarization of the lattice light. The tensor light shift of the D2 line depends on this choice. With the field in the plane across the polarization ⟨n⟩ of the D2 cloud is <!--v:plane_across-->0.013 ± 0.001<!--/v-->, against <!--v:plane_in-->0.011 ± 0.001<!--/v-->.
+The model tilts the field in the plane that contains the polarization of the lattice light. The tensor light shift of the D2 line depends on this choice. With the field in the plane across the polarization ⟨n⟩ of the D2 cloud is <!--v:plane_across-->0.013 ± 0.001<!--/v-->, compared with <!--v:plane_in-->0.011 ± 0.001<!--/v-->.
 
 ## Reproduction
 

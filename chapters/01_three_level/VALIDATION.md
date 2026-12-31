@@ -60,21 +60,15 @@ The solver itself is tested in [`core/test_lindblad.py`](../../core/test_lindbla
 
 ## Independent code and published results
 
-[`core/published.py`](../../core/published.py) holds a master equation written from scratch. It uses none of the other modules, and keeps every coherence of the atom and its motion in dense operators. It also recomputes [chapter 6](../06_second_dark_state/VALIDATION.md#independent-code). At the optimum of this chapter it gives the stationary ⟨n⟩ within a relative difference of <!--v:independent-->2 × 10⁻⁵<!--/v-->. Table V1.1 takes its parameters from two published results.
+[`core/published.py`](../../core/published.py) holds a master equation written from scratch. It uses none of the other modules, and keeps every coherence of the atom and its motion in dense operators. It also recomputes [chapter 6](../06_second_dark_state/VALIDATION.md#independent-code). At the optimum of this chapter it gives the stationary ⟨n⟩ within a relative difference of <!--v:independent-->2 × 10⁻⁵<!--/v-->. The program also takes the parameters of two published results (Fig. V1.5).
 
-<!-- begin published -->
-| Result | Published | Independent master equation |
-|---|---|---|
-| Simulation of the proposal [1], population of the ground level | 99 percent | 98.9 percent |
-| The same, ⟨n⟩ of its rate equation | 0.0108 | 0.0111 |
-| One ⁴⁰Ca⁺ ion [2, 3], mode at 1.62 MHz, cooling time | 250 µs | 205 to 306 µs |
-| The same, ⟨n⟩ after the cooling | 0.18 | 0.005 to 0.031 |
-| The same ion, mode at 3.32 MHz, ⟨n⟩ after the cooling | 0.10 | 0.005 to 0.018 |
-<!-- end published -->
+![The values of the independent master equation over the published ones for a simulation of EIT cooling and for one trapped ion](images/figV5_published.png)
 
-*Table V1.1. A simulation and a measurement of EIT cooling against the independent master equation. The first value of a range takes the weak beam of the experiment as pure π light. The second takes its polarization in the plane of the beam and the field, so that a third of its power is σ light.*
+*__Fig. V1.5. The independent program and two published results.__ Each value of the program over the published one. The bars reach from a weak beam of pure π light to one polarized in the plane of the beam and the field, where a third of its power is σ light.*
 
-EIT cooling was proposed with the simulation of a three-level ion [1]. Its first demonstration cooled two modes of one ion [2, 3]. The detunings, the ratio of the two intensities, the field and the angles of the beams are those that the authors state. No parameter is adjusted.
+EIT cooling was proposed with the simulation of a three-level ion [1]. The program returns <!--v:morigi_ground-->98.9<!--/v--> percent of the population in the ground level, against 99 percent, and ⟨n⟩ = <!--v:morigi_n-->0.0111<!--/v--> against <!--v:morigi_rate-->0.0108<!--/v--> of its rate equation.
+
+The first demonstration cooled two modes of one ⁴⁰Ca⁺ ion [2, 3]. For the mode at 1.62 MHz the authors state a cooling time of <!--v:ion_time-->250<!--/v--> µs and ⟨n⟩ = <!--v:ion_n-->0.18<!--/v-->. The program gives <!--v:ion_times-->205 to 306<!--/v--> µs and <!--v:ion_ns-->0.005 to 0.031<!--/v-->. For the mode at 3.32 MHz it gives <!--v:ion_ns_z-->0.005 to 0.018<!--/v--> against <!--v:ion_n_z-->0.10<!--/v-->. The detunings, the ratio of the two intensities, the field and the angles of the beams are those that the authors state. No parameter is adjusted.
 
 The measured cooling time lies between the two computed ones. The measured ⟨n⟩ lie above the computed ones. The model leaves out any heating by the trap and every other light of the experiment. The impure polarization of the weak beam raises ⟨n⟩ about <!--v:impurity-->6<!--/v--> times here, and the authors state a factor of about three [3].
 

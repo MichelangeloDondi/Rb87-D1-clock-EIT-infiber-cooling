@@ -7,7 +7,7 @@ Fig. 17.2 (images/fig2_geometry.png): the field, the light and the coils around 
 Fig. 17.3 (images/fig3_angle.png): <n> of one atom on the axis against the angle between the field and the fiber, and the sublevels that hold the atom.
 Fig. 17.4 (images/fig4_field.png): <n> against the field, for one atom on the axis and for the moving cloud, with the settings optimized at each field.
 Fig. 17.5 (images/fig5_clouds.png): the moving clouds of both stretched pairs beside those of the clock pair.
-Fig. 17.6 (images/fig6_errors.png): the cloud in a field whose magnitude or angle errs and in light of a finite purity.
+Fig. 17.6 (images/fig6_errors.png): the cloud with an error of the magnitude or of the angle of the field and in light of a finite purity.
 Fig. A17.1 (images/figA1_weak.png, APPENDIX.md): one atom on the axis in a weak field, where the Zeeman splitting meets the axial frequency.
 Fig. A17.2 (images/figA2_light.png, APPENDIX.md): one atom on the axis against the purity of the light, for the stretched pair and for the clock pair.
 Fig. V17.1 (images/figV1_models.png, VALIDATION.md): the block model of the searches against the model with every coherence.
@@ -247,7 +247,7 @@ def worse(d, pair, line=True):
 
 
 def errors_figure(d):
-    """the clouds of the pair along the fiber on both lines with every tone held: in a field whose magnitude (a) or angle (b) errs, in light of a finite purity (c) and with less
+    """the clouds of the pair along the fiber on both lines with every tone held: with an error of the magnitude (a) or of the angle (b) of the field, in light of a finite purity (c) and with less
     returned light (d), beside the clock pair on the D1 line without a pump (chapter 14) and with the second tone on the EOM (chapter 16)"""
     fig, axs = style.figure("two", 8.2, ncols=4, sharey=True)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.14, top=0.735, wspace=0.10)
@@ -455,7 +455,7 @@ def page_values(d):
     if "own_levels" in d:                                         # the same cloud with 16 and 24 axial levels
         v.update({"own_levels_" + n: pages.pm(q["n_window"], q["sem_window"]) for n, q in d["own_levels"]["levels"].items()})
     if "own_moves" in d:                                          # the largest <n> with one setting moved, over the two phases
-        worst = lambda *knobs: two(max(np.mean(q["phases"]) for q in d["own_moves"]["pairs"]["D2 stretched"] if q["knob"] in knobs))
+        worst = lambda *parameters: two(max(np.mean(q["phases"]) for q in d["own_moves"]["pairs"]["D2 stretched"] if q["parameter"] in parameters))
         v.update(own_moved=worst("power", "probe", "angle", "laser"), own_weak=worst("weak"))
     for case, k in (("D2 stretched", "own_pair"), ("D2 clock", "own_clock")):
         for r in d.get("own", dict(pairs={}))["pairs"].get(case, []):

@@ -151,4 +151,15 @@ turn = np.full((2, 2), 0.5, complex)
 exact = [np.array([[0.5, 0.5 * np.exp(1j * t)], [0.5 * np.exp(-1j * t), 0.5]]) for t in (0.5, 1.0)]
 gap = max(np.abs(x - y).max() for x, y in zip(L2.evolve(turn, [0.5, 1.0]), exact))
 report("a rotating coherence agrees with the exact evolution when the Krylov space closes early", gap < 1e-10, "%.1e" % gap)
+
+# states that a matrix does not link are diagonalized apart, wherever they stand
+rng = np.random.default_rng(5)
+part = lambda n: rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n)) - 3j * np.eye(n)
+h, places = np.zeros((50, 50), complex), rng.permutation(50)
+h[np.ix_(places[:20], places[:20])], h[np.ix_(places[20:], places[20:])] = part(20), part(30)
+lam, S, Si = LB.eigen(h + 1e-16 * rng.normal(size=(50, 50)))
+whole = np.linalg.eigvals(h)
+report("eigen of two parts that are not linked gives the matrix and the eigenvalues of the whole", np.abs((S * lam) @ Si - h).max() < 1e-12 and np.abs(S[np.ix_(places[:20], places[20:])]).max() == 0
+       and max(np.abs(whole - v).min() for v in lam) < 1e-11, "largest difference %.1e" % np.abs((S * lam) @ Si - h).max())
+report("eigen refuses a matrix without a basis of eigenvectors", LB.eigen(np.array([[0.0, 1.0], [0.0, 0.0]]))[1] is None)
 finish()

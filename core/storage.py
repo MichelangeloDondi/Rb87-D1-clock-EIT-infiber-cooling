@@ -6,7 +6,7 @@ p(r_j(t)) of core.trap, and with the phase that its coherence has collected. The
 
     R(t) = | <p(r_j(t)) exp(i phi_j(t)) M_j(t)> |^2 / <p(r_j(0))>^2,        phi_j(t) = 2 pi int_0^t delta(r_j(t')) dt',                              (1)
 
-with the mean over the atoms. delta(r) is the light shift of the transition between the two sublevels at the depth that the atom sees, from the whole ground-level Hamiltonian of core.structure with the
+with the mean over the atoms. delta(r) is the light shift of the transition between the two sublevels at the depth that the atom experiences, from the whole ground-level Hamiltonian of core.structure with the
 polarizability of each sublevel (core.ground_shift), in a field B along the fiber (pair_shift). Circular lattice light of the degree A adds a field that acts on the electron alone, not on the nucleus. For the clock
 pair this difference leaves a shift at the clock field, where a real field has none.
 
@@ -18,7 +18,7 @@ in opposite directions it is dk = 2 k, and an atom in the axial level n of a har
 with L_n the Laguerre polynomial and l_0 the value of l at the time of the writing. The atom keeps its level while the site changes along the orbit, since omega_z changes slowly. The formula is the
 expectation of the two displacements of the oscillator, that of the writing and that of the reading.
 
-A field that differs along the cloud adds a phase to each atom, with the slope of the transition in the light that the atom sees (slope_curve). The offsets of the field are independent and normal, so
+A field that differs along the cloud adds a phase to each atom, with the slope of the transition in the light that the atom experiences (slope_curve). The offsets of the field are independent and normal, so
 that their mean over each atom is exact: a factor exp(-s^2 / 2), with s the rms phase of this atom.
 
 The atoms move on the orbits of the final cloud: the start of core.orbits with the axial level that each atom keeps, in the force of its Eq. (2)."""

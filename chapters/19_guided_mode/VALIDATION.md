@@ -12,22 +12,17 @@
 
 The population is that of [chapter 8](../08_cloud/README.md), the bound atoms whose orbits stay inside the cut, in the potential of each phase. Its positions and velocities come from a scrambled Sobol sequence. In one mode it holds <!--v:kept_one-->52<!--/v--> percent of the atoms in the core, as the population of the other chapters.
 
-Each point follows <!--v:count-->2,200<!--/v--> atoms at <!--v:batches-->10<!--/v--> pairs of phases, one for the lattice and one for the cooling light. Each phase takes the middle of an interval between 0 and π, where the intensity takes each of its values once. All the points hold the same random numbers.
+Each point follows <!--v:count-->2,200<!--/v--> atoms at <!--v:batches-->10<!--/v--> pairs of phases, one for the lattice and one for the cooling light. Each phase takes the middle of an interval between 0 and π, where the intensity takes each of its values once. The pairs join the ten values of either phase in the order that changes ⟨n⟩ least from the mean over independent phases (`phases` in [`core/modes.py`](../../core/modes.py)). All the points hold the same random numbers.
 
-With all the light in one mode the clouds return those of their chapters.
+![The mean axial occupation of four clouds with all the light in one mode, from this chapter and from the chapters that introduce them](images/figV1_clouds.png)
 
-<!-- begin pure -->
-| ⟨n⟩ from 7 to 10 ms | this chapter | chapter of the cloud |
-|---|---|---|
-| D2 line, clock pair, second EOM tone | 0.0268 ± 0.0008 | 0.0277 ± 0.0007 |
-| D1 line, clock pair, no pump | 0.0209 ± 0.0025 | 0.0187 ± 0.0009 |
-| D2 line, stretched pair | 0.0122 ± 0.0018 | 0.0115 ± 0.0008 |
-| D1 line, stretched pair | 0.0115 ± 0.0008 | 0.0111 ± 0.0005 |
-<!-- end pure -->
+*__Fig. V19.1. Clouds with all the light in one mode.__ ⟨n⟩ of the moving cloud from 200/30 µK with its standard error, from the program of this chapter and from chapters [13](../13_second_drive/README.md) and [17](../17_stretched_pair/README.md).*
+
+With all the light in one mode the clouds return those of their chapters (Fig. V19.1).
 
 ## B. The light
 
-The two lattice beams have the same profile at every place, the least favorable case. They enter from opposite ends, so that their patterns can also compensate each other. The control and the probe share one profile as well, except in the stage `launch`, where the two cooling beams keep the sum of their phases.
+The two lattice beams have the same profile at every place, the least favorable case. They enter from opposite ends, so that their patterns can also compensate each other. The control and the probe share one profile as well, except in the stages `launch` and `launches`, where the two cooling beams keep the sum of their phases.
 
 The two modes also have different wavefronts, which shift the antinodes of the lattice across the core by up to <!--v:bend-->56<!--/v--> nm for a share of 1 percent. The zero-point amplitude is <!--v:x0-->14<!--/v--> nm. An atom crosses the core in about a hundred axial periods, so that it follows this shift, and the model omits it.
 

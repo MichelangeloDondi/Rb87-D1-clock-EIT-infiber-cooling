@@ -308,7 +308,7 @@ WAY, WAY_COUNT = (-0.33, 0.0, 0.33, 0.67, 1.0), 4400
 def direction():
     """WAY_COUNT trajectories of the cloud of the D1 line with the pump at the clock field at points of the straight line in the coordinates of the search from its end (0)
     to the optimum of one atom on the axis with the pump (docs/OPTICS.md), moved as the optimum without the pump moves from the axis (chapter 7) to the cloud
-    (chapter 10) (1). The rounds of search() start from the settings without the pump, and one atom on the axis asks for a larger detuning with the pump"""
+    (chapter 10) (1). The rounds of search() start from the settings without the pump, and one atom on the axis requires a larger detuning with the pump"""
     pump, x = next((pump, x) for name, _, _, pump, x in clouds("D1") if name == "pump, " + CLOCK)
     axis = np.array(O.load(os.path.join(os.path.dirname(ROOT), "tools", "optics_results", "present_pump"), "optimum.json")["x"], float)
     seven = np.array(O.load(os.path.join(ROOT, "07_f1_interference", "results"), "optimum.json")["refinement"]["x"], float)
@@ -330,6 +330,8 @@ def headline(rows, what):
 STAGES = dict(map=cloud_map, search=search, final=final, field=field, reach=reach, block=block, numerics=numerics, direction=direction)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:                                   # one line of a stage: map:D1

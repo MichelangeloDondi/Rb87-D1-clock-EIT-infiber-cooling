@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The sequence](#a-the-sequence) · [B. The clean-up](#b-the-clean-up) · [C. The removal of the atoms in F = 2](#c-the-removal-of-the-atoms-in-f--2) · [D. The factor between the reading and ⟨n⟩](#d-the-factor-between-the-reading-and-n)
+**Contents:** [A. The sequence](#a-the-sequence) · [B. The collection](#b-the-collection) · [C. The removal of the atoms in F = 2](#c-the-removal-of-the-atoms-in-f--2) · [D. The factor between the reading and ⟨n⟩](#d-the-factor-between-the-reading-and-n)
 <!-- end contents -->
 
 ## A. The sequence
@@ -33,22 +33,22 @@
 |  | 476 | 526 | on |
 <!-- end sequence -->
 
-## B. The clean-up
+## B. The collection
 
-During the clean-up the light moves the populations P of the eight ground sublevels at the rates R of Eq. (13.2), summed over the tones that stay on,
+During the collection the light moves the populations P of the eight ground sublevels at the rates R of Eq. (13.2), summed over the tones that stay on,
 
 ```math
 \dot P_f = \sum_g \left(R_{fg} P_g - R_{gf} P_f\right). \qquad (A30.1)
 ```
 
-The solution P(t) = exp(Mt)P(0) gives the share of the atoms of each sublevel that ends in the home sublevel after 200 µs, and its integral the photons that each atom scatters. One photon of the D2 line adds 0.0175 quanta on the axis. The dark state has become the home sublevel before, since the probe falls to zero in 20 µs. This is long against the inverse light shift, about 0.5 µs, and short against the scattering of the home sublevel.
+The solution P(t) = exp(Mt)P(0) gives the share of the atoms of each sublevel that ends in the addressed sublevel after 200 µs, and its integral the photons that each atom scatters. One photon of the D2 line adds 0.0175 quanta on the axis. The dark state has become the addressed sublevel before, since the probe falls to zero in 20 µs. This is long against the inverse light shift, about 0.5 µs, and short against the scattering of the addressed sublevel.
 
 ## C. The removal of the atoms in F = 2
 
 An atom in |2,+2⟩ that absorbs σ⁺ light on the line to |3′,+3⟩ falls back into |2,+2⟩. It is followed as a two-level atom with a classical motion along the fiber. In the ground state the lattice pulls it to the antinode, and in |3′,+3⟩ it pushes it away. Each absorbed photon adds the recoil along the light and each emitted one a recoil in a random direction. The atoms start in the axial ground level at the distances from the axis of the cooled cloud.
 
-The light stands above the line of the free atom, so that atoms on the way out of a site come into resonance. An atom counts as free when its energy exceeds the depth of the site. For an atom at the velocity v the light of the count has lost the factor 1/(1 + 4(kv)²/Γ²).
+The light lies above the line of the free atom, so that atoms on the way out of a site come into resonance. An atom counts as free when its energy exceeds the depth of the site. For an atom at the velocity v the light of the count has lost the factor 1/(1 + 4(kv)²/Γ²).
 
 ## D. The factor between the reading and ⟨n⟩
 
-The factor of the second statement is the ratio of ⟨n⟩ of all the atoms at the end of the cooling to the exact reading after the clean-up. It is taken at every extinction ratio above 20 dB and at both orientations of the ellipse. The page quotes the mean of these values and half of their range. The counting noise comes from <!--v:trials-->400<!--/v--> simulated spectra with binomial counts, at the 18 points of chapter 15 and two points of background.
+The factor of the second statement is the ratio of ⟨n⟩ of all the atoms at the end of the cooling to the exact reading after the collection. It is taken at every extinction ratio above 20 dB and at both orientations of the ellipse. The page quotes the mean of these values and half of their range. The counting noise comes from <!--v:trials-->400<!--/v--> simulated spectra with binomial counts, at the 18 points of chapter 15 and two points of background.

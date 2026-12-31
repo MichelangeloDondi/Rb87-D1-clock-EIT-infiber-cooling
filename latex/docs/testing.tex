@@ -25,9 +25,9 @@ light      extinction ratio of 10 dB, a returned fraction of 0.5
 atoms      from 200 uK across and 30 uK along the fiber, 0 partners in a site
 estimate   <n> = 0.048
 cloud      <n> = 0.055 +- 0.002 from 440 atoms
-           4.3 percent of them lost, 96 percent of the others in n = 0
+           4.2 percent of them lost, 96 percent of the others in n = 0
 time (ms)     0.1     0.3       1       2       3       5       7      10
-<n>             2     1.4    0.66    0.29    0.15    0.08   0.061   0.049
+<n>             2     1.4    0.65    0.28    0.14   0.069    0.06    0.05
 chapter 14 <n> = 0.053 +- 0.0005 for the same case, from 17600 atoms
 \end{pagecode}
 
@@ -36,10 +36,12 @@ The estimate takes seconds and comes from the rates between the axial levels, av
 \begin{figure}[tbp]
   \centering
   \pagegraphics{\pageroot/images/examples.pdf}
-  \caption{\pagefig{2}{fig:docs:testing:2}\textbf{Sixteen commands} and what they give. The estimate and the cloud are those of the program. The value of the study for the same case comes from \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}.}
+  \caption{\pagefig{2}{fig:docs:testing:2}\textbf{Sixteen commands} and what they give. The estimate and the cloud are those of the program. The value of the study for the same case comes from \hyperref[chapters:14_polarization:optimized-light-at-each-purity]{chapter 14}.}
 \end{figure}
 
-Every option changes one condition of the light, of the apparatus or of the atoms, and \texttt{-{}-help} lists them. With \texttt{-{}-optimize} the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at 0.037 $\pm$ 0.002 with the light of the study and at 0.019 $\pm$ 0.001 after the search. \hyperref[chapters:16_light_powers:the-returned-light]{Chapter 16} gives 0.019 $\pm$ 0.001 for this case, from other atoms.
+Every option changes one condition of the light, of the apparatus or of the atoms, and \texttt{-{}-help} lists them. With \texttt{-{}-optimize} the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair reaches 0.037 $\pm$ 0.002 with the light of the study and 0.019 $\pm$ 0.001 after the search. \hyperref[chapters:16_light_powers:the-returned-light]{Chapter 16} gives 0.019 $\pm$ 0.001 for this case, from other atoms.
+
+Four options take the measured properties of an apparatus: \texttt{-{}-returned} for the returned light, \texttt{-{}-purity} for its extinction ratio, \texttt{-{}-second-mode} for the percent of the light in LP$_{02}$ and \texttt{-{}-partners} for the other atoms in a site. With \texttt{-{}-optimize} one command then tests \hyperref[chapters:24_tolerances:empirical-formula-for-a-measured-apparatus]{the empirical formula} for any apparatus.
 
 An apparatus with other parts takes other light. This command searches it for an acousto-optic modulator that is driven between 60 and 100~MHz:
 
@@ -60,7 +62,7 @@ in the laboratory:
 
 \section{Test of the optimum}\label{docs:testing:test-of-the-optimum}
 
-A search ends in the nearest minimum, so that its result depends on the settings that it starts from. This command tests the light of the study:
+A search ends in the nearest minimum, so that its result depends on the settings that it starts from. This command looks for a lower minimum than that of the light of the study:
 
 \begin{pagecode}
 .venv/bin/python simulate.py --purity 10 --elsewhere
@@ -71,11 +73,13 @@ It tries 1024 other settings anywhere in their range and searches from the best 
 \begin{pagecode}
 estimate   <n> = 0.048
 elsewhere  1024 other settings tried, of which 784 cool. Searches from the best 3 of them end at
-           <n> = 0.043, 0.043, 0.057
-           The lowest end lies 11 percent below the estimate above: --settings '[1.7992, -0.989, -10.9604, -54.484, -578.3775, 27.0843, -5.7601, -0.2927]'
+           <n> = 0.046, 0.059, 0.06
+           The lowest end lies 5 percent below the estimate above: --settings '[1.2722, -0.8077, 34.0059, -125.9625, -684.2199, 38.184, -16.2545, 0.1181]'
 \end{pagecode}
 
-The sixth of these settings is a field of 27~G. \hyperref[chapters:14_polarization:the-field-as-a-remedy]{Chapter 14} follows this minimum to the light for 25~G, which \texttt{-{}-high-field} takes. With \texttt{-{}-high-field} the same test finds no lower end. The \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#e-searches-from-other-settings}{validation of chapter 14} holds such searches for every configuration, and others that start from further fields and pumps.
+The sixth of these settings is a field of 38~G. A lower end is a reason to follow its light with a cloud. With these \texttt{-{}-settings} the cloud reaches 0.053 $\pm$ 0.002, the same as the light of the study.
+
+Three searches that end no lower say little about other light. In a field of 25~G the estimate falls to 0.025 (\texttt{-{}-high-field}), and none of the three finds this minimum. The \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#e-searches-from-other-settings}{validation of chapter 14} holds six such searches for each configuration, and others that start from further fields and pumps. They found the minimum of \hyperref[chapters:14_polarization:impure-light-in-a-stronger-field]{the light for 25~G}.
 
 \section{Simulation of the experiment}\label{docs:testing:simulation-of-the-experiment}
 
@@ -88,13 +92,13 @@ The program follows the same atoms from the molasses to the counts, as in \hyper
 \begin{pagecode}
 transport  0.22 percent of the molasses is captured, and 98 percent of these atoms arrive in 24 ms
            at 100 uK across and 18 uK along the fiber, <n> = 1.0
-cooling    <n> = 0.044 +- 0.007 after 10 ms, from 960 atoms
-           98 percent of them are then collected in |1,-1>
+cooling    <n> = 0.041 +- 0.005 after 10 ms, from 960 atoms
+           97 percent of them are then collected in |1,-1>
 counts     percent in F = 2 after a sweep   red    blue    none
-           at once                        2.72   28.5    0.41
-           after a wait of 10 ms          8.13   31.3    0.41
-analysis   <n> = 0.053 +- 0.009 at the end of the cooling, from these counts
-corrected  <n> = 0.059 +- 0.01 with the factor 1.11 of the model for this light
+           at once                        2.37   27.1    0.30
+           after a wait of 10 ms          7.96   29.4    0.30
+analysis   <n> = 0.042 +- 0.01 at the end of the cooling, from these counts
+corrected  <n> = 0.047 +- 0.01 with the factor 1.11 of the model for this light
 \end{pagecode}
 
 A quarter of the cooling light returns, the field scatters by 10~mG from run to run, and an atom shares its site with 1.4 others. The noise of the lattice phase adds 28 quanta per second, as measured in \hyperref[chapters:45_lattice_light:cooling-with-the-same-beam]{a conveyor belt}. Options change the extinction ratio, the partners, the heating and the scatter of the field.
@@ -113,9 +117,9 @@ Let $N_{r}$ and $N_{b}$ be the counts in $F = 2$ after a sweep over the red and 
   \caption{\pagefig{3}{fig:docs:testing:3}\textbf{The experiment with simulated atoms,} 18432 in each case. (a) $\langle n\rangle$ during the cooling for three extinction ratios. (b) The atoms counted in $F = 2$ after a sweep over each sideband, at once (filled) and after a wait of 10~ms (open). (c) $\langle n\rangle$ of Eq.~\eqref{eq:docs:testing:1} against that of the atoms, with 1.4 partners in a site (filled) and without (open). The colors are those of (a).}
 \end{figure}
 
-At 20~dB the atoms end at $\langle n\rangle = 0.045$ $\pm$ 0.002, and the counts give 0.039 $\pm$ 0.002. At 15~dB the two values are 0.049 $\pm$ 0.002 and 0.045 $\pm$ 0.002, and at 10~dB 0.086 $\pm$ 0.002 and 0.068 $\pm$ 0.003.
+At 20~dB the atoms reach $\langle n\rangle = 0.045$ $\pm$ 0.002, and the counts give 0.039 $\pm$ 0.002. At 15~dB the two values are 0.049 $\pm$ 0.002 and 0.045 $\pm$ 0.002, and at 10~dB 0.086 $\pm$ 0.002 and 0.068 $\pm$ 0.003.
 
-The value from the counts is too low for two reasons. The sweep acts on $|1,-1\rangle$ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta 1.7 times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give 0.033 $\pm$ 0.002 for $\langle n\rangle = 0.032$ $\pm$ 0.001 at 20~dB, and 0.062 $\pm$ 0.003 for 0.070 $\pm$ 0.001 at 10~dB. With partners a model factor corrects them to 0.043 $\pm$ 0.002 and 0.085 $\pm$ 0.004 (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/45_lattice_light/VALIDATION.md\#e-the-sweeps-in-a-whole-run}{chapter 45}). \hyperref[docs:measurement:second-reading-and-statistical-claims]{The measurement} compares this ratio with two that need no factor.
+The value from the counts is too low for two reasons. The sweep acts on $|1,-1\rangle$ alone, and the atoms of higher levels are more often in other sublevels. It also moves an atom with three quanta 1.7 times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give 0.033 $\pm$ 0.002 for $\langle n\rangle = 0.032$ $\pm$ 0.001 at 20~dB, and 0.062 $\pm$ 0.003 for 0.070 $\pm$ 0.001 at 10~dB. With partners a model factor corrects them to 0.043 $\pm$ 0.002 and 0.085 $\pm$ 0.004 (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/45_lattice_light/VALIDATION.md\#e-the-sweeps-in-a-whole-run}{chapter 45}). \hyperref[docs:measurement:second-reading-and-statistical-claims]{The measurement} compares this ratio with two that need no factor.
 
 \section{Minimal program}\label{docs:testing:minimal-program}
 
@@ -151,9 +155,9 @@ The second programs share only the measured constants with the study, or take on
   \item A master equation written \emph{from scratch} repeats \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/01_three_level/VALIDATION.md\#independent-code-and-published-results}{chapter 1}.
 \end{itemize}
 
-The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the range of the model holds the measurement. In a cubic lattice the model ends above the measured $\langle n\rangle$, with overlapping errors. For one atom in a tweezer it ends below.
+The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the range of the model holds the measurement. In a cubic lattice $\langle n\rangle$ of the model lies above the measured one, with overlapping errors. For one atom in a tweezer it lies below.
 
-Two values of $\langle n\rangle$ disagree. In a flat lattice in free space the model ends 4 to 7 times above the measured $\langle n\rangle$. The experiment lowered its probe at the end, which the model leaves out, and quotes the colder part of the cloud (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/37_best_scheme/VALIDATION.md\#e-published-eit-cooling}{chapter 37}). One ion ended well above the model, which contains no heating by its trap (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/01_three_level/VALIDATION.md\#independent-code-and-published-results}{chapter 1}). EIT cooling inside a hollow-core fiber has no published measurement yet. The \hyperref[docs:measurement]{measurements that test the model} are the next step.
+Two values of $\langle n\rangle$ disagree. In a flat lattice in free space $\langle n\rangle$ of the model is 4 to 7 times the measured one. The experiment lowered its probe at the end and gives the value of the colder part of the cloud (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/37_best_scheme/VALIDATION.md\#e-published-eit-cooling}{chapter 37}). One ion had a much higher $\langle n\rangle$ than the model, which contains no heating by its trap (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/01_three_level/VALIDATION.md\#independent-code-and-published-results}{chapter 1}). EIT cooling inside a hollow-core fiber has no published measurement yet. The \hyperref[docs:measurement]{measurements that test the model} are the next step.
 
 \section{Sources of the numbers}\label{docs:testing:sources-of-the-numbers}
 

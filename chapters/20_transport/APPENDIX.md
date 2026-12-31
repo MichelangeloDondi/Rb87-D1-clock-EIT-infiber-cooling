@@ -12,7 +12,7 @@ A lattice site at the height h has the depth D of the beams there. Their radius 
 \frac{T_r(0)}{T_r(h)} = \left[\frac{w(h)}{w_0}\right]^2, \qquad \frac{T_z(0)}{T_z(h)} = \frac{w(h)}{w_0}. \qquad (A1)
 ```
 
-At <!--v:height-->7<!--/v--> mm the beams are <!--v:grow_load-->6.6<!--/v--> times wider than at the tip and the lattice is <!--v:depth_load-->12<!--/v--> µK deep. Eq. (A1) takes atoms at <!--v:T_mol-->4<!--/v--> µK there to <!--v:law_r-->177<!--/v--> µK across the fiber and <!--v:law_z-->27<!--/v--> µK along it. It assumes that the lattice holds every one of them. The energies of the captured atoms end at the edge of their sites instead. Their mean temperatures at the height of the molasses are <!--v:start_r-->2.2<!--/v--> µK across the beams and <!--v:start_z-->2.4<!--/v--> µK along them, below those of the molasses.
+At <!--v:height-->7<!--/v--> mm the beams are <!--v:grow_load-->6.6<!--/v--> times wider than at the tip and the lattice is <!--v:depth_load-->12<!--/v--> µK deep. Eq. (A1) takes atoms at <!--v:T_mol-->4<!--/v--> µK there to <!--v:law_r-->177<!--/v--> µK across the fiber and <!--v:law_z-->27<!--/v--> µK along it. It assumes that the lattice holds every one of them. The energies of the captured atoms, however, end at the edge of their sites. Their mean temperatures at the height of the molasses are <!--v:start_r-->2.2<!--/v--> µK across the beams and <!--v:start_z-->2.4<!--/v--> µK along them, below those of the molasses.
 
 ## B. The conditions computed
 
@@ -44,7 +44,7 @@ At <!--v:height-->7<!--/v--> mm the beams are <!--v:grow_load-->6.6<!--/v--> tim
 
 ## C. The heating by a reflection
 
-The reflected light and the beam that it comes from add the potential −½Dρ cos(2kz + φ) to that of the moving lattice, with D the depth of a site and φ an arbitrary phase. An atom at the distance z′ from the bottom of its moving site feels the force
+The reflected light and the beam that it comes from add the potential −½Dρ cos(2kz + φ) to that of the moving lattice, with D the depth of a site and φ an arbitrary phase. An atom at the distance z′ from the bottom of its moving site experiences the force
 
 ```math
 F = -D \rho k \sin(2\pi\Delta\nu t + \varphi) \qquad (kz' \ll 1). \qquad (A2)

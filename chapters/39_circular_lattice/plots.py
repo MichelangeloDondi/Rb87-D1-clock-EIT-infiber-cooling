@@ -266,9 +266,11 @@ def limits_figure(d):
         q = d["stretched"]["circular"][A][SHOWN]
         curves.draw(bx, np.array(q["errors_mG"]), np.array(q["errors"]), ms=4.2, lw=style.DATA_PT, **look)
         curves.draw(cx, 100 * np.array(d["two_modes"]["shares"]), np.array(d["two_modes"]["n"][A][0]), ms=4.2, lw=style.DATA_PT, **look)
+    q = [d["stretched"]["circular"]["-1"][SHOWN]["rows"][0], d["two_modes"]["cloud"]]
+    cx.errorbar([0.0, 100 * q[1]["share"]], [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], color=VERMILION, marker="o", mfc="white", ls="none", ms=5.0, elinewidth=0.9, label="moving cloud, circular light")
     bx.set(xlabel="error of the field (mG)", ylabel="⟨n⟩, estimate", yscale="log")
-    cx.set(xlabel="power in LP$_{02}$ (%)", ylabel="⟨n⟩, estimate", ylim=(0, None))
-    fig.legend(*bx.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT)
+    cx.set(xlabel="power in LP$_{02}$ (%)", ylabel="⟨n⟩", ylim=(0, None))
+    fig.legend(*cx.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT)
     for a, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
         style.panel(a, letter, x=0.0, y=1.02)
     figures.save(fig, IMAGES, "figA1_limits", path("fields", "stretched", "two_modes"))
@@ -443,6 +445,7 @@ def page_values(d):
     if "two_modes" in d:                                           # one percent of every beam in the second guided mode, for one laser with the EOM
         q = d["two_modes"]["n"]
         v.update(modes_plus=two(q["-1"][0][-1]), modes_lin=two(q["0"][0][-1]), modes_plus_0=two(q["-1"][0][0]), modes_lin_0=two(q["0"][0][0]), modes_times="%.0f" % max(q["-1"][0][-1] / q["-1"][0][0], q["0"][0][-1] / q["0"][0][0]))
+        v.update({"modes_%s" % part: two(d["two_modes"][part + "_alone"]["-1"][0]) for part in ("lattice", "cooling")}, modes_cloud=two(d["two_modes"]["cloud"]["n_window"]))
     if "fields" in d:                                              # the weakest field at which the pair stays within half of its lowest estimate
         rows = d["fields"]["rows"]
         v["field_weak"] = "%.0f" % min(r["B_G"] for r in rows if r["n"] < 1.5 * rows[0]["n"])

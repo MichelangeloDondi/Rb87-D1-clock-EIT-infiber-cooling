@@ -86,7 +86,7 @@ def page_content():
     blocks.update(pages.interference_block(f, f2, weights(o), CHAPTER, 6, "fig6_interference",
                                            zeeman_kHz=1e3 * pages.second_detuning(PROBLEM.model), B_G=s["B_G"], split=True))
     blocks.update(pages.highfield_block(PROBLEM, RESULTS, CHAPTER, HIGH_NUMBERS, HIGH_NAMES,
-                                        "that begins at the optimum of chapter 5, at the clock field %.3f G," % par.CLOCK_FIELD_G))
+                                        "that begins at the optimum of chapter 5 and at the clock field of %.3f G" % par.CLOCK_FIELD_G))
     if os.path.exists(os.path.join(RESULTS, "field.json")):
         fd = field()
         blocks.update(pages.field_block(fd, f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False, f2=f2))

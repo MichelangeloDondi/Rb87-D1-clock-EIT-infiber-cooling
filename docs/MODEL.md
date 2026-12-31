@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Testing the simulation](TESTING.md) · [Limitations](LIMITATIONS.md) · [Conventions and notation](NOTATION.md) · [Index](INDEX.md)
 
-This page states the model that gives ⟨n⟩ of a moving cloud, from the light to the mean over the atoms. Every step names the chapter that derives it and the function that computes it. Chapters 1 to 10 build the model up one effect at a time, and the clouds from [chapter 14](../chapters/14_polarization/README.md) on use it as it stands here.
+This page states the model that gives ⟨n⟩ of a moving cloud, from the light to the mean over the atoms. Every step names the chapter that derives it and the function that computes it. Chapters 1 to 10 build the model up one effect at a time, and the clouds from [chapter 14](../chapters/14_polarization/README.md) on use it in this form.
 
 ![The five steps of the model, from the light to the mean axial occupation of the cloud, each with its equation and its files](../images/model.png)
 
@@ -10,7 +10,7 @@ This page states the model that gives ⟨n⟩ of a moving cloud, from the light 
 
 ## The light
 
-One laser of frequency ν_L passes an electro-optic modulator (EOM) with the drive frequency f_EOM and the index β. The light leaves the fiber, passes an acousto-optic modulator (AOM) twice and returns with the shift f_A. The atoms see the lines of the modulator from both sides ([Appendix 4A](../chapters/04_eom_aom/APPENDIX.md#a-phase-modulator-sidebands)),
+One laser of frequency ν_L passes an electro-optic modulator (EOM) with the drive frequency f_EOM and the index β. The light leaves the fiber, passes an acousto-optic modulator (AOM) twice and returns with the shift f_A. The lines of the modulator reach the atoms from both sides ([Appendix 4A](../chapters/04_eom_aom/APPENDIX.md#a-phase-modulator-sidebands)),
 
 ```math
 \nu_n^\mathrm{f} = \nu_L + n f_\mathrm{EOM}, \quad P_n^\mathrm{f} = J_n^2(\beta)P, \qquad \nu_n^\mathrm{b} = \nu_L + f_A + n f_\mathrm{EOM}, \quad P_n^\mathrm{b} = R J_n^2(\beta)P, \qquad (1)
@@ -58,13 +58,13 @@ The density matrix ρ holds the ground and the excited sublevels with the axial 
 \dot\rho = -\frac{i}{\hbar}[H, \rho] + \sum_j\left(L_j\rho L_j^\dagger - \tfrac{1}{2}\left\{L_j^\dagger L_j, \rho\right\}\right). \qquad (6)
 ```
 
-The probe acts on every sublevel of its ground level and the control on every sublevel of the other one. Both stand in H with the recoil of the absorbed photon, in the frame that rotates with them. The other tones are weaker or far from resonance. They are eliminated, and each acts through a matrix S of light shifts and a matrix K of decay rates between the ground sublevels that it links ([Appendix 14C](../chapters/14_polarization/APPENDIX.md#c-the-coherent-model)),
+The probe acts on every sublevel of its ground level and the control on every sublevel of the other one. Both enter H with the recoil of the absorbed photon, in the frame that rotates with them. The other tones are weaker or far from resonance. They are eliminated, and each acts through a matrix S of light shifts and a matrix K of decay rates between the ground sublevels that it links ([Appendix 14C](../chapters/14_polarization/APPENDIX.md#c-the-coherent-model)),
 
 ```math
 S_{gg'} = \tfrac{1}{4}\left(\Omega_g^* c_{g'} + c_g^*\Omega_{g'}\right), \qquad K_{gg'} = \Gamma c_g^* c_{g'}, \qquad c_g = \frac{\Omega_g/2}{D_g + i\Gamma_g/2}, \qquad (7)
 ```
 
-with D_g the detuning of the transition out of g and Γ_g its saturated width. The jumps L_j are the decays into each ground sublevel by a photon of polarization q′. The photon leaves with the projection u of its direction on the axis and gives the recoil e^{−ikuz}. The distribution of u is 3(1 + u²)/8 for σ light and 3(1 − u²)/4 for π light. On the D2 line the paths through different excited levels interfere. `CoherentModel` in [`core/d1.py`](../core/d1.py) builds Eqs. (6) and (7). It refuses light in which two eliminated tones come near a two-photon resonance with a coupling that would matter.
+with D_g the detuning of the transition out of g and Γ_g its saturated width. The jumps L_j are the decays into each ground sublevel by a photon of polarization q′. The photon leaves with the projection u of its direction on the axis and gives the recoil e^{−ikuz}. The distribution of u is 3(1 + u²)/8 for σ light and 3(1 − u²)/4 for π light. On the D2 line the paths through different excited levels interfere. `CoherentModel` in [`core/d1.py`](../core/d1.py) builds Eqs. (6) and (7). It refuses light in which two eliminated tones come near a two-photon resonance with a coupling that is not negligible.
 
 ## The moving atom
 

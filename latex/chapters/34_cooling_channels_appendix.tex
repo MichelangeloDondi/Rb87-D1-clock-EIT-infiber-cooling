@@ -22,9 +22,17 @@ The control shifts $|2,+1\rangle$ through $|2',0\rangle$ by $\delta_c$ on the ax
 
 The other couplings shift $|1,-1\rangle$ and $|2,+1\rangle$ as well. $S$ is the shift of $|1,-1\rangle$ less that of $|2,+1\rangle$ by them on the axis, and the tones are set for it there. At $r$ these shifts have fallen to pS. The difference S(1 $-$ $p$) moves the narrow resonance up against tones that keep their frequency.
 
-The tones stand $\delta_{\mathrm{eff}}$ from the two-photon resonance of the shifted pair on the axis, which gives the last term. For $p$ $\to$ 1 the formula returns $\delta_c - \delta_{\mathrm{eff}}$. For small 1 $-$ $p$ its slope in $p$ is $\delta_c$(1 + $\delta_L/\Delta$) $-$ $S$, against $\omega_z$/2 of the red sideband.
+The tones lie $\delta_{\mathrm{eff}}$ from the two-photon resonance of the shifted pair on the axis, which gives the last term. For $p$ $\to$ 1 the formula returns $\delta_c - \delta_{\mathrm{eff}}$. For small 1 $-$ $p$ its slope in $p$ is $\delta_c$(1 + $\delta_L/\Delta$) $-$ $S$, against $\omega_z$/2 of the red sideband.
 
-The shifts of the other couplings also change a little with the detuning, which the formula leaves out. From the axis to 14~$\mu$m it lies within 7~kHz of the maximum of the computed spectrum of a weak probe on the D2 line, and within 1~kHz on the D1 line.
+The lattice also moves the detunings of the other couplings, and it mixes the excited sublevels. Their light shifts then no longer fall in proportion to $p$. For every light the shifts of the pair are therefore computed a second time, from the sublevels at the edge of the cloud, where $p = p_e$. $S_e$ is the $S$ with which Eq.~\eqref{eq:34.1} gives the resonance of these shifts there,
+\begin{equation}
+x(p_e) = \frac{\delta_c p_e}{1 + (\delta_L / \Delta) (1 - p_e)} + S_e (1 - p_e) - \delta_\mathrm{eff},
+\pageeq{A34.2}{eq:A34.2}
+\end{equation}
+
+\noindent and it takes the place of $S$ in the comparison with Eq.~\eqref{eq:34.2}. In the lights of $^{87}$Rb in the lattice of the study $S_e$ lies below $S$ by at most 0.09 $\omega_z$. In $^{85}$Rb the next hyperfine level lies closer, and $S_e$ is 0.15 $\omega_z$ below $S$ for the stretched pair in linear lattice light.
+
+From the axis to 14~$\mu$m Eq.~\eqref{eq:34.1} lies within 8~kHz of the maximum of the computed spectrum of a weak probe on the D2 line, and within 1~kHz on the D1 line.
 
 In the light of the D2 line $\delta_c/2\pi$ is 330~kHz, S/$2\pi$ 184~kHz and $\delta_L/\Delta$ 0.47. The D1 line has 369~kHz, $-35$~kHz and 0.51.
 
@@ -33,7 +41,7 @@ In the light of the D2 line $\delta_c/2\pi$ is 330~kHz, S/$2\pi$ 184~kHz and $\d
 A tone couples a ground sublevel $g$ to the excited sublevels $e$ with the Rabi frequencies $\Omega_{\mathrm{eg}}$ at the detunings $D_{\mathrm{eg}}$. Far from every transition it moves $g$ by
 \begin{equation}
 \delta_g = \sum_e \frac{\Omega_{eg}^2 D_{eg}}{\Gamma^2 + 2 \Omega_{eg}^2 + 4 D_{eg}^2} \simeq \sum_e \frac{\Omega_{eg}^2}{4 D_{eg}}
-\pageeq{A34.2}{eq:A34.2}
+\pageeq{A34.3}{eq:A34.3}
 \end{equation}
 
 Below the lines the shift is negative. The transitions of $F = 1$ lie 6.8~GHz above those of $F = 2$. The detuning of the tone from them is 12.7 times larger, and its shift of $|1,-1\rangle$ is smaller by about this factor. The difference of the two shifts adds 235~kHz to $S$ on the axis. At $r$ it falls as $p(r)$, like the other parts of $S$.
@@ -47,13 +55,13 @@ The rates and the light shifts of the tone enter the model like those of the pum
 In free space the beams of the cooling light can be much wider than those of the lattice. Their intensity is then the same at every distance from the axis, and only the lattice changes along an orbit. The shifts of the other couplings stay as on the axis. The narrow resonance lies at
 \begin{equation}
 x(r) = \frac{\delta_c}{1 + (\delta_L / \Delta) (1 - p)} - \delta_\mathrm{eff}
-\pageeq{A34.3}{eq:A34.3}
+\pageeq{A34.4}{eq:A34.4}
 \end{equation}
 
 \noindent and meets the red sideband on the axis and where $p = p_e$ for
 \begin{equation}
 \Delta = \delta_L \left( 1 + \sqrt{p_e} \right) \left( \sqrt{p_e} + d \right), \qquad d = \frac{\delta_\mathrm{eff}}{\omega_z}.
-\pageeq{A34.4}{eq:A34.4}
+\pageeq{A34.5}{eq:A34.5}
 \end{equation}
 
 With $d = 0$ this detuning is the light shift of the line by the lattice for the cloud of the study, and twice this shift for a cloud close to the axis. A pair without any further shift then cools across the whole lattice.
@@ -61,12 +69,12 @@ With $d = 0$ this detuning is the light shift of the line by the lattice for the
 \begin{figure}[tbp]
   \centering
   \pagegraphics{\pageroot/chapters/34_cooling_channels/images/figA1_wide.pdf}
-  \caption{\pagefig{A34.1}{fig:A34.1}\textbf{Cooling light wider than the lattice.} (a) The estimate of the clock pair against the detuning of the control, in the light of the guided mode (dashed) and in light of uniform intensity (solid). Every other setting is searched at each point. The band reaches from the detuning of Eq.~\eqref{eq:A34.4} for this cloud to twice the light shift of the line, both with $d = 0$. (b) The narrow resonance on the D1 line at the best detuning in both lights, from Eqs.~\eqref{eq:34.1} and \eqref{eq:A34.3} (lines) and from the computed spectrum (symbols), with the red sideband (gray).}
+  \caption{\pagefig{A34.1}{fig:A34.1}\textbf{Cooling light wider than the lattice.} (a) The estimate of the clock pair against the detuning of the control, in the light of the guided mode (dashed) and in light of uniform intensity (solid). Every other setting is searched at each point. The band reaches from the detuning of Eq.~\eqref{eq:A34.5} for this cloud to twice the light shift of the line, both with $d = 0$. (b) The narrow resonance on the D1 line at the best detuning in both lights, from Eqs.~\eqref{eq:34.1} and \eqref{eq:A34.4} (lines) and from the computed spectrum (symbols), with the red sideband (gray).}
 \end{figure}
 
-The lattice of the study shifts the D1 line by 31~MHz. In wide light the estimate is lowest at 45~MHz, and moving clouds end at 0.0033. In guided light they end at 0.015. Equation (A34.3) gives the resonance within 1~kHz of the computed spectrum (Fig.~\ref{fig:A34.1}$b$).
+The lattice of the study shifts the D1 line by 31~MHz. In wide light the estimate is lowest at 45~MHz, and moving clouds reach 0.0033. In guided light they reach 0.015. Equation (A34.4) gives the resonance within 1~kHz of the computed spectrum (Fig.~\ref{fig:A34.1}$b$).
 
-The gain has two parts. The lowest estimate falls from 0.011 in guided light to 0.0055 in wide light when the lattice leaves the D1 line unshifted. The light shift of the control then stays constant along an orbit. With the shift of the line, which moves the narrow resonance along with the sideband, it falls to 0.0023. On the D2 line the two values are 0.0095 and 0.011, since the level $F' = 3$ already makes the resonance follow in guided light.
+The decrease has two parts. The lowest estimate falls from 0.011 in guided light to 0.0055 in wide light when the lattice leaves the D1 line unshifted. The light shift of the control then stays constant along an orbit. With the shift of the line, which moves the narrow resonance along with the sideband, it falls to 0.0023. On the D2 line the two values are 0.0095 and 0.011, since the level $F' = 3$ already makes the resonance follow in guided light.
 
 \section{The settings}\label{chapters:34_cooling_channels_appendix:e-the-settings}
 

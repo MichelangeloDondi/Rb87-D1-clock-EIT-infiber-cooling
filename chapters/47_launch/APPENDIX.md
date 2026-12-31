@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The amplitude of a mode](#a-the-amplitude-of-a-mode) · [B. The image that returns to the fiber](#b-the-image-that-returns-to-the-fiber) · [C. The center and the width of the light](#c-the-center-and-the-width-of-the-light) · [D. The loss of the higher modes](#d-the-loss-of-the-higher-modes) · [References](#references)
+**Contents:** [A. The amplitude of a mode](#a-the-amplitude-of-a-mode) · [B. Image of the fiber end on the return path](#b-image-of-the-fiber-end-on-the-return-path) · [C. The center and the width of the light](#c-the-center-and-the-width-of-the-light) · [D. The loss of the higher modes](#d-the-loss-of-the-higher-modes) · [References](#references)
 <!-- end contents -->
 
 ## A. The amplitude of a mode
@@ -34,7 +34,7 @@ s_{11} \simeq (k\Theta d)^2 \qquad \text{or} \qquad s_{11} \simeq (kX\vartheta)^
 
 of the light into LP₁₁, with the length X and the angle Θ of Appendix C. These are the squares of the elements $`\langle\mathrm{LP}_{11}|\partial/\partial x|\mathrm{LP}_{01}\rangle d`$ and $`\langle\mathrm{LP}_{11}|x|\mathrm{LP}_{01}\rangle k\vartheta`$. They hold for a beam with the profile of LP₀₁ and lie within 4 percent of the computed shares behind the iris.
 
-## B. The image that returns to the fiber
+## B. Image of the fiber end on the return path
 
 The light that leaves the fiber passes a lens of the focal length f, the AOM, a second lens f₃ and the mirror. The AOM lies in the focal planes of both lenses. A ray that leaves the fiber at the distance x and at the angle α comes back, in the coordinates of the mirrored path, as
 

@@ -16,11 +16,11 @@
 
 ![The occupation of an atom at rest against the cycles, from the whole density matrix and from the chain of the model](images/figv1_whole.png)
 
-*__Fig. V36.1. The pumping light with every coherence.__ ⟨n⟩ of an atom at rest that starts in n = 1, at three distances from the axis. The symbols are its whole density matrix and the lines the chain of rates of the model, for (a) the pulses on |1,−1⟩ and (b) those on |1,0⟩. The crosses and the dotted line have both polarizations on F = 2 → F′ = 1 at one frequency.*
+*__Fig. V36.1. Coherences of the pumping light.__ ⟨n⟩ of an atom at rest that starts in n = 1, at three distances from the axis. The symbols are its whole density matrix and the lines the chain of rates of the model, for (a) the pulses on |1,−1⟩ and (b) those on |1,0⟩. The crosses and the dotted line have both polarizations on F = 2 → F′ = 1 at one frequency.*
 
 The model adds the rates of the pumping tones and keeps no coherence between the ground sublevels. `core/full_pulses.py` drops this approximation. It holds the density matrix of the 8 ground and the 16 excited sublevels of the D2 line and of four axial levels, with each tone at its own frequency.
 
-After twelve cycles the two agree within <!--v:whole_gap-->51<!--/v--> percent of ⟨n⟩, and the chain errs on the high side for the pulses on |1,−1⟩ (Fig. V36.1). Rates fail in one case. Two polarizations on F = 2 → F′ = 1 with one frequency leave superpositions of F = 2 dark, and ⟨n⟩ after five cycles is <!--v:whole_dark-->0.22<!--/v--> where the rates give <!--v:chain_dark-->0.022<!--/v-->. The light of Fig. 36.5a therefore drives two excited levels.
+After twelve cycles the two agree within <!--v:whole_gap-->51<!--/v--> percent of ⟨n⟩, and the chain gives the higher value for the pulses on |1,−1⟩ (Fig. V36.1). Rates fail in one case. Two polarizations on F = 2 → F′ = 1 with one frequency leave superpositions of F = 2 dark, and ⟨n⟩ after five cycles is <!--v:whole_dark-->0.22<!--/v--> where the rates give <!--v:chain_dark-->0.022<!--/v-->. The light of Fig. 36.5a therefore drives two excited levels.
 
 Runs from n = 0 and from n = 1 give the occupation after many cycles, since their difference decays by one factor in every cycle. In pure light the whole density matrix ends <!--v:late_first_end-->8<!--/v--> to <!--v:late_last_end-->27<!--/v--> percent below the rates for the pulses on |1,−1⟩, and <!--v:late_first_zero-->6<!--/v--> to <!--v:late_last_zero-->8<!--/v--> percent below them for those on |1,0⟩. On the axis at 20 dB it ends <!--v:late_impure_end-->44<!--/v--> percent above the rates and <!--v:late_impure_zero-->8<!--/v--> percent below them.
 
@@ -38,7 +38,7 @@ The lattice of the model has an axial frequency of <!--v:pub_axial-->367<!--/v--
 
 The paper reads ⟨n⟩ = r/(1 − r) from the ratio r of the areas of the sidebands, which holds for a thermal distribution. Read in the same way, the spectra of the model after 120 cycles give <!--v:read_low-->0.18<!--/v--> to <!--v:read_axis-->0.46<!--/v--> for the four detunings (Fig. V36.2a). The experiment has 0.25. All four follow the measured spectrum, with deviations of <!--v:after_chi-->4 to 5<!--/v-->.
 
-⟨n⟩ of all the atoms is <!--v:more_low-->1.4<!--/v--> to <!--v:more_high-->2.4<!--/v--> times higher, from <!--v:tried_low-->0.29<!--/v--> to <!--v:tried_high-->1.0<!--/v-->. The pulses of 250 µs miss the atoms away from the axis ([Fig. 36.4b](README.md#across-the-core)). Pulses of 20 µs cover all the sidebands and end at <!--v:pub_short-->2 × 10⁻³<!--/v--> after the same time (Fig. V36.2b).
+⟨n⟩ of all the atoms is <!--v:more_low-->1.4<!--/v--> to <!--v:more_high-->2.4<!--/v--> times higher, from <!--v:tried_low-->0.29<!--/v--> to <!--v:tried_high-->1.0<!--/v-->. The pulses of 250 µs miss the atoms away from the axis ([Fig. 36.4b](README.md#across-the-core)). Pulses of 20 µs cover all the sidebands and reach <!--v:pub_short-->2 × 10⁻³<!--/v--> after the same time (Fig. V36.2b).
 
 ## D. The time step and the levels
 

@@ -52,7 +52,7 @@ SHALLOW, CORE_STEP_US = 200.0, 0.5                                 # recoil ener
 
 
 def falling(count, time_us, T_uK=None, k=9.0, seed=43, guide="raised"):
-    """(times x atoms) the depth that each atom sees over that on the axis of the full lattice, in the middle of every step of CORE_STEP_US, and the distance (um) from the axis at the end. The product of the powers P_1 and P_2 of
+    """(times x atoms) the depth that each atom has over that on the axis of the full lattice, in the middle of every step of CORE_STEP_US, and the distance (um) from the axis at the end. The product of the powers P_1 and P_2 of
     the two beams falls so that the depth follows the ramp s = (P_1 P_2)^(1/2) / P. An atom at the distance r then has the energy
 
         - U p(r) (P_1 + P_2 + 2 c (P_1 P_2)^(1/2)) / 4 P,                                                                                                                                   (3)

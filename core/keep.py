@@ -1,13 +1,14 @@
 """Slow values kept between runs. kept() stores the value of a function of simple arguments in the temporary folder of the computer and reads it back in any later
 process. The name of the file holds the arguments, the sources that fix the value and the values of config.py in use, so that a change of any of them computes the
-value again. unit() keeps the parts of a stage of a chapter in a folder of the chapter, each with its inputs, so that a stopped stage resumes and a part whose inputs
-have changed is computed again."""
+value again. unit() keeps the parts of a stage of a chapter in a folder of the chapter, each with its inputs and with the constants of the chapter that its computation
+reads, so that a stopped stage resumes and a part is computed again when one of them has changed."""
 import functools
 import hashlib
 import json
 import os
 import pickle
 import tempfile
+import types
 
 import config
 
@@ -31,26 +32,90 @@ def rounded(v):
     return [rounded(q) for q in v] if isinstance(v, (list, tuple)) else v
 
 
+APART = ("WORKERS", "PROCESSES", "HERE", "ROOT", "RESULTS", "UNITS", "FILES", "STAGES")          # the ends of the names of constants that no result depends on
+
+
+def _stable(v, inside=()):
+    """a value as text that is the same in every process: a function by its code, an object by its fields, and a value inside of itself by the name of its type"""
+    if v is None or isinstance(v, (bool, int, str, bytes)):
+        return repr(v)
+    if isinstance(v, float):
+        return "%.9g" % v
+    if isinstance(v, types.ModuleType):
+        return v.__name__
+    if id(v) in inside:
+        return type(v).__name__
+    inside = (*inside, id(v))
+    if isinstance(v, dict):
+        return "{%s}" % ", ".join(sorted("%s: %s" % (_stable(k, inside), _stable(q, inside)) for k, q in v.items()))
+    if isinstance(v, (list, tuple, set, frozenset)):
+        q = [_stable(q, inside) for q in v]
+        return "[%s]" % ", ".join(sorted(q) if isinstance(v, (set, frozenset)) else q)
+    if hasattr(v, "tolist"):
+        return _stable(v.tolist(), inside)
+    if hasattr(v, "__code__"):
+        return repr((v.__code__.co_code, v.__code__.co_names, [q for q in v.__code__.co_consts if not hasattr(q, "co_code")]))
+    if isinstance(v, type) or not hasattr(v, "__dict__"):
+        return getattr(v, "__name__", type(v).__name__)
+    return "%s(%s)" % (type(v).__name__, _stable({k: q for k, q in vars(v).items() if not k.startswith("_")}, inside))
+
+
+def constants(compute):
+    """{name: digest of the value} of the constants in capital letters that a function reads from its own module, directly or through the functions and the classes of this module that it calls"""
+    home, out, seen, todo = compute.__globals__, {}, set(), [compute]
+    while todo:
+        f = todo.pop()
+        if id(f) in seen:
+            continue
+        seen.add(id(f))
+        codes, names = [f.__code__], set()
+        while codes:
+            c = codes.pop()
+            names |= set(c.co_names)
+            codes += [q for q in c.co_consts if hasattr(q, "co_code")]
+        for cell in f.__closure__ or ():
+            try:
+                if getattr(cell.cell_contents, "__globals__", None) is home:
+                    todo.append(cell.cell_contents)
+            except ValueError:                                     # a name that has no value yet
+                pass
+        for name in names & set(home):
+            v = home[name]
+            if isinstance(v, types.ModuleType):                    # an imported module is no constant of the chapter
+                continue
+            if name.isupper() and not name.endswith(APART):
+                out[name] = hashlib.sha256(_stable(v).encode()).hexdigest()[:12]
+            elif getattr(v, "__globals__", None) is home:
+                todo.append(v)
+            elif isinstance(v, type) and v.__module__ == home.get("__name__"):
+                todo += [q for q in vars(v).values() if getattr(q, "__globals__", None) is home]
+    return out
+
+
 def unit(folder, name, inputs, compute):
     """the value of compute(), read from folder/name.json when that file holds the same inputs (any value that json writes, the numbers to nine digits) and the same config.py, or computed and
-    written there. A file with other inputs is set aside as name.old.json. A process with READ in its environment computes nothing and leaves with the code MISSING where the file does not hold these inputs"""
+    written there. The file also holds the constants of the chapter that compute() reads (constants). A file with other inputs or constants is set aside as name.old.json. A process with READ in its environment computes nothing and
+    leaves with the code MISSING where the file does not hold these inputs"""
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, name + ".json")
     exact, key = (hashlib.sha256((json.dumps(v, sort_keys=True) + settings()).encode()).hexdigest() for v in (inputs, rounded(inputs)))
+    now = constants(compute)
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
             q = json.load(fh)
-        if isinstance(q, dict) and q.get("inputs") in (key, exact):    # parts stored before hold every digit
+        same, before = isinstance(q, dict) and q.get("inputs") in (key, exact), q.get("constants") if isinstance(q, dict) else None          # parts stored before hold every digit, or no constants
+        changed = sorted(k for k in set(now) | set(before) if now.get(k) != before.get(k)) if before is not None else []
+        if same and not changed:
             return q["value"]
         if os.environ.get(READ):
             raise SystemExit(MISSING)
         os.replace(path, os.path.join(folder, name + ".old.json"))
-        print("%s: other inputs than those of the stored part, which is now %s.old.json" % (name, name), flush=True)
+        print("%s: other %s than those of the stored part, which is now %s.old.json" % (name, "values of " + ", ".join(changed) if same else "inputs", name), flush=True)
     if os.environ.get(READ):
         raise SystemExit(MISSING)
     value = compute()
     with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(dict(inputs=key, value=value), fh)
+        json.dump(dict(inputs=key, constants=now, value=value), fh)
     os.replace(path + ".tmp", path)
     return value
 

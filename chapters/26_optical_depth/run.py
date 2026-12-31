@@ -1,6 +1,6 @@
 """The computations of chapter 26. Each stage writes a file in results/, which plots.py and checks.py read:
 
-    python run.py budget        results/budget.json    <n> and the photons that one atom takes from the light on F = 1 and on F = 2 against time, for six clouds with the probe at its
+    python run.py photons        results/photons.json    <n> and the photons that one atom takes from the light on F = 1 and on F = 2 against time, for six clouds with the probe at its
                                                          power, at a quarter and at twice of it
 
     python run.py transitions   results/transitions.json  the photons that a cold atom at rest takes from the probe, with and without the transitions that its dark state does not protect
@@ -38,7 +38,7 @@ def _part(job):
     return r["n"], np.where(kept, r["photons_t"], np.nan), np.where(kept, r["lower_t"], np.nan), r["window"][None, :]
 
 
-def budget(names=CLOUDS):
+def photons(names=CLOUDS):
     out = {}
     with Pool(WORKERS) as pool:
         for name in names:
@@ -52,13 +52,13 @@ def budget(names=CLOUDS):
                     (n_late,), (n_late_sem,) = mean(late)
                     return dict(power=power, times_ms=(factor * TIMES_MS).tolist(), trapped=float(TR.stratified(n, cld.atom, cld.weights, cld.counts)[2][-1]), n_late=n_late, n_late_sem=n_late_sem,
                                 trajectories=len(cld), **{k: v for key, q in (("n", n), ("photons", photons), ("lower", lower)) for k, v in zip((key, key + "_sem"), mean(q))})
-                rows.append(keep.unit(UNITS, "budget_%s_%g" % (name.replace(" ", "_"), power), [CL.design(name).tolist(), COUNT, TIMES_MS.tolist(), power, list(LATE_MS), "weighted"], compute))
+                rows.append(keep.unit(UNITS, "photons_%s_%g" % (name.replace(" ", "_"), power), [CL.design(name).tolist(), COUNT, TIMES_MS.tolist(), power, list(LATE_MS), "weighted"], compute))
                 q = rows[-1]
                 print("%-13s probe %4g: <n> %.4f +- %.4f from %g ms to %g ms, %.3f still trapped, %.1f photons, %.1f of them from the light on F = 1" % (
                     name, power, q["n_late"], q["n_late_sem"], factor * LATE_MS[0], factor * LATE_MS[1], q["trapped"], q["photons"][-1], q["lower"][-1]), flush=True)
             out[name] = rows
-    before = O.load(RESULTS, "budget.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "budget.json")) else {}
-    O.save(RESULTS, "budget.json", dict(count=COUNT, clouds={**before, **out}))
+    before = O.load(RESULTS, "photons.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "photons.json")) else {}
+    O.save(RESULTS, "photons.json", dict(count=COUNT, clouds={**before, **out}))
 
 
 REST_UM, REST_ATOMS, REST_PARTS, REST_US = 8.0, 60, 6, (4000.0, 10000.0)               # atoms at rest, at a typical distance from the axis, and the times between which they are cold
@@ -97,7 +97,7 @@ def transitions(names=tuple(BARE)):
 
 def headline():
     import plots
-    d, name = plots.load("budget"), "D2 tone"
+    d, name = plots.load("photons"), "D2 tone"
     warm = plots.march(d, name, plots.DEPTH / plots.depth_per_atom(name))[2][-1]
     n = float(warm.mean())
     q = plots.at_power(d, name, 1.0)
@@ -106,9 +106,11 @@ def headline():
                                           first=float(warm[0]), last=float(warm[-1]), more_d1=plots.crossing(d, "D1 tone")[0] / plots.crossing(d, name)[0]))
 
 
-STAGES = dict(budget=budget, transitions=transitions, headline=headline)
+STAGES = dict(photons=photons, transitions=transitions, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

@@ -4,7 +4,7 @@
 
 Fig. 19.1 (images/fig1_modes.png): the depth of the lattice along the fiber with the light of two modes, and the photographed profile beside it.
 Fig. 19.2 (images/fig2_shares.png): <n> of four clouds against the share of the LP02 mode, in the lattice, in the cooling light and in both.
-Fig. 19.3 (images/fig3_clouds.png): the configurations of chapter 14 on the D2 line in one mode, in two modes, and in two modes with the settings optimized for them.
+Fig. 19.3 (images/fig3_clouds.png): the configurations of chapter 14 on both lines in one mode, in two modes, and in two modes with the settings optimized for them.
 Fig. 19.4 (images/fig4_test.png): what shows the second mode in the laboratory, the spread of the axial frequency, and the share that a launched beam gives.
 Fig. 19.5 (images/fig5_launch.png): two configurations against the sum of the phases of the two cooling beams for several shares of the LP02 mode, and in the light of Gaussian beams against the length of the fiber.
 
@@ -24,7 +24,7 @@ import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.ndimage import gaussian_filter1d                        # noqa: E402
 from scipy.optimize import minimize_scalar                         # noqa: E402
-from core import cloud, figures, modes as M, optima as OPT, optimize as O, pages, style, trap          # noqa: E402
+from core import cloud, constants as k, figures, modes as M, narrow, optima as OPT, optimize as O, pages, style, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 19
@@ -34,18 +34,27 @@ NAMES = {"D2 tone": "D2 line, clock pair, second EOM tone", "D1": "D1 line, cloc
 LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], marker="s", mfc="white", ls=style.DASHED), "D1": dict(color=style.INK, marker="D", mfc="white", ls=style.DASHED),
         "D1 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="o"), "D2 stretched": dict(color=style.COLOR["D2 line"], marker="s")}
 PHOTOGRAPHS = {"6.5 W": "6.5W__20", "10 W": "10W__3"}
+DESIGN = "D2 clock, EOM"                                           # the design to build now
 minus = lambda text: str(text).replace("-", "−")
 
 
 def load(*names):
-    """the results of these stages. For the clock pair with one EOM the clouds of chapter 14 in one mode and of chapter 24 with one percent in LP02 stand here as well. They hold more atoms at nearly the same settings, and one case
-    then has one value on every page"""
+    """the results of these stages. In one mode the clouds are those of chapters 14, 33 and 34. For the two pairs of the D2 line with one EOM those in light searched
+    for one percent in LP02 come from chapter 24, and that of the clock pair in the light for one mode from tools/cloud_cases.py. One case then has one value on every page"""
     d = {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
     if "optimized" in d:
-        again = dict(O.load(os.path.join(os.path.dirname(HERE), "24_tolerances", "results"), "single.json")["clouds"]["87 D2 clock, EOM"])["LP02 1 percent"]
-        alone = next(r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None)
-        for key, row in (("searched", again), ("one", alone)):
-            d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"][key].update({k: row[k] for k in ("n_window", "sem_window", "lost_10ms", "P0") if k in row})
+        there = lambda chapter, name: O.load(os.path.join(os.path.dirname(HERE), chapter, "results"), name)
+        plain = lambda rows: next(r for r in rows if r.get("extinction_dB") is None and not r.get("partners"))
+        again = [(r["name"], "one", r) for r in there("14_polarization", "equal.json")["rows"] if r["extinction_dB"] is None]
+        again += [("D1 clock, toned", "one", plain(there("34_cooling_channels", "toned.json")["87"]["rows"])), ("D1 stretched, toned", "one", plain(there("33_aom_light", "vapors.json")["87"]["D1 stretched"]["rows"]))]
+        again += [(name, "searched", there("24_tolerances", "single.json")["clouds"]["87 " + name]["LP02 1 percent"]) for name in (DESIGN, "D2 stretched, EOM")]
+        again += [(DESIGN, "held", next(r for r in O.load(os.path.join(os.path.dirname(os.path.dirname(HERE)), "images"), "cloud_cases.json")["rows"] if r["name"] == "1 percent in LP02")["lines"][DESIGN])]
+        for name, key, row in again:
+            if name in d["optimized"]["clouds"]:
+                d["optimized"]["clouds"][name]["clouds"][key].update({k: row[k] for k in ("n_window", "sem_window", "lost_10ms", "P0") if k in row})
+        for name, q in O.load(RESULTS, "launches.json")["clouds"].items() if os.path.exists(os.path.join(RESULTS, "launches.json")) else ():
+            d["optimized"]["clouds"][name]["clouds"]["worst"] = q["cloud"]
+            d["optimized"]["clouds"][name]["returned_kHz"] = q["returned_kHz"]
     return d
 
 
@@ -116,30 +125,32 @@ def shares_figure(d):
 
 
 CASES = (("one", "one mode", dict(marker="o", mfc="white")), ("held", "1 percent in LP$_{02}$, settings of one mode", dict(marker="D")),
-         ("searched", "1 percent in LP$_{02}$, settings optimized for it", dict(marker="s")))
-LIGHTS = {"D2 clock, EOM": "clock pair, one laser with the EOM", "D2 stretched, EOM": "stretched pair, one laser with the EOM", "D2 clock, AOMs": "clock pair, an AOM for each tone", "D2 stretched, AOMs": "stretched pair, an AOM for each tone"}
+         ("searched", "1 percent in LP$_{02}$, settings optimized for it", dict(marker="s")), ("worst", "the same at the least favorable launch", dict(marker="v")))
+LIGHTS = {"D2 clock, EOM": "clock pair, one EOM", "D2 clock, AOMs": "clock pair, AOMs", "D2 stretched, EOM": "stretched pair, one EOM", "D2 stretched, AOMs": "stretched pair, AOMs",
+          "D1 clock, EOM": "clock pair, one EOM", "D1 clock, laser": "clock pair, pump laser", "D1 clock, AOMs": "clock pair, AOMs", "D1 clock, toned": "clock pair, AOMs, shifting tone",
+          "D1 stretched, EOM": "stretched pair, one EOM", "D1 stretched, AOMs": "stretched pair, AOMs", "D1 stretched, toned": "stretched pair, AOMs, shifting tone"}
 
 
 def clouds_figure(d):
-    fig, axs = style.figure("two", 6.2, ncols=2, sharey=True, width_ratios=(1.35, 1))
-    fig.subplots_adjust(left=0.265, right=0.985, bottom=0.18, top=0.80, wspace=0.08)
-    rows = [n for n in LIGHTS if n in d["optimized"]["clouds"]]
-    for y, name in enumerate(rows):
-        color = style.COLOR["D2 line"] if "clock" in name else style.OKABE_ITO["vermilion"]
-        for k, (case, _, look) in enumerate(CASES):
-            q, at = d["optimized"]["clouds"][name]["clouds"][case], y + 0.22 * (k - 1)
-            axs[0].errorbar([q["n_window"]], [at], xerr=[q["sem_window"]], color=color, ls="none", ms=4.6, elinewidth=0.9, **look)
-            axs[1].plot([100 * q["lost_10ms"]], [at], color=color, ls="none", ms=4.6, **look)
-    figures.row_names(axs[0], range(len(rows)), [LIGHTS[n] for n in rows])
-    axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log", xlim=(0.0033, 0.036))
-    axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.005, 0.01, 0.02)))
-    axs[0].xaxis.set_major_formatter(style.plt.FixedFormatter(["0.005", "0.01", "0.02", "0.04"]))
-    axs[0].xaxis.set_minor_formatter(style.plt.NullFormatter())
-    axs[1].set(xlabel="atoms lost in 10 ms (%)")
-    axs[1].set_xlim(left=0)
+    """the configurations of chapter 14, (a) on the D2 line and (b) on the D1 line, in one mode and with one percent of every beam in LP02, in the light for one mode, in light searched for two, and in light searched for the least
+    favorable launch of the two cooling beams"""
+    fig, axs = style.figure("two", 8.6, ncols=2)
+    fig.subplots_adjust(left=0.165, right=0.985, bottom=0.13, top=0.80, wspace=0.84)
+    for ax, line, color in zip(axs, ("D2", "D1"), (style.COLOR["D2 line"], style.INK)):
+        rows = [n for n in LIGHTS if n.startswith(line) and n in d["optimized"]["clouds"]]
+        for y, name in enumerate(rows):
+            for k, (case, _, look) in enumerate(CASES):
+                q = d["optimized"]["clouds"][name]["clouds"][case]
+                ax.errorbar([q["n_window"]], [y + 0.2 * (k - 1.5)], xerr=[q["sem_window"]], color=color, ls="none", ms=4.6, elinewidth=0.9, **look)
+        figures.row_names(ax, range(len(rows)), [LIGHTS[n] for n in rows])
+        ax.set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log", xlim=(0.0033, 0.085))
+        ax.xaxis.set_major_locator(style.plt.FixedLocator((0.005, 0.01, 0.02, 0.05)))
+        ax.xaxis.set_major_formatter(style.plt.FixedFormatter(["0.005", "0.01", "0.02", "0.05"]))
+        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        ax.set_title("%s line" % line, fontsize=style.LABEL_PT, pad=5)
     for ax, letter in zip(axs, "ab"):
         style.panel(ax, letter, x=-0.03, y=1.03)
-    fig.legend(handles=[Line2D([], [], color=style.INK, ls="none", ms=4.6, label=label, **look) for _, label, look in CASES], loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT,
+    fig.legend(handles=[Line2D([], [], color=style.MUTED, ls="none", ms=4.6, label=label, **look) for _, label, look in CASES], loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT,
                columnspacing=1.8)
     figures.save(fig, IMAGES, "fig3_clouds", [])
 
@@ -225,12 +236,19 @@ def launch_figure(d):
     figures.save(fig, IMAGES, "fig5_launch", [os.path.join(RESULTS, "launch.json")])
 
 
-FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized",)), "fig4_test": (test_figure, ()), "fig5_launch": (launch_figure, ("launch",))}
+FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized", "launches")), "fig4_test": (test_figure, ()), "fig5_launch": (launch_figure, ("launch",)), "figV1_clouds": (lambda d: pure_figure(d), ("shares",))}
 
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
 TAG = {"D2 tone": "d2_tone", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
 two = pages.two_figures
+
+
+def width_kHz(name, y):
+    """the full width of the narrow resonance on the axis at the settings y, Gamma s / (Delta + 2 s) with s the light shift by the two tones of the pair"""
+    t = narrow.terms(name, y)
+    s = 1e-3 * t["own_kHz"]
+    return 1e3 * (k.D1 if name.startswith("D1") else k.D2)["gamma_MHz"] * s / (t["Delta_MHz"] + 2 * s)
 
 
 def page_values(d):
@@ -271,10 +289,17 @@ def page_values(d):
     v["strong_d2_stretched"] = two(next(r["held"]["n_window"] for r in strong if r["power_W"] == 1.0))
     for name, q in d.get("optimized", dict(clouds={}))["clouds"].items():          # the configurations of chapter 14 in one mode, with one percent in LP02 at the same settings, and with every setting searched for this light
         tag = "two_" + name.lower().replace(", ", "_").replace(" ", "_")
-        v.update({"%s_%s" % (tag, key): two(q["clouds"][key]["n_window"]) for key in ("one", "held", "searched")})
-    if "optimized" in d:                                           # what the search gains in the estimate, over the settings of one mode
+        v.update({"%s_%s" % (tag, key): two(q["clouds"][key]["n_window"]) for key in ("one", "held", "searched", "worst") if key in q["clouds"]})
+    if "optimized" in d:                                           # the factor of <n> by this light in the light for one mode, the width of the narrow resonance on the axis in the light for one mode and for two, and what the search gains in the estimate
+        clouds_ = d["optimized"]["clouds"]
+        for line in ("D2", "D1"):
+            rise = [q["clouds"]["held"]["n_window"] / q["clouds"]["one"]["n_window"] for name, q in clouds_.items() if name.startswith(line)]
+            v.update({"held_%s_%s" % (line.lower(), end): "%.1f" % value for end, value in (("low", min(rise, default=0)), ("high", max(rise, default=0)))})
+        both = {name: (width_kHz(name, q["y"]), width_kHz(name, q["y_two"])) for name, q in clouds_.items()}
+        v.update({"returned_" + key: minus("%.0f" % clouds_[name]["returned_kHz"]) for key, name in (("d2", DESIGN), ("d1", "D1 clock, laser")) if "returned_kHz" in clouds_.get(name, {})})
+        v.update({"width_laser_" + key: "%.0f" % w for key, w in zip(("one", "two"), both.get("D1 clock, laser", ()))}, width_d2_most="%.0f" % np.ceil(100 * max(abs(b / a - 1) for name, (a, b) in both.items() if name.startswith("D2"))))
         v.update({"two_rise_" + name.lower().replace(", ", "_").replace(" ", "_"): "%.0f" % (100 * (q["estimates"]["searched"] / q["estimates"]["one"] - 1)) for name, q in d["optimized"]["clouds"].items()})
-        v["two_gain"] = "%.0f" % max(100 * (1 - q["estimates"]["searched"] / q["estimates"]["held"]) for q in d["optimized"]["clouds"].values())
+        v["two_gain"] = "%.0f" % max(100 * (1 - q["estimates"]["searched"] / q["estimates"]["held"]) for name, q in d["optimized"]["clouds"].items() if name.startswith("D2"))
     for name, q in d.get("launch", dict(clouds={}))["clouds"].items():          # launch_ with the share of every beam in tenths of a percent and the lowest, the highest or the mean value over the sums, and beams_ over the lengths
         t = {"D2 clock, EOM": "clock", "D2 stretched, EOM": "stretched"}[name]
         cases = {"launch%g" % (1000 * s): [r["n_window"] for r in q["sums"] if r["share"] == s] for s in {r["share"] for r in q["sums"]}}
@@ -300,36 +325,36 @@ def page_values(d):
 def settings_block(d):
     """Table 19.1: the settings of each configuration for one mode and those searched with one percent in the second mode"""
     rows = ["| Light | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |", "|---|---|---|---|---|---|"]
-    for name, q in d["optimized"]["clouds"].items():
+    for name, q in ((n, d["optimized"]["clouds"][n]) for n in LIGHTS if n in d["optimized"]["clouds"]):
         field = next(i for i, n in enumerate(OPT.box(name)[0]) if n.startswith(("B (", "field (")))
         for label, x in (("one mode", q["y"]), ("two modes", q["y_two"])):
-            rows.append("| %s, %s | %.0f | %.3f | %s | %s | %s |" % (LIGHTS[name], label, 10 ** x[0], 10 ** x[1], minus("%+.0f" % x[2]), minus("%+.0f" % x[3]), minus("%.1f" % x[field])))
+            rows.append("| %s line, %s, %s | %.0f | %.3f | %s | %s | %s |" % (name[:2], LIGHTS[name], label, 10 ** x[0], 10 ** x[1], minus("%+.0f" % x[2]), minus("%+.0f" % x[3]), minus("%.1f" % x[field])))
     return "\n".join(rows)
 
 
-def pure_block(d):
+def pure_figure(d):
     """the clouds in one mode beside those of their chapters"""
     root = os.path.dirname(HERE)
-    rows = O.load(os.path.join(root, "13_second_drive", "results"), "final.json")["lines"]
-    pairs = O.load(os.path.join(root, "17_stretched_pair", "results"), "final.json")["pairs"]
+    sources = [os.path.join(root, *q) for q in (("13_second_drive", "results", "final.json"), ("17_stretched_pair", "results", "final.json"))]
+    rows, pairs = O.load(os.path.dirname(sources[0]), "final.json")["lines"], O.load(os.path.dirname(sources[1]), "final.json")["pairs"]
     before = {"D2 tone": next(q for q in rows["D2"]["rows"] if q["name"] == "second tone on the EOM"), "D1": next(q for q in rows["D1"]["rows"] if q["name"] == "without the pump"),
               "D1 stretched": pairs["along"]["home"], "D2 stretched": pairs["D2 along"]["home"]}
-    text = lambda q: "%.4f ± %.4f" % (q["n_window"], q["sem_window"])
-    return "\n".join(["| ⟨n⟩ from 7 to 10 ms | this chapter | chapter of the cloud |", "|---|---|---|"] + [
-        "| %s | %s | %s |" % (NAMES[n], text(q["pure"]), text(before[n])) for n, q in d["shares"]["clouds"].items()])
+    short = {"D2 tone": "D2 line, clock pair", "D1": "D1 line, clock pair", "D1 stretched": "D1 line, stretched pair", "D2 stretched": "D2 line, stretched pair"}
+    value = lambda q: (q["n_window"], q["sem_window"])
+    figures.agreement_figure([(short[n], value(q["pure"]), value(before[n])) for n, q in d["shares"]["clouds"].items()], IMAGES, [os.path.join(HERE, "results", "shares.json")] + sources, "figV1_clouds", xlim=(0.0, 0.032))
 
 
 def page_content():
-    d = load("shares", "optimized", "launch", "lengths", "tones")
+    d = load("shares", "optimized", "launch", "launches", "lengths", "tones")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), settings=settings_block(d)), values),
-                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md"), pure=pure_block(d)), values)})
+                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
 if __name__ == "__main__":
-    d = load("shares", "optimized", "launch", "lengths", "tones")
+    d = load("shares", "optimized", "launch", "launches", "lengths", "tones")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

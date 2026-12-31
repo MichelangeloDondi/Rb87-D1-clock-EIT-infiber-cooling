@@ -141,7 +141,7 @@ def methods_figure(d):
 CONDITIONS = {"pure": ("default", None, 0.0), "20 dB": ("default", 20.0, 0.0), "20 mG": ("default", None, 20.0)}
 SHOWN = {"pure": ("pure light, steady field", style.OKABE_ITO["blue"], "o"), "20 dB": ("extinction ratio 20 dB", style.OKABE_ITO["orange"], "D"), "20 mG": ("field scatters by 20 mG", style.OKABE_ITO["bluish_green"], "^")}
 ADDED = ("AOM for\neach tone", "laser at\n795 nm", "laser far\nfrom D2", "pulses\ntimed", "field\nheld to")
-# scheme: its label, what it adds to the laboratory (True or False for the first four columns) and the field that it bears, which chapter 14 computes for its configurations (borne)
+# scheme: its label, what it adds to the laboratory (True or False for the first four columns) and the field that it tolerates, which chapter 14 computes for its configurations (borne)
 ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "end"), (0, 0, 1, 1), "20 mG"), ("|1,0⟩ → |2,0⟩", ("pulses", "87", "m = 0"), (0, 0, 1, 1), "1 G"), ("⁸⁵Rb, |2,−2⟩ → |3,−2⟩", ("pulses", "85", "end"), (0, 0, 1, 1), "20 mG"),
         ("EIT cooling, free tones", None), ("D2 line, stretched pair", ("free", "87", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("free", "87", "D2 clock"), (1, 0, 0, 0), "0.3 G"),
         ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair, shifting tone", ("vapor", "87", "D1 stretched"), (1, 1, 0, 0), "2 mG"),
@@ -412,7 +412,7 @@ def against_figure(d):
                 continue
             a, b = (q[n][case][0] for n in best)
             ax.plot([a, b], [i, i], color=colors[0] if a < b else colors[1], lw=1.0, alpha=0.5, zorder=1)
-            for n in methods[0]:                                  # the clock pair, which tolerates a field that errs by a few tenths of a gauss, where it is not the lowest
+            for n in methods[0]:                                  # the clock pair, which tolerates an error of the field of a few tenths of a gauss, where it is not the lowest
                 if "clock" in n and n != best[0] and case in q[n]:
                     ax.plot([q[n][case][0]], [i + 0.15 * (case == "sets")], ls="none", marker="o", ms=4.6, mfc="white", color=colors[0], mew=1.0, zorder=2)
             close = abs(np.log(a / b)) < 0.2                       # two markers that would cover each other stand one above the other
@@ -570,7 +570,7 @@ def page_values(d):
         often = s["amplitude"][0]                                 # the collisions of an atom of the clouds with one partner in a millisecond
 
         def cost(name, levels):
-            """the quanta times milliseconds that a collision costs among the levels kept, with the speed of the last interval above the highest level computed"""
+            """the quanta times milliseconds that a collision adds among the levels kept, with the speed of the last interval above the highest level computed"""
             s, a, m = np.r_[0, q["started"]], np.r_[0, q["quanta_ms"][name]], n[:levels]
             above = a[-1] + (m ** 2 - s[-1] ** 2) * (a[-1] - a[-2]) / (s[-1] ** 2 - s[-2] ** 2)
             return float(P[:levels] @ np.where(m > s[-1], above, np.interp(m, s, a)) / P[:levels].sum())

@@ -131,6 +131,8 @@ def headline():
 STAGES = dict(rest=rest, scale=scale, mean=mean, clouds=clouds, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

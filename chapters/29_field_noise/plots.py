@@ -3,11 +3,11 @@
     python plots.py
 
 Fig. 29.1 (images/fig1_rates.png): the rates at which the light takes each ground sublevel to each other one.
-Fig. 29.2 (images/fig2_slow.png): the clouds in a field that errs, and the mean over runs whose field scatters.
+Fig. 29.2 (images/fig2_slow.png): the clouds with an error of the field, and the mean over runs whose field scatters.
 Fig. 29.3 (images/fig3_noise.png): the clouds in a field that oscillates at 50 Hz and at other frequencies, and in a field with a flat noise.
 Fig. 29.4 (images/fig4_lattice.png): the clouds in a lattice with a circular component.
 Fig. 29.5 (images/fig5_direction.png): one atom at rest against the size and the direction of the field.
-Fig. 29.6 (images/fig6_tolerance.png): the errors of the field that each cloud bears.
+Fig. 29.6 (images/fig6_tolerance.png): the errors of the field that each cloud tolerates.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -77,7 +77,7 @@ def decimals(ax, *values):
 
 
 def slow(d, name):
-    """(error of the field in mG, positive where the field is too strong, <n>, its standard error) of the clouds in a field that errs, in order. The clock pair of the D1 line, near zero field, is that of
+    """(error of the field in mG, positive where the field is too strong, <n>, its standard error) of the clouds with an error of the field, in order. The clock pair of the D1 line, near zero field, is that of
     chapter 11, which has more errors"""
     if name == "D1":
         rows = O.load(os.path.join(os.path.dirname(HERE), "11_d2_line", "results"), "cloud_field.json")["clouds"]["D1"]
@@ -88,7 +88,7 @@ def slow(d, name):
 
 
 def scattered(d, name, spread_mG, z=np.linspace(-3.0, 3.0, 61)):
-    """the mean <n> over runs whose field errs by a normal error of this rms, from slow() with ln <n> linear between the points and along the last two beyond them"""
+    """the mean <n> over runs with a normal error of the field of this rms, from slow() with ln <n> linear between the points and along the last two beyond them"""
     b, n, _ = slow(d, name)
     at, y = spread_mG * z, np.log(n)
     v = np.interp(at, b, y)
@@ -188,7 +188,7 @@ def direction_figure(d):
     figures.save(fig, IMAGES, "fig5_direction", [os.path.join(RESULTS, "direction.json")])
 
 
-RISE = 1.5                                                          # the factor on <n> that a cloud bears, in tolerance()
+RISE = 1.5                                                          # the factor on <n> that a cloud tolerates, in tolerance()
 
 
 def tolerance(values, n):
@@ -201,7 +201,7 @@ def tolerance(values, n):
 
 
 def tolerances(d):
-    """{kind of error: {cloud: (the milligauss that it bears, whether this is only a lower limit)}}"""
+    """{kind of error: {cloud: (the milligauss that it tolerates, whether this is only a lower limit)}}"""
     out = {k: {} for k in ("too weak", "too strong", "scatter, rms", "50 Hz, amplitude")}
     clock = O.load(os.path.join(os.path.dirname(HERE), "13_second_drive", "results"), "field.json")["lines"]["D2"]
     for name in run.CLOUDS:
@@ -225,7 +225,7 @@ def tolerances(d):
 
 
 def tolerance_figure(d):
-    """the milligauss that each cloud bears for a rise of <n> by half, for each kind of error"""
+    """the milligauss that each cloud tolerates for a rise of <n> by half, for each kind of error"""
     q = tolerances(d)
     fig, ax = style.figure("one", 5.6)
     fig.subplots_adjust(left=0.32, right=0.97, bottom=0.2, top=0.78)

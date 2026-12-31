@@ -28,7 +28,7 @@ The search has two parts. The first one cools atoms at rest at six distances fro
 
 ## B. The lobe and the ring
 
-The orbits of the atoms of the lobe stay inside its cut, where the depth falls to a tenth of that on the axis. An atom that gets beyond the dark ring at <!--v:node-->11.4<!--/v--> µm counts as lost, although the ring could hold it.
+The orbits of the atoms of the lobe stay inside its cut, where the depth falls to a tenth of that on the axis. An atom beyond the dark ring at <!--v:node-->11.4<!--/v--> µm counts as lost, although the ring could hold it.
 
 An atom is bound in the lobe or in the ring when its energy lies below the light of the dark ring, where the lattice vanishes. For the thermal velocities across the core the fraction of the atoms at the distance r that are bound is 1 − exp(−Up(r)/k_BT_r), with U the depth on the axis and p the intensity relative to the axis. The integral of this fraction and of the Boltzmann factor over the lobe and over the ring gives the numbers of the atoms.
 

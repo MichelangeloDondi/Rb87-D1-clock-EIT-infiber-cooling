@@ -3,7 +3,7 @@
     python run.py search        results/search.json     the settings of Raman sideband cooling, searched for each scheme from 200/30 uK, first with the estimate of core.raman_cooling and then in the
                                                         whole model
     python run.py final         results/final.json      the moving clouds at these settings from the three initial temperatures
-    python run.py errors        results/errors.json     two of them from 200/30 uK in impure pumping light, in a field that errs, at other powers of the Raman beams and with pulses updated less often
+    python run.py errors        results/errors.json     two of them from 200/30 uK in impure pumping light, with an error of the field, at other powers of the Raman beams and with pulses updated less often
     python run.py pairs         results/pairs.json      pulses on |1,-1> and on |1,0> of 87Rb and on |2,-2> of 85Rb, searched for each start, extinction ratio and scatter of the field (core.raman_schemes)
     python run.py tolerance     results/tolerance.json  the estimate of both pairs of 87Rb with a component of the field across the fiber and with pulses of another area, at the settings of pairs
     python run.py whole         results/whole.json      an atom at rest with its whole density matrix, the excited sublevels included, against the chain of the model, cycle by cycle
@@ -141,7 +141,7 @@ def search(which=None):
         for scheme, start in pairs:
             tag = "%s_%s" % (scheme.replace(", ", "_").replace(" ", "_"), start)
             x, h = ([row[i] for row in SETTINGS[scheme]] for i in (1, 2))
-            still = scheme.startswith("continuous")                  # the estimate knows separate pulses alone
+            still = scheme.startswith("continuous")                  # the estimate holds for separate pulses alone
             quick = [] if still else keep.unit(UNITS, "quick_" + tag, [x, h, ROUNDS], lambda: descend(pool, _quick, scheme, start, x, h, ROUNDS))
             y, rounds = (x, STILL_ROUNDS) if still else (quick[-1]["x"], WHOLE_ROUNDS)
             whole = keep.unit(UNITS, "whole_" + tag, [y, h, rounds, SEARCH_COUNT], lambda: descend(pool, _whole, scheme, start, y, h, rounds))
@@ -525,6 +525,8 @@ def headline():
 STAGES = dict(search=search, final=final, errors=errors, pairs=pairs, tolerance=tolerance, whole=whole, across=across, motion=motion, published=published, remaining=remaining, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

@@ -14,7 +14,7 @@
 
 ## B. The estimate
 
-The estimate and the clouds are shown together in [Fig. 34.2](README.md#two-and-three-channels). The ratio of the cloud to the estimate lies between <!--v:ratio_low-->1.1<!--/v--> and <!--v:ratio_high-->1.5<!--/v-->, as in [chapter 32](../32_free_tones/VALIDATION.md#b-the-estimate-for-the-moving-clouds). With ten distances from the axis in place of sixteen a search finds settings whose resonances lie on these distances, and the estimate falls below the cloud by a factor of two.
+The estimate and the clouds are shown together in [Fig. 34.2](README.md#two-and-three-channels). The ratio of the cloud to the estimate lies between <!--v:ratio_low-->1.1<!--/v--> and <!--v:ratio_high-->1.5<!--/v-->, as in [chapter 32](../32_free_tones/VALIDATION.md#b-the-estimate-for-the-moving-clouds). The study takes sixteen distances from the axis. With ten of them a search gives settings whose resonances lie on these distances, and the estimate falls below the cloud by a factor of two.
 
 ## C. The shifting tone
 
@@ -30,7 +30,7 @@ The tone enters the model by its rates and light shifts alone. Its detuning exce
 
 ## D. The atom at rest on the axis
 
-The search for this atom uses the estimate, which ends at <!--v:rest_est_d1_clock_aoms-->0.00097<!--/v--> on the D1 line. The text quotes ⟨n⟩ of the master equation of `core/d1.py` in the same light, with seven axial levels. In the light that is best for the cloud the same equation gives <!--v:rest_own_d1_clock_aoms-->0.043<!--/v-->.
+The search for this atom uses the estimate, which reaches <!--v:rest_est_d1_clock_aoms-->0.00097<!--/v--> on the D1 line. The text quotes ⟨n⟩ of the master equation of `core/d1.py` in the same light, with seven axial levels. In the light that is best for the cloud the same equation gives <!--v:rest_own_d1_clock_aoms-->0.043<!--/v-->.
 
 ## Reproduction
 

@@ -52,13 +52,21 @@ An atom is lost in three ways, each counted with its cause. It reaches the wall 
 
 ## D. Statistics
 
-The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. The later chapters quote the number of trajectories asked for. With at least two for each of the 768 atoms a cloud holds 2,705 of them when it asks for 2,200, and 1,824 when it asks for 1,100. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [6],
+The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. The later chapters quote the requested number of trajectories. With at least two for each of the 768 atoms a cloud holds 2,705 of them for 2,200 requested trajectories, and 1,824 for 1,100. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [6],
 
 ```math
 \bar n(t) = \frac{1}{D}\sum_a w_a \bar X_a, \qquad D = \sum_a w_a \bar S_a, \qquad \sigma^2(t) = \sum_a \frac{w_a^2 s_a^2(Z)}{N_a}, \qquad Z_{aj} = \frac{X_{aj} - \bar n S_{aj}}{D}.
 ```
 
 The bars are means over the N_a trajectories of atom a. The variance s_a²(Z) runs over the same trajectories, the lost ones included. The standard error σ follows from the first-order expansion of the ratio. It includes the fluctuation of the number of atoms still trapped. Every mean of the cloud stored in this chapter uses this estimator and this standard error.
+
+A few hot atoms carry much of ⟨n⟩ of a cold cloud. The mean of N atoms and the variance s² estimated from the same atoms then vary together,
+
+```math
+\mathrm{Cov}(\bar n, s^2) = \frac{\mu_3}{N}, \qquad \rho \simeq \frac{\gamma_1}{(\gamma_2 + 2)^{1/2}},
+```
+
+with μ₃ the third central moment of the distribution of the atoms, γ₁ its skewness and γ₂ its excess kurtosis. Their correlation ρ is one for atoms that are either cold or hot. A cloud that holds few of the hot atoms by chance therefore has too low a ⟨n⟩ with too small an error. A mean of many clouds weighted with 1/σ² lies too low by μ₃/(Ns²), or 7 percent for 440 atoms of which 3 percent are hot. Weights in proportion to the numbers of atoms give no such error.
 
 Two runs A and B of the same trajectories are compared by the difference of their means. Each mean is over the atoms still trapped in its own run. The difference has the paired standard error
 

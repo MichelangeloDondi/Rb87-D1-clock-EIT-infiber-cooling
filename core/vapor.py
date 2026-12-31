@@ -1,6 +1,6 @@
 """Saturated absorption in a cell with natural rubidium, which gives the reference lines of a laser lock (chapter 33).
 
-A pump beam and a weak probe beam of the same frequency and linear polarization run through the vapor in opposite directions. An atom with the velocity v along them sees the pump at nu + v/lambda and the probe at nu - v/lambda.
+A pump beam and a weak probe beam of the same frequency and linear polarization run through the vapor in opposite directions. An atom with the velocity v along them experiences the pump at nu + v/lambda and the probe at nu - v/lambda.
 The populations n_g of the ground sublevels and e of the excited ones follow, with the quantization axis along the polarization,
 
     d e / dt = sum_g W_eg (n_g - e) - (Gamma + gamma_t) e                                                                                                                              (1)

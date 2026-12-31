@@ -25,12 +25,13 @@
     python run.py occupied      results/occupied.json  the same in pure light with a few and with many atoms in each site, whose collisions heat them
     python run.py minima        results/minima.json    every configuration searched again far from its settings, from random ones and from other fields and pumps
     python run.py high_field    results/high_field.json the clock pair of the D2 line with one EOM against the field, with every other setting searched again at each field, and its clouds at 25 G
+    python run.py transitions   results/transitions.json which transitions of the opposite components heat the clock pair at 10 dB, near 7 G and at 25 G: the estimate with single ones alone and without them, and the pump across the core
     python run.py waves         results/waves.json     two of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
     python run.py waves_more    results/waves_more.json the same for the further settings that this file holds, among them the clock pair with a quarter of the light returned
-    python run.py errors        results/errors.json    the estimate of these configurations in pure light when the field errs and every tone stays
+    python run.py errors        results/errors.json    the estimate of these configurations in pure light with an error of the field and every tone held
     python run.py headline      results/headline.json  the value of this chapter on the map of the chapters
     python run.py hot           results/hot.json       what the atoms that start in high axial levels add to <n>, in sites that keep 24 levels and in sites that keep 16 as those of the clouds
-    python run.py hot_light     results/hot_light.json the lights that hardly cool these atoms, searched again with an estimate that sees them, and clouds with every axial level before and after
+    python run.py hot_light     results/hot_light.json the lights that hardly cool these atoms, searched again with an estimate that holds them, and clouds with every axial level before and after
     python run.py hot_elsewhere results/hot_elsewhere.json clouds with every axial level for the stretched pairs of 85Rb in the light of AOMs (chapters 24 and 33) and for that of the D1 line in circular lattice light (chapter 39)
 
 Every tone, the lines of the modulator included, has the same extinction ratio: the power of its circular component over that of the opposite one. The two components
@@ -306,6 +307,74 @@ def _opposite(job):
     return float(LR.Estimate(p, x, "default", **OPT.FINE).mean())
 
 
+def _transition(job):
+    """the estimate of SCANNED at the settings y in light of 10 dB when the opposite components act on the pairs (tone, ground sublevel) on alone, or on every pair but these"""
+    from core import level_rates as LR, optima as OPT
+    y, phase, on, alone = job
+    p, x = OPT.point(SCANNED, y, 10.0, phase)
+    p.spared = {start: [g for g in GROUND if ((tone, g) in on) != alone] for tone, start in PARTS.items()}
+    return float(LR.Estimate(p, x, "default", **OPT.FINE).mean())
+
+
+def _directions(job):
+    """the estimate of SCANNED at the settings y in light of dB for the angles (degrees) of the long axes of the ellipses of the forward and of the returned beam, without the opposite components on the pairs (tone, ground sublevel) off"""
+    from core import level_rates as LR, optima as OPT
+    y, dB, angles, off = job
+    p, x = OPT.point(SCANNED, y, dB, 0)
+    p.angles_deg, p.spared = angles, {PARTS[tone]: [g] for tone, g in off}
+    return float(LR.Estimate(p, x, "default", **OPT.FINE).mean())
+
+
+def _turned_cloud(job):
+    """a cloud of SCANNED at the settings y in light of 10 dB for the angles (degrees) of the ellipses of the forward and of the returned beam"""
+    from core import optima as OPT
+    from core.lattices import Serial
+    y, angles, k = job
+
+    def compute():
+        p, x = OPT.point(SCANNED, y, 10.0, 0)
+        p.angles_deg = angles
+        s = EN.evaluate(p, [x], TURNED_ATOMS, "turned %d" % k, Serial(), state=OPT.home(SCANNED), numerics=dict(EN.FAST_TENSOR, nodes=28, batch=10 * TURNED_ATOMS, levels=16))[0]
+        return {key: float(s[key]) for key in ("n_window", "sem_window", "lost_10ms", "P0")}
+    return keep.unit(UNITS, "turned_%g_%g_%d" % (*angles, k), [[float(v) for v in y], list(angles), TURNED_ATOMS, k], compute)
+
+
+def _pump_across(y):
+    """the pump of SCANNED at the settings y in light of 10 dB for an atom at each distance from the axis: its distance from |1,0> -> |1',-1>, the transition that it drives, and from |1,-1> -> |1',0>, that of its opposite component,
+    in MHz, and the rates (1/ms) at which the two components excite |1,0> and |1,-1>. Then these rates as the mean over the orbits of the cloud"""
+    from core import cloud, level_rates as LR, optima as OPT
+    p, x = OPT.point(SCANNED, y, 10.0, 0)
+    s = p.settings(x)
+    t = next(t for t in s.tones(p.model)[0] if t.name.startswith(PARTS["pump"]))
+    r, w, share = LR.orbits("default", OPT.FINE["count"])
+    rows, drives = [], (("own", (1, 0), (1, -1), t.q, 1.0), ("opposite", d1.G1, (1, 0), -t.q, abs(t.opposite)))
+    for u in r:
+        site = cloud.Site(p, u)
+        S, row = site.model(s).S, dict(r_um=float(u))
+        for key, g, e, q, part in drives:
+            Om = d1.TWO_PI * t.rabi0_MHz * part * np.sqrt(site.p) * np.abs(S.L[q][:, S.g[g]])
+            D = d1.TWO_PI * (t.f_MHz - (S.Ee - S.Eg[S.g[g]]))
+            row[key + "_MHz"], row[key + "_per_ms"] = float(t.f_MHz - S.transition_MHz(g, e)), float(1e3 * (S.gamma * Om ** 2 / (S.gamma ** 2 + 2 * Om ** 2 + 4 * D ** 2)).sum())
+        rows.append(row)
+    seen = w @ share
+    return dict(rows=rows, mean={key: float(seen @ [q[key + "_per_ms"] for q in rows] / seen.sum()) for key in ("own", "opposite")})
+
+
+def further_pair(y, r_um):
+    """for SCANNED at the settings y in light of 10 dB and an atom at the distance r_um from the axis, in kHz: how far the probe lies below the narrow resonance of |1,0> -> |2,0>, with the light shifts by every tone, and how far the red
+    sideband of the axial motion lies below it"""
+    from core import cloud, optima as OPT, trap
+    p, x = OPT.point(SCANNED, y, 10.0, 0)
+    s = p.settings(x)
+    tones, probe, control = s.tones(p.model)
+    site = cloud.Site(p, r_um)
+    model = site.model(s)
+    S, here = model.S, [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones]
+    shift = lambda g: sum(abs(Om) ** 2 * D / (S.gamma ** 2 + 2 * abs(Om) ** 2 + 4 * D ** 2) for _, h, _, Om, D in model.couplings(here) if h == g) / d1.TWO_PI          # MHz
+    level = lambda g: S.Eg[S.g[g]] + shift(g)
+    return 1e3 * (level((2, 0)) - level((1, 0)) - tones[probe].f_MHz + tones[control].f_MHz), trap.axial_frequency_kHz() * np.sqrt(site.p)
+
+
 def _tilted(job):
     """the estimate of SCANNED at the settings y in light of dB when the field turns by deg from the fiber at the same strength and every tone stays (core.optima.frozen), in the model of core.stretched with the coherences of the clock pair"""
     from core import level_rates as LR, optima as OPT, stretched as ST
@@ -327,7 +396,7 @@ def _held(job):
 def high_field():
     """the clock pair of the D2 line in the light of one EOM against the field, with every other setting searched again at each field: chains of searches from the settings of results/equal.json and from those of core.optima.HIGH_FIELD,
     up and down in the field, each from the settings of the field before. Then the settings for HIGH_G at each purity with half and with a quarter of the light returned, their clouds, the settings of 15 dB with a quarter returned at
-    the other purities, clouds in pure light that start in each ground sublevel, the estimate when the field errs or turns from the fiber, and that at 10 dB when only one tone keeps its opposite component. Last, atoms held at
+    the other purities, clouds in pure light that start in each ground sublevel, the estimate with an error of the field or a tilt of it from the fiber, and that at 10 dB when only one tone keeps its opposite component. Last, atoms held at
     HELD_UM from the axis in a second program"""
     from concurrent.futures import ThreadPoolExecutor
     from core import optima as OPT
@@ -402,6 +471,46 @@ def high_field():
             opposite.append(dict(field_G=y[5], extinction_dB=10.0, estimate=dict(zip(OPPOSITE, n.tolist()))))
         held = pool.map(_held, [(y, dB, r) for y, dB in ((found[0.5, None]["y"], None), (found[0.5, 10.0]["y"], 10.0), (near[10.0], 10.0)) for r in HELD_UM], chunksize=1)
     O.save(RESULTS, "high_field.json", dict(field_G=OPT.HIGH_G, scan=scan, rows=rows, starts=starts, errors=rise, tilted=tilted, opposite=opposite, held=held))
+
+
+PARTS = {"control": "control", "probe": "probe", "pump": "dark-state pump", "F = 1 repumper": "F = 1", "F = 2 repumper": "F = 2"}          # the tones whose opposite component the stage transitions switches off on single ground sublevels, by the first letters of their names
+BETWEEN_DEG, FORWARD_DEG = (0.0, 22.5, 45.0, 67.5, 90.0), (0.0, 45.0, 90.0, 135.0)          # its angles between the long axes of the ellipses of the two beams, and those of the ellipse of the forward beam from the polarization of the lattice
+TURNED_DEG, TURNED_ATOMS, TURNED_CLOUDS = (0.0, 45.0, 90.0), 550, 2          # the angles between the ellipses of its clouds, the atoms of a cloud, and the clouds for each of two angles of the forward ellipse
+
+
+def transitions():
+    """the clock pair of the D2 line at 10 dB in the light found below 10 G (results/equal.json) and at HIGH_G (results/high_field.json): the estimate with every opposite component, with none, with that of one tone on one ground
+    sublevel alone and with every other one, and the distances of the pump from its own transition and from that of its opposite component across the core. Then the estimate at 20, 15 and 10 dB against the angle between
+    the two ellipses (BETWEEN_DEG), the mean over the angles of the forward one and both senses, at 10 dB below 10 G also without the two parts that couple |1,0> and |2,0>, and clouds in the light below 10 G at three of these angles"""
+    from core import optima as OPT
+    lights = [next(r for r in O.load(RESULTS, "equal.json")["rows"] if (r["name"], r["extinction_dB"]) == (SCANNED, 10.0))["y"],
+              next(r for r in O.load(RESULTS, "high_field.json")["rows"] if (r["tag"], r["R"], r["extinction_dB"]) == ("held", 0.5, 10.0))["y"]]
+    single, coupled = [((tone, g),) for tone in PARTS for g in GROUND], (("control", (2, 0)), ("probe", (1, 0)))
+    sets = [()] + single + [coupled]                               # nothing, each pair of a tone and a sublevel, and the two that together couple |1,0> and |2,0>
+    with Pool(WORKERS) as pool:
+        rows = []
+        for y in lights:
+            n = np.reshape(pool.map(_transition, [(y, f, on, alone) for on in sets for alone in (True, False) for f in (0, 1)], chunksize=1), (len(sets), 2, 2)).mean(axis=2)
+            none, every = n[0]
+            rows.append(dict(field_G=y[5], none=none, every=every, across=_pump_across(y),
+                             parts=[dict(on=[[tone, list(g)] for tone, g in on], alone=float(a - none), without=float(every - b)) for on, (a, b) in zip(sets[1:], n[1:])]))
+            print("%.1f G: %.4f with every opposite component and %.4f with none. The largest parts, alone and as the decrease without them:" % (y[5], every, none))
+            for q in sorted(rows[-1]["parts"], key=lambda q: -q["without"])[:5]:
+                print("    %-45s %+.4f %+.4f" % (", ".join("%s on |%d,%+d>" % (tone, *g) for tone, g in q["on"]), q["alone"], q["without"]), flush=True)
+        found = [(r["y"], r["extinction_dB"]) for r in O.load(RESULTS, "equal.json")["rows"] if r["name"] == SCANNED and r["extinction_dB"]]
+        found += [(r["y"], r["extinction_dB"]) for r in O.load(RESULTS, "high_field.json")["rows"] if (r["tag"], r["R"]) == ("held", 0.5) and r["extinction_dB"]]
+        cases = [(y, dB, off) for y, dB in found for off in (((), coupled) if y == lights[0] else ((),))]
+        jobs = [(y, dB, (a, (a + sense * turn) % 180.0), off) for y, dB, off in cases for turn in BETWEEN_DEG for a in FORWARD_DEG for sense in (1, -1)]
+        n = np.reshape(pool.map(_directions, jobs, chunksize=1), (len(cases), len(BETWEEN_DEG), -1))
+        pairs = [(turn, a, k) for turn in TURNED_DEG for a in (0.0, 90.0) for k in range(TURNED_CLOUDS)]
+        c = np.reshape([(r["n_window"], r["sem_window"]) for r in pool.map(_turned_cloud, [(lights[0], (a, (a + turn) % 180.0), k) for turn, a, k in pairs], chunksize=1)], (len(TURNED_DEG), -1, 2))
+    turned = [dict(between_deg=turn, n_window=float(v[:, 0].mean()), sem_window=float(np.hypot.reduce(v[:, 1]) / len(v)), clouds=v[:, 0].tolist()) for turn, v in zip(TURNED_DEG, c)]
+    for r in turned:
+        print("clouds at 10 dB and %.1f G, ellipses at %g degrees: %.4f +- %.4f" % (lights[0][5], r["between_deg"], r["n_window"], r["sem_window"]), flush=True)
+    directions = [dict(field_G=y[5], extinction_dB=dB, without_coupled=bool(off), between_deg=list(BETWEEN_DEG), estimate=v.mean(axis=1).tolist(), each=v.tolist()) for (y, dB, off), v in zip(cases, n)]
+    for q in directions:
+        print("%4.1f G, %g dB%s: %s for ellipses at %s degrees" % (q["field_G"], q["extinction_dB"], ", without the two parts" if q["without_coupled"] else "", " ".join("%.4f" % v for v in q["estimate"]), " ".join("%g" % v for v in BETWEEN_DEG)), flush=True)
+    O.save(RESULTS, "transitions.json", dict(extinction_dB=10.0, rows=rows, directions=directions, turned=turned))
 
 
 def plain(names=tuple(k for k, _ in PLAIN)):
@@ -852,7 +961,7 @@ ERRORS_MG = (1.0, 2.0, 4.0, 7.0, 10.0, 15.0, 20.0, 30.0, 50.0, 80.0, 130.0, 200.
 
 
 def errors():
-    """the estimate of every configuration at its settings for pure light in a field that errs, over that in the right field"""
+    """the estimate of every configuration at its settings for pure light with an error of the field, over that in the right field"""
     from core import optima as OPT
     rows, out = {(q["name"], q["extinction_dB"]): q for q in O.load(RESULTS, "equal.json")["rows"]}, {}
     with Pool(WORKERS) as pool:
@@ -949,9 +1058,9 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s at 20 dB", start="default", what="D2 line, clock pair with one EOM, every setting optimized at an extinction ratio of 20 dB"))
 
 
-HIGHER = dict(count=12, pairs=(1, 3, 8, 14, 20))                  # of the stage hot_light: the pairs of levels with which the estimate sees the atoms of the highest axial levels
-HOT_LIGHT = [(name, dB) for name in ("D1 stretched, EOM", "D1 clock, laser", WAVES_HIGH[0][0]) for dB in (None,)]          # the lights that hardly cool these atoms
-HOT_GROUPS = ((0, 12, 4), (12, 16, 2), (16, 24, 2))                # of the starting levels, with the clouds of 1,100 atoms for each. The sites keep 24 levels
+HIGHER = dict(count=12, pairs=(1, 3, 8, 14, 20))                  # of the stage hot_light: the pairs of levels with which the estimate holds the atoms of the highest axial levels
+HOT_LIGHT = [(name, dB) for name, ratios in (("D1 stretched, EOM", (None, 20.0, 10.0)), ("D1 clock, laser", (None, 20.0, 10.0)), (WAVES_HIGH[0][0], (None,))) for dB in ratios]          # the lights that hardly cool these atoms
+HOT_GROUPS = ((0, 12, 4), (12, 16, 2), (16, 24, 2))                # core.optima.WHOLE
 
 
 def _higher():
@@ -967,20 +1076,14 @@ def _grouped(job):
 
 def whole(pool, lights):
     """{key: (<n> from 7 to 10 ms of a cloud with every axial level, its standard error, the atoms lost)} for lights {key: (name, y, extinction ratio)}: the groups HOT_GROUPS with the weights of the thermal cloud"""
+    from core import optima as OPT
     jobs = [(key, name, y, k, low, high, dB) for key, (name, y, dB) in lights.items() for low, high, many in HOT_GROUPS for k in range(many)]
-    got, out = pool.map(_grouped, jobs, chunksize=1), {}
-    for key in lights:
-        kept, quanta, error = 0.0, 0.0, 0.0
-        for low, _, many in HOT_GROUPS:
-            c = [g for g, j in zip(got, jobs) if (j[0], j[4]) == (key, low)]
-            a, n = c[0]["share"] * float(np.mean([g["trapped"] for g in c])), float(np.average([g["n"] for g in c], weights=[g["trapped"] for g in c]))
-            kept, quanta, error = kept + a, quanta + a * n, error + (a * float(np.sqrt(np.sum([g["sem"] ** 2 for g in c]))) / many) ** 2
-        out[key] = (quanta / kept, error ** 0.5 / kept, 1 - kept)
-    return out
+    got = pool.map(_grouped, jobs, chunksize=1)
+    return {key: OPT.of_groups([[g for g, j in zip(got, jobs) if (j[0], j[4]) == (key, low)] for low, _, _ in HOT_GROUPS]) for key in lights}
 
 
 def hot_light():
-    """the lights that hardly cool the atoms of the highest axial levels, searched again with an estimate that sees these atoms, from their own settings and from those of the other extinction ratios. Clouds with every level decide
+    """the lights that hardly cool the atoms of the highest axial levels, searched again with an estimate that holds these atoms, from their own settings and from those of the other extinction ratios. Clouds with every level decide
     between the light before and the light found"""
     from core import optima as OPT
     before = {(r["name"], r["extinction_dB"]): r["y"] for r in O.load(RESULTS, "equal.json")["rows"]}
@@ -996,10 +1099,11 @@ def hot_light():
                 if (name, dB) not in found or q["n"] < found[name, dB]["n"]:
                     found[name, dB] = dict(q, first=q["starts"][0] if (name, dB) not in found else found[name, dB]["first"])
                 print("%s, %s dB, turn %d: %.4f from" % (name, dB, turn, q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 3).tolist(), flush=True)
-        got, rows = whole(pool, {"hot_after_" + tag(*c): (SCANNED if c[0] == HOT_MORE[0][0] else c[0], found[c]["y"], c[1]) for c in HOT_LIGHT}), []
-    known = {(r["name"], r["extinction_dB"]): r for r in O.load(RESULTS, "hot.json")["rows"]}
+        known, own = {(r["name"], r["extinction_dB"]): r for r in O.load(RESULTS, "hot.json")["rows"]}, lambda c: SCANNED if c[0] == HOT_MORE[0][0] else c[0]
+        got, rows = whole(pool, {**{"hot_after_" + tag(*c): (own(c), found[c]["y"], c[1]) for c in HOT_LIGHT}, **{"hot_before_" + tag(*c): (own(c), before[c], c[1]) for c in HOT_LIGHT if c not in known}}), []
     for c in HOT_LIGHT:
-        a, b = (known[c]["n_window"] + known[c]["adds"], float(np.hypot(known[c]["sem_window"], known[c]["sem"]))), got["hot_after_" + tag(*c)]
+        a = (known[c]["n_window"] + known[c]["adds"], float(np.hypot(known[c]["sem_window"], known[c]["sem"]))) if c in known else got["hot_before_" + tag(*c)]
+        b = got["hot_after_" + tag(*c)]
         rows.append(dict(name=c[0], extinction_dB=c[1], before=dict(n=a[0], sem=a[1], y=before[c], estimate=found[c]["first"]), after=dict(zip(("n", "sem", "lost"), b), y=found[c]["y"], estimate=found[c]["n"])))
         print("%-22s %-5s with every level %.4f +- %.4f in the light before, %.4f +- %.4f in the light found" % (*c, *a[:2], *b[:2]), flush=True)
     O.save(RESULTS, "hot_light.json", dict(atoms=1100 * sum(m for *_, m in HOT_GROUPS), kept=HOT_KEPT[1], rows=rows))
@@ -1034,9 +1138,11 @@ def hot_elsewhere():
     O.save(RESULTS, "hot_elsewhere.json", dict(atoms=1100 * sum(m for *_, m in HOT_GROUPS), kept=HOT_KEPT[1], rows=rows))
 
 
-STAGES = dict(headline=headline, hot=hot, hot_light=hot_light, hot_elsewhere=hot_elsewhere, equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+STAGES = dict(headline=headline, hot=hot, hot_light=hot_light, hot_elsewhere=hot_elsewhere, equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, minima=minima, high_field=high_field, transitions=transitions, waves=waves, waves_more=waves_more, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(RESULTS, exist_ok=True)
     if sys.argv[1:] == ["hot_here"]:
         hot_here()

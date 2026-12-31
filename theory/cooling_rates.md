@@ -70,7 +70,7 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 *__Fig. T.7. Cooling and heating rates.__ (a) The two rates, Eq. (T.22). (b) The stationary occupation. Both are against Ω²/[4ω_z(Δ + ω_z)], which is 1 at the cooling condition (Eq. (T.26)). The detuning is Δ/2π = <!--v:Delta-->250<!--/v--> MHz and the probe ratio is Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->. The dotted line is the limit (Γ/4Δ)². (c) The stationary occupation (Γ/4Δ)² of Eq. (T.27) and the ratio γ₊/ω_z of the narrow width to the trap frequency of Eq. (T.28), against the detuning at the cooling condition. The ratio bounds the cooling rate through Eq. (T.29).*
 
-**Discussion.** Equations (T.27) to (T.29) express the central trade-off of EIT cooling. A larger detuning lowers the stationary occupation as Δ⁻², because the blue sideband moves deeper into the wing of the Fano profile. It also narrows the resonance as Δ⁻¹, which limits the cooling rate that Eq. (T.29) allows (Fig. T.7c). For a finite cooling time the optimal detuning is therefore finite.
+**Discussion.** Equations (T.27) to (T.29) express the relation between the speed and the limit of EIT cooling. A larger detuning lowers the stationary occupation as Δ⁻², because the blue sideband moves deeper into the wing of the Fano profile. It also narrows the resonance as Δ⁻¹, which limits the cooling rate that Eq. (T.29) allows (Fig. T.7c). For a finite cooling time the optimal detuning is therefore finite.
 
 ## T.12 Analytical rates for the 1064 nm lattice
 
@@ -94,7 +94,7 @@ The rate equation (T.24) maps a thermal distribution onto a thermal distribution
 
 The closed forms rest on seven approximations. Chapter 1 removes the first two. They hold to second order in η, with (2η)²(2⟨n⟩ + 1) = <!--v:ld-->0.20<!--/v--> for the thermal initial state. They also take the narrow resonance as weakly excited, with ⟨n⟩A₋/b₁γ₊ = <!--v:saturation-->0.53<!--/v--> for that state and b₁ = <!--v:b1-->0.25<!--/v--> (Eq. (T.29)).
 
-Two approximations concern the motion. The axial levels are equally spaced, while the spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz. Chapter 2 uses the bound states of the site. The atom sits at one position on the axis. [Section T.29](two_probe_tones.md#t29-the-cooling-condition-across-the-core) moves it across the core, and chapters 8 to 10 include its radial distribution.
+Two approximations concern the motion. The axial levels are equally spaced, while the spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz. Chapter 2 uses the bound states of the site. The atom is at one position on the axis. [Section T.29](two_probe_tones.md#t29-the-cooling-condition-across-the-core) moves it across the core, and chapters 8 to 10 include its radial distribution.
 
 The other three concern the atom and the light. The Λ system is closed, while two thirds of the decays of |2′,0⟩ leave the clock pair ([Sect. T.18](d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). Chapter 3 includes the sixteen sublevels of the D1 line, and chapters 6 and 7 their further dark states. The two fields are independent, while chapter 4 derives the tones from one laser. The levels carry no Zeeman and Stark shifts, which chapter 5 adds.
 

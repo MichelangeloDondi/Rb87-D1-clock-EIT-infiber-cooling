@@ -307,6 +307,8 @@ def headline():
 STAGES = dict(optics=optics, centered=centered, displaced=displaced, sets=sets, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] == ["one_set"]:
         one_set()
         sys.exit()

@@ -10,7 +10,7 @@ Each chapter adds one effect or one change of the apparatus to the model and opt
 
 The argument runs through the [theory](../theory/README.md) and ten chapters. Chapters [1](01_three_level/README.md), [3](03_d1_manifold/README.md), [4](04_eom_aom/README.md) and [7](07_f1_interference/README.md) complete one atom, and [chapter 10](10_trajectories/README.md) the moving cloud. Chapters [13](13_second_drive/README.md), [14](14_polarization/README.md) and [17](17_stretched_pair/README.md) lead to the two designs on the D2 line. [Chapter 24](24_tolerances/README.md) gives their tolerances, and [chapter 35](35_repeated_pulses/README.md) the measurement.
 
-Two lights of the clock pair appear. [Chapter 13](13_second_drive/README.md) finds the first one, with ⟨n⟩ = <!--v:hot_now0-->0.027<!--/v-->, and most chapters from 15 to 35 follow a single effect in it. [Chapter 14](14_polarization/README.md) searches every setting over the whole range of the AOM and reaches <!--v:fair_ideal_cn-->0.016<!--/v-->. This is the design to build now, used from chapter 37 on.
+[Chapter 13](13_second_drive/README.md) finds a first light for the clock pair, with ⟨n⟩ = <!--v:hot_now0-->0.027<!--/v-->. Most chapters from 15 to 35 follow a single effect in it. [Chapter 14](14_polarization/README.md) searches every setting over the whole range of the AOM and reaches <!--v:fair_ideal_cn-->0.016<!--/v-->. This is the design to build now, used from chapter 37 on.
 
 <!-- begin chapters -->
 ### One atom on the fiber axis
@@ -45,19 +45,19 @@ The power, the wavelength, the mode and the polarization of the light that holds
 
 ### Raman pulses
 
-They read ⟨n⟩ inside the fiber, they cool as well, and the lattice laser can drive them.
+They measure ⟨n⟩ inside the fiber and can also cool the atoms. The lattice laser can drive them.
 
 [15. Raman thermometry](15_raman_thermometry/README.md) · [30. Raman thermometry in impure light](30_thermometry_claims/README.md) · [35. Raman thermometry by repeated pulses](35_repeated_pulses/README.md) · [36. Raman sideband cooling of the same cloud](36_raman_cooling/README.md) · [37. Cooling schemes under equal conditions](37_best_scheme/README.md) · [45. Raman pulses with the light of the lattice](45_lattice_light/README.md)
 
 ### The experiment
 
-The loading and the tolerances, the noise and the sequences of a run, and what a reading can claim.
+The loading and the tolerances, the noise and the sequences of a run, and the interpretation of a measurement.
 
 [20. Loading and transport](20_transport/README.md) · [24. Tolerances and tuning](24_tolerances/README.md) · [29. Magnetic noise and lattice polarization](29_field_noise/README.md) · [41. Experimental sequences](41_sequences/README.md) · [42. Noise and its mitigation](42_noise/README.md) · [43. Estimators of the axial occupation](43_claims/README.md)
 
 ### Applications and other atoms
 
-What the cooled cloud is worth, and the same design for another atom.
+Applications of the cooled cloud, and the same design for another atom.
 
 [31. ⁸⁵Rb in the same lattice](31_rubidium85/README.md) · [40. Applications of the cooled cloud](40_uses/README.md) · [46. Cesium in the same lattice](46_cesium/README.md)
 <!-- end chapters -->
@@ -70,7 +70,7 @@ Fig. 2 shows what each chapter up to 10 changes in the mean axial occupation ⟨
 
 *__Fig. 2. Axial occupation before and after reoptimization.__ ⟨n⟩ at the optimum of each chapter (filled circles) and at the previous optimum evaluated in the current model (open squares).*
 
-Up to chapter 7 one atom sits on the fiber axis. Chapter 7 is its full model. Chapters 8 to 10 give means over the cloud. The search of chapter 10 kept the settings of chapter 9.
+Up to chapter 7 one atom is on the fiber axis. Chapter 7 is its full model. Chapters 8 to 10 give means over the cloud. The search of chapter 10 kept the settings of chapter 9.
 
 ### The settings
 
@@ -86,7 +86,7 @@ Every chapter from the fourth on ends with settings that one laser, one EOM and 
 
 ![The mean occupation that each model predicts and that its settings reach in the quantum trajectories, and the time of each search](../images/worth.png)
 
-*__Fig. 4. The worth of each model.__ (a) ⟨n⟩ after 10 ms that the model of each chapter predicts at its own optimum (open squares), and ⟨n⟩ of the moving cloud at the same settings (filled circles). (b) The computing time of the search of each chapter on ten cores.*
+*__Fig. 4. Predictions of each model.__ (a) ⟨n⟩ after 10 ms that the model of each chapter predicts at its own optimum (open squares), and ⟨n⟩ of the moving cloud at the same settings (filled circles). (b) The computing time of the search of each chapter on ten cores.*
 
 Only the models that move the atoms find the right settings. The optimum of chapter 7, for one atom on the axis, takes the cloud to ⟨n⟩ = <!--v:worth_axis_n-->(16.2 ± 0.9) × 10⁻²<!--/v-->. That is <!--v:worth_axis-->10.4<!--/v--> ± <!--v:worth_axis_err-->1.1<!--/v--> times the value at the settings of chapter 10, and <!--v:worth_axis_factor-->31<!--/v--> times what the model of chapter 7 predicts. The settings of chapters 4 and 5, which leave out the second Λ system, end <!--v:worth_early-->6 to 19<!--/v--> times higher. The frozen cloud of chapter 8 finds settings that give <!--v:worth_frozen_n-->(5.37 ± 0.27) × 10⁻²<!--/v-->, and predicts <!--v:worth_frozen-->1.9<!--/v--> times more, since its atoms never leave the edge of the core. The orbits of chapter 9 reach the settings of chapter 10 in a shorter search.
 

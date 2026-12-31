@@ -23,7 +23,7 @@ This chapter runs 99993 quantum trajectories from the initial temperature of 200
 *__Fig. 10.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 10.1](#optimum-map-and-cooling-beyond-10-ms), for an atom on the fiber axis. Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion). The second pair runs through |2′,+1⟩ and |1′,+1⟩ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions), with the populations averaged over the trajectories of the cloud.*
 
 <!-- begin far_note -->
-The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ in place of 5.17 × 10⁻³, 3.3 percent less.
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis a model without them gives ⟨n⟩ = 5.00 × 10⁻³ after 10 ms and the model with them 5.17 × 10⁻³, a difference of 3.3 percent.
 <!-- end far_note -->
 
 ### Trajectories along the orbits
@@ -68,7 +68,7 @@ Each emitted photon kicks the atom by ħku along the axis and by ħk√(1 − u�
 \Delta n = \eta^2\langle u^2\rangle, \qquad \Delta E_r = E_R\left(1 - \langle u^2\rangle\right), \qquad (5)
 ```
 
-with ⟨u²⟩ = 2/5 for a σ photon and 1/5 for a π photon ([Appendix B](APPENDIX.md)). Nothing cools the radial motion, so that this heating accumulates.
+with ⟨u²⟩ = 2/5 for a σ photon and 1/5 for a π photon ([Appendix B](APPENDIX.md)). The light does not cool the radial motion, so that this heating accumulates.
 
 An atom cooled into |D, 0⟩ in the region of best cooling reaches the weakly lit edge still dark and in its axial ground level. It leaves this state only through a photon, which the weak light there makes rare. The quasi-static description of [chapter 9](../09_radial_motion/README.md#the-dressed-states-along-an-orbit) keeps only ⟨n⟩ at each radius and misses this correlation (Fig. 10.2).
 
@@ -142,7 +142,7 @@ Over the <!--v:map_points-->49<!--/v--> points of the map the trajectories give 
 
 A compass search starts from the optimum of chapter 9. It varies the five settings of Fig. 10.4b and holds f_A and the back-reflection. The steps in the detuning and the probe ratio are the spacings of the map, over which the quasi-static ⟨n⟩ rises by <!--v:qs_step_low-->7<!--/v--> to <!--v:qs_step_high-->23<!--/v--> percent ([Fig. 9.2](../09_radial_motion/README.md#optimum-tolerances-and-cooling-dynamics)). Those in ε and δ_eff are <!--v:step_eps-->20<!--/v--> kHz. That in the field is <!--v:step_B-->0.02<!--/v--> G and moves the two-photon resonance of the second Λ system by <!--v:step_B_kHz-->28<!--/v--> kHz, <!--v:step_B_width-->0.48<!--/v--> times the width of the narrow resonance.
 
-At each iteration the center and its ten neighbors, one step up and one step down in each coordinate, are evaluated with the same <!--v:search_count-->20000<!--/v--> trajectories. The best neighbor becomes the center if it lowers ⟨n⟩ after 10 ms by more than <!--v:significance-->2.5<!--/v--> standard errors of the difference, about <!--v:resolution-->16<!--/v--> percent. <!--v:search_outcome-->The search ended at its first iteration, after 11 evaluations. Every neighbor of the optimum of chapter 9 raises ⟨n⟩ after 10 ms. It does so in the difference of the two means and over the trajectories trapped in both runs. The second rise is 1.9 to 4.1 standard errors (Fig. 10.4b). Among these neighbors the trajectories therefore keep the settings of chapter 9 within the resolution of the search.<!--/v-->
+At each iteration the center and its ten neighbors, one step up and one step down in each coordinate, are evaluated with the same <!--v:search_count-->20000<!--/v--> trajectories. The best neighbor becomes the center if it lowers ⟨n⟩ after 10 ms by more than <!--v:significance-->2.5<!--/v--> standard errors of the difference, about <!--v:resolution-->16<!--/v--> percent. <!--v:search_outcome-->The search stopped at its first iteration, after 11 evaluations. Every neighbor of the optimum of chapter 9 raises ⟨n⟩ after 10 ms. It does so in the difference of the two means and over the trajectories trapped in both runs. The second rise is 1.9 to 4.1 standard errors (Fig. 10.4b). Among these neighbors the trajectories therefore keep the settings of chapter 9 within the resolution of the search.<!--/v-->
 
 ![Cooling at the optimum](images/fig4_optimum.png)
 
@@ -161,7 +161,7 @@ The Fano profile is that of an atom at rest on the fiber axis. There the narrow 
 
 *__Fig. 10.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The panels are those of [Fig. 1.6](../01_three_level/README.md#fano-profile). Panels a to d give the modulus and the phase of each amplitude and of their sum. Panel e gives the excitation spectrum in units of the peak rate S₀ of the probe transition alone. In (e) the spectrum of the second Λ system is drawn in units of its own S₀.*
 
-The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = +57.9 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +24.9 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
+The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = +57.9 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +24.9 kHz, where it is 4.8 × 10⁻⁵ S₀.
 
 The narrow peak lies 95.8 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 57.6 kHz wide at half maximum, 0.010 Γ, and excites the red sideband 33 times more strongly than the blue one. The second Λ system is driven through |2′,+1⟩ and |1′,+1⟩. Its narrow peak lies 67.3 kHz above the red sideband, is 38.8 kHz wide and excites the red sideband 17 times more strongly than the blue one.
 <!-- end fano_text -->

@@ -691,6 +691,8 @@ def headline():
 STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, factor=factor, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, quarter=quarter, experiment=experiment, moving=moving, limits=limits, route=route, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(RESULTS, exist_ok=True)
     os.makedirs(UNITS, exist_ok=True)
     for name in " ".join(sys.argv[1:]).split() or STAGES:

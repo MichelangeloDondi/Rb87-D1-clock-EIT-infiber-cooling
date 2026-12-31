@@ -14,15 +14,15 @@
   "../results/deep.json": "66b9284fa3d9ac00f3487488508b2ccb8e5592f138f5973fcb467303b39f3f61"
  },
  "fig5_stretched": {
-  "../results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69"
+  "../results/stretched.json": "e239f57fbf2ddca72dcf379f63f3e233a0e91817026a1bff67616ae5af6f0e54"
  },
  "fig6_shield": {
   "../results/shield.json": "f473735ef2610b6d0ac8188cccf2e60509cdea6f0889a39aed0c1903e3f9fe87"
  },
  "figA1_limits": {
   "../results/fields.json": "defcf484d96c662d62a18a14be36458451856f1b84243ff0573bd85638c76879",
-  "../results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69",
-  "../results/two_modes.json": "16ad96a0a7f5977d5ae808d526c2725b6d9c9a971ab70ac6405bcc7ef98542c7"
+  "../results/stretched.json": "e239f57fbf2ddca72dcf379f63f3e233a0e91817026a1bff67616ae5af6f0e54",
+  "../results/two_modes.json": "fdf7d8f40aa44ab6e792f7dca533559458607af68cf1ba69ba2b79e9b520955a"
  },
  "figv1_published": {
   "../results/published.json": "dadefa45e786bf51dcc702e98b3398dda1a5d6f262a7340663488ecc516de353",

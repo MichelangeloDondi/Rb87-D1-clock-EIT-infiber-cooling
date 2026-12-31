@@ -20,13 +20,13 @@ For the clock pair m₁ + m₂ = 0 and only the quadratic term is left. For the 
 
 ## B. The noise in the trajectories
 
-The tones keep the frequencies of the calibrated field B₀, and the field of a run is B₀ + b(t). The amplitude of each ground sublevel gets in every time step the phase
+The tones keep the frequencies of the calibrated field B₀, and the field of a run is B₀ + b(t). The amplitude of each ground sublevel acquires in every time step the phase
 
 ```math
 \phi = -2\pi \frac{\mathrm{d}E}{\mathrm{d}B} \int b \mathrm{d}t, \qquad b(t) = b_0 + b_1\cos(2\pi f t + \varphi) + b_w(t). \qquad (A29.2)
 ```
 
-The offset b₀ and the phase φ of the mains belong to the run, and each trajectory stands for a run of its own ([`core/field_noise.py`](../../core/field_noise.py)). The noise b_w has the one-sided spectral density S_B, so that its integral over a step dt is normal with the variance S_B dt/2. Steps of 2 µs hold the noise up to 250 kHz. The excited sublevels keep their energies, which milligauss move by much less than the natural width. A field across B₀ turns the axis by its ratio to B₀, 0.3 mrad for 10 mG at 29 G, and is left out.
+The offset b₀ and the phase φ of the power line belong to the run, and each trajectory stands for a run of its own ([`core/field_noise.py`](../../core/field_noise.py)). The noise b_w has the one-sided spectral density S_B, so that its integral over a step dt is normal with the variance S_B dt/2. Steps of 2 µs hold the noise up to 250 kHz. The excited sublevels keep their energies, which milligauss move by much less than the natural width. A field across B₀ turns the axis by its ratio to B₀, 0.3 mrad for 10 mG at 29 G, and is left out.
 
 A flat noise dephases the two sublevels of the pair at the rate
 
@@ -44,6 +44,6 @@ Light with the Stokes parameter S₃ shifts the sublevels m_J = ±1/2 of 5S₁/�
 B_v = \frac{S_3}{S_0} \frac{2 U}{g_J \mu_B} \frac{\alpha_v}{\alpha_s} \qquad (A29.4)
 ```
 
-along the beam, with α_v/α_s the ratio of the vector to the scalar polarizability from the D1 and D2 lines ([`core/structure.py`](../../core/structure.py), `circular_field_G`). On the axis B_v is <!--v:circular_mG-->1.7<!--/v--> mG for each percent of S₃/S₀. It follows the depth U, which an atom sees change along its orbit.
+along the beam, with α_v/α_s the ratio of the vector to the scalar polarizability from the D1 and D2 lines ([`core/structure.py`](../../core/structure.py), `circular_field_G`). On the axis B_v is <!--v:circular_mG-->1.7<!--/v--> mG for each percent of S₃/S₀. It follows the depth U, which changes for an atom along its orbit.
 
 Two lattice beams with different polarizations also give a circular part that changes along the fiber. For two linear polarizations at the angle θ its gradient at the center of a site moves the two sublevels of the stretched pair apart by less than 1 nm up to θ = 10°. This is small against the 14 nm of the axial ground state.

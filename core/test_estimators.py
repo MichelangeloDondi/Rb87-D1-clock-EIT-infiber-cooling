@@ -162,4 +162,15 @@ try:
 except ValueError:
     refused = True
 report("counts that are not the numbers of trajectories of the strata are refused", refused)
+
+# the mean and the estimated variance of the same atoms vary together where a few hot atoms carry the mean: Cov = mu_3 / N, and a mean of clouds weighted with 1 / variance lies too low by mu_3 / (N variance)
+rng, hot = np.random.default_rng(12), 0.03
+some = rng.binomial(4400, hot, 40000) / 4400                       # the share of hot atoms in clouds of 4400 atoms, which all hold some
+x = rng.exponential(size=(5000, 440))
+for word, average, variance, skew, excess, over in (("atoms that are cold or hot", some, some * (1 - some), (1 - 2 * hot) / np.sqrt(hot * (1 - hot)), 1 / (hot * (1 - hot)) - 6, np.sqrt((1 - hot) / hot) / 4400),
+                                                    ("an exponential distribution", x.mean(axis=1), x.var(axis=1, ddof=1), 2.0, 6.0, 1.0 / 440)):
+    rho, told = np.corrcoef(average, variance)[0, 1], skew / np.sqrt(excess + 2)
+    low, expected = 1 - np.average(average, weights=1 / variance) / average.mean(), skew * over          # over: the standard deviation of the atoms over their mean and their number
+    report("%s: the mean of a cloud and its variance correlate as skewness and kurtosis give, and weights 1 / variance lower the mean of many clouds by mu_3 / (N variance)" % word, abs(rho - told) < 0.02 and abs(low / expected - 1) < 0.15,
+           "correlation %.3f and %.3f, %.2f and %.2f percent" % (rho, told, 100 * low, 100 * expected))
 finish()

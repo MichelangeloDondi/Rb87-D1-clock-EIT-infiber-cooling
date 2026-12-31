@@ -178,7 +178,7 @@ def second_atom(name, atoms=1e4, T_uK=100.0):
 
 
 def scattering(d, name="D2 stretched"):
-    """the photons per ms of a cold atom without partners, from the last 5 ms of the stage probe, and the photons that one more collision costs, from the clouds with 10 partners and none"""
+    """the photons per ms of a cold atom without partners, from the last 5 ms of the stage probe, and the photons that one more collision takes, from the clouds with 10 partners and none"""
     t, G = np.array(d["probe"]["times_ms"]), np.array(d["probe"]["clouds"][name][0]["photons"])
     rows = {r["partners"]: r["photons"] for r in d["clouds"]["clouds"][name]}
     return (G[-1] - np.interp(5.0, t, G)) / 5.0, (rows[10] - rows[0]) / (10 * 1e-2 * pair_rate(200.0))
@@ -448,11 +448,11 @@ FIGURES = {"fig1_sites": (sites_figure, ()), "fig2_clouds": (clouds_figure, ("cl
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
 TAG = {"D2 tone": "d2_tone", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
-two = lambda x: "%.3f" % x if x >= 0.0095 else "%.4f" % x
+two = pages.plain
 
 
 def before():
-    """the clouds of the chapters before, with one atom in a site"""
+    """the clouds of the earlier chapters, with one atom in a site"""
     root = os.path.dirname(HERE)
     rows, pairs = O.load(os.path.join(root, "13_second_drive", "results"), "final.json")["lines"], O.load(os.path.join(root, "17_stretched_pair", "results"), "final.json")["pairs"]
     return {"D2 tone": next(q for q in rows["D2"]["rows"] if q["name"] == "second tone on the EOM"), "D1": next(q for q in rows["D1"]["rows"] if q["name"] == "without the pump"),

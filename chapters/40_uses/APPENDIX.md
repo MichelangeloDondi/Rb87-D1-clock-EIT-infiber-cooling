@@ -16,7 +16,7 @@ When the lattice goes out at once, an atom in the level n of a site with the fre
 f_n(v) = \frac{H_n(v/v_0)^2 e^{-(v/v_0)^2}}{2^n n! \sqrt{\pi} v_0}, \qquad v_0 = \sqrt{\frac{\hbar\omega_z}{m}}. \qquad (\text{A}40.1)
 ```
 
-The cloud adds the levels with their populations and the sites with their frequencies across the core. For the cloud as loaded the populations are thermal at 30 µK in each site. For the cooled cloud they are the ground level of the clock pair of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) with one EOM, in light of 20 dB, and a geometric tail with its mean ⟨n⟩.
+The cloud adds the levels with their populations and the sites with their frequencies across the core. For the cloud as loaded the populations are thermal at 30 µK in each site. For the cooled cloud they are the ground level of the clock pair of [chapter 14](../14_polarization/README.md#optimized-light-at-each-purity) with one EOM, in light of 20 dB, and a geometric tail with its mean ⟨n⟩.
 
 When the lattice is lowered slowly, the level n turns into the band n of a weak lattice. Its atoms end with the velocities of the Brillouin zone n + 1, between n and n + 1 recoils v_L = h/mλ of a lattice photon. For a thermal distribution with the Boltzmann factor b = ⟨n⟩/(1 + ⟨n⟩) the axial temperature is then
 
@@ -38,7 +38,7 @@ P(v) = \frac{\Omega^2}{\Omega^2 + \delta^2} \sin^2\frac{\sqrt{\Omega^2 + \delta^
 
 Its mean over the velocities is Fig. 40.2b, for atoms on the axis. In the guided mode the Rabi frequency follows the profile p(r). The best power then moves <!--v:across-->76<!--/v--> percent of atoms at rest along the fiber on orbits at 200 µK.
 
-With one lattice beam off and the other one held, the depth across the core falls to a quarter. The orbits of 2000 atoms in a potential that falls smoothly within 1 to 10 ms leave <!--v:stay_quarter-->54<!--/v--> percent of them in the core. Those have <!--v:radial_quarter-->0.3<!--/v--> of the kinetic energy that they had before.
+With one lattice beam off and the other one held, the depth across the core falls to a quarter. The orbits of 2000 atoms in a potential that falls smoothly within 1 to 10 ms leave <!--v:stay_quarter-->54<!--/v--> percent of them in the core. Those have <!--v:radial_quarter-->0.4<!--/v--> of the kinetic energy that they had before.
 
 ## C. The counting error
 

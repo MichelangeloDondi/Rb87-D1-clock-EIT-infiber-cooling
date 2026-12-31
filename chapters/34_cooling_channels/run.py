@@ -11,6 +11,8 @@
     python run.py toned      results/toned.json   the clock pair of the D1 line with this tone from three starts, in impure light, in a field that scatters and in dense clouds
     python run.py toned_field  results/toned_field.json  the estimate of this pair with an error of the field, at the settings of one atom in pure light
     python run.py asked      results/asked.json    the shift S of Eq. (34.1) in every light that chapter 14 has optimized, and the terms that Eq. (34.2) needs
+    python run.py closer     results/closer.json   85Rb, whose next excited level lies closer: the stretched pair of the D2 line against the circular part of the lattice light, which adds to S or takes from it, with every
+                                                    other setting searched at each part, and the moving clouds in linear light and at the lowest estimate
     python run.py one_laser  results/one_laser.json the narrow resonance of the clock pair across the core in the light of one laser with one EOM, at the settings of chapter 14 for pure light, and its rate of cooling
     python run.py on_axis    results/on_axis.json  the light that is best for an atom at rest on the axis, on both lines, and the moving clouds in it
     python run.py wide       results/wide.json     the clock pair in cooling light much wider than the lattice, against the detuning of the control
@@ -22,6 +24,7 @@
     python run.py field      results/field.json     the estimate against an error of the field for each number of channels
     python run.py elsewhere  results/elsewhere.json the estimate of every case from the hottest start and in clouds with several atoms in a site, with settings searched for each
     python run.py later      the clock pair of the D1 line with two controls near F' = 2 in searches.json, clouds.json and across.json, at the settings that the wide search of chapter 44 finds
+    python run.py revalue    the estimate of every stored setting again, after a change of core/level_rates.py, in searches.json, conditions.json and clouds.json
     python run.py headline   results/headline.json  the cloud of the D1 line with a second probe, for the first page
 
 The results are those of 87Rb. The isotope is a value of config.py, set here before core is loaded, so that RUN_ISOTOPE=85 computes a stage for the other isotope. A stage runs for some cases as search:D1, whose names begin so. Every part is stored in units/
@@ -31,6 +34,7 @@ import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import subprocess
 import sys
 import time
 from dataclasses import replace
@@ -42,6 +46,7 @@ import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
 ISOTOPE = os.environ.get("RUN_ISOTOPE", "87")
 config.ISOTOPE = int(ISOTOPE)
+config.LATTICE_CIRCULAR = float(os.environ.get("RUN_CIRCULAR", "0"))          # of the stage closer
 from core import lattices                                          # noqa: E402
 lattices.enter(config)
 from core import ensemble as EN, free as F, keep, optimize as O    # noqa: E402
@@ -151,7 +156,7 @@ CONDITIONS = [F.Condition(extinction_dB=20.0), F.Condition(scatter_mG=10.0), F.C
 
 
 def conditions(only=None):
-    """for the D1 line, where a second channel helps: the best case with one channel of each pair and those with a second probe, searched again for each condition. A clock pair alone does not feel the scatter of
+    """for the D1 line, where a second channel lowers <n>: the best case with one channel of each pair and those with a second probe, searched again for each condition. A clock pair alone does not feel the scatter of
     the field"""
     q, out = found(only), {}
     with Pool(WORKERS) as pool:
@@ -227,7 +232,7 @@ ELSEWHERE = ("hot", "few", "many")                                 # of the stag
 
 
 def elsewhere(only=None):
-    """the estimate of every case where a cooling channel more could pay: from the hottest start and in clouds with several atoms in a site, whose collisions the light has to undo again and again. The settings are searched for
+    """the estimate of every case where a cooling channel more could lower <n>: from the hottest start and in clouds with several atoms in a site, whose collisions the light has to undo again and again. The settings are searched for
     each condition, from those of one atom, from those of the condition before and, with further tones, from the best settings without them"""
     from core import optima as OPT
     conditions = dict(hot=F.Condition("hotter"), few=F.Condition(struck=OPT.struck(OPT.PARTNERS[1])), many=F.Condition(struck=OPT.struck(OPT.PARTNERS[2])))
@@ -320,21 +325,14 @@ PATH_RADII = (0.0, 4.0, 8.0, 11.0, 14.0)
 
 def _followed(line, scheme=None, x=None):
     """the terms of Eq. (34.1) for the clock pair of a line, with one channel at its settings or in another scheme at the settings x, and the narrow resonance from it and from the spectrum at the distances PATH_RADII"""
-    from core import trap
+    from core import narrow, trap
     scheme, x = scheme or SCHEMES["F'2 one"], found(line + " F'2 one")[line + " F'2 one"]["x"] if x is None else x
     p = F.FreeProblem(scheme, line)
-    tones = p.settings(x).tones(p.model)[0]
-    S0, sch, wz, profile, red = p.model.S, p.scheme, trap.axial_frequency_kHz(), np.asarray(trap.profile(np.array(PATH_RADII)), float), sideband(PATH_RADII)
-    others = [1e3 * v / (2 * np.pi) for v in p.pair_shifts(p.model, tones)[:2]]
-    own = next(1e3 * (np.hypot(D, abs(Om)) - D) / 2 / (2 * np.pi) for j, g, e, Om, D in p.model.couplings(tones) if (j, g, e) == (0, sch.control, sch.excited))
-    from core import d1
-    bare = d1.Structure(x[4], 0.0, 0.0, line, p.tensor)
-    moved, D = S0.frequency(sch.control, sch.excited, 0.0) - bare.frequency(sch.control, sch.excited, 0.0), 10 ** x[0]          # of the line by the lattice on the axis, and the detuning there (MHz)
-    S = others[0] - others[1]
-    closed = own * profile / (1 + moved / D * (1 - profile)) + S * (1 - profile) - x[3]
-    seen = resonance(scheme, line, x, PATH_RADII)
-    return dict(own_kHz=own, others_kHz=S, moved_MHz=moved, Delta_MHz=D, delta_eff_kHz=float(x[3]), axial_kHz=wz, closed_kHz=closed.tolist(), sideband_kHz=red.tolist(),
-                whole_kHz=(red + seen["resonance_kHz"]).tolist(), carrier=seen["carrier"])
+    s = p.settings(x)
+    model = p.model_at(s.B_G)
+    tones, probe, control = s.tones(model)
+    q, red, seen = narrow.of(model, list(tones), probe, control, (scheme.probe, scheme.control), scheme.excited, line, s.B_G, p.tensor, (p, s)), sideband(PATH_RADII), resonance(scheme, line, x, PATH_RADII)
+    return dict(q, closed_kHz=narrow.resonance(q, trap.profile(np.array(PATH_RADII))).tolist(), sideband_kHz=red.tolist(), whole_kHz=(red + seen["resonance_kHz"]).tolist(), carrier=seen["carrier"])
 
 
 def paths():
@@ -455,27 +453,102 @@ def followed(only=None):
     store("followed.json", dict(out, factors=list(POWER_ERRORS), r_um=radii.tolist(), sideband_kHz=sideband(radii).tolist()))
 
 
+SHARES = (0.7, 0.75, 0.8, 0.825, 0.85, 0.875, 0.9, 0.95)             # of the stage asked
+
+
 def asked():
     """the terms of Eq. (34.1) for the lights that chapter 14 has optimized for each extinction ratio, those of the clock pair at 25 G among them, and chapter 28 for each depth of the lattice at 1064 nm. None of their
     searches holds Eq. (34.2). edge has p_e in each lattice"""
     from core import narrow
     here, there = narrow.edge(), os.path.join(os.path.dirname(HERE), "14_polarization", "results")
     lights = [(r["name"], r) for r in O.load(there, "equal.json")["rows"]] + [("D2 clock, EOM, 25 G", r) for r in O.load(there, "high_field.json")["rows"] if (r["tag"], r["R"]) == ("held", 0.5)]
-    rows = [dict(name=said, extinction_dB=r["extinction_dB"], n_window=r["n_window"], terms=narrow.terms(", ".join(said.split(", ")[:2]), r["y"], r["extinction_dB"])) for said, r in lights]
+    rows, every = [dict(name=said, extinction_dB=r["extinction_dB"], n_window=r["n_window"], terms=narrow.terms(", ".join(said.split(", ")[:2]), r["y"], r["extinction_dB"])) for said, r in lights], lights
     for r in rows:
-        print("%-20s %-5s S = %+.2f, asked %+.2f" % (r["name"], r["extinction_dB"], r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], narrow.asked(r["terms"], here["p"])), flush=True)
+        print("%-20s %-5s S = %+.2f, asked %+.2f" % (r["name"], r["extinction_dB"], narrow.counted(r["terms"]), narrow.asked(r["terms"], here["p"])), flush=True)
     lights = {}
     for r in O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "optima.json")["rows"].values():
         if r["wavelength_nm"] == config.TRAP_WAVELENGTH_NM:
             lights.setdefault(r["power_W"], []).append([r["name"], r["y"]])
     depths = lattices.farm(__file__, [(config.TRAP_WAVELENGTH_NM, W, None, dict(lights=lights[W])) for W in sorted(lights)], min(WORKERS, 4), "asked_here")
-    store("asked.json", dict(edge=here, rows=rows, depths=depths))
+    shares = []                                                    # other shares of the time that set the edge of the cloud, over the lights of the D2 line
+    for share in SHARES:
+        e, far = narrow.edge(share), []
+        for said, r in [q for q in every if q[0].startswith("D2")]:
+            q = narrow.terms(", ".join(said.split(", ")[:2]), r["y"], r["extinction_dB"], e["r_um"])
+            far.append(narrow.counted(q) - narrow.asked(q, e["p"]))
+        shares.append(dict(e, rms=float(np.sqrt(np.mean(np.square(far)))), mean=float(np.mean(far))))
+        print("%.3g of the time, within %.1f um: S less Eq. (34.2) %.3f rms, %+.3f in the mean" % (share, e["r_um"], shares[-1]["rms"], shares[-1]["mean"]), flush=True)
+    store("asked.json", dict(edge=here, rows=rows, depths=depths, shares=shares))
 
 
 def asked_here():
     """p_e and the terms of Eq. (34.1) for the given lights in the lattice of this process"""
     from core import narrow, trap
     print(json.dumps(dict(power_W=config.TRAP_POWER_W, depth_uK=trap.depth_uK(), edge=narrow.edge(), rows=[dict(name=name, terms=narrow.terms(name, y)) for name, y in lattices.case()["lights"]])))
+
+
+CLOSER_PARTS, CLOSER_CLOUDS = (-0.6, -0.45, -0.3, -0.15, 0.0, 0.15, 0.3, 0.45, 0.6, 0.75), 8          # of the stage closer
+
+
+def _closer_cloud(job):
+    from core.lattices import Serial
+    x, k = job
+    p = F.FreeProblem(F.stretched(), "D2")
+    s = EN.evaluate(p, [x], 1100, "closer level %d" % k, Serial(), state=p.scheme.probe, numerics=dict(EN.FAST_TENSOR, batch=11000))[0]
+    return {q: float(s[q]) for q in ("n_window", "sem_window", "lost_10ms", "P0")}
+
+
+def closer_here():
+    """in the lattice light of this process: the settings of the lowest estimate from the best of the given starts, or the terms of Eq. (34.1) or the moving clouds at given settings"""
+    from core import narrow
+    from core.search import descent
+    q, scheme = json.loads(os.environ["CLOSER"]), F.stretched()
+    p = F.FreeProblem(scheme, "D2")
+    lower, upper, steps = (np.array(v, float) for v in (p.lower, p.upper, p.steps))
+    upper[0], lower[4], upper[4] = np.log10(BELOW_NEXT["85"][2]), -FIELD_G, FIELD_G
+    if q.get("terms"):
+        s = p.settings(np.asarray(q["x"], float))
+        model = p.model_at(s.B_G)
+        tones, probe, control = s.tones(model)
+        print(json.dumps(narrow.of(model, list(tones), probe, control, (scheme.probe, scheme.control), scheme.excited, "D2", s.B_G, p.tensor, (p, s))))
+        return
+    with Pool(WORKERS) as pool:
+        if q.get("clouds"):
+            print(json.dumps(pool.map(_closer_cloud, [(q["x"], k) for k in range(q["clouds"])], chunksize=1)))
+            return
+        logs = lambda points: np.log(F.estimates(pool, scheme, "D2", F.Condition(), [np.clip(x, lower, upper).tolist() for x in points]))
+        v = logs(q["starts"])
+        x, value, _ = descent(logs, np.clip(q["starts"][int(np.nanargmin(v))], lower, upper), lower, upper, steps, rounds=20)
+    print(json.dumps(dict(x=x.tolist(), n=float(np.exp(value)))))
+
+
+def closer():
+    from core import narrow
+
+    def ask(key, A, **q):
+        env = dict(os.environ, RUN_ISOTOPE="85", RUN_CIRCULAR="%g" % A, CLOSER=json.dumps(q))
+        run = lambda: json.loads(subprocess.run([sys.executable, os.path.abspath(__file__), "closer_here"], stdout=subprocess.PIPE, text=True, env=env, check=True).stdout.strip().splitlines()[-1])
+        return keep.unit(UNITS, "closer_%s_%g" % (key, A), [A, q], run)
+    there = O.load(os.path.join(os.path.dirname(HERE), "24_tolerances", "results"), "single.json")["clouds"]["85 D2 stretched, AOMs"]
+    best = {0.0: ask("first", 0.0, starts=[r["y"][:9] for r in there.values() if r.get("y")])}
+    for A in sorted(CLOSER_PARTS, key=abs)[1:]:                    # outward from linear light, each from its neighbor
+        best[A] = ask("first", A, starts=[best[min((B for B in best if B * A >= 0), key=lambda B: abs(B - A))]["x"]])
+        print("circular part %+.2f: %.5f" % (A, best[A]["n"]), flush=True)
+    for turn in range(2):                                          # and again from both neighbors
+        before = dict(best)
+        for i, A in enumerate(CLOSER_PARTS):
+            r = ask("turn%d" % turn, A, starts=[before[B]["x"] for B in CLOSER_PARTS[max(i - 1, 0):i + 2]])
+            best[A] = min(best[A], r, key=lambda r: r["n"])
+    edge, rows = narrow.edge()["p"], []
+    for A in CLOSER_PARTS:
+        q = ask("shifts", A, x=best[A]["x"], terms=True)
+        rows.append(dict(circular=A, x=best[A]["x"], n=best[A]["n"], S=(q["others_kHz"] + q["lattice_kHz"]) / q["axial_kHz"], counted=float(narrow.counted(q)), asked=float(narrow.asked(q, edge)), terms=q))
+        print("circular part %+.2f: %.5f, S %+.2f, counted %+.2f, asked %+.2f" % (A, rows[-1]["n"], rows[-1]["S"], rows[-1]["counted"], rows[-1]["asked"]), flush=True)
+    for r in [next(r for r in rows if r["circular"] == 0), min(rows, key=lambda r: r["n"])]:
+        n = [c["n_window"] for c in ask("clouds", r["circular"], x=r["x"], clouds=CLOSER_CLOUDS)]
+        r.update(n_window=float(np.mean(n)), sem_window=float(np.std(n, ddof=1) / np.sqrt(len(n))))
+        print("circular part %+.2f: clouds %.4f +- %.4f" % (r["circular"], r["n_window"], r["sem_window"]), flush=True)
+    O.save(RESULTS, "closer.json", dict(p_e=edge, rows=rows))
 
 
 def one_laser(count=37):
@@ -718,7 +791,7 @@ def wide():
         part = got[i * WIDE_CLOUDS:(i + 1) * WIDE_CLOUDS]
         n = np.array([q["n_window"] for q in part])
         terms = _followed(c[0], SCHEMES["F'2 one"], best[c]["x"])
-        if c[1] == "uniform":                                      # Eq. (A34.3), and the narrow resonance in this light
+        if c[1] == "uniform":                                      # Eq. (A34.4), and the narrow resonance in this light
             p = np.asarray(trap.profile(np.array(PATH_RADII)), float)
             terms["closed_kHz"] = (terms["own_kHz"] / (1 + terms["moved_MHz"] / terms["Delta_MHz"] * (1 - p)) - terms["delta_eff_kHz"]).tolist()
             terms["whole_kHz"] = (sideband(PATH_RADII) + resonance("F'2 one", c[0], best[c]["x"], PATH_RADII, True)["resonance_kHz"]).tolist()
@@ -884,13 +957,15 @@ def headline():
 
 # in the order of a run of every stage
 STAGES = dict(search=search, clouds=clouds, conditions=conditions, across=across, later=later, elsewhere=elsewhere, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here,
-              one_laser=one_laser, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, revalue=revalue, headline=headline)
-INNER = ("asked_here", "still_here")                               # called by other stages in processes of their own, and left out of the run of every stage
+              one_laser=one_laser, closer_here=closer_here, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, revalue=revalue, headline=headline)
+INNER = ("asked_here", "still_here", "closer_here")                # called by other stages in processes of their own, and left out of the run of every stage
 if ISOTOPE == "87":
-    STAGES.update(occupied=occupied, on_axis=on_axis)              # the collisions of 85Rb, with other scattering lengths, are not in the model, and core.optima holds the light of 87Rb
+    STAGES.update(occupied=occupied, on_axis=on_axis, closer=closer)              # the collisions of 85Rb, with other scattering lengths, are not in the model, and core.optima holds the light of 87Rb
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in " ".join(sys.argv[1:]).split() or [s for s in STAGES if s not in INNER]:
         print(name, ISOTOPE, flush=True)
         name, _, arg = name.partition(":")

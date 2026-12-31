@@ -6,7 +6,7 @@
   "D2 stretched": 0.010425922874533665,
   "D2 clock 1": 0.024719611891223577
  },
- "knobs": {
+ "parameters": {
   "lattice": {
    "offset": [
     -0.04,

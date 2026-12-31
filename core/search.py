@@ -7,7 +7,7 @@ downhill, or none at a maximum. The joint step and its half are evaluated too. T
 follows its share: it doubles where the share reaches the limit and halves where the share is small. A round that finds no lower point
 halves every step. The search ends when two rounds in a row lower the function by less than tol, or after the given rounds.
 
-The function is the logarithm of the mean occupation. A value that is not finite counts as BAD, so that a failed evaluation never wins."""
+The function is the logarithm of the mean occupation. A value that is not finite counts as BAD, so that a failed evaluation is never the lowest value."""
 import numpy as np
 
 BAD = 10.0         # the value of a point whose evaluation failed: e^10 quanta

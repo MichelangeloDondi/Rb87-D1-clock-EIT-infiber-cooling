@@ -177,7 +177,7 @@ def page_content():
                                                                                                    change))
     if os.path.exists(os.path.join(RESULTS, "optimum_highfield.json")):
         blocks.update(pages.highfield_block(PROBLEM, RESULTS, CHAPTER, HIGH_NUMBERS, HIGH_NAMES,
-                                            "that begins at the optimum at high field of chapter 6, within ±%g G," % PROBLEM.B_RANGE_G))
+                                            "that begins at the optimum at high field of chapter 6 and covers ±%g G" % PROBLEM.B_RANGE_G))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
     blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw

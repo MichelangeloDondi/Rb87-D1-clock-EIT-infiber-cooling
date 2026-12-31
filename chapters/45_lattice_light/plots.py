@@ -27,7 +27,7 @@ FILES = ("theory", "sweeps", "errors", "elliptical", "felt", "alone", "spectrum"
 BLUE, GREEN, VERM, ORANGE, PURPLE = (style.OKABE_ITO[k] for k in ("blue", "bluish_green", "vermilion", "orange", "reddish_purple"))
 LEVEL = {2: (ORANGE, "^", style.DASHED), 1: (GREEN, "o", "-"), 0: (style.INK, "s", "-")}
 BEFORE, AFTER = 1.7, 0.027                                         # the mean occupations of the spectrum
-two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
+two = pages.plain
 
 
 def path(*names):
@@ -370,8 +370,7 @@ def page_values(d):
     if "moving" in d:
         q = d["moving"]
         x, y = np.array(q["apart_MHz"]), np.array(q["n"])
-        plain = lambda n: ("%.*f" % (int(np.ceil(-np.log10(n))), n))   # one digit, without an exponent
-        v.update(beat_110=plain(y[int(np.argmin(abs(x - 110.0)))]), beat_formula=plain(run.driven(110.0)), beat_top="%.0f" % y.max(), beat_2="%.1g" % np.exp(np.interp(np.log(2.0), np.log(x), np.log(y))))
+        v.update(beat_110=pages.sci(y[int(np.argmin(abs(x - 110.0)))], 0), beat_formula=pages.sci(run.driven(110.0), 0), beat_top="%.0f" % y.max(), beat_2="%.1g" % np.exp(np.interp(np.log(2.0), np.log(x), np.log(y))))
     if "limits" in d:
         q = d["limits"]
         i = int(np.argmin(abs(np.array(q["atoms"]) - 1e5)))

@@ -362,11 +362,11 @@ def convert(page, name, kind, marks, bib):
             m = CAPTION.match(follow[2]) if follow[0] == "text" else None
             if m:
                 bold = re.sub(r"^\[[^\]]*\]\([^)]*\), ", "", m.group(1)[2:-2])
-                q = re.match(r"\[?Fig\. ((?:[A-Z]+\.?)?\d+(?:\.\d+)?)(?:\]\([^)]*\))?\.? ?(?:of \[[^\]]*\]\([^)]*\)\.? ?)?(.*)$", bold, re.S)
-                n, title = (q.group(1), q.group(2)) if q else ("", bold)
+                q = re.match(r"\[?Fig\. ((?:[A-Z]+\.?)?\d+(?:\.\d+)?)(?:\]\([^)]*\))?\.? ?(of \[[^\]]*\]\([^)]*\)\.? ?)?(.*)$", bold, re.S)
+                n, title, copied = (q.group(1), q.group(3), ":copy" if q.group(2) else "") if q else ("", bold, "")          # a figure of another page shown again has the number of that page and a label of its own
                 again = n in seen
                 seen.add(n)
-                mark = r"\pagefig{%s}{%s}" % (n, label("fig", n)) if n and not again else ""
+                mark = r"\pagefig{%s}{%s}" % (n, label("fig", n) + copied) if n and not again else ""
                 out.append("\\begin{figure}[tbp]\n  \\centering\n%s\n  \\caption{%s\\textbf{%s}%s}\n\\end{figure}" % (images, mark, tex(title.strip()), " " + tex(m.group(2).strip()) if m.group(2).strip() else ""))
                 i += 1
             else:

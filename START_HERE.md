@@ -40,12 +40,12 @@ On Windows the interpreter is `.venv\Scripts\python`. The docstrings write a bar
 
 *__Fig. 1. The chapters by theme.__ What each one adds to the model, and ⟨n⟩ at the end of the cooling at its optimum from 200/30 µK.*
 
-1. The [README](README.md) gives the apparatus, the design and what limits it.
+1. The [README](README.md) gives the apparatus, the design and its limits.
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
 3. The argument of the study runs through ten chapters, which [the map of the chapters](chapters/README.md) names. [Chapter 1](chapters/01_three_level/README.md) solves the theory numerically, [chapter 7](chapters/07_f1_interference/README.md) completes one atom, and [chapter 10](chapters/10_trajectories/README.md) lets a cloud move through the core.
 4. [The model](docs/MODEL.md) states every equation of the simulation on one page, with the function that computes it.
-5. [Design choices](docs/DESIGN.md) and [the modulators](docs/MODULATORS.md) explain why the apparatus is set up as it is, and [the measurement](docs/MEASUREMENT.md) how ⟨n⟩ is read. [The first experiment](docs/FIRST_EXPERIMENT.md) turns them into a plan.
-6. [Limitations](docs/LIMITATIONS.md) weighs every assumption, and [the open questions](docs/OPEN_QUESTIONS.md) say where to go on.
+5. [Design choices](docs/DESIGN.md) and [the modulators](docs/MODULATORS.md) explain the choice of the apparatus, and [the measurement](docs/MEASUREMENT.md) the methods that determine ⟨n⟩. [The first experiment](docs/FIRST_EXPERIMENT.md) combines them into a plan.
+6. [Limitations](docs/LIMITATIONS.md) weighs every assumption, and [the open questions](docs/OPEN_QUESTIONS.md) give the next steps.
 
 [Conventions and notation](docs/NOTATION.md) lists every symbol.
 
@@ -57,7 +57,7 @@ Each chapter is one page, its `README.md`. It opens with the result. The level s
 
 ![The files of a chapter in the order in which they are used, and the chapters that read the results of others](images/workflow.png)
 
-*__Fig. 2. The workflow.__ (a) The files of a chapter in the order in which they are used. (b) A dot stands where the run of a chapter reads the stored results of another one. An open circle marks a later chapter.*
+*__Fig. 2. Files and results of a chapter.__ (a) The files of a chapter in the order in which they are used. (b) A dot stands where the run of a chapter reads the stored results of another one. An open circle marks a later chapter.*
 
 A change goes where it belongs, never into the results or into generated text. The modeling choices are in [`config.py`](config.py), the physics and the methods in [`core/`](core/README.md) and the stages of a chapter in its `run.py`. After a change:
 
@@ -65,7 +65,7 @@ A change goes where it belongs, never into the results or into generated text. T
 2. Recompute the affected chapters in the order of their numbers, each with `run.py` and then `plots.py`. A change to a chapter leaves those out of date that read it, directly or through others (Fig. 2b). The theory reads chapters 6 and 7.
 3. Run `run_checks.py`.
 
-`run.py` without arguments overwrites the stored results of its chapter, which takes from 25 minutes to two days. Run [one stage at a time](docs/REPRODUCTION.md#running-one-stage) instead, after timing one evaluation and checking the memory. Git restores the tracked files of a chapter:
+`run.py` without arguments overwrites the stored results of its chapter, which takes from 25 minutes to two days. `run.py --help` prints its stages. Run [one stage at a time](docs/REPRODUCTION.md#running-one-stage) instead, after timing one evaluation and checking the memory. Git restores the tracked files of a chapter:
 
 ```bash
 git checkout -- chapters/07_f1_interference/
@@ -75,7 +75,7 @@ A few settings are outside `config.py`. The bounds of the search coordinates are
 
 ## Changing one parameter
 
-To try one change, set `TRAP_POWER_W` in `config.py` to 0.6 W in place of 0.5 W and run the checks of chapter 1, which take about 10 s:
+To try one change, set `TRAP_POWER_W` in `config.py` from 0.5 W to 0.6 W and run the checks of chapter 1, which take about 10 s:
 
 ```bash
 .venv/bin/python run_checks.py 01
@@ -129,7 +129,7 @@ Chapter 10 searches with quantum trajectories and moves only when a neighbor low
 
 A new chapter starts from a copy of the closest existing one. Chapters 2 to 7 treat one atom on the axis and chapter 10 a cloud. The later chapters compare configurations in the moving cloud, and [chapter 44](chapters/44_tripods/README.md) is a short example.
 
-1. The physics goes into `core/`. A model is a *problem* class such as `core.d1.CombProblem`, `core.orbits.OrbitProblem` or `core.pumping.PumpProblem`. It maps the search coordinates to settings, and the settings to the tones that the atom sees. A new apparatus value goes into `config.py`, and its entry into `core/parameters.py`.
+1. The physics goes into `core/`. A model is a *problem* class such as `core.d1.CombProblem`, `core.orbits.OrbitProblem` or `core.pumping.PumpProblem`. It maps the search coordinates to settings, and the settings to the tones at the atom. A new apparatus value goes into `config.py`, and its entry into `core/parameters.py`.
 2. `run.py` lists the stages, those of [`core/manifold.py`](core/manifold.py) for one atom and those of [`core/trajectories.py`](core/trajectories.py) for a cloud.
 3. `plots.py` draws the figures through [`core/figures.py`](core/figures.py) and writes the generated numbers through [`core/pages.py`](core/pages.py).
 4. `checks.py` calls the checks of [`core/chapter.py`](core/chapter.py) and adds its own.

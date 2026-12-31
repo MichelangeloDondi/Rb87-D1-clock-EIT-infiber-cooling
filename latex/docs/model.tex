@@ -2,7 +2,7 @@
 
 \chapter{The model}\label{docs:model}
 
-This page states the model that gives $\langle n\rangle$ of a moving cloud, from the light to the mean over the atoms. Every step names the chapter that derives it and the function that computes it. Chapters 1 to 10 build the model up one effect at a time, and the clouds from \hyperref[chapters:14_polarization]{chapter 14} on use it as it stands here.
+This page states the model that gives $\langle n\rangle$ of a moving cloud, from the light to the mean over the atoms. Every step names the chapter that derives it and the function that computes it. Chapters 1 to 10 build the model up one effect at a time, and the clouds from \hyperref[chapters:14_polarization]{chapter 14} on use it in this form.
 
 \begin{figure}[tbp]
   \centering
@@ -12,7 +12,7 @@ This page states the model that gives $\langle n\rangle$ of a moving cloud, from
 
 \section{The light}\label{docs:model:the-light}
 
-One laser of frequency $\nu_L$ passes an electro-optic modulator (EOM) with the drive frequency $f_{\mathrm{EOM}}$ and the index $\beta$. The light leaves the fiber, passes an acousto-optic modulator (AOM) twice and returns with the shift $f_A$. The atoms see the lines of the modulator from both sides (\hyperref[chapters:04_eom_aom_appendix:a-phase-modulator-sidebands]{Appendix 4A}),
+One laser of frequency $\nu_L$ passes an electro-optic modulator (EOM) with the drive frequency $f_{\mathrm{EOM}}$ and the index $\beta$. The light leaves the fiber, passes an acousto-optic modulator (AOM) twice and returns with the shift $f_A$. The lines of the modulator reach the atoms from both sides (\hyperref[chapters:04_eom_aom_appendix:a-phase-modulator-sidebands]{Appendix 4A}),
 \begin{equation}
 \nu_n^\mathrm{f} = \nu_L + n f_\mathrm{EOM}, \quad P_n^\mathrm{f} = J_n^2(\beta)P, \qquad \nu_n^\mathrm{b} = \nu_L + f_A + n f_\mathrm{EOM}, \quad P_n^\mathrm{b} = R J_n^2(\beta)P,
 \pageeq{1}{eq:docs:model:1}
@@ -60,13 +60,13 @@ The density matrix $\rho$ holds the ground and the excited sublevels with the ax
 \pageeq{6}{eq:docs:model:6}
 \end{equation}
 
-The probe acts on every sublevel of its ground level and the control on every sublevel of the other one. Both stand in $H$ with the recoil of the absorbed photon, in the frame that rotates with them. The other tones are weaker or far from resonance. They are eliminated, and each acts through a matrix $S$ of light shifts and a matrix $K$ of decay rates between the ground sublevels that it links (\hyperref[chapters:14_polarization_appendix:c-the-coherent-model]{Appendix 14C}),
+The probe acts on every sublevel of its ground level and the control on every sublevel of the other one. Both enter $H$ with the recoil of the absorbed photon, in the frame that rotates with them. The other tones are weaker or far from resonance. They are eliminated, and each acts through a matrix $S$ of light shifts and a matrix $K$ of decay rates between the ground sublevels that it links (\hyperref[chapters:14_polarization_appendix:c-the-coherent-model]{Appendix 14C}),
 \begin{equation}
 S_{gg'} = \tfrac{1}{4}\left(\Omega_g^* c_{g'} + c_g^*\Omega_{g'}\right), \qquad K_{gg'} = \Gamma c_g^* c_{g'}, \qquad c_g = \frac{\Omega_g/2}{D_g + i\Gamma_g/2},
 \pageeq{7}{eq:docs:model:7}
 \end{equation}
 
-\noindent with $D_g$ the detuning of the transition out of $g$ and $\Gamma_g$ its saturated width. The jumps $L_j$ are the decays into each ground sublevel by a photon of polarization $q'$. The photon leaves with the projection $u$ of its direction on the axis and gives the recoil $e^{-ikuz}$. The distribution of $u$ is 3(1 + $u^{2}$)/8 for $\sigma$ light and 3(1 $-$ $u^{2}$)/4 for $\pi$ light. On the D2 line the paths through different excited levels interfere. \texttt{CoherentModel} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/d1.py}{\texttt{core/\allowbreak{}d1.\allowbreak{}py}} builds Eqs.~\eqref{eq:docs:model:6} and \eqref{eq:docs:model:7}. It refuses light in which two eliminated tones come near a two-photon resonance with a coupling that would matter.
+\noindent with $D_g$ the detuning of the transition out of $g$ and $\Gamma_g$ its saturated width. The jumps $L_j$ are the decays into each ground sublevel by a photon of polarization $q'$. The photon leaves with the projection $u$ of its direction on the axis and gives the recoil $e^{-ikuz}$. The distribution of $u$ is 3(1 + $u^{2}$)/8 for $\sigma$ light and 3(1 $-$ $u^{2}$)/4 for $\pi$ light. On the D2 line the paths through different excited levels interfere. \texttt{CoherentModel} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/d1.py}{\texttt{core/\allowbreak{}d1.\allowbreak{}py}} builds Eqs.~\eqref{eq:docs:model:6} and \eqref{eq:docs:model:7}. It refuses light in which two eliminated tones come near a two-photon resonance with a coupling that is not negligible.
 
 \section{The moving atom}\label{docs:model:the-moving-atom}
 

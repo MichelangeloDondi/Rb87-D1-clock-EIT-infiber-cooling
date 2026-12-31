@@ -133,7 +133,7 @@ def _light(purity_dB, turn, collect):
         if (probe, control) != (1, 0):
             raise ValueError("the control and the probe come first")
         first = lambda t: t.name in ("probe", "F = 1 repumper") or (t.name.startswith(("forward", "backward")) and "(+0" not in t.name)
-        more = 1 / jv(0, max(OPT.knobs(SCHEME, y, purity_dB)["drives"])[1])
+        more = 1 / jv(0, max(OPT.parameters(SCHEME, y, purity_dB)["drives"])[1])
         tones = tuple(replace(t, rabi0_MHz=1e-6 if first(t) else more * t.rabi0_MHz) for t in tones)
         fixed = d1.FixedTones(*[getattr(s, k) for k in ("Delta_MHz", "placement", "ratio", "delta_eff_kHz", "aom_MHz", "R", "B_G")], tones)
         p.settings = lambda _: fixed

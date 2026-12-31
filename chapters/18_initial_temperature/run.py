@@ -32,7 +32,7 @@ STARTS = ("colder", "default", "hotter")                           # 100/15, 200
 SEARCH_COUNT, FINAL_COUNT, ROUNDS = 1100, {"D1": 4400, "D2": 2200}, 2
 XI_STEP, XI_MAP, PERIODS = 0.08, (0.12, 0.25), (4, 6, 8)           # the second drive tone: its step in a search, and the map of its amplitude and of the beat in time steps of
 SIDES = (1, -1)                                                    # 2 us, 125, 83 and 62 kHz, with the further lines below the first or above it
-TONES_FINAL = {("D1", "hotter"): 17600, ("D2 stretched", "default"): 8800}                            # atoms of the final pair of a cloud that a second tone may help
+TONES_FINAL = {("D1", "hotter"): 17600, ("D2 stretched", "default"): 8800}                            # atoms of the final pair of a cloud whose <n> a second tone may lower
 TONES_COUNT = 600                                                  # atoms of a point of this map and of its search, one job each: most of the time goes into the propagators
 
 
@@ -121,6 +121,8 @@ def headline():
 STAGES = dict(starts=starts, tones=tones, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

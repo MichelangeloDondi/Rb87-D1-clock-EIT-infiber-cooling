@@ -27,7 +27,7 @@ COLORS = {"trap and molasses light": style.OKABE_ITO["vermilion"], "upper lattic
           "lattice frequency difference": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000", "field along the fiber": style.INK, "cooling light": style.COLOR["control"], "first drive of the EOM": style.COLOR["probe"],
           "second drive of the EOM": style.COLOR["dark-state pump"], "AOM of the returned light": style.COLOR["probe"], "Raman beams": WINE, "Raman detuning": WINE, "light on F = 2 → F′ = 3": style.OKABE_ITO["vermilion"],
           "light on F = 1 → F′ = 2": style.OKABE_ITO["vermilion"], "photon counter": style.INK, "control of the memory": style.COLOR["control"], "signal pulse": style.COLOR["probe"], "pulses of the interferometer": WINE}
-two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
+two = pages.plain
 
 
 def path(*names):
@@ -72,7 +72,7 @@ def run_figure(d):
     names = outputs_used(s)
     t = dict(zip([p.name for p in s.phases], s.starts))
     windows = (("molasses in\nthe lattice", (t["molasses in the lattice"] - 5e3, t["transport"]), 1e3, "ms", "assumed", (0, 10, 20)), ("transport", (t["transport"], t["cooling"]), 1e3, "ms", "chapter 20", (0, 10, 20)),
-               ("cooling", (t["cooling"], t["clean-up"]), 1e3, "ms", "chapter 13", (0, 4, 8)), ("clean-up and first\ncycles of the train", (t["clean-up"], t["train of Raman pulses"] + 238.0), 1.0, "µs", "chapters 30, 35", (0, 100, 200, 300, 400)),
+               ("cooling", (t["cooling"], t["clean-up"]), 1e3, "ms", "chapter 13", (0, 4, 8)), ("collection and first\ncycles of the train", (t["clean-up"], t["train of Raman pulses"] + 238.0), 1.0, "µs", "chapters 30, 35", (0, 100, 200, 300, 400)),
                ("last pulses\nand counts", (t["two counts"] - 60.0, s.length_us), 1.0, "µs", "chapters 30, 35", (0, 100, 200)))
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 10.6 * style.CM))
     style.setup()
@@ -180,7 +180,7 @@ def one_laser_figure(d):
     q = d["one_laser"]
     fig, ((ax, bx), (cx, dx)) = style.figure("two", 12.4, nrows=2, ncols=2)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.085, top=0.90, wspace=0.26, hspace=0.42)
-    dx.set_position([dx.get_position().x0 + 0.045, dx.get_position().y0, dx.get_position().width - 0.045, dx.get_position().height])          # room for the names of the rows
+    dx.set_position([dx.get_position().x0 + 0.045, dx.get_position().y0, dx.get_position().width - 0.045, dx.get_position().height])          # space for the names of the rows
     ax.set(xscale="log", yscale="log")
     for (lasers, R), (said, color, m, ls) in ONE.items():
         r = [s for s in q["lights"] if (s["lasers"], s["R"]) == (lasers, R)]

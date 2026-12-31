@@ -322,9 +322,9 @@ for chapter in [THEORY] + places.numbered(ROOT):
 # the value of a chapter on the map of the chapters (images/chapters.png): the stage headline of its run.py gives the stored one again, so that no value stays behind when the results move, and the page of the chapter states it
 AGAIN = """import json, os, sys
 sys.path[:0] = [os.getcwd(), os.path.dirname(os.path.dirname(os.getcwd()))]
+import run                                                          # first, since it may set the isotope before core reads config.py
 from core import optimize as O
 O.save = lambda folder, name, data: print("HEADLINE" + json.dumps(data)) if name == "headline.json" else None
-import run
 run.headline()"""
 
 

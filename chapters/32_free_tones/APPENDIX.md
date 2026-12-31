@@ -12,7 +12,7 @@
 
 The trajectories of [chapter 10](../10_trajectories/README.md) take about a minute for one setting. The searches of this chapter need thousands of settings. They use a chain of the axial levels n = 0 to 23, whose rates follow from the master equation of an atom at rest (`core/level_rates.py`).
 
-The atom stands at the distance r from the axis. Let 𝓛 be the generator of its internal state, with every tone and every sublevel, and ρ its stationary state. The recoil of the light couples the axial levels i and f. To second order in this coupling the coherence between them is
+The atom is at the distance r from the axis. Let 𝓛 be the generator of its internal state, with every tone and every sublevel, and ρ its stationary state. The recoil of the light couples the axial levels i and f. To second order in this coupling the coherence between them is
 
 ```math
 \sigma_{fi} = -\left(\mathcal{L}_{fi} - i\omega_{fi}\right)^{-1} \mathcal{V}_{fi} \rho, \qquad (\text{A}32.1)
@@ -33,6 +33,10 @@ A cooling photon leaves most atoms outside the dark state. The estimate therefor
 ```
 
 The integral of P(t) − P̄ after a cooling photon is bτ, with b the probability that this photon leaves the atom outside. The photons of the return change n on the way, and some atoms go back up before they scatter. Where the light holds less than 60 percent of the atoms in the dark state the return takes 10 ms.
+
+An atom outside the dark state changes its level by the recoils of its photons, as often up as down. A further pair of sublevels adds steps down where its red sideband lies near the probe, and then cools this atom ([chapter 14](../14_polarization/APPENDIX.md#f-the-direction-of-the-ellipses)). The estimate takes the rate R₁₀ of the atoms outside for their steps down. For their steps up it takes R₀₁, limited to R₁₀, which agrees better with the clouds of chapter 14 than R₀₁ itself.
+
+The estimate serves the searches. With a weak pump it can lie far below the clouds. A value of ⟨n⟩ on the pages therefore comes from clouds, unless it is named an estimate.
 
 An atom of the cloud visits many distances within one step of its cooling, and it crosses the core much faster than it returns to the dark state. Its rates and its share outside are the averages over its orbit,
 

@@ -219,6 +219,8 @@ def settings_map():
 STAGES = dict(check=check, final=final, field=field, tilt=tilt, map=settings_map, paths=paths, interference=interference, around=around)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:                                   # one line of a stage: check:D1

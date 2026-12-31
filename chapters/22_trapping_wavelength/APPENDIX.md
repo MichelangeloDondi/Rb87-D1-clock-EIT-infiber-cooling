@@ -41,7 +41,7 @@ with E_k the energy of k above v. For J = 3/2 the factor t_k is −1, 4/5 and �
 
 *Table 22.1. The largest terms of Eq. (A1) for the scalar polarizabilities, in atomic units, and the tensor polarizability of 5P₃/₂.*
 
-Toward the D lines the terms of 5S and 5P grow in both levels. The terms of 4D and 6S, whose transitions from 5P lie between 1324 and 1529 nm, shrink. The ground level therefore gains more than the excited ones.
+Toward the D lines the terms of 5S and 5P grow in both levels. The terms of 4D and 6S, whose transitions from 5P lie between 1324 and 1529 nm, shrink. The polarizability of the ground level therefore grows more than those of the excited ones.
 
 ## B. The photons scattered from the lattice
 

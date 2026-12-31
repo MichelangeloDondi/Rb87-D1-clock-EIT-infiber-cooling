@@ -6,7 +6,7 @@
 
 ⁸⁵Rb is the isotope of the Raman sideband cooling measured inside a hollow-core fiber [1]. This chapter cools it by EIT in the lattice of the study, with the same light tuned to its lines. It takes the pairs of sublevels that the other chapters use for ⁸⁷Rb and follows their moving clouds.
 
-The stretched pair cools best, as it does in ⁸⁷Rb. It reaches ⟨n⟩ = <!--v:p_d1_stretched-->0.016<!--/v--> on the D1 line and <!--v:p_d2_stretched-->0.022<!--/v--> on the D2 line, with a weak line that empties the other sublevels. The same pair of ⁸⁷Rb reaches <!--v:p87_d1_stretched-->0.011<!--/v--> on both lines, in fields of its own ([chapter 17](../17_stretched_pair/README.md)). The clock pair of ⁸⁵Rb shares the atoms with three further Λ systems and holds <!--v:share_d1_clock-->29<!--/v--> percent of them.
+The stretched pair reaches the lowest ⟨n⟩, as in ⁸⁷Rb. It reaches ⟨n⟩ = <!--v:p_d1_stretched-->0.016<!--/v--> on the D1 line and <!--v:p_d2_stretched-->0.022<!--/v--> on the D2 line, with a weak line that empties the other sublevels. The same pair of ⁸⁷Rb reaches <!--v:p87_d1_stretched-->0.011<!--/v--> on both lines, in fields of its own ([chapter 17](../17_stretched_pair/README.md)). The clock pair of ⁸⁵Rb shares the atoms with three further Λ systems and holds <!--v:share_d1_clock-->29<!--/v--> percent of them.
 
 This chapter keeps the light of one laser with an EOM and one atom in a site. The same vapor holds 2.6 times more ⁸⁵Rb, and its atoms heat each other less. [Chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor) therefore compares the clouds of both isotopes from the same vapor, in the light of an AOM for each tone and after one search for both.
 
@@ -14,9 +14,9 @@ This chapter keeps the light of one laser with an EOM and one atom in a site. Th
 
 ![The excited hyperfine levels of both isotopes on both lines, and the two-photon resonances of their Λ systems against the magnetic field](images/fig1_levels.png)
 
-*__Fig. 31.1. What the isotope changes.__ (a) The excited hyperfine levels of both lines, above the lowest one. (b) The two-photon resonance of each Λ system of the σ⁺ probe and the σ⁻ control, relative to that of the clock pair. Each line names the sublevel of the probe. The shaded band has the width of the two red and blue sidebands on the axis.*
+*__Fig. 31.1. Differences between the isotopes.__ (a) The excited hyperfine levels of both lines, above the lowest one. (b) The two-photon resonance of each Λ system of the σ⁺ probe and the σ⁻ control, relative to that of the clock pair. Each line names the sublevel of the probe. The shaded band has the width of the two red and blue sidebands on the axis.*
 
-The nuclear spin of ⁸⁵Rb is I = 5/2. Its ground levels F = 2 and F = 3 lie <!--v:ground-->3.04<!--/v--> GHz apart, and together they have twelve sublevels in place of eight. The excited levels are less than half as far apart as in ⁸⁷Rb (Fig. 31.1a). On the D2 line only <!--v:d2_top-->121<!--/v--> MHz separate F′ = 3 from F′ = 4, and the control has to stay between them.
+The nuclear spin of ⁸⁵Rb is I = 5/2. Its ground levels F = 2 and F = 3 lie <!--v:ground-->3.04<!--/v--> GHz apart, and together they have twelve sublevels, compared with eight in ⁸⁷Rb. The excited levels are less than half as far apart as in ⁸⁷Rb (Fig. 31.1a). On the D2 line only <!--v:d2_top-->121<!--/v--> MHz separate F′ = 3 from F′ = 4, and the control has to stay between them.
 
 The probe and the control of the clock scheme join |F = I − 1/2, m⟩ and |F = I + 1/2, m + 2⟩. In a field B along the fiber the two-photon resonance of this Λ system moves by
 
@@ -40,7 +40,7 @@ The light of this pair empties the other sublevels of F = 2 slowly. A second dri
 
 *__Fig. 31.3. The weak line.__ The rate at which an atom leaves each sublevel of F = 2 in the axial ground level, against its distance from the axis (a) on the D1 line and (b) on the D2 line. The dotted lines leave the weak line out.*
 
-On the D2 line the cloud without the weak line ends at <!--v:p_d2_stretched_no_line-->0.041<!--/v-->, and with it at <!--v:p_d2_stretched-->0.022<!--/v-->.
+On the D2 line the cloud without the weak line reaches <!--v:p_d2_stretched_no_line-->0.041<!--/v-->, and with it <!--v:p_d2_stretched-->0.022<!--/v-->.
 
 ## The moving clouds
 
@@ -54,7 +54,7 @@ The stretched pairs keep <!--v:share_d1_stretched-->95<!--/v--> percent of the a
 
 ## The experiment
 
-Of natural rubidium 72 percent are ⁸⁵Rb [2]. The lasers at 780 nm reach both isotopes, whose lines lie about a gigahertz apart, and the EOM runs at <!--v:ground-->3.04<!--/v--> GHz in place of <!--v:ground_87-->6.83<!--/v--> GHz. The stretched pair moves by <!--v:pair_85-->1.87<!--/v--> MHz/G, against <!--v:pair_87-->1.40<!--/v--> MHz/G in ⁸⁷Rb, so that the same error of the field shifts it further. A field that errs by 10 mG raises ⟨n⟩ to <!--v:mG10_d1_stretched-->0.018<!--/v--> on the D1 line and to <!--v:mG10_d2_stretched-->0.039<!--/v--> on the D2 line, and one that errs by 20 mG to <!--v:mG20_d1_stretched-->0.023<!--/v--> and <!--v:mG20_d2_stretched-->0.18<!--/v-->. The end pair stays at <!--v:mG20_d1_end-->0.031<!--/v--> with 20 mG and rises to <!--v:mG50_d1_end-->0.050<!--/v--> with 50 mG.
+Of natural rubidium 72 percent are ⁸⁵Rb [2]. Fig. 31.4 compares the two isotopes in the same schemes. The lasers at 780 nm reach both isotopes, whose lines lie about a gigahertz apart. The EOM runs at <!--v:ground-->3.04<!--/v--> GHz, compared with <!--v:ground_87-->6.83<!--/v--> GHz. The stretched pair moves by <!--v:pair_85-->1.87<!--/v--> MHz/G, against <!--v:pair_87-->1.40<!--/v--> MHz/G in ⁸⁷Rb, so that the same error of the field shifts it further. An error of the field of 10 mG raises ⟨n⟩ to <!--v:mG10_d1_stretched-->0.018<!--/v--> on the D1 line and to <!--v:mG10_d2_stretched-->0.039<!--/v--> on the D2 line, and an error of 20 mG to <!--v:mG20_d1_stretched-->0.023<!--/v--> and <!--v:mG20_d2_stretched-->0.18<!--/v-->. The end pair stays at <!--v:mG20_d1_end-->0.031<!--/v--> with 20 mG and rises to <!--v:mG50_d1_end-->0.050<!--/v--> with 50 mG.
 
 At <!--v:ground-->3.04<!--/v--> GHz a modulator for each tone makes the light without the EOM. [Chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor) optimizes this light for both isotopes and follows the collisions in their clouds.
 

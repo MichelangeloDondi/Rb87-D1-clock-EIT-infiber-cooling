@@ -12,7 +12,7 @@
 
 `checks.py` compares one cycle on atoms at rest with the single pulses of `core/raman.py`. An atom in n = 1 stays when every one of the three pulses leaves it, so that the share of the atoms counted is one less the product of the probabilities to stay. Both agree within the noise of the trajectories.
 
-The light between the pulses acts for 60 µs in this test, so that no coherence is left between them. In the train it acts for 2 µs. Near the axis the lattice moves its line, and an atom keeps a part of its coherence. The phase of the beams then matters. With a phase that starts again with every pulse, as in the figures, the train counts <!--v:phase_again-->95.0<!--/v--> percent of the atoms in n = 1. With a synthesizer that keeps its phase while the beams are off it counts <!--v:phase_kept-->93.4<!--/v--> percent.
+The light between the pulses acts for 60 µs in this test, so that no coherence is left between them. In the train it acts for 2 µs. Near the axis the lattice moves its line, and an atom keeps a part of its coherence. The phase of the beams then has an effect. With a phase that starts again with every pulse, as in the figures, the train counts <!--v:phase_again-->95.0<!--/v--> percent of the atoms in n = 1. With a synthesizer that keeps its phase while the beams are off it counts <!--v:phase_kept-->93.4<!--/v--> percent.
 
 ## B. The number of radii
 

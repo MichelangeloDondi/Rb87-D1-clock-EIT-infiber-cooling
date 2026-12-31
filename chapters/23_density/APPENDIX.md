@@ -10,7 +10,7 @@
 
 ## A. The cross section
 
-Two identical bosons scatter in even partial waves alone. Below 1 mK the s and the d wave matter, with the amplitude and the cross section
+Two identical bosons scatter in even partial waves alone. Below 1 mK the s and the d wave contribute, with the amplitude and the cross section
 
 ```math
 f(\chi) = \sum_{l=0,2} (2l+1) \frac{e^{2i\eta_l} - 1}{ik} P_l(\cos\chi), \qquad \sigma = \frac{8\pi}{k^2} \sum_{l=0,2} (2l+1) \sin^2\eta_l. \qquad (A1)
@@ -44,7 +44,7 @@ This atom scatters f dG(τ)/dτ photons per unit time, at most all of them from 
 \frac{\partial f}{\partial x} = -\frac{f}{\Phi} \frac{dG(\tau)}{d\tau} = -\frac{1}{\Phi} \frac{\partial G(\tau)}{\partial t}. \qquad (A4)
 ```
 
-The integral over the time turns this into ∂τ/∂x = −G(τ)/Φ, whose solution is Eq. (23.4). The power behind x atoms is f = G(τ)/G(t). At early times G grows in proportion to the time, and the power falls exponentially with x as in Beer's law. Later G hardly changes, and the time lost is xG/Φ.
+The integral over the time turns this into ∂τ/∂x = −G(τ)/Φ, whose solution is Eq. (23.4). The power behind x atoms is f = G(τ)/G(t). At early times G grows in proportion to the time, and the power falls exponentially with x as in Beer's law. Later G changes little, and the time lost is xG/Φ.
 
 ## D. The scattered photons
 

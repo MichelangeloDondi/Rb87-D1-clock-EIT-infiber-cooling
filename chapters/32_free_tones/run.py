@@ -10,7 +10,6 @@
     python run.py powers     results/powers.json      the estimate against the power of each tone and the two-photon detuning, and clouds with one tone stronger or weaker by 20 percent, or by 5 and 10 percent
     python run.py other      results/other.json       the same and the cloud for the clock pair of the D2 line through the other excited level
     python run.py retuned    results/retuned.json     the estimate against the power of the control and of the repumper, with the probe set again to the best frequency
-    python run.py robust     results/robust.json      the clock pair of the D2 line searched for the mean over errors of 5 percent of its control and of its repumper
     python run.py atoms      results/atoms.json       the photons that the weakest tone brings in 10 ms, those that an atom scatters, and the estimate with a weaker and with a stronger pump on F = 1
     python run.py across     results/across.json      the rates of cooling and heating against the distance from the axis, in the light of the modulators and in free light
     python run.py numerics   results/numerics.json    two clouds with finer radii, levels and time steps
@@ -387,27 +386,6 @@ def retuned():
     O.save(RESULTS, "retuned.json", out)
 
 
-def robust():
-    """the clock pair of the D2 line searched again for the mean of the estimate over errors of 5 percent of the control and of the repumper"""
-    from core.search import evolution
-    case = kinds()["D2"]["clock"]
-    line, name = case.split(" ", 1)
-    scheme, x0, (lower, upper) = SCHEMES[name], O.load(RESULTS, "searches.json")[ISOTOPE][case]["x"], bounds(line, name)
-    wrong = [{}] + [{n: f} for n in SHIFTING for f in (0.95, 1.05)]
-    with Pool(WORKERS) as pool:
-        def values(X):
-            v = pool.map(_powered, [(scheme, line, list(map(float, x)), dict(powers=w)) for x in X for w in wrong], chunksize=1)
-            return np.log(np.reshape(v, (len(X), len(wrong))).mean(axis=1))
-
-        def compute():
-            x, v, record = evolution(values, np.clip(x0, lower, upper), lower, upper, population=28, rounds=60, seed=0, width=0.06, patience=15, tol=5e-3)
-            return dict(x=x.tolist(), mean=float(np.exp(v)), evaluations=record["evaluations"])
-        r = keep.unit(UNITS, "robust_%s" % tag(case), [x0, lower, upper, wrong, RADII], compute)
-        before = float(np.exp(values([x0])[0]))
-    print("mean over the errors %.4f (%.4f at the settings of the stage search)" % (r["mean"], before), np.round(r["x"], 3).tolist(), flush=True)
-    O.save(RESULTS, "robust.json", dict(x=r["x"], mean=r["mean"], before=before))
-
-
 HALF, STRONG = 0.5, {"clock": 3.0, "stretched": 10.0}               # the power of the pump on F = 1 over that of the settings, when a cloud absorbs half of it and for a cloud of more atoms
 
 
@@ -429,7 +407,7 @@ def atoms():
 
 
 def across():
-    """the rate of n = 1 -> 0 per atom in the dark state, the rate of n = 0 -> 1, the share of the atoms outside the dark state and the time that a cooling photon costs, against the distance from the axis"""
+    """the rate of n = 1 -> 0 per atom in the dark state, the rate of n = 0 -> 1, the share of the atoms outside the dark state and the time that a cooling photon takes, against the distance from the axis"""
     from core.level_rates import Estimate
     q, out = O.load(RESULTS, "searches.json")[ISOTOPE], {}
     cases = {"modulators": (SCHEMES["clock 2"], "D2", modulators()), "modulators, searched": (SCHEMES["clock 2"], "D2", modulators(True)), "free, clock pair": (SCHEMES["clock 2"], "D2", q["D2 clock 2"]["x"]), "free, stretched pair": (SCHEMES["stretched"], "D2", q["D2 stretched"]["x"])}
@@ -501,11 +479,13 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, steps=lambda: freedoms(True), powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)
+STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, steps=lambda: freedoms(True), powers=powers, other=lambda: powers(True), retuned=retuned, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)
 BOTH = ("search", "conditions", "again", "clouds")                          # the stages that run for both isotopes
 INNER = ("polish",)                                                # needs the name of a pair, and is left out of the run of every stage
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if len(sys.argv) == 1:                                         # both isotopes, each in processes of its own
         for isotope in ("87", "85"):
             subprocess.run([sys.executable, os.path.abspath(__file__), *([s for s in STAGES if s not in INNER] if isotope == "87" else BOTH)], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)

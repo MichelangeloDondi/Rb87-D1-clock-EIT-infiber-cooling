@@ -25,7 +25,7 @@ from core import constants as C, curves, figures, free as F, optimize as O, over
 CHAPTER, ROOT = 32, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "conditions", "clouds", "freedoms", "steps", "powers", "other", "retuned", "robust", "atoms", "across", "numerics", "levels")
+FILES = ("searches", "conditions", "clouds", "freedoms", "steps", "powers", "other", "retuned", "atoms", "across", "numerics", "levels")
 
 
 def load(*names):
@@ -43,7 +43,7 @@ PAIR = {"clock": {"87": "|1,−1⟩, |2,+1⟩", "85": "|2,−2⟩, |3,0⟩"}, "s
 
 
 def cases(d, isotope="87", own=False):
-    """{(line, kind): the rows of the clouds} of an isotope. For 87Rb in a steady field a row is that of the common search of chapter 14 with the same tones where its estimate is lower, unless own asks for this chapter alone"""
+    """{(line, kind): the rows of the clouds} of an isotope. For 87Rb in a steady field a row is that of the common search of chapter 14 with the same tones where its estimate is lower, unless own selects this chapter alone"""
     q = d.get("clouds", {}).get(isotope, {})
     out = {(c.split()[0], "stretched" if "stretched" in c else "clock"): rows for c, rows in sorted(q.items())}
     if own or isotope != "87":
@@ -362,8 +362,17 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
+def numerics_figure(d):
+    """three clouds with the numerics of the chapter and with finer ones"""
+    rows = {(r["case"], r["finer"]): (1e2 * r["n_window"], 1e2 * r["sem_window"]) for r in d["numerics"]["rows"]}
+    hot = {n: (1e2 * q["n_window"], 1e2 * q["sem_window"]) for n, q in d["levels"].items()}
+    figures.agreement_figure([("clock pair, 200/30 µK", rows["87_D2_clock_2", False], rows["87_D2_clock_2", True]), ("stretched pair, 200/30 µK", rows["87_D2_stretched", False], rows["87_D2_stretched", True]),
+                              ("stretched pair, 400/60 µK", hot["16"], hot["24"])], IMAGES, [os.path.join(RESULTS, n + ".json") for n in ("numerics", "levels")], "figV1_numerics", ("numerics of the chapter", "finer numerics"),
+                             "10² ⟨n⟩ from 7 to 10 ms", xlim=(0.0, 1.4))
+
+
 FIGURES = {"scheme": (scheme_figure, ("searches",)), "clouds": (clouds_figure, ("clouds",)), "freedoms": (freedoms_figure, ("freedoms", "steps", "across", "clouds")), "conditions": (conditions_figure, ("clouds",)),
-           "powers": (powers_figure, ("powers", "clouds")), "estimate": (estimate_figure, ("clouds",))}
+           "powers": (powers_figure, ("powers", "clouds")), "estimate": (estimate_figure, ("clouds",)), "numerics": (numerics_figure, ("numerics", "levels"))}
 
 if __name__ == "__main__":
     d = load(*FILES)

@@ -276,23 +276,14 @@ class Sites:
     def depth(self, psi, block, r, alive):
         """<psi|S|psi> / <psi|psi> of the axial states psi (rows, embedded, in the blocks block) at the distances r from the axis, linear in r
         between the two nodes that bracket it, summed over the internal components of each state; zero for the atoms not alive"""
-        N, blocks = self.N, len(self.n)
         x = np.clip(np.asarray(r) / self.dr, 0.0, len(self.radii) - 1 - 1e-9)
         j = x.astype(int)
-        f = x - j
-        out = np.zeros(len(psi))
-        keys = j * blocks + block
-        active = np.nonzero(alive)[0]
-        order = active[np.argsort(keys[active], kind="stable")]
-        for grp in np.split(order, np.flatnonzero(np.diff(keys[order])) + 1):
-            if len(grp):
-                jj, b = divmod(int(keys[grp[0]]), blocks)
-                P = psi[grp, :self.n[b] * N].reshape(-1, N)
-                X = P @ self.pairs[jj]                                       # S psi at both nodes, S being real and symmetric
-                s0 = (P.conj() * X[:, :N]).real.sum(axis=1).reshape(len(grp), -1).sum(axis=1)
-                s1 = (P.conj() * X[:, N:]).real.sum(axis=1).reshape(len(grp), -1).sum(axis=1)
-                norm = (np.abs(P) ** 2).sum(axis=1).reshape(len(grp), -1).sum(axis=1)
-                out[grp] = ((1 - f[grp]) * s0 + f[grp] * s1) / norm
+        f, out, rows = x - j, np.zeros(len(psi)), np.nonzero(alive)[0]
+        P = psi[rows].reshape(len(rows), -1, self.N)
+        P = np.concatenate([P.real, P.imag], axis=1)                         # S is real and symmetric, so that the two parts add up apart
+        X = np.matmul(P, self.pairs[j[rows]])                                # S psi at both nodes of every atom
+        at = lambda k: np.einsum("aij,aij->a", P, X[:, :, k * self.N:(k + 1) * self.N])
+        out[rows] = ((1 - f[rows]) * at(0) + f[rows] * at(1)) / np.einsum("aij,aij->a", P, P)
         return out
 
     def bare(self, psi, j, b):
@@ -758,11 +749,14 @@ def merged(A, kernel, most=100):
         B = A[kernel == q]
         if len(B) > most:
             flat = B.reshape(len(B), -1)
+            used = np.abs(flat).max(axis=0) > 0                                 # the pairs of sublevels that some jump links: those of the ground levels
             try:
-                _, s, v = np.linalg.svd(flat, full_matrices=False)
+                _, s, v = np.linalg.svd(flat[:, used], full_matrices=False)
             except np.linalg.LinAlgError:                                       # the divide and conquer of numpy fails on a few matrices, which the QR iteration takes
-                _, s, v = svd(flat, full_matrices=False, lapack_driver="gesvd")
-            B = (s[:, None] * v)[s > 1e-9 * s[0]].reshape(-1, *A.shape[1:])
+                _, s, v = svd(flat[:, used], full_matrices=False, lapack_driver="gesvd")
+            flat = np.zeros((len(s), flat.shape[1]), complex)
+            flat[:, used] = s[:, None] * v
+            B = flat[s > 1e-9 * s[0]].reshape(-1, *A.shape[1:])
         out.append(B)
         index += [q] * len(B)
     return np.concatenate(out), np.array(index)
@@ -790,6 +784,7 @@ class CoherentSites(Sites):
     block, and a jump carries several of them into several at once, with their coherence: a channel is its internal operator A and its kernel.
     With Y the state after the recoil of one kernel and emission node, one row for each sublevel, the channel has the weight
     Tr(A^dagger A Y Y^dagger), and A Y is the state after the jump. The decay operator is a matrix between the sublevels"""
+    WHOLE = True                                                             # the propagator over a step acts on every sublevel
 
     def __init__(self, problem, s, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US, emission=None):
         self.r_cut, self.r_wall = OB.cut_radius_um(), wall_radius_um()
@@ -807,9 +802,9 @@ class CoherentSites(Sites):
                 self.N, self.n, self.where = Nj, [L.n], dict(site._model.where)
             n = L.n
             emb = np.array([i * self.N + k for i in range(n) for k in range(Nj)])
-            D = n * self.N
-            U = np.zeros((D, D), complex)
-            U[np.ix_(emb, emb)] = (L._S * np.exp(-1j * L._lam * step_us)) @ L._Si
+            U = np.zeros((n * self.N, n * self.N), complex) if self.WHOLE else np.zeros((0, 0), complex)
+            if self.WHOLE:
+                U[np.ix_(emb, emb)] = (L._S * np.exp(-1j * L._lam * step_us)) @ L._Si
             K = 1j * (L.Heff - L.Heff.conj().T)                              # the decay operator between the sublevels, the same at every level
             A, kernel, w, Ms = [], [], [], []
             for q, (operators, weights, M, _) in enumerate(L.channels):
@@ -865,6 +860,7 @@ class SlavedSites(CoherentSites):
     state: psi_e = S psi_g with S = R_e R_g^-1. The state that follow() steps is phi = C psi_g with C = (1 + S^dagger S)^(1/2), whose norm is that of the
     whole state. Its propagator B exp(-i lambda t) B^-1 with B = C R_g has a third of the dimension. The transient after a photon is followed with every
     eigenvector (evolve). core/test_ensemble.py compares both classes trajectory by trajectory"""
+    WHOLE = False                                                            # its propagator over a step acts on the ground sublevels alone
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

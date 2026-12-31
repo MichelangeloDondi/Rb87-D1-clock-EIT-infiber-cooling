@@ -358,6 +358,8 @@ def headline():
 STAGES = dict(light=light, lobe=in_lobe, later=later, held=held, shared=shared, scan=scan, ring=ring, admixture=admixture, higher=higher, plate=plate, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] == ["lobe_case"]:
         lobe_case()
     else:

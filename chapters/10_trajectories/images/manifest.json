@@ -28,5 +28,8 @@
  },
  "figV2_numerics": {
   "../results/validation.json": "a26151c594682c37a7314c5b38111fdd4c4fda3de95600c7870d62d883ff2c90"
+ },
+ "figV3_losses": {
+  "../results/loss.json": "c49f3616177ca68e40cf3344849eb65ce123fe5b60a4d89e203d8006650a2d82"
  }
 }

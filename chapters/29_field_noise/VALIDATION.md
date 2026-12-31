@@ -10,7 +10,7 @@
 
 ## A. A static error in two descriptions
 
-A static error of the field enters in two ways. In [chapter 17](../17_stretched_pair/README.md) the model of the atom is built in the wrong field. Here the ground sublevels get the phases of Eq. (A29.2). Three of the four clouds of the D2 stretched pair at ±10 and ±20 mG agree within <!--v:two_ways-->1.2<!--/v--> standard errors. The fourth, 20 mG too strong, differs by <!--v:two_ways_last-->23<!--/v--> percent. Independent clouds of this pair scatter by about 10 percent, more than their standard errors, since a few hot atoms carry much of its ⟨n⟩ ([chapter 28](../28_lattice_map/VALIDATION.md)).
+A static error of the field enters in two ways. In [chapter 17](../17_stretched_pair/README.md) the model of the atom is built in the wrong field. Here the ground sublevels acquire the phases of Eq. (A29.2). Three of the four clouds of the D2 stretched pair at ±10 and ±20 mG agree within <!--v:two_ways-->1.2<!--/v--> standard errors. The fourth, 20 mG too strong, differs by <!--v:two_ways_last-->23<!--/v--> percent. Independent clouds of this pair scatter by about 10 percent, more than their standard errors, since a few hot atoms carry much of its ⟨n⟩ ([chapter 28](../28_lattice_map/VALIDATION.md)).
 
 ## B. The rates of Fig. 29.1
 

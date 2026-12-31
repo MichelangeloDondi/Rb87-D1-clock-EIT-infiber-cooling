@@ -21,6 +21,7 @@ from contextlib import contextmanager
 from copy import copy
 from dataclasses import dataclass, replace
 from functools import lru_cache
+from itertools import permutations
 
 import numpy as np
 from scipy.integrate import trapezoid
@@ -417,12 +418,23 @@ class GuidedCloud:
     contrast = TR.Cloud.contrast
 
 
+COUPLED = {(1, 1): -0.40, (1, 2): 0.40, (1, 3): -0.10, (2, 1): 0.04, (2, 2): 0.08, (2, 3): -0.03, (3, 1): 0.05}          # the terms cos(k a) cos(l b) of <n> over its mean, for the phase a of the lattice and b of the cooling light, in the sets
+                                                                   # of conditions of chapter 24 with more than 2 percent of the light in LP02. <n> is highest where the lattice is narrow and the cooling light wide
+
+
+@lru_cache(maxsize=None)
 def phases(count):
-    """count pairs of phases (lattice, cooling light) that fill the square evenly: the midpoints of count intervals of [0, pi], in which |e|^2 takes each of its values once,
-    and a permutation of them"""
-    mid = (np.arange(count) + 0.5) * np.pi / count
-    step = next(s for s in range(max(2, int(round(0.38 * count))), count + 2) if np.gcd(s, count) == 1)
-    return [(float(mid[i]), float(mid[(i * step + step // 2) % count])) for i in range(count)]
+    """count pairs of phases (lattice, cooling light): the midpoints of count intervals of [0, pi], in which |e|^2 takes each of its values once, and a permutation of them. The two phases do not depend on each other, so that the mean of
+    every cos(k a) cos(l b) should vanish. The permutation is the one for which these means change <n> least (COUPLED), of all of them for up to four pairs and of i -> i step + first for more. With more than 2 percent of the light in LP02
+    four pairs give <n> within 4 percent of the mean over all phases, and eight within 3 percent"""
+    mid, i = (np.arange(count) + 0.5) * np.pi / count, np.arange(count)
+    ways = [np.array(q) for q in permutations(range(count))] if count <= 4 else [(i * step + first) % count for step in range(1, count) if np.gcd(step, count) == 1 for first in range(count)]
+
+    def error(way):
+        part = [size * float(np.mean(np.cos(k * mid) * np.cos(l * mid[way]))) for (k, l), size in COUPLED.items()]
+        return round(abs(sum(part)) + 0.3 * float(np.sqrt(np.sum(np.square(part)))), 9)          # the second term for light whose terms have other sizes
+    best = min(ways, key=error)
+    return tuple((float(a), float(b)) for a, b in zip(mid, mid[best]))
 
 
 def back_phases(count, seed=0):
@@ -484,17 +496,17 @@ def _job(args):
         return kept, EN._job(job)
 
 
-def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False, order=0, total=None):
+def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False, order=0, total=None, draw=0):
     """the summary of core.ensemble of each point (problem, coordinates, share of the lattice beams, share of the cooling beams, and that of the returned light where it is another one), averaged over batches pairs of phases with
     count / batches atoms each. A share given as an object with the methods of Two is taken as it is, at every phase, and a function of the number of the batch gives the
-    light of each batch. All the points hold the same random numbers, and order gives the order of the phases of the returned light. total is the sum of the phases of the two
+    light of each batch. All the points hold the same random numbers, and order gives the order of the phases of the returned light. The atoms of the start depend on draw alone: two campaigns follow the same atoms with other photons. total is the sum of the phases of the two
     cooling beams for one launch (launched_phases)"""
     times, each, pairs = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]), count // batches, phases(batches)
     light = lambda s, phase, k: s(k) if callable(s) else s if hasattr(s, "profile") else Two(float(s), phase if s else 0.0)
     back = back_phases(batches, order)
     if total is not None:
         pairs, back = zip(*[((a, b), c) for a, b, c in launched_phases(batches, total, order)])
-    jobs = [(p, np.asarray(x, float), light(s, a, k), light(c, b, k), light(more[0], back[k], k) if more else None, numerics, each, times, (k,), campaign, start, state) for p, x, s, c, *more in points for k, (a, b) in enumerate(pairs)]
+    jobs = [(p, np.asarray(x, float), light(s, a, k), light(c, b, k), light(more[0], back[k], k) if more else None, numerics, each, times, (k + batches * draw,), campaign, start, state) for p, x, s, c, *more in points for k, (a, b) in enumerate(pairs)]
     parts, out = pool.map(_job, jobs, chunksize=1), []
     for i in range(len(points)):
         mine = parts[i * batches:(i + 1) * batches]

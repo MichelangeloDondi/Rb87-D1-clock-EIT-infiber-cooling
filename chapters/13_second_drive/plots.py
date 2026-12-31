@@ -6,7 +6,7 @@ Fig. 13.1 (images/fig1_scheme.png): the tones of one laser with the two drives o
 Fig. 13.2 (images/fig2_lines.png): the lines of the modulator with its two drives, on the frequency axis of the transitions, on both lines.
 Fig. 13.3 (images/fig3_check.png): <n> of the cloud with the second tone around the settings of the pump laser.
 Fig. 13.4 (images/fig4_options.png): <n> after 10 ms and the atoms lost without a pump, with the pump laser and with the second tone, on both lines.
-Fig. 13.5 (images/fig5_tolerance.png): <n> with the second tone when the field errs along the fiber and across it.
+Fig. 13.5 (images/fig5_tolerance.png): <n> with the second tone with an error of the field along the fiber and across it.
 Fig. 13.6 (images/fig6_paths.png): the paths of a photon through the excited hyperfine levels, the leak of the clock pair, and the clouds with their rates or amplitudes added.
 Fig. V13.1 (images/figV1_map.png): <n> of the cloud of the D2 line with the second tone far around its settings.
 
@@ -185,7 +185,7 @@ def paths_figure(d):
     axs[3].set_yticks(range(len(names)), [NAMES[n] for n in names])
     axs[3].set(xlabel="⟨n⟩ from 7 to 10 ms", ylabel="moving cloud", xlim=(0, None), ylim=(-0.5, len(names) - 0.5))
     fig.canvas.draw()
-    box = axs[3].get_position()                                    # room for the names of the clouds
+    box = axs[3].get_position()                                    # space for the names of the clouds
     axs[3].set_position([box.x0 + 0.075, box.y0, box.width - 0.075, box.height])
     for ax, letter in zip(axs, "abcd"):
         style.panel(ax, letter, y=1.03)

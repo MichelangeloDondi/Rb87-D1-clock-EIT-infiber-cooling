@@ -38,7 +38,7 @@ PAGES = {"README.md": ("far_note", "result", "check", "fano", "trajectories"), "
          "details/OPTIMUM.md": ("optimum",), "details/CHECK.md": ("check_text",), "details/FANO.md": ("fano_text",),
          "details/TRAJECTORIES.md": ("trajectories_text",)}
 # the figures that take the place of tables: the names of the images of the validation
-FIGURES = dict(rest="figV1_rest", numerics="figV2_numerics")
+FIGURES = dict(rest="figV1_rest", numerics="figV2_numerics", losses="figV3_losses")
 
 
 def numerics(v):
@@ -80,22 +80,28 @@ def validation_blocks(fixed, v):
     return blocks, values
 
 
-def loss_block(q):
-    """the table and the values of the section on the losses (loss.json, run.run_loss)"""
+def loss_values(q):
+    """the values of the section on the losses (loss.json, run.run_loss)"""
     import run
     import config
     from core import motion
     E, E0 = (motion._site(float(config.TRAP_POWER_W), run.LOSS_BASIS / motion.NB)[i] for i in (0, 4))
-    pm = lambda r: "(%.2f ± %.2f) × 10⁻²" % (100 * r["n_10ms"], 100 * r["sem"])
-    out = ["| cloud | trajectories | ⟨n⟩ after 10 ms | atoms lost (percent) | on the wall | into a shallower site | by a recoil |", "|---|---|---|---|---|---|---|"]
-    for name, r in (("as in this chapter", q["reference"]), ("every bound level", q["every_level"]), ("without the cooling light", q["dark"])):
-        out.append("| %s | %d | %s | %.2f | %.2f | %.2f | %.2f |" % (name, r["trajectories"], pm(r) if name[0] != "w" else "%.2f" % r["n_10ms"], 100 * r["lost_10ms"],
-                                                                      *(100 * r["lost_by_10ms"][c] for c in ("wall", "spill", "recoil"))))
     e, a = q["every_level"], q["reference"]
-    return "\n".join(out), dict(loss_bound="%d" % (E0 + E < motion.LATTICE.U_MHz).sum(), loss_kept="%d" % motion.LATTICE.bound, loss_basis0="%d" % motion.NB, loss_basis="%d" % run.LOSS_BASIS,
-                                loss_change=("(%+.2f ± %.2f) × 10⁻²" % (100 * e["difference"], 100 * e["difference_sem"])).replace("-", "−"),
-                                loss_moved="%.2f" % abs(100 * (e["lost_10ms"] - a["lost_10ms"])),
-                                loss_dark="%.1f" % (100 * q["dark"]["lost_10ms"]), loss_light="%.1f" % (100 * (a["lost_10ms"] - q["dark"]["lost_10ms"])))
+    return dict(loss_bound="%d" % (E0 + E < motion.LATTICE.U_MHz).sum(), loss_kept="%d" % motion.LATTICE.bound, loss_basis0="%d" % motion.NB, loss_basis="%d" % run.LOSS_BASIS,
+                loss_change=("(%+.2f ± %.2f) × 10⁻²" % (100 * e["difference"], 100 * e["difference_sem"])).replace("-", "−"),
+                loss_moved="%.2f" % abs(100 * (e["lost_10ms"] - a["lost_10ms"])), loss_atoms="{:,}".format(a["trajectories"]), loss_all="%.1f" % (100 * a["lost_10ms"]),
+                loss_wall="%.1f" % (100 * a["lost_by_10ms"]["wall"]), loss_spill="%.1f" % (100 * a["lost_by_10ms"]["spill"]), loss_recoil="%.1f" % (100 * a["lost_by_10ms"]["recoil"]),
+                loss_dark="%.1f" % (100 * q["dark"]["lost_10ms"]), loss_light="%.1f" % (100 * (a["lost_10ms"] - q["dark"]["lost_10ms"])))
+
+
+def losses_figure(q):
+    """the atoms lost within 10 ms in the cooling light and without it, by the way in which they are lost, with the statistical error of each share"""
+    def lost(name, way):
+        r = q[name]
+        share = r["lost_by_10ms"][way] if way else r["lost_10ms"]
+        return 100 * share, 100 * (share * (1 - share) / r["trajectories"]) ** 0.5
+    rows = [(said, lost("reference", way), lost("dark", way)) for said, way in (("all", None), ("site without the level", "spill"), ("wall of the core", "wall"), ("recoil", "recoil"))]
+    figures.agreement_figure(rows, IMAGES, [os.path.join(RESULTS, "loss.json")], FIGURES["losses"], ("cooling light", "no light"), "atoms lost within 10 ms (percent)", xlim=(-0.05, 2.4))
 
 
 def page_content():
@@ -105,7 +111,7 @@ def page_content():
     figure_blocks, lost = validation_blocks(O.load(RESULTS, "fixed.json"), O.load(RESULTS, "validation.json"))   # in place of the tables
     vblocks.update(figure_blocks)
     vvalues.update(lost)
-    vblocks["losses"], more = loss_block(O.load(RESULTS, "loss.json"))
+    more = loss_values(O.load(RESULTS, "loss.json"))
     vvalues.update(more)
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     text = {"trajectories_text": blocks["trajectories_text"]}          # the full text of the section, beside its short form
@@ -129,5 +135,6 @@ if __name__ == "__main__":
     figures.rest_figure(O.load(RESULTS, "fixed.json"), IMAGES, [path("fixed.json")], FIGURES["rest"])
     v = O.load(RESULTS, "validation.json")
     figures.deviations_figure(numerics(v), IMAGES, [path("validation.json")], FIGURES["numerics"], significance=v["significance"])
+    losses_figure(O.load(RESULTS, "loss.json"))
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

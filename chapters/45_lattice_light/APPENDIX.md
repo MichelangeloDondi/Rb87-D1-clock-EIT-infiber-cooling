@@ -16,7 +16,7 @@ The light shift of 5S₁/₂ far from the D lines has a scalar and a vector part
 H = -\alpha_\mathrm{s} \left[\mathbf{E}^* \cdot \mathbf{E} + 2 i \kappa (\mathbf{E}^* \times \mathbf{E}) \cdot \mathbf{S}\right], \qquad \kappa = \frac{1/\Delta_1 - 1/\Delta_2}{1/\Delta_1 + 2/\Delta_2}. \qquad (\text{A}45.1)
 ```
 
-Here Δ₁ and Δ₂ are the distances of the light from the two lines, and the terms that rotate against the light are left out. The program keeps them. The D1 and the D2 line pull the spin in opposite senses, so that κ measures the fine structure against the detuning.
+Here Δ₁ and Δ₂ are the distances of the light from the two lines, and the terms that rotate against the light are left out. The program keeps them. The contributions of the D1 and the D2 line to it have opposite signs, so that κ measures the fine structure against the detuning.
 
 Two beams along the fiber have the crossed linear polarizations **x** and **y** and the frequencies ω₁ and ω₂. Their cross product points along the fiber and oscillates at ω₁ − ω₂. The scalar part has no such term. With U_i = α_s|E_i|² the oscillating part is
 
@@ -28,7 +28,7 @@ which gives Eq. (45.1). Along the field S_z joins sublevels of the same m alone.
 
 ## B. The coupling at an antinode
 
-The phase φ of Eq. (A45.2) holds (k₁ ∓ k₂)z. The lattice beam that runs with the second one gives a constant phase, and the other one gives 2k_t z. Both lattice beams have the same strength and are in phase at z = 0, where the atom sits. Their sum is Eq. (45.2).
+The phase φ of Eq. (A45.2) holds (k₁ ∓ k₂)z. The lattice beam that runs with the second one gives a constant phase, and the other one gives 2k_t z. Both lattice beams have the same strength and are in phase at z = 0, at the atom. Their sum is Eq. (45.2).
 
 In the harmonic site the operator e^{2ik_t z} has the elements of [Appendix 15](../15_raman_thermometry/APPENDIX.md) with the Lamb–Dicke parameter 2k_t z₀ = <!--v:side-->0.16<!--/v-->. At the distance r from the axis the light has the profile p(r) of the mode, and z₀ grows as p^(−1/4). The carrier then has the strength p and the first sideband p^(3/4), in units of their values on the axis.
 
@@ -66,7 +66,7 @@ For the EIT cooling the slope of each ground sublevel at the maximum of the inte
 
 ## E. The uncertainty of the reading
 
-The runs on the red sidebands count the share s = cP₁ + b of the atoms, those on the blue ones about c(1 − P₁) + b and those far from every line b. Here P₁ is the share of the excited atoms, c the share that one sweep moves and b the atoms that are in F = 2 without a pulse. The clean-up leaves 5 × 10⁻⁴ of them there. The red sidebands get 60 percent of the atoms, the runs far from every line 35 percent and the blue sidebands 5 percent.
+The runs on the red sidebands count the share s = cP₁ + b of the atoms, those on the blue ones about c(1 − P₁) + b and those far from every line b. Here P₁ is the share of the excited atoms, c the share that one sweep moves and b the atoms that are in F = 2 without a pulse. The collection leaves 5 × 10⁻⁴ of them there. The red sidebands take 60 percent of the atoms, the runs far from every line 35 percent and the blue sidebands 5 percent.
 
 The curve of Fig. 45.3b adds four errors as squares. These are the counting noise of the three kinds of runs, a change of b by 5 percent, the offset of the frequency by 20 kHz and 2 percent for the orbits of the atoms. For the microwave c is <!--v:mw_one-->27<!--/v--> percent.
 
@@ -78,7 +78,7 @@ The beam from below passes the modulator and then the wave plate. Its field has 
 E_x^* E_y = i \xi \left[1 + e^{i (2 k_\mathrm{t} z + \beta \sin \omega_\mathrm{m} t)}\right], \qquad (\text{A}45.5)
 ```
 
-and twice its imaginary part gives Eq. (45.5). The term 1 comes from the modulated beam alone. Its phases cancel, so that the lines of one beam drive nothing. A quarter-wave plate at the angle χ to the linear polarization behind the modulator gives ξ = tan χ, <!--v:arm_plate-->19<!--/v-->° for the ratio of the chapter. The mean of the intensity over a period of the drive is 2 + ξ² + 2J₀(β) cos(2k_t z) in units of the other beam. The interference and with it the squared axial frequency therefore fall by J₀(β).
+and twice its imaginary part gives Eq. (45.5). The term 1 comes from the modulated beam alone. Its phases cancel, so that the lines of one beam drive no transition. A quarter-wave plate at the angle χ to the linear polarization behind the modulator gives ξ = tan χ, <!--v:arm_plate-->19<!--/v-->° for the ratio of the chapter. The mean of the intensity over a period of the drive is 2 + ξ² + 2J₀(β) cos(2k_t z) in units of the other beam. The interference and with it the squared axial frequency therefore fall by J₀(β).
 
 For a crossed part of the amplitude a and the phase φ against the part along the other beam, the part that oscillates at the frequency of the modulator is
 
@@ -122,7 +122,7 @@ with Ω the difference of the two frequencies. It pulls the atom with the force 
 \langle n \rangle = \left(\frac{F_0}{2 m \Omega \omega_z z_0}\right)^2, \qquad (\text{A}45.10)
 ```
 
-which falls as Ω⁻². At 110 MHz it is <!--v:beat_formula-->0.0000004<!--/v-->. A pattern that grows slowly leaves less.
+which falls as Ω⁻². At 110 MHz it is <!--v:beat_formula-->4 × 10⁻⁷<!--/v-->. A pattern that grows slowly leaves less.
 
 ## References
 

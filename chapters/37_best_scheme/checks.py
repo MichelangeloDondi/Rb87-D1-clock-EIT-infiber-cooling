@@ -45,5 +45,12 @@ if "shared" in d and "removal" in d and "collisions" in d:                      
     v = plots.page_values(d)
     both = {k: (float(v["per_partner_" + k]), float(v["sum_" + k])) for k in ("end", "stretched", "clock")}
     report("the rise of <n> per partner is that of the sum over the levels after a collision within a third", all(0.67 < x / y < 1.33 for x, y in both.values()), ", ".join("%s: %.4f and %.4f" % ((k,) + q) for k, q in both.items()))
+single = {}                                                        # the pulses of a further laser and EIT cooling with one EOM, in units of the errors of both: under each single condition and under all of them
+for case, _ in plots.CASES:
+    if case != "sets":
+        eit, pulse = (min(d["methods"][n][case] for n in names if case in d["methods"][n]) for names in plots.SOURCES[2][1:])
+        single[case] = (eit[0] - pulse[0]) / np.hypot(eit[1], pulse[1])
+report("the pulses of a further laser end lower than EIT cooling with one EOM under each single condition, and within two errors of it under all of them", min(v for k, v in single.items() if k != "all") > 2 and abs(single["all"]) < 2,
+       ", ".join("%s %.1f" % q for q in single.items()))
 chapter.refinement(HERE, plots.page_content())
 finish()

@@ -4,6 +4,11 @@
  "fig3_clouds": {},
  "fig4_test": {},
  "fig5_launch": {
-  "../results/launch.json": "859e3a68e7bf33bf56051d9118cd181b7ae20de938a78482e5b97d28cafbf7bc"
+  "../results/launch.json": "2c233080bc78e1f834bc44af07e83dd61f3f34acb7dac384c517ab6da58df71e"
+ },
+ "figV1_clouds": {
+  "../../13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
+  "../../17_stretched_pair/results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../results/shares.json": "5cfedd1780c0d4ddf41c90b65f7969f6e52b9608c504d2ec7c843f469f2be38f"
  }
 }

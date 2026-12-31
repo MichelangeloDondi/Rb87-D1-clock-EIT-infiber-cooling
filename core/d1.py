@@ -56,6 +56,7 @@ class Tone:
                               # components CoherentModel holds coherent
     reflected: complex = 0.0  # the amplitude of the same light that runs back over that of the tone, with its phase at the center of the site: a standing wave
     leg: int = 0              # 1 or 2: beside the probe or the control, a further tone that CoherentModel holds coherent on this ground level (CoherentModel.rotation)
+    spared: tuple = ()        # the ground sublevels on which the opposite component does not act, for the weight of single transitions (chapter 14, stage transitions)
 
 
 def wigner_d1(theta):
@@ -133,10 +134,10 @@ def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE, tilt=0.0):
 FAR_MHZ = None                # None keeps every coupling; a number leaves out those farther from resonance (Model.couplings), for the
                               # test of the couplings of each tone to the other ground hyperfine level, several GHz away
 SECULAR_MIN_MHZ = 5.0         # the smallest two-photon detuning, between tones treated incoherently, at which the treatment is accepted
-EXCITED_OFF = ()              # the excited hyperfine levels F' whose couplings are left out (Model.couplings), for the cost of each level of
+EXCITED_OFF = ()              # the excited hyperfine levels F' whose couplings are left out (Model.couplings), for the effect of each level of
                               # the D2 line; empty by default
 COUPLINGS_OFF = ()            # pairs (ground sublevel, excited sublevel) whose couplings to every tone are left out (Model.couplings), for the
-                              # cost of single transitions, such as the cycling transition |2,-2> -> |3',-3> of the D2 line; empty by default
+                              # effect of single transitions, such as the cycling transition |2,-2> -> |3',-3> of the D2 line; empty by default
 
 
 class SecularError(ValueError):
@@ -195,21 +196,19 @@ class Model:
         """every coupling of a tone to a transition: (tone index, g, e, Omega in rad/us, detuning D in rad/us). With the module setting
         FAR_MHZ, the couplings farther than it from resonance, those of each tone to the other ground hyperfine level, are left out, for the
         test of what they contribute (core.manifold.run_far); by default every coupling is kept"""
-        out = []
-        for j, t in enumerate(tones):
-            if t.line not in ("", self.S.line):                 # a tone on the other line drives no transition of this one (other_line)
-                continue
-            A = self.S.L[t.q] + t.opposite * self.S.L[-t.q] if t.opposite else self.S.L[t.q]
-            for e in self.S.excited:
-                if e[0] in EXCITED_OFF:
-                    continue
-                for g in structure.STATES:
-                    if (g, e) in COUPLINGS_OFF:
-                        continue
-                    a = A[self.S.ge[e], self.S.g[g]]
-                    D = TWO_PI * (t.f_MHz - self.S.transition_MHz(g, e))
-                    if abs(a) > 1e-12 and (FAR_MHZ is None or abs(D) <= TWO_PI * FAR_MHZ):
-                        out.append((j, g, e, TWO_PI * t.rabi0_MHz * a, D))
+        states, excited = structure.STATES, self.S.excited
+        return [(j, states[g], excited[e], Om[e, g], D[e, g]) for j, (Om, D, there) in enumerate(self.arrays(tones)) for e, g in zip(*np.nonzero(there))]
+
+    def arrays(self, tones):
+        """the couplings of each tone as arrays over the excited sublevels (rows) and the ground sublevels (columns): (Omega in rad/us, detuning D in rad/us, whether the coupling exists)"""
+        S, states, out = self.S, structure.STATES, []
+        gap = np.subtract.outer(np.asarray(S.Ee), np.asarray(S.Eg))          # transition_MHz of every pair of sublevels
+        allowed = np.array([[e[0] not in EXCITED_OFF and (g, e) not in COUPLINGS_OFF for g in states] for e in S.excited]) if EXCITED_OFF or COUPLINGS_OFF else np.ones(gap.shape, bool)
+        for t in tones:
+            A = S.L[t.q] + t.opposite * (S.L[-t.q] * [g not in t.spared for g in states] if t.spared else S.L[-t.q]) if t.opposite else S.L[t.q]
+            D = TWO_PI * (t.f_MHz - gap)
+            there = allowed & (np.abs(A) > 1e-12) & (t.line in ("", S.line))          # a tone on the other line drives no transition of this one (other_line)
+            out.append((TWO_PI * t.rabi0_MHz * A, D, there if FAR_MHZ is None else there & (np.abs(D) <= TWO_PI * FAR_MHZ)))
         return out
 
     def other_line(self, tones):
@@ -225,7 +224,7 @@ class Model:
             G = S.gamma
             for g in structure.STATES:
                 Om = TWO_PI * t.rabi0_MHz * S.L[t.q][:, S.g[g]]
-                if t.opposite:                                    # the modulus: of one tone the ground sublevels it links are not held coherent here
+                if t.opposite and g not in t.spared:              # the modulus: of one tone the ground sublevels it links are not held coherent here
                     Om = np.abs(Om + TWO_PI * t.rabi0_MHz * t.opposite * S.L[-t.q][:, S.g[g]])
                 D = TWO_PI * (t.f_MHz - (S.Ee - S.Eg[S.g[g]]))
                 den = G ** 2 + 2 * Om ** 2 + 4 * D ** 2
@@ -256,18 +255,21 @@ class Model:
                         out.append((tones[j].name, tones[k2].name, g, g2, e, Eg(g) + tones[j].f_MHz - Eg(g2) - tones[k2].f_MHz))
         return out
 
-    def near(self, tones, probe, control):
-        """the pairs of raman_detunings within SECULAR_MIN_MHZ of a two-photon resonance, found without the list of the others"""
-        by_e, out = {}, []
-        for j, g, e, Om, D in self.couplings(tones):
-            by_e.setdefault(e, []).append((j, g))
-        for e, lst in by_e.items():
-            x = np.array([self.S.Eg[self.S.g[g]] + tones[j].f_MHz for j, g in lst])
-            gap = x[:, None] - x[None, :]
-            for a, b in zip(*np.nonzero(np.triu(np.abs(gap) < SECULAR_MIN_MHZ, 1))):
-                (j, g), (k2, g2) = lst[a], lst[b]
-                if g != g2 and not self._left_out(tones, probe, control, (j, g), (k2, g2), e):
-                    out.append((tones[j].name, tones[k2].name, g, g2, e, float(gap[a, b])))
+    def near(self, tones, probe, control, limit_MHz=None):
+        """the pairs of raman_detunings within limit_MHz of a two-photon resonance, by default SECULAR_MIN_MHZ, found without the list of the others"""
+        states, excited, out, limit_MHz = structure.STATES, self.S.excited, [], SECULAR_MIN_MHZ if limit_MHz is None else limit_MHz
+        there, G = np.array([q[2] for q in self.arrays(tones)]), len(states)
+        x = (np.array([t.f_MHz for t in tones])[:, None] + np.array([self.S.Eg[self.S.g[g]] for g in states])).ravel()          # over the tones and the ground sublevels
+        gap = x[:, None] - x[None, :]
+        a, b = np.nonzero(np.triu(np.abs(gap) < limit_MHz, 1))
+        a, b = a[a % G != b % G], b[a % G != b % G]
+        first = [int(np.argmax(there[:, i].any(axis=1))) if there[:, i].any() else len(tones) for i in range(len(excited))]          # the excited sublevels in the order of couplings()
+        for i in sorted(range(len(excited)), key=lambda i: (first[i], i)):
+            on = there[:, i].ravel()
+            for u, v in zip(a[on[a] & on[b]], b[on[a] & on[b]]):
+                (j, g), (k2, g2) = divmod(int(u), G), divmod(int(v), G)
+                if not self._left_out(tones, probe, control, (j, states[g]), (k2, states[g2]), excited[i]):
+                    out.append((tones[j].name, tones[k2].name, states[g], states[g2], excited[i], float(gap[u, v])))
         return out
 
     def held_levels(self):
@@ -447,6 +449,16 @@ class CoherentModel(Model):
         level = 1 if j == probe else 2 if j == control else tones[j].leg
         return g[0] == level and e[1] - g[1] == tones[j].q and e[0] in self.held_levels()
 
+    def held(self, tones, probe, control):
+        """retained for every transition: one array for each tone, over the excited sublevels (rows) and the ground sublevels (columns)"""
+        states, excited, levels, legs, out = structure.STATES, self.S.excited, self.held_levels(), any(t.leg for t in tones), []
+        F, m, named = np.array([g[0] for g in states]), np.array([g[1] for g in states]), np.array([e[0] in levels for e in excited])[:, None]
+        for j, t in enumerate(tones):
+            level = 1 if j == probe else 2 if j == control else t.leg if legs else 0
+            on = named & (F == level)[None, :]
+            out.append(on & (np.array([e[1] for e in excited])[:, None] - m[None, :] == t.q) if legs else on)
+        return out
+
     def rotation(self, tones, probe, control):
         """the slope a (MHz) of the rotation of the sublevels in m that makes the further coherent tones static: each excited sublevel m' turns by a m' and each ground sublevel m by
         a (m + q), with q the polarization of the probe or the control on its level. A tone f' of the polarization q' beside the tone f of the polarization q on one ground level then
@@ -465,8 +477,8 @@ class CoherentModel(Model):
     def classify(self, tones, probe, control):
         """every coupling (tone index, ground sublevel, excited sublevel) of the tones, classified as "retained", in the Hamiltonian, or
         "eliminated", into the light-shift and decay matrices of its tone"""
-        return {(j, g, e): "retained" if self.retained(tones, j, g, e, probe, control) else "eliminated"
-                for j, g, e, Om, D in self.couplings(tones)}
+        held, S = self.held(tones, probe, control), self.S
+        return {(j, g, e): "retained" if held[j][S.ge[e], S.g[g]] else "eliminated" for j, g, e, Om, D in self.couplings(tones)}
 
     def _left_out(self, tones, probe, control, a, b, e):
         """the pairs that raman_detunings leaves out, whose coherence the model represents: two retained couplings, and two eliminated
@@ -529,16 +541,38 @@ class CoherentModel(Model):
         kind = lambda q: "pi" if q == 0 else "sigma"
         jumps = {}                                                         # kernel -> the internal operators of its jumps
         eliminated = {}                                                    # (tone, excited sublevel, ground hyperfine level) -> couplings
-        kinds = self.classify(tones, probe, control)
-        for j, g, e, Om, D in self.couplings(tones):
-            if kinds[(j, g, e)] == "retained":                             # added to its two blocks of N levels alone
-                term, r, c = 0.5 * Om * self.absorbed(N, tones[j], eta), (ng + ie[e]) * N, ix[g] * N
-                H[r:r + N, c:c + N] += term
-                H[c:c + N, r:r + N] += term.conj().T
-            else:
-                eliminated.setdefault((j, e, g[0]), []).append((g, Om * abs(1 + tones[j].reflected), D))
         shift, K = np.zeros((n, n), complex), np.zeros((n, n), complex)
-        scattered = {}                                                     # (tone, ground F, excited F') -> its eliminated amplitudes
+        held, joined = self.held(tones, probe, control), np.array([together(e) for e in excited])
+        for j, (Om, D, there) in enumerate(self.arrays(tones)):
+            if (there & held[j]).any():
+                R = self.absorbed(N, tones[j], eta)
+                for i, k in zip(*np.nonzero(there & held[j])):             # added to its two blocks of N levels alone
+                    term, r, c = 0.5 * Om[i, k] * R, (ng + i) * N, k * N
+                    H[r:r + N, c:c + N] += term
+                    H[c:c + N, r:r + N] += term.conj().T
+            away = there & ~held[j]
+            if not away.any():
+                continue
+            Om = Om * abs(1 + tones[j].reflected)
+            if not coherent_jumps:
+                for i, k in zip(*np.nonzero(away)):
+                    eliminated.setdefault((j, excited[i], states[k][0]), []).append((states[k], Om[i, k], D[i, k]))
+                continue
+            half = np.where(away, 0.5 * Om, 0.0).astype(complex)           # coherent_jumps: the sums over the excited sublevels as products of matrices
+            amp = np.where(away, half / np.where(away, D + 0.5j * np.sqrt(G ** 2 + 8 * np.abs(half) ** 2), 1.0), 0.0)
+            for F, cols in ground.items():
+                h, a = half[:, cols], amp[:, cols]
+                shift[np.ix_(cols, cols)] += 0.5 * (h.conj().T @ a + a.conj().T @ h)
+                K[np.ix_(cols, cols)] += G * a.conj().T @ a
+                for Fe in sorted(set(joined[away[:, cols].any(axis=1)])):  # one jump per polarization and final hyperfine level, for each F' alone
+                    rows = np.flatnonzero(joined == Fe)
+                    for q in (-1, 0, 1):
+                        every = np.sqrt(G) * emitted[q][:, rows] @ a[rows]
+                        for F2 in (1, 2):
+                            if np.abs(every[ground[F2]]).max() > 0:
+                                J = np.zeros((n, n), complex)
+                                J[np.ix_(ground[F2], cols)] = every[ground[F2]]
+                                jumps.setdefault(kix[(tones[j].direction, kind(q))], []).append(J)
         for (j, e, F), lst in eliminated.items():
             idx = [ix[g] for g, Om, D in lst]
             half = np.array([0.5 * Om for g, Om, D in lst], complex)
@@ -551,9 +585,6 @@ class CoherentModel(Model):
                 K_jeF = np.diag(np.diag(K_jeF))
             shift[np.ix_(idx, idx)] += S_jeF
             K[np.ix_(idx, idx)] += K_jeF
-            if coherent_jumps:                                             # scattered together with the eigenstates of its F'
-                scattered.setdefault((j, F, together(e)), []).append((e, idx, amp))
-                continue
             for g2, q, b in decay[e]:
                 kernel = jumps.setdefault(kix[(tones[j].direction, kind(q))], [])
                 if parts == "full":
@@ -562,17 +593,6 @@ class CoherentModel(Model):
                     kernel.append(J)
                 else:
                     kernel.extend(np.sqrt(G * b) * abs(a) * unit(ix[g2], i) for i, a in zip(idx, amp))
-        for (j, F, Fe), lst in scattered.items():                         # one jump per polarization and final hyperfine level
-            amps = np.zeros((len(excited), n), complex)
-            for e, idx, amp in lst:
-                amps[ie[e], idx] += amp
-            for q in (-1, 0, 1):
-                every = np.sqrt(G) * emitted[q] @ amps
-                for F2 in (1, 2):
-                    J = np.zeros((n, n), complex)
-                    J[ground[F2]] = every[ground[F2]]
-                    if np.abs(J).max() > 0:
-                        jumps.setdefault(kix[(tones[j].direction, kind(q))], []).append(J)
         for g, R, moved, to, direction in self.other_line(tones):          # the tones on the other line of the doublet, as in Model.build
             shift[ix[g], ix[g]] += moved
             K[ix[g], ix[g]] += R

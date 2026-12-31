@@ -6,7 +6,7 @@
 
 ## A. The excited potential in the master equation
 
-The model describes the axial motion by the levels |n⟩ of the site of the ground state, for every internal sublevel. An excited sublevel then moves in U S(z) above its light shift at the antinode. Eq. (21.1) asks for −Ĥ_St S(z) in its place. The difference is a term that acts on the internal and on the axial state together,
+The model describes the axial motion by the levels |n⟩ of the site of the ground state, for every internal sublevel. An excited sublevel then moves in U S(z) above its light shift at the antinode. Eq. (21.1) contains −Ĥ_St S(z) at this place. The difference is a term that acts on the internal and on the axial state together,
 
 ```math
 \hat W \otimes \hat S, \qquad \hat W = -\left(\hat H_\mathrm{St} + U\right), \qquad \hat S_{nn'} = \langle n|\sin^2(k_\mathrm{t}z)|n'\rangle. \qquad (A1)
@@ -18,7 +18,7 @@ On the D1 line Ĥ_St is the same number for every sublevel. On the D2 line it is
 \hat S_{nn} \simeq \left(n + \frac{1}{2}\right)\left(\frac{E_r}{U}\right)^{1/2}, \qquad E_r = \frac{(\hbar k_\mathrm{t})^2}{2m}. \qquad (A2)
 ```
 
-An atom in the axial ground level therefore sees the transition <!--v:shift_0-->0.21<!--/v--> MHz below its frequency at the antinode on the D1 line. Each further quantum adds <!--v:shift_step-->0.42<!--/v--> MHz. These shifts are small beside the detuning of <!--v:Delta_d1-->38<!--/v--> MHz. The elements of Ŝ between different levels change n by two or more during an excitation. They cause the difference between the whole potential and its mean in the test of the [chapter](README.md#the-change-of-the-mean-occupation).
+An atom in the axial ground level therefore has its transition <!--v:shift_0-->0.21<!--/v--> MHz below its frequency at the antinode on the D1 line. Each further quantum adds <!--v:shift_step-->0.42<!--/v--> MHz. These shifts are small beside the detuning of <!--v:Delta_d1-->38<!--/v--> MHz. The elements of Ŝ between different levels change n by two or more during an excitation. They cause the difference between the whole potential and its mean in the test of the [chapter](README.md#the-change-of-the-mean-occupation).
 
 ## B. The atoms at rest
 

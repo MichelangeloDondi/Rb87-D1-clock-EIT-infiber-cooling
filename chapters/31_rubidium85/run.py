@@ -3,7 +3,7 @@
     python run.py levels     results/levels.json    the intervals, the clock field and the Lambda systems of both isotopes, and the scattering rates of core.d1 against those of core.product_states
     python run.py clouds     results/clouds.json    the moving clouds of 85Rb, with the settings searched from there
     python run.py emptying   results/emptying.json  the rate at which every sublevel of the lower ground level leaves its state across the core, with and without the weak line of the stretched pairs
-    python run.py errors     results/errors.json    these clouds in impure light and in a field that errs
+    python run.py errors     results/errors.json    these clouds in impure light and with an error of the field
     python run.py models     results/models.json    the two stretched pairs with finer numerics and in the block model, with the same atoms
     python run.py paths      results/paths.json     atoms at rest in the light of the stretched pair of the D2 line, with and without the path of the control through F' = 4
     python run.py headline   results/headline.json  the coldest cloud of the D2 line, for the first page
@@ -192,7 +192,7 @@ MORE = {"D1 end": [("field", s * v, 0.0) for v in (50.0, 100.0) for s in (-1, 1)
 
 
 def errors(names=("D2 stretched", "D1 stretched", "D1 end")):
-    """the clouds at their settings in light whose two beams carry the opposite circular polarization, and in a field that errs"""
+    """the clouds at their settings in light whose two beams carry the opposite circular polarization, and with an error of the field"""
     found, out = O.load(RESULTS, "clouds.json")["clouds"], {}
     with Pool(WORKERS) as pool:
         for name in names:
@@ -258,6 +258,8 @@ def headline():
 STAGES = dict(levels=levels, clouds=clouds, emptying=emptying, errors=errors, models=models, paths=paths, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

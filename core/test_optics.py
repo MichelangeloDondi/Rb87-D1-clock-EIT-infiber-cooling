@@ -80,13 +80,15 @@ report("the split optics: no carrier, the orders +-2 and -1 at J_n(B0)/J1(B0) of
 report("the split optics reach R = %g and the present optics stay at R = 0.5" % OP.R_SPLIT_MAX,
        abs(10 ** Q.upper[5] - OP.R_SPLIT_MAX) < 1e-9 and abs(10 ** P.upper[5] - 0.5) < 1e-9)
 
-# a near-resonant Raman pair is found and priced: a copy of the probe 10 kHz from it, on the control's sublevel, is a pair as strong as the
+# a near-resonant Raman pair is found and evaluated: a copy of the probe 10 kHz from it, on the control's sublevel, is a pair as strong as the
 # probe and the control, and the build refuses it (failing case)
 tones = list(s.tones(Q.model)[0])
 pairs = OP.raman_pairs(Q.model, tones, 1, 0)
 report("the split optics at chapter 7's settings have no pair within %g MHz of a two-photon resonance" % d1.SECULAR_MIN_MHZ, not pairs["near"])
 copy = tones + [d1.Tone("copy", tones[1].f_MHz + 0.01, tones[1].q, tones[1].direction, tones[1].rabi0_MHz)]
 near = OP.raman_pairs(Q.model, copy, 1, 0)["near"]
+wide = [sorted((p[0], p[1], p[2], p[3], round(p[5], 9)) for p in found) for found in (Q.model.near(copy, 1, 0, 3000.0), [q for q in Q.model.raman_detunings(copy, 1, 0) if abs(q[5]) < 3000.0])]
+report("the near pairs found directly are those of the whole list within the same limit (%d pairs)" % len(wide[0]), len(wide[0]) > 1 and wide[0] == wide[1])
 
 
 class Planted(OP.Split):

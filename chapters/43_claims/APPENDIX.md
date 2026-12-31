@@ -16,7 +16,7 @@ In the frame of the falling lattice an atom of the quasimomentum q couples the p
 \frac{H}{E_r} = (q + 2l)^2 \delta_{ll'} - \frac{U(t)}{4 E_r} \delta_{l', l \pm 1}, \qquad U(t) = U_0 \frac{e^{-9 t/T} - e^{-9}}{1 - e^{-9}}, \qquad (\text{A}43.1)
 ```
 
-up to a constant. The ramp begins at U₀, 5500 recoil energies on the axis, and ends at zero after T = 2 ms. An atom at the distance r from the axis sees the depth U(t) p(r), with p the profile of the mode.
+up to a constant. The ramp begins at U₀, 5500 recoil energies on the axis, and ends at zero after T = 2 ms. An atom at the distance r from the axis has the depth U(t) p(r), with p the profile of the mode.
 
 The atom moves across the core meanwhile. With the powers P₁ and P₂ of the two beams its energy there is
 
@@ -26,7 +26,7 @@ V(r, t) = -\frac{U_0 p(r)}{4 P} \left[P_1 + P_2 + 2 \langle\cos 2 k_\mathrm{L} z
 
 The lower beam keeps P₁ = P, so that a quarter of the depth stays when P₂ has gone. The program follows 2400 atoms of a thermal cloud on these orbits. From the depth of 200 recoil energies on it solves the 29 coupled amplitudes along the orbit of each atom, for eight quasimomenta of each band. All quasimomenta are filled alike at the start, since the atoms of a deep site have no phase between the sites. The deeper lattice is adiabatic.
 
-The motion across the core sets the best time of the ramp. Of n = 0 <!--v:leak_1-->0.06<!--/v--> percent end beyond 1.6 recoils after 1 ms, <!--v:leak_2-->0.03<!--/v--> percent after 2 ms and <!--v:leak_5-->0.03<!--/v--> percent after 5 ms. On the axis alone a longer ramp would always be the better one.
+The motion across the core sets the best time of the ramp. Of n = 0 <!--v:leak_1-->0.06<!--/v--> percent end beyond 1.6 recoils after 1 ms, <!--v:leak_2-->0.03<!--/v--> percent after 2 ms and <!--v:leak_5-->0.03<!--/v--> percent after 5 ms. On the axis alone a longer ramp would always lower this share.
 
 ## B. The swept pulses
 
@@ -50,7 +50,7 @@ In the apparatus of Fig. 43.3 the axial frequency on the axis is taken as measur
 
 ## D. The uncertainties
 
-The count per atom is S = c P(n ≥ 1) + b, with c the counted share of the excited atoms and b the background. The part a₁ of the N atoms sees the pulses and the part a₂ the pulses far from every line. The relative uncertainty is
+The count per atom is S = c P(n ≥ 1) + b, with c the counted share of the excited atoms and b the background. The pulses act on the part a₁ of the N atoms, and pulses far from every line on the part a₂. The relative uncertainty is
 
 ```math
 \sigma^2 = \frac{1}{(c P)^2} \left[\frac{S(1 - S)}{a_1 N} + \frac{b(1 - b)}{a_2 N}\right] + \frac{1 - S_1}{a_3 S_1 N} + \sigma_c^2 + \left(\frac{0.05 b}{c P}\right)^2. \qquad (\text{A}43.4)

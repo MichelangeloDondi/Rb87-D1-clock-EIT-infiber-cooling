@@ -10,7 +10,7 @@
 
 ## T.3 The Λ system
 
-The atom of EIT has two ground states, |g₁⟩ and |g₂⟩. Its excited state |e⟩ decays at the rate Γ. The branching ratio is b₁ into |g₁⟩ and b₂ into |g₂⟩. In the closed Λ system of the theory and of chapters 1 and 2, b₁ + b₂ = 1. A weak probe of Rabi frequency Ω_p drives |g₁⟩ → |e⟩. A strong control of Rabi frequency Ω_c drives |g₂⟩ → |e⟩. In ⁸⁷Rb the two ground states belong to the hyperfine levels F = 1 and F = 2. They are <!--v:hfs_GHz-->6.83<!--/v--> GHz apart, so each field drives only its own transition. In the frame rotating at the two optical frequencies each ground state stands at the detuning of its field, as |g⟩ does in Eq. (T.1):
+The atom of EIT has two ground states, |g₁⟩ and |g₂⟩. Its excited state |e⟩ decays at the rate Γ. The branching ratio is b₁ into |g₁⟩ and b₂ into |g₂⟩. In the closed Λ system of the theory and of chapters 1 and 2, b₁ + b₂ = 1. A weak probe of Rabi frequency Ω_p drives |g₁⟩ → |e⟩. A strong control of Rabi frequency Ω_c drives |g₂⟩ → |e⟩. In ⁸⁷Rb the two ground states belong to the hyperfine levels F = 1 and F = 2. They are <!--v:hfs_GHz-->6.83<!--/v--> GHz apart, so each field drives only its own transition. In the frame rotating at the two optical frequencies each ground state lies at the detuning of its field, as |g⟩ does in Eq. (T.1):
 
 ```math
 \frac{H_A}{\hbar} = (\Delta + \delta)|g_1\rangle\langle g_1| + \Delta|g_2\rangle\langle g_2| + \frac{\Omega_p}{2}\left(|e\rangle\langle g_1| + |g_1\rangle\langle e|\right) + \frac{\Omega_c}{2}\left(|e\rangle\langle g_2| + |g_2\rangle\langle e|\right), \qquad (T.4)
@@ -18,7 +18,7 @@ The atom of EIT has two ground states, |g₁⟩ and |g₂⟩. Its excited state 
 
 where Δ is the detuning of the control from |g₂⟩ → |e⟩, positive above resonance. The two-photon detuning δ is the detuning of the probe minus that of the control. At δ = 0 the frequency difference of the two fields equals that of the two ground states. The pair of fields is then resonant with the Raman transition |g₁⟩ → |g₂⟩, and the two ground states are degenerate in this frame.
 
-**Discussion.** Each field alone is a two-level drive of Sect. T.2, detuned by Δ. Two things are new. The two fields share the excited state, so the atom can reach |e⟩ along two paths. At δ = 0 the two ground states are degenerate, so any superposition of them is an eigenstate of the uncoupled Hamiltonian.
+**Discussion.** Each field alone is a two-level drive of Sect. T.2, detuned by Δ. Two features are new. The two fields share the excited state, so the atom can reach |e⟩ along two paths. At δ = 0 the two ground states are degenerate, so any superposition of them is an eigenstate of the uncoupled Hamiltonian.
 
 ## T.4 Dark and bright states, and the interference of two paths
 
@@ -136,7 +136,7 @@ the Lorentzian of the narrow resonance, of height S₀ and full width γ₊ at �
 
 *__Fig. T.5. The Fano profile, built from its two resonances.__ At the settings of Table T.1, against the two-photon detuning δ. (a) The modulus of the amplitude (Ω_p/2)²r±/(Δ + δ − λ±) of each dressed state (Eq. T.14) and of their sum A, in units of S₀/2. (b) Their phases, those of −A, which turn from 0 to π across each resonance. (c) The excitation rate S(δ) (Eq. T.13) and its form near the narrow resonance (Eq. T.16). The red sideband (▼) at δ = +ω_z cools, and the blue one (▲) at δ = −ω_z heats (Sect. T.10).*
 
-**Discussion.** The spectrum of Eq. (T.13) is all that the probe can do to an atom held still. At δ = 0 nothing is absorbed. Within γ₊ of δ₊ the spectrum reaches the full strength S₀ of the transition, and elsewhere it is the weak wing S₀(Γ/2Δ)². At the settings of Table T.1 the spectrum is <!--v:red-->1.000<!--/v--> S₀ at +ω_z and <!--v:blue-->3.31 × 10⁻⁵<!--/v--> S₀ at −ω_z.
+**Discussion.** The spectrum of Eq. (T.13) is all that the probe can do to an atom held still. At δ = 0 no light is absorbed. Within γ₊ of δ₊ the spectrum reaches the full strength S₀ of the transition, and elsewhere it is the weak wing S₀(Γ/2Δ)². At the settings of Table T.1 the spectrum is <!--v:red-->1.000<!--/v--> S₀ at +ω_z and <!--v:blue-->3.31 × 10⁻⁵<!--/v--> S₀ at −ω_z.
 
 [Section T.10](cooling_rates.md#t10-cooling-and-heating-rates) shows that the motion samples the spectrum exactly at these two points. The chapters on the D1 line compute the same profile for the full atom, with more resonances. They draw it in the representation of Fig. T.5 ([Sect. T.28](four_paths.md#t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7)).
 

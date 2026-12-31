@@ -3,7 +3,7 @@
     python run.py rates         results/rates.json      the rates at which the light takes a ground sublevel to each other one, in the clock pair and in the stretched pair of the D2 line, the
                                                         latter also in a field along the fiber
     python run.py paths         results/paths.json      atoms at rest with the clock pair of the D2 line, with and without the paths of the probe through F' = 0 and 1, and with the stretched pair
-    python run.py offsets       results/offsets.json    the moving clouds in a field that errs by the same amount in every run and during the whole cooling
+    python run.py offsets       results/offsets.json    the moving clouds with the same error of the field in every run and during the whole cooling
     python run.py mains         results/mains.json      the stretched pairs in a field with an oscillation at 50 Hz, with a random phase and with the cooling synchronized to either half period
     python run.py frequency     results/frequency.json  the stretched pairs in a field that oscillates with one amplitude at other frequencies
     python run.py white         results/white.json      the clouds in a field with a noise of a flat spectral density
@@ -123,7 +123,7 @@ def lattice(names=CLOUDS):
 
 # one atom at rest --------------------------------------------------------------------------------------------------------------------------------
 def rate_matrix(name, tilt_deg=None):
-    """the rates (1/s) between the ground sublevels (core.interference.rates) for the tones of a cloud on the axis, with the field at the angle tilt_deg instead of its own"""
+    """the rates (1/s) between the ground sublevels (core.interference.rates) for the tones of a cloud on the axis, with the field at the angle tilt_deg in place of its own"""
     p, x = CL.problem(name), CL.design(name)
     if tilt_deg is not None:
         x[7] = tilt_deg
@@ -211,6 +211,8 @@ def headline():
 STAGES = dict(rates=rates, paths=paths, offsets=offsets, mains=mains, frequency=frequency, white=white, lattice=lattice, direction=direction, fields=fields, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:                                           # one cloud of a stage: offsets:D2_stretched

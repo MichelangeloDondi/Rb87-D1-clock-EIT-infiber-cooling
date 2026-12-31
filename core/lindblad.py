@@ -25,11 +25,13 @@ import numpy as np
 import scipy.linalg as sla
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
+from scipy.sparse.csgraph import connected_components
 
 SOLVE_TOL = 1e-12          # relative tolerance of each preconditioned GMRES solve
 KRYLOV_DIM = 24            # dimension of the shift-and-invert Krylov space
 KRYLOV_CHECK = 6           # the result is compared with the one from KRYLOV_DIM - KRYLOV_CHECK vectors
 EIGENBASIS_MAX_CONDITION = 1e6     # above this condition number of the eigenvectors of H_eff, the Schur basis is used
+UNLINKED = 1e-14                   # of eigen: the part of the largest element of a matrix below which an element is a rounding error
 BACKWARD_ERROR_MAX = 1e-13         # largest accepted normwise backward error |X - gamma L X - B| / (|B| + |1 - gamma L| |X|) of a solve,
                                    # with |1 - gamma L| estimated as 1 + 2 gamma max|eig(H_eff)|
 STATIONARY_RESIDUAL_MAX = 5e-11    # largest accepted |L rho - lambda rho| / (|L| |rho|) of a stationary state, which is then the exact one
@@ -215,7 +217,7 @@ class Generator:
     def evolve_many(self, rho0, times, per_decade=1, m=KRYLOV_DIM, tol=1e-6):
         """rho(t) at times spanning several decades: one Krylov space for each group of times within a factor 10^(1/per_decade). Where the
         comparison with the smaller space fails, the space of that group is doubled. Where it still fails, the state is propagated in steps
-        from the latest time already computed (march); a larger space does not help there, because the error then comes from spurious Ritz
+        from the latest time already computed (march); a larger space does not reduce the error there, because the error then comes from spurious Ritz
         values of the projected generator, and not from the size of the space"""
         times = np.asarray(times, float)
         out = [None] * len(times)
@@ -291,6 +293,27 @@ class Generator:
         return full
 
 
+def eigen(h):
+    """the eigenvalues of the matrix h, its eigenvectors S (columns) and the inverse of S, or None for S and its inverse where the condition number of S reaches EIGENBASIS_MAX_CONDITION.
+
+    States that h does not link, directly or through others, are diagonalized apart. With the field along the fiber light drives sublevels of even m to sublevels of odd m alone, so that the
+    ground sublevels of even m and the excited ones of odd m form one half of h and the others the second half, each in an eighth of the time of the whole. A link below UNLINKED times the
+    largest element is a rounding error of the diagonalization of the atom"""
+    h = np.asarray(h, complex)
+    count, half = connected_components(sp.csr_matrix(np.abs(h) > UNLINKED * np.abs(h).max()), directed=False)
+    lam, S, Si = np.zeros(len(h), complex), np.zeros_like(h), np.zeros_like(h)
+    for rows in (np.flatnonzero(half == k) for k in range(count)):
+        at = np.ix_(rows, rows)
+        lam[rows], S[at] = np.linalg.eig(h[at])
+        try:
+            Si[at] = np.linalg.inv(S[at])
+        except np.linalg.LinAlgError:
+            return lam, None, None
+    if np.linalg.norm(S) * np.linalg.norm(Si) >= EIGENBASIS_MAX_CONDITION and np.linalg.cond(S) >= EIGENBASIS_MAX_CONDITION:          # the product of the two norms is an upper bound of the condition number
+        return lam, None, None
+    return lam, S, Si
+
+
 class Lindblad(Generator):
     """the generator L for H (d x d), the decay operator K (d x d) and the jump channels.
 
@@ -308,10 +331,9 @@ class Lindblad(Generator):
             Ms = np.array([M for w, M in kernel], complex)
             self.channels.append(([np.asarray(A, complex) for A in As], np.array([w for w, M in kernel], float), Ms, Ms.conj().transpose(0, 2, 1)))
         # the no-jump resolvent is applied in the eigenbasis of H_eff when that basis is well conditioned, and in its Schur basis otherwise
-        lam, S = np.linalg.eig(self.Heff)
-        self.condition = float(np.linalg.cond(S))
-        if self.condition < EIGENBASIS_MAX_CONDITION:
-            self._lam, self._S, self._Si = lam, S, np.linalg.inv(S)
+        lam, S, Si = eigen(self.Heff)
+        if S is not None:
+            self._lam, self._S, self._Si = lam, S, Si
         else:
             T, U = sla.schur(self.Heff, output="complex")
             flip = np.arange(self.d)[::-1]
@@ -450,10 +472,10 @@ class BlockLindblad(Generator):
         self.groups = [(s, q, sorted(g["pairs"]), g["terms"]) for (s, q), g in groups.items()]
         self._eig = []
         for h in self.Heff:
-            lam, S = np.linalg.eig(h)
-            if np.linalg.cond(S) >= EIGENBASIS_MAX_CONDITION:
+            lam, S, Si = eigen(h)
+            if S is None:
                 raise SolverError("an effective Hamiltonian block is not diagonalizable to the required condition")
-            self._eig.append((lam, S, np.linalg.inv(S)))
+            self._eig.append((lam, S, Si))
 
     # the representation --------------------------------------------------------------------------------------------------------------
     def block(self, x, b):

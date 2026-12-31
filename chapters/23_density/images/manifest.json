@@ -5,9 +5,9 @@
  "fig4_depth": {},
  "fig5_radial": {},
  "fig6_light": {
-  "../../24_tolerances/results/pulses.json": "0e41878ef14ce958a883734cc35501a270f6c7a0cffdf1cd977683f1cedd7592",
-  "../../24_tolerances/results/shared.json": "35dcfdd8ad3602faed79590ab4e6696e4d8c45ee3b4333c9a09778ab7f091ec1",
-  "../../24_tolerances/results/single.json": "06d7f92e2e1a150f083d894a61cbf8f2bd6e6738fc13a0f87290c3a7d80fe418"
+  "../../24_tolerances/results/pulses.json": "f074c0136f51ce286a4fd31ae6017521c17623d724f626d415bfb6fa09511e67",
+  "../../24_tolerances/results/shared.json": "1f3136ba8a09b2fe215855155996f6d936a317f4bf5534851b009eb79327efb3",
+  "../../24_tolerances/results/single.json": "b78d50330c1c819e2618b68fd522cc04d52863ddaed4a2a1cdbf1041ccf31c9c"
  },
  "figV1_half": {}
 }

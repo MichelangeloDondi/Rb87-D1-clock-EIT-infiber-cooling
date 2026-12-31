@@ -28,7 +28,7 @@ The rows without a letter in the table are 24 couplings of the tones to the othe
 
 ### F′ = 1 excitation paths
 
-The clock pair |1,−1⟩–|2,+1⟩ is driven through |2′,0⟩ and |1′,0⟩, and the second pair |1,0⟩–|2,+2⟩ through |2′,+1⟩ and |1′,+1⟩. The master equation of this chapter keeps both excited sublevels of each Λ system, with their coherences with its ground sublevels ([Appendix A](APPENDIX.md)). The amplitudes of the two paths therefore add before the rate is taken.
+The clock pair |1,−1⟩–|2,+1⟩ is driven through |2′,0⟩ and |1′,0⟩, and the second pair |1,0⟩–|2,+2⟩ through |2′,+1⟩ and |1′,+1⟩ (Fig. 7.1). The master equation of this chapter keeps both excited sublevels of each Λ system, with their coherences with its ground sublevels ([Appendix A](APPENDIX.md)). The amplitudes of the two paths therefore add before the rate is taken.
 
 At the optimum the control is detuned to the blue by Δ/2π = <!--v:Delta-->45.4<!--/v--> MHz from |2,+1⟩ → |2′,0⟩ and by <!--v:f1_detuning-->862<!--/v--> MHz from |2,+1⟩ → |1′,0⟩. The two-photon couplings through the two sublevels have opposite signs, so that the path through |1′,0⟩ lowers the two-photon coupling of the clock pair by <!--v:coupling_cut-->5.3<!--/v--> percent. The dark state of the path through |2′,0⟩ (Eq. (A2)) is not dark on |1′,0⟩. There its two amplitudes add, and it scatters through |1′,0⟩ at twice the rate of the incoherent treatment ([Appendix B](APPENDIX.md)). At the field of the optimum the two-photon resonance of the second Λ system lies <!--v:second-->82<!--/v--> kHz from that of the clock pair.
 
@@ -108,7 +108,7 @@ Fig. 7.4(c) follows the populations of the ground sublevels to 1 s. In the first
 
 *__Fig. 7.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The panels are those of [Fig. 1.6](../01_three_level/README.md#fano-profile). Panels a to d give the modulus and the phase of each amplitude and of their sum. Panel e gives the excitation spectrum in units of the peak rate S₀ of the probe transition alone. In (e) the spectrum of the second Λ system is drawn in units of its own S₀.*
 
-The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = +36.4 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +5.1 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
+The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = +36.4 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +5.1 kHz, where it is 4.8 × 10⁻⁵ S₀.
 
 The narrow peak lies 0.1 kHz below the red sideband at +299.2 kHz (e). It is γ/2π = 38.5 kHz wide at half maximum, 6.7 × 10⁻³ Γ, and excites the red sideband 834 times more strongly than the blue one. The second Λ system is driven through |2′,+1⟩ and |1′,+1⟩. Its narrow peak lies 0.6 kHz above the red sideband, is 25.9 kHz wide and excites the red sideband 481 times more strongly than the blue one.
 <!-- end fano_text -->
@@ -131,7 +131,7 @@ The residual stays small because the path through F′ = 1 lies <!--v:hfs-->816.
 
 ## Magnetic field
 
-### Magnetic-field robustness
+### Tolerance to the magnetic field
 
 <!-- begin field_text -->
 ![Cooling against the magnetic field](images/fig7_field.png)
@@ -162,7 +162,7 @@ With the tones <!--v:doubling_text-->held at their frequencies, ⟨n⟩ after 10
 
 *__Fig. 7.8. The two optima of the field.__ (a, b) ⟨n⟩ and the population outside the clock pair after 10 ms against the axial field, with every other setting of the optimum near zero field (solid) or at high field (dashed) held. The stars mark the two optima. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of the leak sublevels |1,0⟩, |1,+1⟩ and |2,−1⟩ against time. (e, f) ⟨n⟩ after 10 ms relative to its value at each optimum, against a common change of the powers of the control and the probe and against δ_eff. The gray line marks a rise by 10 percent.*
 
-The two optima differ in what happens to the atoms that leave the clock pair. Two times in three |2′,0⟩ decays out of this pair, into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](../../theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). At +59 mG the narrow resonance of the second Λ system lies near that of the clock system ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). The atoms in |1,0⟩ are cooled where they are.
+The two optima differ in the return of the atoms that leave the clock pair. Two times in three |2′,0⟩ decays out of this pair, into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](../../theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). At +59 mG the narrow resonance of the second Λ system lies near that of the clock system ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). The atoms in |1,0⟩ are cooled where they are.
 
 At +30.0 G the Zeeman energy matches the detuning of the probe and the control,
 
@@ -170,9 +170,9 @@ At +30.0 G the Zeeman energy matches the detuning of the probe and the control,
 \mu_B B/h = 42.0\ \mathrm{MHz}, \qquad \Delta/2\pi = 42.7\ \mathrm{MHz}.
 ```
 
-The tones then lie 13 to 29 MHz from the transitions out of the leak sublevels and 42.7 MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. T.23](../../theory/magnetic_field.md#t23-the-optimum-at-high-field)). At 1 G neither mechanism acts, and with the other settings held ⟨n⟩ is 30 to 31 times its value at the two optima (Fig. 7.8a, b).
+The tones then lie 13 to 29 MHz from the transitions out of the leak sublevels and 42.7 MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The minimum lies near μ_B B = ħΔ, where the probe lies midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. T.23](../../theory/magnetic_field.md#t23-the-optimum-at-high-field)). At 1 G neither mechanism acts, and with the other settings held ⟨n⟩ is 30 to 31 times its value at the two optima (Fig. 7.8a, b).
 
-Near zero field |1,0⟩ holds up to 30 percent of the atoms after 1.2 ms and still 15 percent after 10 ms (Fig. 7.8d). At high field it holds up to 16 percent after 0.13 ms and 0.38 percent after 10 ms, and |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.8c). The search that begins at the optimum at high field of chapter 6, within ±50 G converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³ (Table 7.2). This value is 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms are in the axial ground level. The control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz near zero field.
+Near zero field |1,0⟩ holds up to 30 percent of the atoms after 1.2 ms and still 15 percent after 10 ms (Fig. 7.8d). At high field it holds up to 16 percent after 0.13 ms and 0.38 percent after 10 ms, and |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.8c). The search that begins at the optimum at high field of chapter 6 and covers ±50 G converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³ (Table 7.2). This value is 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms are in the axial ground level. The control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz near zero field.
 
 <details>
 <summary><b>The two optima in numbers (Table 7.2)</b></summary>
@@ -207,7 +207,7 @@ At +30.0 G the Zeeman shifts are 21 MHz per unit of m in the ground state (μ_B 
 
 With the tones held at their frequencies, the axial field at high field may move by −0.61/+0.55 G before ⟨n⟩ after 10 ms rises by 10 percent. Near zero field and with the tones held as well, ⟨n⟩ rises by 10 percent when the field moves by −10/+9 mG. [Magnetic field](#magnetic-field) gives the offsets with tones that follow the field. A field of 1 G across the axis lowers ⟨n⟩ after 10 ms at high field by 9.0 percent. The search varies the field along the axis alone, so this optimum may still improve across it.
 
-The sign of the field matters here as well. With the field reversed to B = −30.0 G and every other setting referred to the shifted transitions, the Zeeman shifts move the tones away from the leak transitions. ⟨n⟩ after 10 ms is then 9.0 × 10⁻¹.
+The sign of the field has an effect here as well. With the field reversed to B = −30.0 G and every other setting referred to the shifted transitions, the Zeeman shifts move the tones away from the leak transitions. ⟨n⟩ after 10 ms is then 9.0 × 10⁻¹.
 
 ⟨n⟩ after 10 ms at high field is averaged over a quasi-static field noise of up to 30 mG rms along the axis or isotropic. This average changes by less than 0.1 percent ([Magnetic field](#magnetic-field)).
 
@@ -217,7 +217,7 @@ At high field the dark state of the clock pair keeps its Fano profile (Fig. 7.10
 
 *__Fig. 7.10. The Fano profile of the dark state at the optimum at high field, built from its resonances.__ The panels are those of Fig. 7.5.*
 
-The profile has the structure of that of Fig. 7.5. The best cancellation lies at ν/2π = +21.7 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = −8.3 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
+The profile has the structure of that of Fig. 7.5. The best cancellation lies at ν/2π = +21.7 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = −8.3 kHz, where it is 4.8 × 10⁻⁵ S₀.
 
 The narrow peak lies 0.3 kHz below the red sideband at +299.2 kHz (e). It is γ/2π = 42.6 kHz wide at half maximum, 7.4 × 10⁻³ Γ, and excites the red sideband 810 times more strongly than the blue one.
 
@@ -235,10 +235,10 @@ The narrow peak lies 0.3 kHz below the red sideband at +299.2 kHz (e). It is γ/
 <!-- end processes_text -->
 
 <!-- begin far -->
-Each tone also drives the sublevels of the other ground hyperfine level, 5.9 to 8.7 GHz from resonance: 24 of the 48 couplings of the tones (Fig. 7.12). The dark state lies mostly in |1,−1⟩, and there these weak couplings act in two ways. They shift it: through them the control and the F = 2 repumper lower |1,−1⟩ by 4.8 kHz, against a narrow resonance 39 kHz wide. The probe must be placed with this shift. And they excite it: with them, the eliminated couplings excite |1,−1⟩ at 53 s⁻¹ in place of 28 s⁻¹. Every photon scattered heats the axial motion and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ in place of 5.17 × 10⁻³. This value is 3.3 percent lower, and the stationary ⟨n⟩ is 7.5 percent lower (`python run.py far`). The model keeps every coupling of every tone.
+Each tone also drives the sublevels of the other ground hyperfine level, 5.9 to 8.7 GHz from resonance: 24 of the 48 couplings of the tones (Fig. 7.12). The dark state lies mostly in |1,−1⟩, which these weak couplings shift and excite. Through them the control and the F = 2 repumper lower |1,−1⟩ by 4.8 kHz, against a narrow resonance 39 kHz wide. The probe must be placed with this shift. With them the eliminated couplings excite |1,−1⟩ at 53 s⁻¹, and without them at 28 s⁻¹. Every photon scattered heats the axial motion and may leave the atom outside the clock pair. In the unchanged tones of the optimum a model without these couplings gives ⟨n⟩ = 5.00 × 10⁻³ after 10 ms, and the model with them 5.17 × 10⁻³. The first value is 3.3 percent lower, and the stationary ⟨n⟩ is 7.5 percent lower (`python run.py far`). The model keeps every coupling of every tone.
 <!-- end far -->
 
-Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−4.9<!--/v--> kHz (Fig. 7.12a). Through the same couplings the tones empty |1,−1⟩ at <!--v:rate_g1-->53<!--/v--> s⁻¹. This is the main component of the dark state. The <!--v:dominant-->F = 1 repumper<!--/v--> gives the largest share of <!--v:rate_dominant-->28<!--/v--> s⁻¹ (Fig. 7.12b). It repumps nothing at the optimum ([Design choices](../../docs/DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.15<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).
+Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−4.9<!--/v--> kHz (Fig. 7.12a). Through the same couplings the tones empty |1,−1⟩ at <!--v:rate_g1-->53<!--/v--> s⁻¹. This is the main component of the dark state. The <!--v:dominant-->F = 1 repumper<!--/v--> gives the largest share of <!--v:rate_dominant-->28<!--/v--> s⁻¹ (Fig. 7.12b). It repumps no atoms at the optimum ([Design choices](../../docs/DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.15<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).
 
 ## Temperature dependence of the optimum
 

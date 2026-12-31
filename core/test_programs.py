@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # inputs outside the ranges of core/inputs.py: the program ends with one line that names the range, without a traceback and before any computation
 ODD = (("simulate.py", "--purity", "-5"), ("simulate.py", "--purity", "abc"), ("simulate.py", "--returned", "2"), ("simulate.py", "--returned", "0"), ("simulate.py", "--atoms", "0"), ("simulate.py", "--atoms", "2.5"),
        ("simulate.py", "--start", "0", "30"), ("simulate.py", "--power", "nan"), ("simulate.py", "--without", "5"), ("simulate.py", "--settings", "[1, 2"), ("simulate.py", "--settings", "[1, 2]"), ("simulate.py", "--aom", "100", "60", "--optimize"),
-       ("simulate.py", "--field", "3"), ("experiment.py", "--atoms", "10"), ("experiment.py", "--heating", "-1"), ("experiment.py", "--purity", "12"))
+       ("simulate.py", "--second-mode", "30"), ("simulate.py", "--second-mode", "1", "--elsewhere"), ("simulate.py", "--field", "3"), ("experiment.py", "--atoms", "10"), ("experiment.py", "--heating", "-1"), ("experiment.py", "--purity", "12"))
 
 
 def refused(options):
@@ -53,7 +53,9 @@ def inner(path):
         f = functions.get(k.value.id) if isinstance(k.value, ast.Name) else None
         if f and k.arg not in named and (len(f.args.args) > len(f.args.defaults) or reads(f)):
             wrong.append(k.arg)
-    return wrong
+    every = {k.arg for k in stages.keywords}                         # and those that another stage names in the command of a process of its own
+    commands = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and ast.unparse(n.func) in ("subprocess.run", "subprocess.Popen") and n.args]
+    return wrong + sorted({e.value for n in commands for e in ast.walk(n.args[0]) if isinstance(e, ast.Constant) and e.value in every} - named - set(wrong))
 
 
 def undefined(path):
@@ -98,6 +100,25 @@ with ThreadPoolExecutor(6) as side_by_side:
 found = {c: inner(os.path.join(ROOT, "chapters", c, "run.py")) for c in sorted(os.listdir(os.path.join(ROOT, "chapters"))) if os.path.exists(os.path.join(ROOT, "chapters", c, "run.py"))}
 report("python run.py without a stage starts no stage that another one calls", not any(found.values()), "%d chapters" % len(found) if not any(found.values()) else str({c: v for c, v in found.items() if v}))
 
+
+def unlisted(path):
+    """the stages of a run.py that its docstring, which --help prints, does not name. INNER holds those that only another stage starts"""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    tree = ast.parse(text)
+    held = {t.id: n.value for n in tree.body if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)}
+    stages = held.get("STAGES")
+    names = [k.arg.rstrip("_") for k in stages.keywords if k.arg] if isinstance(stages, ast.Call) else []
+    named = {e.value for e in getattr(held.get("INNER"), "elts", ())}
+    return [n for n in names if n not in named and re.search(r"\b%s\b" % n, ast.get_docstring(tree)) is None]
+
+
+bare = {c: q for c in found for q in [unlisted(os.path.join(ROOT, "chapters", c, "run.py"))] if q}
+report("the docstring of every run.py names each of its stages", not bare, str(bare) if bare else "%d chapters" % len(found))
+silent = [c for c in found if 'if sys.argv[1:] in (["-h"], ["--help"]):' not in open(os.path.join(ROOT, "chapters", c, "run.py"), encoding="utf-8").read()]
+listed = said(os.path.join("chapters", "02_lattice_motion", "run.py"), "--help")
+report("python run.py --help prints the stages of a chapter and computes nothing", not silent and "python run.py" in listed and "done in" not in listed, ", ".join(silent) or "%d chapters" % len(found))
+
 text = said("minimal.py")
 found = re.search(r"stationary <n> = (\S+), and (\S+) from the code of the study", text)
 report("minimal.py gives the stationary <n> of chapter 1", bool(found) and abs(float(found.group(1)) / float(found.group(2)) - 1) < 2e-3, found.group(0) if found else text)
@@ -108,6 +129,11 @@ found = re.search(r"estimate +<n> = (\S+).*?cloud +<n> = (\S+) \+- (\S+) from", 
 near = found and abs(float(found.group(2)) - row["n_window"]) < 5 * float(found.group(3)) and abs(float(found.group(1)) / row["estimate"] - 1) < 0.02 if "estimate" in row else \
     found and abs(float(found.group(2)) - row["n_window"]) < 5 * float(found.group(3))
 report("simulate.py gives <n> of the stretched pair of chapter 14 with 56 atoms", bool(near), "%s +- %s against %.4f" % (found.group(2), found.group(3), row["n_window"]) if found else text)
+
+one = O.load(os.path.join(ROOT, "chapters", "24_tolerances", "results"), "single.json")["clouds"]["87 D2 clock, EOM"]["ideal"]["estimate"]
+text = said("simulate.py", "--second-mode", "1", "--atoms", "56", "--processes", "4")
+found = re.search(r"estimate +<n> = (\S+).*?cloud +<n> = (\S+) \+- (\S+) from", text, re.S)
+report("simulate.py puts a percent of the light in LP02, which raises <n> of the light for one mode", bool(found) and 1.1 < float(found.group(1)) / one < 2.0 and float(found.group(2)) < 0.06, "estimate %s, cloud %s +- %s, and an estimate of %.3f in one mode" % (*found.groups(), one) if found else text)
 
 text = said("simulate.py", "--tones")
 tones = re.findall(r"^(\S.*?) +([+-][\d.]+) +([\d.e+-]+) +sigma[+-] +(?:forward|backward)$", text, re.M)

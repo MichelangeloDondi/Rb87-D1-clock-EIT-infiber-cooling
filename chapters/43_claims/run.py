@@ -11,6 +11,7 @@
     python run.py tone       results/tone.json      the design with a further tone that shifts the two sublevels of its pair apart, while only the frequency of the probe is set again: the moving cloud and an atom at rest
     python run.py free       results/free.json      the lowest estimate of every other setting while the further tone holds the shift of the pair at zero, and the moving clouds there
     python run.py again      results/again.json     three of these lights on an atom held at three distances from the axis, in core.d1 and in the independent core.product_states
+    python run.py headline   results/headline.json  the uncertainty of the share of the excited atoms with 1e5 atoms, for the map of the chapters
 
 Every part is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 8)."""
 import os
@@ -299,7 +300,7 @@ def scattered():
 
 
 def uncertainty(P1, atoms, counts, background, spread, step=None):
-    """the relative uncertainty of P(n >= 1) from the counting of the atoms and from what the factor and the background may err. With step the factor comes from runs that count this share of the atoms after a step
+    """the relative uncertainty of P(n >= 1) from the counting of the atoms and from the errors of the factor and of the background. With step the factor comes from runs that count this share of the atoms after a step
     of the lattice"""
     a, b = (SHARES if step is None else SHARES_STEP)[:2]
     s = counts * P1 + background
@@ -579,6 +580,8 @@ def headline():
 STAGES = dict(mapping=mapping, held=held_atoms, pulse=pulse, reading=reading, known=known, estimators=estimators, limits=limits, order=order, tone=tone, free=free, again=again, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

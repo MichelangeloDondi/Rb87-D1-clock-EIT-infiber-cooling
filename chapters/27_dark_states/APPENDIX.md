@@ -42,4 +42,4 @@ The control runs along +z with the amplitude 1 and back with the amplitude ρ^1/
 e^{ikz} + \rho^{1/2} e^{i\varphi} e^{-ikz}, \qquad (A4)
 ```
 
-which takes the place of e^{ikz} in the coherent tone. The phase φ at the center of a site advances by 2k times the period of the lattice from one site to the next, 1.36 turns at 780 nm. The atoms are therefore dealt among six phases evenly.
+which takes the place of e^{ikz} in the coherent tone. The phase φ at the center of a site advances by 2k times the period of the lattice from one site to the next, 1.36 turns at 780 nm. The atoms are therefore distributed evenly over six phases.

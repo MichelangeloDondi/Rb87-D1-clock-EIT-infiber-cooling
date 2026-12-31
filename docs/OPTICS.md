@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Design choices](DESIGN.md) · [Four-tone generation](MODULATORS.md) · [Index](INDEX.md)
 
-One laser, one fiber electro-optic modulator (EOM) and a back-reflection through an acousto-optic modulator (AOM) give the four tones of the cooling on the D1 line. This page shows where the residual heat of these optics sits and how far other optics lower it. It uses the model of [chapter 7](../chapters/07_f1_interference/README.md) for one atom on the fiber axis, where ⟨n⟩ after 10 ms is <!--v:op_n7-->5.2 × 10⁻³<!--/v-->. [Chapter 12](../chapters/12_pump_laser/README.md) and [chapter 13](../chapters/13_second_drive/README.md) carry the pump of this page to the moving cloud.
+One laser, one fiber electro-optic modulator (EOM) and a back-reflection through an acousto-optic modulator (AOM) give the four tones of the cooling on the D1 line. This page gives the origin of the residual occupation with these optics and its reduction by other optics. It uses the model of [chapter 7](../chapters/07_f1_interference/README.md) for one atom on the fiber axis, where ⟨n⟩ after 10 ms is <!--v:op_n7-->5.2 × 10⁻³<!--/v-->. [Chapter 12](../chapters/12_pump_laser/README.md) and [chapter 13](../chapters/13_second_drive/README.md) carry the pump of this page to the moving cloud.
 
 ## Residual heating by ground sublevel
 
@@ -10,7 +10,7 @@ One laser, one fiber electro-optic modulator (EOM) and a back-reflection through
 
 *__Fig. 1. Cooling at the optimum of four configurations of the light.__ (a) ⟨n⟩ against time from 200/30 µK for one EOM, with the pump (solid) and without it (dashed). The dotted lines give the stationary values. (b) The same for split beams. (c) The stationary ⟨n⟩ of each optimum split by ground sublevel, as the population of a sublevel times the ⟨n⟩ of its atoms. The vertical bar marks the EIT limit (Γ/4Δ)² at the detuning of each optimum.*
 
-Without a pump most of the heat sits outside the clock pair (Fig. 1c). At the optimum with one EOM <!--v:op_pop1m1-->86<!--/v--> percent of the atoms are in |1,−1⟩, with ⟨n⟩ = <!--v:op_n1m1-->1.4 × 10⁻³<!--/v-->. In the limit Δ ≫ Γ the EIT cooling of a three-level atom reaches ⟨n⟩ ≈ (Γ/4Δ)² [1], here <!--v:op_eit-->9.8 × 10⁻⁴<!--/v-->. The atoms in |1,−1⟩ thus sit <!--v:op_above-->1.41<!--/v--> times above the limit. The other sublevels hold <!--v:op_minor_pop-->14<!--/v--> percent of the atoms and carry <!--v:op_minor_share-->74<!--/v--> percent of ⟨n⟩. The hottest are those in <!--v:op_hot-->|1,+1⟩<!--/v-->, <!--v:op_hot_pop-->1.1<!--/v--> percent of the atoms with <!--v:op_hot_share-->42<!--/v--> percent of ⟨n⟩.
+Without a pump most of the residual occupation is outside the clock pair (Fig. 1c). At the optimum with one EOM <!--v:op_pop1m1-->86<!--/v--> percent of the atoms are in |1,−1⟩, with ⟨n⟩ = <!--v:op_n1m1-->1.4 × 10⁻³<!--/v-->. In the limit Δ ≫ Γ the EIT cooling of a three-level atom reaches ⟨n⟩ ≈ (Γ/4Δ)² [1], here <!--v:op_eit-->9.8 × 10⁻⁴<!--/v-->. The ⟨n⟩ of the atoms in |1,−1⟩ is thus <!--v:op_above-->1.41<!--/v--> times the limit. The other sublevels hold <!--v:op_minor_pop-->14<!--/v--> percent of the atoms and carry <!--v:op_minor_share-->74<!--/v--> percent of ⟨n⟩. Those in <!--v:op_hot-->|1,+1⟩<!--/v--> have the highest mean level. They are <!--v:op_hot_pop-->1.1<!--/v--> percent of the atoms and carry <!--v:op_hot_share-->42<!--/v--> percent of ⟨n⟩.
 
 ## Dark-state pump on F = 1 → F′ = 1
 
@@ -67,7 +67,7 @@ Every configuration is searched over the seven settings of chapter 7, and those 
 
 ## Cooling at each optimum
 
-The pump lowers ⟨n⟩ after 10 ms by a factor of <!--v:op_gain_present-->3.0<!--/v--> with one EOM and of <!--v:op_gain_split-->3.5<!--/v--> with split beams (Fig. 1a, b). Without the pump the split beams gain only <!--v:op_split_gain-->6.5<!--/v--> percent over one EOM. The pump therefore matters far more than the separation of the beams.
+The pump lowers ⟨n⟩ after 10 ms by a factor of <!--v:op_gain_present-->3.0<!--/v--> with one EOM and of <!--v:op_gain_split-->3.5<!--/v--> with split beams (Fig. 1a, b). Without the pump ⟨n⟩ of the split beams is only <!--v:op_split_gain-->6.5<!--/v--> percent lower than that of one EOM. The pump therefore has a much larger effect than the separation of the beams.
 
 The other settings rely on the pump. Switched off at its optimum, it leaves ⟨n⟩ = <!--v:op_zero_present-->9.0 × 10⁻³<!--/v--> with one EOM, above the optimum without the pump. A search started again from each optimum ends where it began in <!--v:op_restart_same-->3<!--/v--> of the 4 configurations. In the fourth it moves f_A by 3 MHz and lowers ⟨n⟩ by <!--v:op_restart_gain-->0.02<!--/v--> percent.
 
@@ -77,7 +77,7 @@ The other settings rely on the pump. Switched off at its optimum, it leaves ⟨n
 
 *__Fig. 4. Tolerances of the four optima.__ The change of ⟨n⟩ after 10 ms when one setting changes and the others are held: (a) the radio-frequency power of the EOM, (b) the power of the pump and (c) its frequency.*
 
-With one EOM the settings are forgiving (Fig. 4). An error of 10 percent of the radio-frequency power raises ⟨n⟩ by at most <!--v:op_rf_pp-->0.8<!--/v--> percent with the pump. The power of the pump within ±30 percent changes it by at most <!--v:op_tol_pump_power-->0.9<!--/v--> percent and its frequency within ±1 MHz by <!--v:op_tol_pump_freq-->0.3<!--/v--> percent. The split beams with the pump lose <!--v:op_rf_spp-->29.4<!--/v--> percent at the same error of the radio-frequency power, since the carrier of their EOM then returns. Keeping more lines of the EOM changes ⟨n⟩ by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent.
+With one EOM ⟨n⟩ depends little on the settings (Fig. 4). An error of 10 percent of the radio-frequency power raises ⟨n⟩ by at most <!--v:op_rf_pp-->0.8<!--/v--> percent with the pump. The power of the pump within ±30 percent changes it by at most <!--v:op_tol_pump_power-->0.9<!--/v--> percent and its frequency within ±1 MHz by <!--v:op_tol_pump_freq-->0.3<!--/v--> percent. With the split beams and the pump ⟨n⟩ rises by <!--v:op_rf_spp-->29.4<!--/v--> percent at the same error of the radio-frequency power, since the carrier of their EOM then returns. Keeping more lines of the EOM changes ⟨n⟩ by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent.
 
 ## Axial field
 

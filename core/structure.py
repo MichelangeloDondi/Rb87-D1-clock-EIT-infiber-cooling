@@ -94,9 +94,11 @@ def hyperfine_polarizability(F, wavelength_nm=None):
     return ground_shift.scalar(F, config.TRAP_WAVELENGTH_NM if wavelength_nm is None else wavelength_nm)
 
 
-def stark_operator(level, depth_MHz):
-    """H_Stark in the product basis, MHz, for the ground-state depth U = depth_MHz at the atom"""
-    A = config.LATTICE_CIRCULAR
+def stark_operator(level, depth_MHz, circular=None):
+    """H_Stark in the product basis, MHz, for the ground-state depth U = depth_MHz at the atom and the circular part of the lattice light, that of config.py if none is given"""
+    if not depth_MHz:                                              # without the lattice light nothing depends on its polarization
+        return np.zeros((N_STATES, N_STATES))
+    A = config.LATTICE_CIRCULAR if circular is None else circular
     if level == "5S1/2":
         from . import ground_shift
         return -depth_MHz * ground_shift.operator(config.TRAP_WAVELENGTH_NM, A)
@@ -105,15 +107,15 @@ def stark_operator(level, depth_MHz):
     return H - A * depth_MHz / alpha.S * polarizability.vector("5p1/2") * 2 * JZ if A else H
 
 
-def hamiltonian(level, B_G, depth_MHz=0.0):
+def hamiltonian(level, B_G, depth_MHz=0.0, circular=None):
     """the 8 x 8 Hamiltonian of 5S1/2 or 5P1/2 in the product basis, MHz"""
     p = k.LEVELS[level]
-    return p["A_MHz"] * IJ + k.MU_B_MHZ_PER_G * B_G * (p["g_J"] * JZ + k.G_I * IZ) + stark_operator(level, depth_MHz)
+    return p["A_MHz"] * IJ + k.MU_B_MHZ_PER_G * B_G * (p["g_J"] * JZ + k.G_I * IZ) + stark_operator(level, depth_MHz, circular)
 
 
-def eigenstates(level, B_G, depth_MHz=0.0):
+def eigenstates(level, B_G, depth_MHz=0.0, circular=None):
     """(energies in MHz, eigenvectors as columns in the product basis, purities), all in the order of STATES"""
-    Hm = hamiltonian(level, B_G, depth_MHz)
+    Hm = hamiltonian(level, B_G, depth_MHz, circular)
     off_block = np.abs(Hm[M_TOTAL[:, None] != M_TOTAL[None, :]])
     assert off_block.max(initial=0.0) < 1e-12, "a term mixes m: the block diagonalization no longer applies"
     w, v = np.zeros(N_STATES), np.zeros((N_STATES, N_STATES))
@@ -296,11 +298,11 @@ def absorption(B_G, depth_MHz=0.0):
     return {q: ve.T @ DQ[q] @ vg for q in (-1, 0, 1)}
 
 
-def clock_field(depth_MHz=0.0):
+def clock_field(depth_MHz=0.0, circular=None):
     """the field (G) at which the frequency of the clock pair |1,-1> - |2,+1> is stationary in B (its linear Zeeman shift vanishes)"""
     i1, i2 = STATES.index(CLOCK_PAIR[0]), STATES.index(CLOCK_PAIR[1])
 
     def slope(B, h=1e-4):
-        f = lambda b: (lambda e: e[i2] - e[i1])(eigenstates("5S1/2", b, depth_MHz)[0])
+        f = lambda b: (lambda e: e[i2] - e[i1])(eigenstates("5S1/2", b, depth_MHz, circular)[0])
         return (f(B + h) - f(B - h)) / (2 * h)
     return brentq(slope, 0.05 if SHIFT else 1.0, 6.0, xtol=1e-12)          # 0.36 G for 85Rb and 3.23 G for 87Rb

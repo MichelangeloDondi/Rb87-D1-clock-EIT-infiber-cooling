@@ -2,13 +2,13 @@
 
 \chapter{Optical pumping with an additional laser}\label{chapters:12_pump_laser}
 
-In the cloud of \hyperref[chapters:10_trajectories]{chapter 10} some of the atoms decay into $|1,0\rangle$ and $|1,+1\rangle$ in place of $|1,-1\rangle$. The second $\Lambda$ system then cools the atoms in $|1,0\rangle$ where they are. It does so only within a few tens of milligauss around 55~mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves $|1,-1\rangle$ dark can take the place of the second $\Lambda$ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780~nm is the long-term design of the study.
+In the cloud of \hyperref[chapters:10_trajectories]{chapter 10} some of the atoms decay into $|1,0\rangle$ and $|1,+1\rangle$ outside the clock pair. The second $\Lambda$ system then cools the atoms in $|1,0\rangle$. It does so only within a few tens of milligauss around 55~mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves $|1,-1\rangle$ dark can take the place of the second $\Lambda$ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780~nm is the long-term design of the study.
 
 \section{Transition and dark state of the pump}\label{chapters:12_pump_laser:transition-and-dark-state-of-the-pump}
 
 The pump is $\sigma^{-}$ light on $F = 1 \to F' = 1$. It drives $|1,0\rangle \to |1',-1\rangle$ and $|1,+1\rangle \to |1',0\rangle$. From $|1,-1\rangle$ it has no transition to $F' = 1$, since $m' = -2$ does not exist there. It reaches $F' = 2$ alone, far from resonance (\hyperref[docs:optics:dark-state-pump-on-f--1--f--1]{optics on the axis}). The laser may drive either line, whichever line cools.
 
-The two pumps differ in how dark $|1,-1\rangle$ stays and in where they send the atoms. The D1 pump excites $|1,-1\rangle$ $1.3\times10^{4}$ times less than $|1,0\rangle$, and the D2 pump $1.1\times10^{3}$ times less. The smaller hyperfine interval of $5P_{3}/_{2}$ and its tensor light shift make the difference. An atom leaves $|1,0\rangle$ and $|1,+1\rangle$ after 1.1 photons of the D1 pump on average, and 91~percent of the atoms then sit in $F = 2$, from where the repumpers and the control return them. The D2 pump brings the atoms home more directly. After 2.3 photons it leaves 61~percent of them in $|1,-1\rangle$ (\hyperref[chapters:12_pump_laser_appendix]{Appendix}).
+The two pumps differ in how dark $|1,-1\rangle$ stays and in where they send the atoms. The D1 pump excites $|1,-1\rangle$ $1.3\times10^{4}$ times less than $|1,0\rangle$, and the D2 pump $1.1\times10^{3}$ times less. The smaller hyperfine interval of $5P_{3}/_{2}$ and its tensor light shift cause this difference. An atom leaves $|1,0\rangle$ and $|1,+1\rangle$ after 1.1 photons of the D1 pump on average, and 91~percent of the atoms are then in $F = 2$, from where the repumpers and the control return them. The D2 pump returns the atoms more directly. After 2.3 photons it leaves 61~percent of them in $|1,-1\rangle$ (\hyperref[chapters:12_pump_laser_appendix]{Appendix}).
 
 \section{One frequency across the core}\label{chapters:12_pump_laser:one-frequency-across-the-core}
 
@@ -30,7 +30,7 @@ Fig.~\ref{fig:12.2} maps $\langle n\rangle$ against the power of the pump at two
   \caption{\pagefig{12.2}{fig:12.2}\textbf{The cloud with the pump.} $\langle n\rangle$ averaged between 7 and 10~ms against the rate at which the pump would excite $|1,0\rangle$ on resonance on the axis. (a) The D1 line near zero field. (b) The D1 line at the clock field. (c) The D2 line at the clock field. The gray band is the cloud without the pump at the same field, with its standard error.}
 \end{figure}
 
-At the clock field the cloud without a pump is hot. The second $\Lambda$ system is far from two-photon resonance, and the probe heats the atoms in $|1,0\rangle$ until they leave it. The pump takes them out before. On the D1 line a rate of about $10^{5}$ $s^{-1}$ suffices, and the line of the pump and its detuning matter little. On the D2 line $\langle n\rangle$ is lowest near $3\times10^{5}$ $s^{-1}$ with the pump on the same line and falls up to $10^{6}$ $s^{-1}$ with that on the D1 line. The pump on the D2 line is the better one at the lower rates, since it returns more of its atoms to $|1,-1\rangle$ at once.
+At the clock field the cloud without a pump has a high $\langle n\rangle$. The second $\Lambda$ system is far from two-photon resonance, and the probe heats the atoms in $|1,0\rangle$ until they leave it. The pump takes them out before. On the D1 line a rate of about $10^{5}$ $s^{-1}$ suffices, and the line of the pump and its detuning have little effect. On the D2 line $\langle n\rangle$ is lowest near $3\times10^{5}$ $s^{-1}$ with the pump on the same line and falls up to $10^{6}$ $s^{-1}$ with that on the D1 line. The pump on the D2 line gives the lower $\langle n\rangle$ at the lower rates, since it returns more of its atoms to $|1,-1\rangle$ at once.
 
 \section{The cloud with the pump}\label{chapters:12_pump_laser:the-cloud-with-the-pump}
 
@@ -64,7 +64,7 @@ pump: power & none & 22 pW & 0.5 nW & none & 0.3 nW \\
 \end{table}
 
 
-On the D1 line the pump changes $\langle n\rangle$ near zero field by $-7$ $\pm$ 5~percent only. At the clock field it lowers $\langle n\rangle$ by a factor of 6.1, to (2.10 $\pm$ 0.09) $\times$ $10^{-2}$, against a cloud without it at the settings of the field near zero. That is close to the (1.73 $\pm$ 0.08) $\times$ $10^{-2}$ without a pump near zero field, and 97~percent of the atoms end in $|1,-1\rangle$. On the D2 line the pump lowers $\langle n\rangle$ by a factor of 2.2, from (5.41 $\pm$ 0.31) $\times$ $10^{-2}$ at 30~G without it to (2.42 $\pm$ 0.11) $\times$ $10^{-2}$ at the clock field. The losses fall from 5.4 to 3.1~percent, and the atoms in $|1,-1\rangle$ are colder as well (Fig.~\ref{fig:12.4}$d$). At these settings the D2 line stays 1.2 times above the D1 line, against 3.1 times without a pump. Settings optimized alike turn this order around (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}).
+On the D1 line the pump changes $\langle n\rangle$ near zero field by $-7$ $\pm$ 5~percent only. At the clock field it lowers $\langle n\rangle$ by a factor of 6.1, to (2.10 $\pm$ 0.09) $\times$ $10^{-2}$, against a cloud without it at the settings of the field near zero. That is close to the (1.73 $\pm$ 0.08) $\times$ $10^{-2}$ without a pump near zero field, and 97~percent of the atoms end in $|1,-1\rangle$. On the D2 line the pump lowers $\langle n\rangle$ by a factor of 2.2, from (5.41 $\pm$ 0.31) $\times$ $10^{-2}$ at 30~G without it to (2.42 $\pm$ 0.11) $\times$ $10^{-2}$ at the clock field. The losses fall from 5.4 to 3.1~percent, and the atoms in $|1,-1\rangle$ have a lower $\langle n\rangle$ as well (Fig.~\ref{fig:12.4}$d$). At these settings the D2 line stays 1.2 times above the D1 line, against 3.1 times without a pump. Settings optimized alike reverse this order (\hyperref[chapters:14_polarization:optimized-light-at-each-purity]{chapter 14}).
 
 \begin{figure}[tbp]
   \centering
@@ -74,7 +74,7 @@ On the D1 line the pump changes $\langle n\rangle$ near zero field by $-7$ $\pm$
 
 \section{The magnetic field}\label{chapters:12_pump_laser:the-magnetic-field}
 
-Without the pump the field must sit at the one value where the second $\Lambda$ system cools. With it the field along the fiber hardly matters on the D1 line (Fig.~\ref{fig:12.5}). The \hyperref[docs:optics:axial-field]{optics page} finds the same for one atom on the axis.
+Without the pump the field must have the one value at which the second $\Lambda$ system cools. With it the field along the fiber has little effect on the D1 line (Fig.~\ref{fig:12.5}). The \hyperref[docs:optics:axial-field]{optics page} gives the same for one atom on the axis.
 
 \begin{figure}[tbp]
   \centering
@@ -86,13 +86,13 @@ On the D1 line the cloud without the pump, at the settings of the field near zer
 
 On the D2 line this holds from about 0.5~G on. Below, the tensor light shift mixes the excited sublevels, and the tones excite $|1,-1\rangle$ more (\hyperref[chapters:11_d2_line:the-moving-cloud]{chapter 11}). The highest $\langle n\rangle$ with the pump is 0.15 at 0.2~G.
 
-The pump therefore relaxes the demand on the field from some ten milligauss to a gauss along the fiber. A stray field of 50~mG across it tilts the total field by 0.9$^\circ$, against 40$^\circ$ near zero field. Coils that give the clock field and cancel the one across the fiber can then replace a shield (\hyperref[chapters:13_second_drive:tolerance-to-the-field]{tolerances}).
+The pump therefore relaxes the tolerance of the field from some ten milligauss to a gauss. A stray field of 50~mG across it tilts the total field by 0.9$^\circ$, against 40$^\circ$ near zero field. Coils that give the clock field and cancel the one across the fiber can then replace a shield (\hyperref[chapters:13_second_drive:tolerance-to-the-field]{tolerances}).
 
 \section{Residual heat in the pumped cloud}\label{chapters:12_pump_laser:residual-heat-in-the-pumped-cloud}
 
-The pumped cloud does not cool below the optimum near zero field. On the D1 line its atoms in $|1,-1\rangle$ carry 76~percent of $\langle n\rangle$, against 44~percent in the other cloud (Fig.~\ref{fig:12.4}$b$). They sit at $1.6\times10^{-2}$ quanta, against $8.9\times10^{-3}$.
+The pumped cloud does not cool below the optimum near zero field. On the D1 line its atoms in $|1,-1\rangle$ carry 76~percent of $\langle n\rangle$, against 44~percent in the other cloud (Fig.~\ref{fig:12.4}$b$). Their occupation is $1.6\times10^{-2}$, compared with $8.9\times10^{-3}$.
 
-The first reason is the way through $|1,0\rangle$. The photons on the blue sideband add a quantum, so that the atoms that leave $|1,-1\rangle$ are hotter than those that stay. Near zero field the second $\Lambda$ system cools them in $|1,0\rangle$, to $3.7\times10^{-2}$ quanta. The pump returns them as they come, at 0.39 quanta, and $|1,-1\rangle$ cools them again.
+The first reason is the path through $|1,0\rangle$. The photons on the blue sideband add a quantum, so that the atoms that leave $|1,-1\rangle$ have a higher $\langle n\rangle$ than those that stay. Near zero field the second $\Lambda$ system cools them there, to $3.7\times10^{-2}$ quanta. The pump returns them with 0.39 quanta on average, and $|1,-1\rangle$ cools them again.
 
 The second reason is the distance from the axis (Fig.~\ref{fig:12.6}). The narrow resonance meets the red sideband only 6.7~$\mu$m from the axis at the settings of chapter 10. At 15~$\mu$m it lies 95~kHz below the sideband and is 8~kHz wide. The atoms that cross this region are cooled less, with the pump as without it.
 
@@ -102,11 +102,11 @@ The second reason is the distance from the axis (Fig.~\ref{fig:12.6}). The narro
   \caption{\pagefig{12.6}{fig:12.6}\textbf{The cooling across the core.} (a) $\langle n\rangle$ after 10~ms of the atoms in $|1,-1\rangle$ against their distance from the axis at that time. The scatter between neighboring points is that of the trajectories. (b) The position of the narrow resonance relative to the red sideband of an atom at each distance, with its width, on the D1 line.}
 \end{figure}
 
-The reach of the pump is not the limit (Fig.~\ref{fig:12.3}). A pump that is resonant at every distance from the axis stands for one with many frequencies. It gives (2.31 $\pm$ 0.08) $\times$ $10^{-2}$ on the D1 line, no better than one frequency. From an even start over the eight ground sublevels the pump also prepares $|1,-1\rangle$ while the other tones cool.
+The range of the pump across the core does not limit $\langle n\rangle$ (Fig.~\ref{fig:12.3}). A pump that is resonant at every distance from the axis stands for one with many frequencies. It gives (2.31 $\pm$ 0.08) $\times$ $10^{-2}$ on the D1 line, no lower than with one frequency. From an even start over the eight ground sublevels the pump also prepares $|1,-1\rangle$ while the other tones cool.
 
 \section{Omitted effects}\label{chapters:12_pump_laser:omitted-effects}
 
-Every tone is purely $\sigma^{+}$ or $\sigma^{-}$. A $\sigma^{+}$ component of the pump drives $|1,-1\rangle \to |1',0\rangle$ on resonance and heats the atoms that were cold. For one atom on the axis the \hyperref[docs:optics:polarization-purity-at-10-db]{optics page} gives the effect of an extinction ratio of 10~dB. \hyperref[chapters:14_polarization]{Chapter 14} follows the cloud with impure light and chooses the power of the pump for it.
+Every tone is purely $\sigma^{+}$ or $\sigma^{-}$. A $\sigma^{+}$ component of the pump drives $|1,-1\rangle \to |1',0\rangle$ on resonance and heats the cooled atoms. For one atom on the axis the \hyperref[docs:optics:polarization-purity-at-10-db]{optics page} gives the effect of an extinction ratio of 10~dB. \hyperref[chapters:14_polarization]{Chapter 14} follows the cloud with impure light and chooses the power of the pump for it.
 
 A pump that enters with the control returns through the acousto-optic modulator as $\sigma^{+}$ light, shifted by $f_A$. On the cooling line it would then excite $|1,-1\rangle$ at 0.48~$s^{-1}$ on the D1 line and at 82~$s^{-1}$ on the D2 line. The clouds of this chapter leave this light out, as for a laser that enters from the far end of the fiber and does not come back. \hyperref[chapters:13_second_drive]{Chapter 13} keeps the returned lines of its pump.
 

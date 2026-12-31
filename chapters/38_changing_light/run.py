@@ -5,11 +5,10 @@
     python run.py clouds     results/clouds.json    the moving clouds in both kinds of light, with the same atoms
     python run.py frozen     results/frozen.json    the estimate of each ramp with one coordinate held at its end, and with the ramp of this coordinate alone
     python run.py held       results/held.json      the estimate against the time with the light of the start of the ramp held, with that of its end held, with the ramp and in the best constant light
-    python run.py lab        results/lab.json       the ramps of a few knobs of the laboratory, first of the frequency of the laser alone (a chirp) and of the power of the probe alone: searches and clouds
-    python run.py robust     results/robust.json    the estimate in constant and in changing light with errors of 5 percent in every power and of 10 mG in the field, drawn at random
-    python run.py servo      results/servo.json     the estimate against a constant error of each knob, which gives the stability that it needs
+    python run.py lab        results/lab.json       the ramps of a few parameters of the laboratory, first of the frequency of the laser alone (a chirp) and of the power of the probe alone: searches and clouds
+    python run.py servo      results/servo.json     the estimate against a constant error of each parameter, which gives the stability that it needs
     python run.py shared     results/shared.json    both kinds of light with several atoms in each site, for the settings of the searches and for settings searched with the collisions of a cloud of 1e4 atoms
-    python run.py design     results/design.json    the clock pair in the light of one EOM with the constant light of this chapter: the frequencies and depths of its modulators, and the estimate with a field that errs, less returned light
+    python run.py design     results/design.json    the clock pair in the light of one EOM with the constant light of this chapter: the frequencies and depths of its modulators, and the estimate with an error of the field, less returned light
                                                     and impure light, beside the settings of chapter 13
     python run.py aom        results/aom.json       the same with the AOM at other frequencies, its other settings searched again at each of them, in pure light and at 10 dB
     python run.py headline   results/headline.json  the stretched pair of the D2 line with its program, for the first page
@@ -257,10 +256,10 @@ def held(only=""):
         print(case, start, name, np.round(n, 4).tolist(), flush=True)
 
 
-# ramps of a few knobs ------------------------------------------------------------------------------------------------------------------------------------
+# ramps of a few parameters ------------------------------------------------------------------------------------------------------------------------------------
 AGAIN_STARTS = os.environ.get("AGAIN_STARTS", "default").split(",")          # of the stage again for a case that the stage search has not treated
 LAB_STARTS = os.environ.get("LAB_STARTS", "default").split(",")
-KNOBS_LAB = {"laser": (0, 2), "probe power": (1, 2), "laser and probe": (0, 1, 2), "laser, probe and control": (0, 1, 2, 5), "powers of probe and pumps": (1, 2, 3, 4)}          # which of core.ramps.LAB move. The frequency of the probe follows the light shifts in each
+PARAMETERS_LAB = {"laser": (0, 2), "probe power": (1, 2), "laser and probe": (0, 1, 2), "laser, probe and control": (0, 1, 2, 5), "powers of probe and pumps": (1, 2, 3, 4)}          # which of core.ramps.LAB move. The frequency of the probe follows the light shifts in each
 
 
 def _lab_cloud(args):
@@ -274,8 +273,8 @@ def _lab_cloud(args):
 
 
 def lab(only=""):
-    """programs that move a few knobs of the laboratory, with every setting of the light at the end free. Each search follows the gradient from the lowest of these starts: the ramp of every setting with its other knobs
-    left out, constant light, and the programs with fewer knobs found before"""
+    """programs that move a few parameters of the laboratory, with every setting of the light at the end free. Each search follows the gradient from the lowest of these starts: the ramp of every setting with its other parameters
+    left out, constant light, and the programs with fewer parameters found before"""
     from core.search import descent
     found, jobs = O.load(RESULTS, "searches.json"), []
     with Pool(WORKERS) as pool:
@@ -286,7 +285,7 @@ def lab(only=""):
                 scheme, line, _, _ = CASES[case]
                 p, s, c = R.problem(scheme, line), found[case][start]["ramp"], F.Condition(start)
                 x0, n, K = np.array(s["x"]), len(p.names), len(R.LAB)
-                a, b = (p.settings(x0 + f * np.array(s["a"])).fixed for f in (1.0, 0.0))          # the knobs of the ramp of every setting at its start
+                a, b = (p.settings(x0 + f * np.array(s["a"])).fixed for f in (1.0, 0.0))          # the parameters of the ramp of every setting at its start
                 y0 = np.array([a[0].f_MHz - b[0].f_MHz, 2 * np.log(a[1].rabi0_MHz / b[1].rabi0_MHz), 1e3 * ((a[1].f_MHz - b[1].f_MHz) - (a[0].f_MHz - b[0].f_MHz)), 2 * np.log(a[2].rabi0_MHz / b[2].rabi0_MHz),
                                2 * np.log(a[3].rabi0_MHz / b[3].rabi0_MHz), 2 * np.log(a[0].rabi0_MHz / b[0].rabi0_MHz)])
                 lower, upper = bounds(case)
@@ -294,7 +293,7 @@ def lab(only=""):
                 top = np.concatenate([upper, [q[2] for q in R.LAB], [R.TAU[1]]])
                 step = np.concatenate([p.steps, R.LAB_STEPS, [0.15]])
                 before = []
-                for name, moved in KNOBS_LAB.items():
+                for name, moved in PARAMETERS_LAB.items():
                     use = list(range(n)) + [n + k for k in moved] + [n + K]
                     mask = np.isin(np.arange(K), moved)
                     starts = [np.concatenate([x0, np.where(mask, y0, 0.0), [np.log10(s["tau_ms"])]]), np.concatenate([found[case][start]["constant"]["x"], np.zeros(K), [0.0]])]
@@ -316,7 +315,7 @@ def lab(only=""):
                     q = keep.unit(UNITS, "lab_%s_%s_%s" % (case.replace(" ", "_"), start, name.replace(" ", "_").replace(",", "")), [starts, use, "second rule"], compute)
                     before.append((moved, np.concatenate([q["x"], q["y"], [np.log10(q["tau_ms"])]])))
                     store("lab.json", {case: {"%s, %s" % (start, name): q}})
-                    print("%s, %s, %s: %.5f (every setting %.5f, constant %.5f), %.0f s" % (case, start, name, q["n"], s["n"], found[case][start]["constant"]["n"], time.time() - t), "knobs", np.round(q["y"], 3).tolist(), "tau %.2f ms" % q["tau_ms"],
+                    print("%s, %s, %s: %.5f (every setting %.5f, constant %.5f), %.0f s" % (case, start, name, q["n"], s["n"], found[case][start]["constant"]["n"], time.time() - t), "parameters", np.round(q["y"], 3).tolist(), "tau %.2f ms" % q["tau_ms"],
                           "the starts", np.round(q["starts"], 5).tolist(), flush=True)
                     jobs += [((case, start, name), ("labcloud_%s_%s_%s_%d" % (case.replace(" ", "_"), start, name.replace(" ", "_").replace(",", ""), k), (case, start, q["x"], q["y"], q["tau_ms"], k))) for k in range(clouds_of(case, start))]
         got = pool.map(_lab_cloud, [j for _, j in jobs], chunksize=1)
@@ -328,45 +327,10 @@ def lab(only=""):
     O.save(RESULTS, "lab.json", out)
 
 
-# errors in both kinds of light ---------------------------------------------------------------------------------------------------------------------------
-DRAWS = 48
-
-
-def _with_errors(job):
-    """the estimates in constant light and with the ramp for the job (case, start, constant settings, ramp (x, a, tau), factors of the powers, error of the field in G)"""
-    case, start, still, (x, a, tau), powers, field = job
-    scheme, line, _, _ = CASES[case]
-    p, out = F.FreeProblem(scheme, line, field_error_G=field, powers=powers), []
-    for y, ramp in ((still, R.Ramp()), (x, R.Ramp(np.array(a), tau_ms=tau))):
-        try:
-            out.append(min(R.mean(p, np.array(y), ramp, start, **F.COARSE), 5.0))
-        except (ValueError, np.linalg.LinAlgError):
-            out.append(None)
-    return out
-
-
-def robust(only=""):
-    from scipy.stats import norm, qmc
-    found, u = O.load(RESULTS, "searches.json"), norm.ppf(qmc.Sobol(5, seed=38).random_base2(6)[:DRAWS])
-    with Pool(WORKERS) as pool:
-        for case, rows in found.items():
-            for start, row in rows.items():
-                if not case.startswith(only) or CASES[case][0] in R.LASER:
-                    continue
-                names = ["control", "probe"] + [q.name for q in CASES[case][0].pumps]
-                draws = [({n: float(1 + 0.05 * v) for n, v in zip(names, q)}, 0.01 * float(q[4])) for q in u]
-                s = row["ramp"]
-                jobs = [(case, start, row["constant"]["x"], (s["x"], s["a"], s["tau_ms"])) + q for q in [({}, 0.0)] + draws]
-                n = keep.unit(UNITS, "robust_%s_%s" % (case.replace(" ", "_"), start), [jobs], lambda: pool.map(_with_errors, jobs, chunksize=1))
-                both = np.array([q for q in n[1:] if None not in q])
-                store("robust.json", {case: {start: dict(exact=n[0], draws=draws, n=n[1:])}})
-                print("%s, %s: exact %.5f and %.5f, medians with errors %.5f and %.5f, 84 percent below %.5f and %.5f, the ramp is colder in %d of %d" % ((case, start) + tuple(n[0]) + tuple(np.median(both, axis=0)) + tuple(np.quantile(both, 0.84, axis=0)) + (np.sum(both[:, 1] < both[:, 0]), len(both))), flush=True)
-
-
-# the error of each knob ----------------------------------------------------------------------------------------------------------------------------------
-# each knob with the offsets at which the estimate is taken: "laser" moves every resonant tone (MHz) and "split" the probe against the control or the two Raman beams (kHz). The powers are those of the tones in the order control, probe, dark-state pump, F = 2 repumper, and for the pulses the Raman beams (their product
+# the error of each parameter ----------------------------------------------------------------------------------------------------------------------------------
+# each parameter with the offsets at which the estimate is taken: "laser" moves every resonant tone (MHz) and "split" the probe against the control or the two Raman beams (kHz). The powers are those of the tones in the order control, probe, dark-state pump, F = 2 repumper, and for the pulses the Raman beams (their product
 # gives the Rabi frequency) and the two powers of the pumping light. "all" is the power of one laser that makes every tone
-KNOBS = {"lattice": (-0.04, -0.02, 0.02, 0.04), "all": (-0.10, -0.05, 0.05, 0.10), "first": (-0.10, -0.05, 0.05, 0.10), "second": (-0.10, -0.05, 0.05, 0.10), "third": (-0.20, -0.10, 0.10, 0.20),
+PARAMETERS = {"lattice": (-0.04, -0.02, 0.02, 0.04), "all": (-0.10, -0.05, 0.05, 0.10), "first": (-0.10, -0.05, 0.05, 0.10), "second": (-0.10, -0.05, 0.05, 0.10), "third": (-0.20, -0.10, 0.10, 0.20),
          "fourth": (-0.10, -0.05, 0.05, 0.10), "field": (-20.0, -10.0, 10.0, 20.0), "laser": (-5.0, -2.0, 2.0, 5.0), "split": (-20.0, -10.0, -5.0, 5.0, 10.0, 20.0)}
 ORDER = ("first", "second", "third", "fourth")
 
@@ -382,27 +346,27 @@ def chapter_37():
 
 
 def servo():
-    """the estimates of chapter 37 at 20 dB with one knob off at a time, each in a process of its own, which sets the lattice before core loads"""
+    """the estimates of chapter 37 at 20 dB with one parameter off at a time, each in a process of its own, which sets the lattice before core loads"""
     best = chapter_37()
     exact = dict(dB=20.0, phase_deg=0.0, lattice=1.0, radius_um=best.config.MODE_RADIUS_UM, T_uK=200.0, field_mG=0.0, powers=[1.0] * 4, phase_dB=-300.0, depth_dB=-300.0, shake_dB=-300.0, background=0.0)
 
-    def off(knob, v):
+    def off(parameter, v):
         q = dict(exact, powers=list(exact["powers"]))
-        if knob in ("field", "laser", "split"):
-            q[{"field": "field_mG", "laser": "laser_MHz", "split": "split_kHz"}[knob]] = v
-        elif knob == "lattice":
+        if parameter in ("field", "laser", "split"):
+            q[{"field": "field_mG", "laser": "laser_MHz", "split": "split_kHz"}[parameter]] = v
+        elif parameter == "lattice":
             q["lattice"] = 1.0 + v
         else:
-            for k in range(4) if knob == "all" else (ORDER.index(knob),):
+            for k in range(4) if parameter == "all" else (ORDER.index(parameter),):
                 q["powers"][k] = 1.0 + v
         return q
-    jobs = [("exact", 0.0, exact)] + [(knob, v, off(knob, v)) for knob, values in KNOBS.items() for v in values]
+    jobs = [("exact", 0.0, exact)] + [(parameter, v, off(parameter, v)) for parameter, values in PARAMETERS.items() for v in values]
     with best.ThreadPoolExecutor(WORKERS) as pool:
         got = keep.unit(UNITS, "servo", [[j[2] for j in jobs]], lambda: list(pool.map(best._laboratory, [j[2] for j in jobs])))
-    out = dict(exact=got[0], knobs={knob: dict(offset=[j[1] for j in jobs if j[0] == knob], n={s: [g[s] for j, g in zip(jobs, got) if j[0] == knob] for s in got[0]}) for knob in KNOBS})
+    out = dict(exact=got[0], parameters={parameter: dict(offset=[j[1] for j in jobs if j[0] == parameter], n={s: [g[s] for j, g in zip(jobs, got) if j[0] == parameter] for s in got[0]}) for parameter in PARAMETERS})
     O.save(RESULTS, "servo.json", out)
-    for knob, q in out["knobs"].items():
-        print(knob, q["offset"], {s: [None if v is None else round(v / out["exact"][s], 2) for v in row] for s, row in q["n"].items()}, flush=True)
+    for parameter, q in out["parameters"].items():
+        print(parameter, q["offset"], {s: [None if v is None else round(v / out["exact"][s], 2) for v in row] for s, row in q["n"].items()}, flush=True)
 
 
 # several atoms in a site ---------------------------------------------------------------------------------------------------------------------------------
@@ -585,9 +549,11 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", label="%s, ramp", what="D2 line, stretched pair with free tones that follow a program"))
 
 
-STAGES = dict(search=search, again=again, clouds=clouds, frozen=frozen, held=held, lab=lab, robust=robust, servo=servo, shared=shared, tests=tests, design=design, aom=aom, headline=headline)
+STAGES = dict(search=search, again=again, clouds=clouds, frozen=frozen, held=held, lab=lab, servo=servo, shared=shared, tests=tests, design=design, aom=aom, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         name, _, arg = name.partition(":")

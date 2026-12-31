@@ -1824,7 +1824,7 @@ def _zoom_core(panel, ls, tags):
     w = (0.5 * style.outline_width() + style.ANNOTATION_GAP_PT) * px
     lines = [_line_box(ax, panel["lines"][l][0]) for l in ls]
     halos = [(_line_box(ax, panel["lines"][l][0]), _line_box(ax, panel["halos"][l])) for l in ls if l in panel["halos"]]
-    # the shading of a sublevel of a dark state with its height, and its round ends where there is room for them (_zoom_outlines)
+    # the shading of a sublevel of a dark state with its height, and its round ends where there is space for them (_zoom_outlines)
     core = matplotlib.transforms.Bbox.union(lines + [matplotlib.transforms.Bbox([[a.x0, h.y0], [a.x1, h.y1]]) for a, h in halos] +
                                             [_line_box(ax, panel["bars"][t]) for t in tags])
     bars, gray = [_line_box(ax, b) for b in panel["bars"].values()], [_line_box(ax, panel["lines"][l][1]) for l in ls]
@@ -2399,10 +2399,10 @@ def _zoom_plan(dr):
                     beyond[tag] = 1 if E - bare > hi else -1
         vals += list(inside.values())
         lo, hi = min(vals), max(vals)
-        pad = max((0.1 if blk == "excited" else 0.2) * (hi - lo), 1.0)   # a ground panel, short, keeps room for an outline (rule 21)
+        pad = max((0.1 if blk == "excited" else 0.2) * (hi - lo), 1.0)   # a ground panel, short, keeps space for an outline (rule 21)
         if hi - lo + 2 * pad < 15.0 and blk == "excited":
             pad = 0.5 * (15.0 - (hi - lo))
-        # room for the tags above and below the virtual levels, and for the names of those beyond the panel
+        # space for the tags above and below the virtual levels, and for the names of those beyond the panel
         up = pad + (0.12 * (hi - lo) if inside else 0.0) + (0.12 * (hi - lo) if any(v > 0 for v in beyond.values()) else 0.0)
         down = pad + (0.12 * (hi - lo) if inside else 0.0) + (0.12 * (hi - lo) if any(v < 0 for v in beyond.values()) else 0.0)
         plan.append((blk, F, ls, lo - down, hi + up, inside, beyond))

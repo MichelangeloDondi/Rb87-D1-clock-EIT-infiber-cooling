@@ -2,7 +2,7 @@
 
     x(t) = x + a exp(-t / tau),        P(t) = P exp(p exp(-t / tau)),        f(t) = f + s exp(-t / tau),                                                                    (1)
 
-which end at the settings x. The coordinates keep the light in two-photon resonance while the light shifts change, as a sequence that programs power and frequency together does, and p and s change one knob
+which end at the settings x. The coordinates keep the light in two-photon resonance while the light shifts change, as a sequence that programs power and frequency together does, and p and s change one parameter
 of the laboratory alone. The light is constant in each of the intervals between EDGES_MS, at the mean of exp(-t / tau) over the interval.
 
 The estimate of core.level_rates follows the chains of the axial levels through the intervals. Where the dark state of an interval differs from that of the one before, the difference goes to the chain of the
@@ -188,14 +188,14 @@ LAB_STEPS = (3.0, 0.2, 20.0, 0.3, 0.3, 0.05)                      # of a search
 
 
 def lab_ramp(problem, y, tau_ms):
-    """the Ramp of the knobs LAB at the start: the laser moves every tone, and the acousto-optic modulator of the probe its frequency and power"""
+    """the Ramp of the parameters LAB at the start: the laser moves every tone, and the acousto-optic modulator of the probe its frequency and power"""
     shifts = {t: 1e3 * float(y[0]) for t in ["control", "probe"] + [q.name for q in problem.scheme.pumps]}
     shifts["probe"] += float(y[2])
     return Ramp(None, {"probe": float(y[1]), "dark-state pump": float(y[3]), "F = 2 repumper": float(y[4]), "control": float(y[5])}, shifts, tau_ms)
 
 
 def estimate_lab(job):
-    """<n> for the job (scheme, line, condition, part, z) with the settings, the knobs LAB at the start and log10 of tau in z"""
+    """<n> for the job (scheme, line, condition, part, z) with the settings, the parameters LAB at the start and log10 of tau in z"""
     scheme, line, condition, (phase, error, _), z = job
     p, z = problem(scheme, line, condition.extinction_dB, phase, error), np.asarray(z, float)
     n = len(p.names)

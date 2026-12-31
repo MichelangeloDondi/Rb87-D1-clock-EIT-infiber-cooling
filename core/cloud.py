@@ -1,6 +1,6 @@
 """The cloud across the fiber core, from chapter 8 on: atoms frozen at thermal radial positions.
 
-An atom at the distance r from the fiber axis sees the LP01 intensity profile p(r) of core.trap.profile in every beam: the lattice is
+An atom at the distance r from the fiber axis experiences the LP01 intensity profile p(r) of core.trap.profile in every beam: the lattice is
 p(r) times as deep, so that its site is that of a lattice of p(r) times the power (core.motion.Lattice), with the axial frequency
 omega_z p^1/2 and the Lamb-Dicke parameter eta p^-1/4; the Stark shifts of the lattice scale with p(r); and the Rabi frequency of every
 795 nm tone scales with p(r)^1/2, since the 795 nm mode has the profile of the lattice mode (core.parameters). The frequencies of the tones
@@ -264,7 +264,7 @@ def _quadrature_site(args):
 
 def run_quadrature(problem, directory, start="default", nodes=2 * NODES, workers=None):
     """the radial quadrature of Eq. (2) tested at the optimum of the start: <n> after 10 ms of the atoms still trapped and the stationary
-    <n>, with nodes Gauss-Legendre radii instead of NODES, against the values at the optimum; written to quadrature.json"""
+    <n>, with nodes Gauss-Legendre radii in place of NODES, against the values at the optimum; written to quadrature.json"""
     from multiprocessing import Pool
     from . import manifold as MF, optimize as O
     opt = O.load(directory, O.filename("optimum", start))

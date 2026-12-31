@@ -36,7 +36,7 @@ Every scheme is searched from 200/30 µK, and its settings serve the other two t
 
 with U_j the transfers of the pulse at the distance r_j, G_j the rates of the pumping light there and t_p the pumping time. The weight w_j is the share of its period that the atom spends at r_j. Two rounds in the whole model follow, with <!--v:count_search-->550<!--/v--> atoms per point and the same random numbers at every point. The estimate does not hold for light that stays on. This scheme is optimized in the whole model alone, in up to six rounds with half as many atoms. A sweep may end no closer than 40 kHz to the carrier, and <!--v:at_bound-->neither<!--/v--> of the two searches with sweeps ends there.
 
-*__Table 36.1. The settings of every scheme.__ The times are those of the whole model, in steps of 2 µs. The two tones on F = 2 have the Rabi frequency given and 0.7 times it, for a dipole factor of one. The third tone drives F = 1 → F′ = 1.*
+*__Table 36.1. Settings of the schemes.__ The times are those of the whole model, in steps of 2 µs. The two tones on F = 2 have the Rabi frequency given and 0.7 times it, for a dipole factor of one. The third tone drives F = 1 → F′ = 1.*
 
 <!-- begin settings -->
 | Scheme | Detuning (kHz) | Pulse (µs) | Ω_R/2π (kHz) | Pumping (µs) | F = 2 tones (MHz) | F = 1 tone (MHz) |
@@ -50,9 +50,9 @@ with U_j the transfers of the pulse at the distance r_j, G_j the rates of the pu
 
 ## D. Omitted effects
 
-The Raman beams also scatter photons. In the 10 ms of the pulses of one frequency they scatter <!--v:raman_photons-->7<!--/v--> from every hundred atoms, against <!--v:photons_one_frequency_default-->11<!--/v--> pumping photons from each. The clouds of Figs. 36.3 and 36.6 leave these photons out. Those of Fig. 36.5 hold them, with the recoil of each photon and with the atoms that change their hyperfine level. They raise the estimate of the pulses on |1,−1⟩ by a tenth.
+The Raman beams also scatter photons. In the 10 ms of the pulses of one frequency they scatter <!--v:raman_photons-->7<!--/v--> from every hundred atoms, compared with <!--v:photons_one_frequency_default-->11<!--/v--> pumping photons from each. The clouds of Figs. 36.3 and 36.6 leave these photons out. Those of Fig. 36.5 hold them, with the recoil of each photon and with the atoms that change their hyperfine level. They raise the estimate of the pulses on |1,−1⟩ by a tenth.
 
-At the peak of a pulse from 200/30 µK they shift the transition by <!--v:beam_shift-->−5.4<!--/v--> kHz, far less than the width of its spectrum. The phase noise of the beams and the noise of the lattice enter in [chapter 37](../37_best_scheme/README.md#errors-of-every-kind). Collisions are not included. The field is that of the clock pair, 3.23 G, in which |1,−1⟩ → |2,−1⟩ moves by 1.4 kHz/mG.
+At the peak of a pulse from 200/30 µK they shift the transition by <!--v:beam_shift-->−5.4<!--/v--> kHz, far less than the width of its spectrum. The phase noise of the beams and the noise of the lattice enter in [chapter 37](../37_best_scheme/README.md#errors-of-the-apparatus). Collisions are not included. The field is that of the clock pair, 3.23 G, in which |1,−1⟩ → |2,−1⟩ moves by 1.4 kHz/mG.
 
 ## E. The motion in three dimensions
 

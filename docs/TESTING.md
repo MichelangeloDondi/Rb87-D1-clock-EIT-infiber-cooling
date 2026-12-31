@@ -23,9 +23,9 @@ light      extinction ratio of 10 dB, a returned fraction of 0.5
 atoms      from 200 uK across and 30 uK along the fiber, 0 partners in a site
 estimate   <n> = 0.048
 cloud      <n> = 0.055 +- 0.002 from 440 atoms
-           4.3 percent of them lost, 96 percent of the others in n = 0
+           4.2 percent of them lost, 96 percent of the others in n = 0
 time (ms)     0.1     0.3       1       2       3       5       7      10
-<n>             2     1.4    0.66    0.29    0.15    0.08   0.061   0.049
+<n>             2     1.4    0.65    0.28    0.14   0.069    0.06    0.05
 chapter 14 <n> = 0.053 +- 0.0005 for the same case, from 17600 atoms
 ```
 
@@ -33,9 +33,11 @@ The estimate takes seconds and comes from the rates between the axial levels, av
 
 ![The mean axial occupation of sixteen clouds from the estimate, from the program and from the study](../images/examples.png)
 
-*__Fig. 2. Sixteen commands__ and what they give. The estimate and the cloud are those of the program. The value of the study for the same case comes from [chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike).*
+*__Fig. 2. Sixteen commands__ and what they give. The estimate and the cloud are those of the program. The value of the study for the same case comes from [chapter 14](../chapters/14_polarization/README.md#optimized-light-at-each-purity).*
 
-Every option changes one condition of the light, of the apparatus or of the atoms, and `--help` lists them. With `--optimize` the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at <!--v:ex_held-->0.037 ± 0.002<!--/v--> with the light of the study and at <!--v:ex_again-->0.019 ± 0.001<!--/v--> after the search. [Chapter 16](../chapters/16_light_powers/README.md#the-returned-light) gives <!--v:ex_quarter-->0.019 ± 0.001<!--/v--> for this case, from other atoms.
+Every option changes one condition of the light, of the apparatus or of the atoms, and `--help` lists them. With `--optimize` the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair reaches <!--v:ex_held-->0.037 ± 0.002<!--/v--> with the light of the study and <!--v:ex_again-->0.019 ± 0.001<!--/v--> after the search. [Chapter 16](../chapters/16_light_powers/README.md#the-returned-light) gives <!--v:ex_quarter-->0.019 ± 0.001<!--/v--> for this case, from other atoms.
+
+Four options take the measured properties of an apparatus: `--returned` for the returned light, `--purity` for its extinction ratio, `--second-mode` for the percent of the light in LP₀₂ and `--partners` for the other atoms in a site. With `--optimize` one command then tests [the empirical formula](../chapters/24_tolerances/README.md#empirical-formula-for-a-measured-apparatus) for any apparatus.
 
 An apparatus with other parts takes other light. This command searches it for an acousto-optic modulator that is driven between 60 and 100 MHz:
 
@@ -56,7 +58,7 @@ in the laboratory:
 
 ## Test of the optimum
 
-A search ends in the nearest minimum, so that its result depends on the settings that it starts from. This command tests the light of the study:
+A search ends in the nearest minimum, so that its result depends on the settings that it starts from. This command looks for a lower minimum than that of the light of the study:
 
 ```bash
 .venv/bin/python simulate.py --purity 10 --elsewhere
@@ -67,11 +69,13 @@ It tries 1024 other settings anywhere in their range and searches from the best 
 ```text
 estimate   <n> = 0.048
 elsewhere  1024 other settings tried, of which 784 cool. Searches from the best 3 of them end at
-           <n> = 0.043, 0.043, 0.057
-           The lowest end lies 11 percent below the estimate above: --settings '[1.7992, -0.989, -10.9604, -54.484, -578.3775, 27.0843, -5.7601, -0.2927]'
+           <n> = 0.046, 0.059, 0.06
+           The lowest end lies 5 percent below the estimate above: --settings '[1.2722, -0.8077, 34.0059, -125.9625, -684.2199, 38.184, -16.2545, 0.1181]'
 ```
 
-The sixth of these settings is a field of 27 G. [Chapter 14](../chapters/14_polarization/README.md#the-field-as-a-remedy) follows this minimum to the light for 25 G, which `--high-field` takes. With `--high-field` the same test finds no lower end. The [validation of chapter 14](../chapters/14_polarization/VALIDATION.md#e-searches-from-other-settings) holds such searches for every configuration, and others that start from further fields and pumps.
+The sixth of these settings is a field of 38 G. A lower end is a reason to follow its light with a cloud. With these `--settings` the cloud reaches 0.053 ± 0.002, the same as the light of the study.
+
+Three searches that end no lower say little about other light. In a field of 25 G the estimate falls to 0.025 (`--high-field`), and none of the three finds this minimum. The [validation of chapter 14](../chapters/14_polarization/VALIDATION.md#e-searches-from-other-settings) holds six such searches for each configuration, and others that start from further fields and pumps. They found the minimum of [the light for 25 G](../chapters/14_polarization/README.md#impure-light-in-a-stronger-field).
 
 ## Simulation of the experiment
 
@@ -84,13 +88,13 @@ The program follows the same atoms from the molasses to the counts, as in [one r
 ```text
 transport  0.22 percent of the molasses is captured, and 98 percent of these atoms arrive in 24 ms
            at 100 uK across and 18 uK along the fiber, <n> = 1.0
-cooling    <n> = 0.044 +- 0.007 after 10 ms, from 960 atoms
-           98 percent of them are then collected in |1,-1>
+cooling    <n> = 0.041 +- 0.005 after 10 ms, from 960 atoms
+           97 percent of them are then collected in |1,-1>
 counts     percent in F = 2 after a sweep   red    blue    none
-           at once                        2.72   28.5    0.41
-           after a wait of 10 ms          8.13   31.3    0.41
-analysis   <n> = 0.053 +- 0.009 at the end of the cooling, from these counts
-corrected  <n> = 0.059 +- 0.01 with the factor 1.11 of the model for this light
+           at once                        2.37   27.1    0.30
+           after a wait of 10 ms          7.96   29.4    0.30
+analysis   <n> = 0.042 +- 0.01 at the end of the cooling, from these counts
+corrected  <n> = 0.047 +- 0.01 with the factor 1.11 of the model for this light
 ```
 
 A quarter of the cooling light returns, the field scatters by 10 mG from run to run, and an atom shares its site with 1.4 others. The noise of the lattice phase adds 28 quanta per second, as measured in [a conveyor belt](../chapters/45_lattice_light/README.md#cooling-with-the-same-beam). Options change the extinction ratio, the partners, the heating and the scatter of the field.
@@ -107,9 +111,9 @@ for any share of the atoms that a sweep moves. The lattice heats the atoms until
 
 *__Fig. 3. The experiment with simulated atoms,__ <!--v:run_atoms-->18432<!--/v--> in each case. (a) ⟨n⟩ during the cooling for three extinction ratios. (b) The atoms counted in F = 2 after a sweep over each sideband, at once (filled) and after a wait of 10 ms (open). (c) ⟨n⟩ of Eq. (1) against that of the atoms, with 1.4 partners in a site (filled) and without (open). The colors are those of (a).*
 
-At 20 dB the atoms end at ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the counts give <!--v:run_read_20-->0.039 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_n_15-->0.049 ± 0.002<!--/v--> and <!--v:run_read_15-->0.045 ± 0.002<!--/v-->, and at 10 dB <!--v:run_n_10-->0.086 ± 0.002<!--/v--> and <!--v:run_read_10-->0.068 ± 0.003<!--/v-->.
+At 20 dB the atoms reach ⟨n⟩ = <!--v:run_n_20-->0.045 ± 0.002<!--/v-->, and the counts give <!--v:run_read_20-->0.039 ± 0.002<!--/v-->. At 15 dB the two values are <!--v:run_n_15-->0.049 ± 0.002<!--/v--> and <!--v:run_read_15-->0.045 ± 0.002<!--/v-->, and at 10 dB <!--v:run_n_10-->0.086 ± 0.002<!--/v--> and <!--v:run_read_10-->0.068 ± 0.003<!--/v-->.
 
-The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the hotter atoms are more often in other sublevels. It also moves an atom with three quanta <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. With partners a model factor corrects them to <!--v:run_true_20-->0.043 ± 0.002<!--/v--> and <!--v:run_true_10-->0.085 ± 0.004<!--/v--> ([chapter 45](../chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run)). [The measurement](MEASUREMENT.md#second-reading-and-statistical-claims) compares this ratio with two that need no factor.
+The value from the counts is too low for two reasons. The sweep acts on |1,−1⟩ alone, and the atoms of higher levels are more often in other sublevels. It also moves an atom with three quanta <!--v:run_three-->1.7<!--/v--> times as often as one with a single quantum, and collisions leave such atoms. With one atom in a site the counts give <!--v:run_read_20_alone-->0.033 ± 0.002<!--/v--> for ⟨n⟩ = <!--v:run_n_20_alone-->0.032 ± 0.001<!--/v--> at 20 dB, and <!--v:run_read_10_alone-->0.062 ± 0.003<!--/v--> for <!--v:run_n_10_alone-->0.070 ± 0.001<!--/v--> at 10 dB. With partners a model factor corrects them to <!--v:run_true_20-->0.043 ± 0.002<!--/v--> and <!--v:run_true_10-->0.085 ± 0.004<!--/v--> ([chapter 45](../chapters/45_lattice_light/VALIDATION.md#e-the-sweeps-in-a-whole-run)). [The measurement](MEASUREMENT.md#second-reading-and-statistical-claims) compares this ratio with two that need no factor.
 
 ## Minimal program
 
@@ -139,9 +143,9 @@ The second programs share only the measured constants with the study, or take on
 - A *two-level atom* on its orbit repeats the sweeps of [chapter 45](../chapters/45_lattice_light/VALIDATION.md).
 - A master equation written *from scratch* repeats [chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results).
 
-The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the range of the model holds the measurement. In a cubic lattice the model ends above the measured ⟨n⟩, with overlapping errors. For one atom in a tweezer it ends below.
+The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the range of the model holds the measurement. In a cubic lattice ⟨n⟩ of the model lies above the measured one, with overlapping errors. For one atom in a tweezer it lies below.
 
-Two values of ⟨n⟩ disagree. In a flat lattice in free space the model ends <!--v:ex_flat-->4 to 7<!--/v--> times above the measured ⟨n⟩. The experiment lowered its probe at the end, which the model leaves out, and quotes the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion ended well above the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are the next step.
+Two values of ⟨n⟩ disagree. In a flat lattice in free space ⟨n⟩ of the model is <!--v:ex_flat-->4 to 7<!--/v--> times the measured one. The experiment lowered its probe at the end and gives the value of the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion had a much higher ⟨n⟩ than the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are the next step.
 
 ## Sources of the numbers
 

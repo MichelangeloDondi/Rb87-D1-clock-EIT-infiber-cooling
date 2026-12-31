@@ -82,17 +82,22 @@ def _scan_value(o, key, value):
     return next(q["n_10ms"] for q in o[key] if abs(q["value"] - value) < 1e-6)
 
 
-def published_block(q, o):
-    """(table, values) of the independent master equation and the two published results (results/published.json)"""
-    m, ion = q["morigi"], q["calcium"]
+def published_figure(q):
+    """the independent master equation over the published value for a simulation and a measurement of EIT cooling (results/published.json)"""
+    m, ion, C = q["morigi"], q["calcium"], published.CALCIUM
+    span = lambda rows, key, value: (rows[0][key] / value, rows[1][key] / value, "range")
+    figures.agreement_figure([("ground level, simulation [1]", (m["P0"] / 0.99, None), None), ("⟨n⟩, simulation [1]", (m["n_ss"] / m["n_rate"], None), None), ("cooling time, ion at 1.62 MHz", span(ion["y"], "time_s", C["y"][2]), None),
+                              ("⟨n⟩, ion at 1.62 MHz", span(ion["y"], "n_ss", C["y"][3]), None), ("⟨n⟩, ion at 3.32 MHz", span(ion["z"], "n_ss", C["z"][3]), None)], IMAGES, [source("published.json")], "figV5_published",
+                             xlabel="calculated over published value", log=True, xlim=(0.015, 3.0), ticks=(0.03, 0.1, 0.3, 1), line=1.0)
+
+
+def published_values(q, o):
+    """the values of the section on the independent program and the two published results (results/published.json)"""
+    m, ion, C = q["morigi"], q["calcium"], published.CALCIUM
     span = lambda rows, key, scale, digits: "%.*f to %.*f" % (digits, scale * rows[0][key], digits, scale * rows[1][key])
-    rows = [("Simulation of the proposal [1], population of the ground level", "99 percent", "%.1f percent" % (100 * m["P0"])),
-            ("The same, ⟨n⟩ of its rate equation", "%.4f" % m["n_rate"], "%.4f" % m["n_ss"]),
-            ("One ⁴⁰Ca⁺ ion [2, 3], mode at 1.62 MHz, cooling time", "%.0f µs" % (1e6 * published.CALCIUM["y"][2]), span(ion["y"], "time_s", 1e6, 0) + " µs"),
-            ("The same, ⟨n⟩ after the cooling", "%.2f" % published.CALCIUM["y"][3], span(ion["y"], "n_ss", 1.0, 3)),
-            ("The same ion, mode at 3.32 MHz, ⟨n⟩ after the cooling", "%.2f" % published.CALCIUM["z"][3], span(ion["z"], "n_ss", 1.0, 3))]
-    table = "\n".join(["| Result | Published | Independent master equation |", "|---|---|---|"] + ["| %s | %s | %s |" % r for r in rows])
-    return table, dict(independent=pages.bound(abs(q["chapter1"]["n_ss"] / o["n_ss"] - 1)), impurity="%.0f" % (ion["y"][1]["n_ss"] / ion["y"][0]["n_ss"]))
+    return dict(independent=pages.bound(abs(q["chapter1"]["n_ss"] / o["n_ss"] - 1)), impurity="%.0f" % (ion["y"][1]["n_ss"] / ion["y"][0]["n_ss"]), morigi_ground="%.1f" % (100 * m["P0"]), morigi_n="%.4f" % m["n_ss"],
+                morigi_rate="%.4f" % m["n_rate"], ion_time="%.0f" % (1e6 * C["y"][2]), ion_times=span(ion["y"], "time_s", 1e6, 0), ion_n="%.2f" % C["y"][3], ion_ns=span(ion["y"], "n_ss", 1.0, 3), ion_n_z="%.2f" % C["z"][3],
+                ion_ns_z=span(ion["z"], "n_ss", 1.0, 3))
 
 
 def page_content():
@@ -155,7 +160,7 @@ def page_content():
     vblocks["slowest"] = ("![The slowest relaxation rate](../images/%s.png)\n\n*__Fig. V1.%d. The slowest relaxation rate.__ The slowest decay "
                           "rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, "
                           "with W of Eq. (T.22) at each (dashed).*" % (FIGURES["slowest"][1], FIGURES["slowest"][0]))
-    vblocks["published"], more = published_block(optimize.load(RESULTS, "published.json"), o)
+    more = published_values(optimize.load(RESULTS, "published.json"), o)
     vvalues.update(more)
     ladder = max(abs(p["rates"][k] / p["W"] - (k + 1)) / (k + 1) for p in weak(0.03) for k in range(3))
     vvalues.update(slow_Delta="%g" % sl["Delta_MHz"], slow_ratio=readme["slow_ratio"], slow_closed=readme["slow_closed"])
@@ -290,5 +295,6 @@ if __name__ == "__main__":
     sources = [source(optimize.filename(kind, st)) for st in optima for kind in ("optimum", "validation")]
     figures.truncation_figure(optima, validations, IMAGES, sources, FIGURES["truncation"][1], stationary=True)
     figures.routes_figure(optima, validations, IMAGES, sources, FIGURES["routes"][1], rows=routes(optima, validations))
+    published_figure(optimize.load(RESULTS, "published.json"))
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

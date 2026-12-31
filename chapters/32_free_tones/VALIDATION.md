@@ -20,21 +20,17 @@
 
 Over <!--v:ratio_count-->30<!--/v--> clouds the median of the ratio of the cloud to the estimate is <!--v:ratio_mid-->1.19<!--/v-->, and 80 percent of the ratios lie between <!--v:ratio_low-->0.99<!--/v--> and <!--v:ratio_high-->1.39<!--/v--> (Fig. V32.1). The estimate ranks the settings. Every value that a page quotes is that of a cloud.
 
-The pump and the repumper of a pair can stand at a two-photon resonance of two other sublevels. The model takes both tones as rates and leaves this coherence out. With either tone 2 MHz away the estimate of the stretched pair of the D1 line changes by at most 2 percent, so that a laboratory can avoid the resonance.
+The pump and the repumper of a pair can meet a two-photon resonance of two other sublevels. The model takes both tones as rates and leaves this coherence out. With either tone 2 MHz away the estimate of the stretched pair of the D1 line changes by at most 2 percent, so that a laboratory can avoid the resonance.
 
 ## C. The numerics of the clouds
 
 Below 0.01 ⟨n⟩ rests on the few atoms that are still hot, and the strata of a single cloud understate its error by a factor of two to three. Every value therefore comes from several clouds of 1,100 trajectories with atoms of their own. There are eight clouds in pure light from 200/30 µK and four from another start. Each phase of the impurity and each error of the field has two. The spread of the clouds of a pair, taken over all its conditions, gives the errors.
 
-Table V32.1 repeats three clouds with finer numerics. From 200/30 µK they have 64 radii in place of 40, 20 axial levels in place of 16, half the time step and 4,400 trajectories. From 400/60 µK they have 24 axial levels, in eight clouds of each kind.
+![The mean axial occupation of three clouds with the numerics of the chapter and with finer ones](images/figV1_numerics.png)
 
-*__Table V32.1. ⟨n⟩ with finer numerics__ on the D2 line in pure light.*
+*__Fig. V32.2. Clouds with finer numerics__ on the D2 line in pure light. The bars are standard errors.*
 
-| Cloud | numerics of the chapter | finer numerics |
-|---|---|---|
-| clock pair, 200/30 µK | <!--v:base_clock-->(1.175 ± 0.043) × 10⁻²<!--/v--> | <!--v:finer_clock-->(1.181 ± 0.073) × 10⁻²<!--/v--> |
-| stretched pair, 200/30 µK | <!--v:base_stretched-->(5.65 ± 0.19) × 10⁻³<!--/v--> | <!--v:finer_stretched-->(5.31 ± 0.56) × 10⁻³<!--/v--> |
-| stretched pair, 400/60 µK | <!--v:hot_n_16-->(6.05 ± 0.59) × 10⁻³<!--/v--> | <!--v:hot_n_24-->(10.0 ± 2.4) × 10⁻³<!--/v--> |
+Fig. V32.2 repeats three clouds with finer numerics. From 200/30 µK they have 64 radii in place of 40, 20 axial levels in place of 16, half the time step and 4,400 trajectories. From 400/60 µK they have 24 axial levels, in eight clouds of each kind.
 
 A few atoms near the edge of the core heat up in a hot cloud and in impure light. From 400/60 µK <!--v:hot_share_24-->0.025<!--/v--> percent of the atoms are above level 7 after 10 ms and carry <!--v:hot_part_24-->45<!--/v--> percent of ⟨n⟩ with 24 levels. With both numbers of levels <!--v:hot_P0_24-->99.5<!--/v--> percent of the atoms are in the ground level, so that this share is the safer measure of a hot cloud. [Chapter 17](../17_stretched_pair/APPENDIX.md#e-impure-light-with-settings-of-its-own) gives the same comparison for the light of the EOM at 10 dB.
 

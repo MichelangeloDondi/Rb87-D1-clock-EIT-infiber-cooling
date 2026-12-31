@@ -1,4 +1,4 @@
-"""Checks of core.bench: without errors the knobs return the tones of the designs, and each error moves the tones that Table 24.1 names.
+"""Checks of core.bench: without errors the parameters return the tones of the designs, and each error moves the tones that Table 24.1 names.
 
     python core/test_bench.py"""
 import os
@@ -23,7 +23,7 @@ def tones(name, errors):
 for name in CL.OPTIMIZED + ("D2 tone", "D2 stretched"):
     here = tones(name, {})
     there = tones(name, {"laser power": 1e-12})                         # too small to matter, but it takes the way through the lines of the modulator
-    report("%s: without errors the knobs return the tones" % name, len(here) == len(there)
+    report("%s: without errors the parameters return the tones" % name, len(here) == len(there)
            and max(abs(a.f_MHz - b.f_MHz) for a, b in zip(here, there)) < 1e-6 and max(abs(b.rabi0_MHz / a.rabi0_MHz - 1) for a, b in zip(here, there)) < 1e-9)
     f = {k: [b.f_MHz - a.f_MHz for a, b in zip(here, tones(name, {k: 1.0}))] for k in ("laser frequency", "first drive, frequency", "second drive, frequency")}
     report("%s: the laser moves every tone, and the drives keep the control" % name, np.allclose(f["laser frequency"], 1.0) and abs(f["first drive, frequency"][0]) < 1e-9

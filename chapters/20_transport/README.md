@@ -4,7 +4,7 @@
 [← 19. Light in two guided modes](../19_guided_mode/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [21. The anti-trapped excited state →](../21_anti_trapping/README.md)
 <!-- end nav -->
 
-The chapters before start from a thermal cloud in the core at an assumed temperature. This chapter follows the atoms from the molasses into the fiber as classical trajectories. It computes how many atoms the lattice captures and carries past the tip, and at which temperatures they arrive. The clouds then cool from these atoms.
+The earlier chapters start from a thermal cloud in the core at an assumed temperature. This chapter follows the atoms from the molasses into the fiber as classical trajectories. It computes how many atoms the lattice captures and carries past the tip, and at which temperatures they arrive. The clouds then cool from these atoms.
 
 The atoms arrive at about <!--v:T_r-->100<!--/v--> µK across the fiber and <!--v:T_z-->17<!--/v--> µK along it, colder than the 200/30 µK of the other chapters. The lattice captures <!--v:captured-->2.2<!--/v--> per thousand of the molasses and carries <!--v:carried_100-->99<!--/v--> percent of these atoms into the core. From them the design of [chapter 13](../13_second_drive/README.md) reaches ⟨n⟩ = <!--v:n_d2_tone-->0.027<!--/v--> and the stretched pair on the D2 line <!--v:n_d2_stretched-->0.0097<!--/v-->.
 
@@ -32,19 +32,19 @@ A lattice of two perfect beams may move at any speed. Between 0.05 and 1 m/s nei
 
 ![The temperatures in the core and the number of atoms against the height and the temperature of the molasses and the power of the lattice](images/fig2_conditions.png)
 
-*__Fig. 20.2. What sets the temperatures and the number of atoms.__ (a to c) The temperatures in the core when the molasses cools the atoms in every direction or along the lattice alone. (d to f) The atoms that reach the core per million atoms in the molasses. The gray lines mark the design.*
+*__Fig. 20.2. Temperatures and number of atoms in the core.__ (a to c) The temperatures in the core when the molasses cools the atoms in every direction or along the lattice alone. (d to f) The atoms that reach the core per million atoms in the molasses. The gray lines mark the design.*
 
-Atoms that start low follow the adiabatic compression (Fig. 20.1b). It conserves the ratio of the energy to the frequency of each motion, so that the radial temperature grows as the square of the ratio of the beam radii. Above about 6 mm the depth of the lattice is at most four times the temperature of the molasses. The lattice then holds the coldest atoms alone, and the temperature in the core grows no further.
+Atoms that start low follow the adiabatic compression (Fig. 20.1b). It conserves the ratio of the energy to the frequency of each motion, so that the radial temperature grows as the square of the ratio of the beam radii. Above about 6 mm the depth of the lattice is at most four times the temperature of the molasses. The lattice then holds only the atoms of lowest energy, and the temperature in the core grows no further.
 
-A molasses closer to the tip therefore gives a colder cloud. At <!--v:low_height-->4<!--/v--> mm the atoms arrive at <!--v:low_T_r-->61<!--/v--> µK across the fiber (Fig. 20.2a). A hotter molasses changes the temperature little and the number much. At 16 µK the core receives <!--v:hot_number-->0.2<!--/v--> times the atoms of the design, at <!--v:hot_T_r-->118<!--/v--> µK (Fig. 20.2b and e). A lattice of 2 W per beam carries <!--v:strong_number-->2.8<!--/v--> times more atoms, at <!--v:strong_T_r-->182<!--/v--> µK.
+A molasses closer to the tip therefore gives a lower temperature in the core. At <!--v:low_height-->4<!--/v--> mm the atoms arrive at <!--v:low_T_r-->61<!--/v--> µK across the fiber (Fig. 20.2a). A higher temperature of the molasses changes the temperature in the core little and the number of atoms much. At 16 µK the core receives <!--v:hot_number-->0.2<!--/v--> times the atoms of the design, at <!--v:hot_T_r-->118<!--/v--> µK (Fig. 20.2b and e). A lattice of 2 W per beam carries <!--v:strong_number-->2.8<!--/v--> times more atoms, at <!--v:strong_T_r-->182<!--/v--> µK.
 
 If the molasses cools the atoms along the lattice alone, they stay spread across its beams. They then arrive at about <!--v:sites_T_r-->121<!--/v--> µK from every height, a fourth of the depth in the core.
 
-The other chapters take 200/30 µK from a compression that keeps every atom. This is hotter than every case of Fig. 20.2 at 0.5 W per beam, so that their clouds are conservative.
+The other chapters take 200/30 µK from a compression that keeps every atom. This is hotter than every case of Fig. 20.2 at 0.5 W per beam, so that these chapters overestimate the initial temperatures.
 
 ## Stray reflection of a lattice beam
 
-A window or the end of a fiber can reflect a small part of one lattice beam. The reflected light forms a lattice at rest with this beam. The moving sites pass it and shake the atoms at the frequency difference Δν of the two beams.
+A window or the end of a fiber can reflect a small part of one lattice beam. The reflected light forms a lattice at rest with this beam. The moving sites pass it, and it displaces the atoms at the frequency difference Δν of the two beams.
 
 Let ρ be the amplitude of the reflected light over that of the beam. When Δν passes the axial frequency ω_z/2π of a harmonic site, the mean axial occupation rises by ([Appendix C](APPENDIX.md#c-the-heating-by-a-reflection))
 
@@ -60,9 +60,9 @@ At twice the axial frequency the reflection modulates the curvature of the sites
 
 At 5.3 cm/s the frequency difference is <!--v:beat_slow-->100<!--/v--> kHz. This is the axial frequency <!--v:meets-->3<!--/v--> mm above the tip, and the lattice passes the resonance slowly (Fig. 20.3a). With a reflected power of 10⁻⁴ only <!--v:weak_slow_carried-->54<!--/v--> percent of the captured atoms arrive. Their mean occupation is <!--v:weak_slow_n-->7.8<!--/v-->, against <!--v:still_slow_n-->1.0<!--/v--> without a reflection.
 
-The design accelerates to 1 m/s and brakes inside the fiber at 100 m/s². The sites are deep there, and the passage is slow. At 10⁻⁴ it carries <!--v:weak_design_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_design_n-->4.1<!--/v-->. At 10⁻³ it carries <!--v:strong_design_carried-->55<!--/v--> percent.
+The design accelerates to 1 m/s and brakes inside the fiber at 100 m/s². The sites are deep there, and the passage is slow. At a reflection of 10⁻⁴ it carries <!--v:weak_design_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_design_n-->4.1<!--/v-->. At 10⁻³ it carries <!--v:strong_design_carried-->55<!--/v--> percent.
 
-A motion that is smooth over the whole way is no better. Along one polynomial of fifth order, whose velocity and acceleration vanish at both ends, the lattice passes the resonance while it brakes inside the fiber. In <!--v:ms_smooth-->24<!--/v--> ms it carries <!--v:weak_smooth_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_smooth_n-->3.9<!--/v-->. A slower motion of this kind spends more time at the resonance.
+A motion that is smooth over the whole way gives no lower occupation. Along one polynomial of fifth order, whose velocity and acceleration vanish at both ends, the lattice passes the resonance while it brakes inside the fiber. In <!--v:ms_smooth-->24<!--/v--> ms it carries <!--v:weak_smooth_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_smooth_n-->3.9<!--/v-->. A slower motion of this kind stays longer at the resonance.
 
 A fast stop avoids this. The lattice starts smoothly within 10 ms and moves at 0.7 m/s, with a frequency difference of <!--v:beat_fast-->1.32<!--/v--> MHz. It stops smoothly within 0.2 ms, 6 mm inside the fiber. This is <!--v:stop_periods-->60<!--/v--> axial periods, so that the stop is adiabatic for the axial motion. The atoms arrive after <!--v:ms_fast-->24<!--/v--> ms with ⟨n⟩ = <!--v:weak_fast_n-->1.0<!--/v--> at 10⁻⁴ and <!--v:strong_fast_n-->1.7<!--/v--> at 10⁻³. Without a reflection all four motions leave the atoms at <!--v:still_fast_n-->1.0<!--/v--> and <!--v:still_fast_T-->100<!--/v--> µK across the fiber. The frequency has to change in steps that are shorter than the axial period, as an experiment with a conveyor belt showed [1].
 

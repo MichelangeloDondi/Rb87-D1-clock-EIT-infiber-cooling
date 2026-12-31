@@ -6,7 +6,7 @@ Fig. 14.1 (images/fig1_paths.png): the opposite components of the tones on the D
 Fig. 14.2 (images/fig2_pump.png): <n> of the pumped clouds against the extinction ratio of the light, for each power of the pump.
 Fig. 14.3 (images/fig3_configurations.png): <n> of every configuration against the extinction ratio, the pumped ones at the best power of the pump.
 Fig. 14.4 (images/fig4_further.png): the further Lambda system of the impure probe, and its effect on one atom on the axis against the field.
-Fig. 14.5 (images/fig5_field.png): the clock pair of the D2 line with one EOM against the field, with every other setting searched again, and its clouds at 25 G.
+Fig. 14.5 (images/fig5_field.png): the clock pair of the D2 line with one EOM against the field, with every other setting searched again, its clouds at 25 G, the pump across the core at both fields, and the angle between the two ellipses.
 Fig. 14.6 (images/fig6_alike.png): every configuration with all its settings optimized at each extinction ratio.
 Fig. V14.1 (images/figV1_axis.png): <n> of one atom on the axis with the two components of each tone coherent, and with the opposite one as a further incoherent tone.
 Fig. V14.2 (images/figV2_angles.png): <n> of the same atom over the angles of the two ellipses.
@@ -21,6 +21,7 @@ os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, se
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
+from math import comb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
@@ -154,10 +155,11 @@ PURITIES = ((None, "pure light", style.INK, "o"), (20.0, "20 dB", style.OKABE_IT
 
 
 def field_figure(d):
-    """the clock pair of the D2 line in the light of one EOM: (a) the lowest estimate against the field, with every other setting searched again at each field, (b) the clouds in the field of 25 G and at the settings of Fig. 14.6"""
-    q, near = d["high_field"], {r["extinction_dB"]: r for r in d["equal"]["rows"] if r["name"] == run.SCANNED}
-    fig, (ax, bx) = style.figure("two", 6.8, ncols=2, gridspec_kw=dict(width_ratios=[1.35, 1]))
-    fig.subplots_adjust(left=0.08, right=0.925, bottom=0.17, top=0.88, wspace=0.08)
+    """the clock pair of the D2 line in the light of one EOM: (a) the lowest estimate against the field, with every other setting searched again at each field, (b) the clouds in the field of 25 G and at the settings of Fig. 14.6, (c) the
+    distance of the pump from the transition that it drives and from that of its opposite component across the core, in the light for 10 dB at both fields, (d) the estimate against the angle between the ellipses of the two beams"""
+    q, near, moved = d["high_field"], {r["extinction_dB"]: r for r in d["equal"]["rows"] if r["name"] == run.SCANNED}, d["transitions"]
+    fig, ((ax, bx), (cx, dx)) = style.figure("two", 12.6, nrows=2, ncols=2, gridspec_kw=dict(width_ratios=[1.35, 1]))
+    fig.subplots_adjust(left=0.08, right=0.925, bottom=0.085, top=0.95, wspace=0.08, hspace=0.42)
     ax.set_yscale("log")
     for dB, said, color, marker in PURITIES:
         B, n = np.array([(r["field_G"], r["estimate"]) for r in q["scan"] if r["extinction_dB"] == dB]).T
@@ -175,15 +177,46 @@ def field_figure(d):
         curves.draw(bx, x, n, e, "rising", label=said, ms=4.4, lw=1.3, **look)
     bx.set(xlim=(-0.25, 3.25), xlabel="extinction ratio (dB)", ylabel="⟨n⟩ from 7 to 10 ms")
     bx.set_xticks(range(4), ["pure", "20", "15", "10"])
-    bx.yaxis.set_label_position("right")
-    bx.yaxis.tick_right()
-    for a, letter in ((ax, "a"), (bx, "b")):
+    for a in (bx, dx):
+        a.yaxis.set_label_position("right")
+        a.yaxis.tick_right()
+    for a in (ax, bx):
         a.set_ylim(0.0095, 0.08)
         a.set_yticks([0.01, 0.02, 0.03, 0.05, 0.07], ["0.01", "0.02", "0.03", "0.05", "0.07"])
         a.yaxis.set_minor_formatter(style.plt.NullFormatter())
-        style.panel(a, letter, x=-0.02 if letter == "b" else -0.09, y=1.02)
     bx.legend(loc="upper left", frameon=False, fontsize=style.TICK_PT)
-    figures.save(fig, IMAGES, "fig5_field", [os.path.join(RESULTS, "high_field.json"), os.path.join(RESULTS, "equal.json")])
+    for r, ls in zip(moved["rows"], (style.DASHED, "-")):          # the transitions from the pump, positive where they lie above it
+        u = [p["r_um"] for p in r["across"]["rows"]]
+        for key, color in (("own", style.OKABE_ITO["bluish_green"]), ("opposite", style.OKABE_ITO["vermilion"])):
+            cx.plot(*curves.through(u, [-p[key + "_MHz"] for p in r["across"]["rows"]]), color=color, ls=ls, lw=1.4)
+    natural = 0.5 * run.problem("D2", None).model_at(run.tone("D2")[6]).S.gamma / d1.TWO_PI
+    cx.axhspan(-natural, natural, color=style.LIGHT, alpha=0.45, lw=0, zorder=0)
+    cx.set(xlim=(0, 18), ylim=(-48, 48), xticks=range(0, 19, 3), yticks=(-40, -20, 0, 20, 40), xlabel="distance from the axis (µm)", ylabel="transition from the pump (MHz)")
+    for x, y, said, color in ((13.4, 35.5, "|1,−1⟩ → |1′,0⟩ at 25 G", "vermilion"), (13.4, 9.0, "|1,0⟩ → |1′,−1⟩ at 25 G", "bluish_green"), (2.95, -15.0, "|1,−1⟩ → |1′,0⟩ at 7 G", "vermilion"), (4.6, -30.0, "|1,0⟩ → |1′,−1⟩ at 7 G", "bluish_green")):
+        cx.text(x, y, said, color=style.OKABE_ITO[color], ha="center", va="center", fontsize=style.TICK_PT)
+    dx.set_yscale("log")
+    color_of, looks = {dB: (color, marker) for dB, _, color, marker in PURITIES}, []
+    for r in moved["directions"]:
+        if r["without_coupled"] or (r["field_G"] > 10 and r["extinction_dB"] != 10.0):
+            continue
+        color, marker = color_of[r["extinction_dB"]]
+        far, x, n = r["field_G"] > 10, np.array(r["between_deg"]), np.array(r["estimate"])
+        s, w = curves.through(np.concatenate([-x[:0:-1], x, 180 - x[-2::-1]]), np.concatenate([n[:0:-1], n, n[-2::-1]]), ylog=True)          # even about 0 and about 90 degrees
+        dx.plot(s[(s >= 0) & (s <= 90)], w[(s >= 0) & (s <= 90)], color=color, ls=style.DASHED if far else "-", lw=1.3)
+        dx.plot(x, n, ls="none", marker=marker, ms=4.0, color=color, mfc="white" if far else color, clip_on=False, zorder=4)
+        looks.append(Line2D([], [], color=color, marker=marker, ms=4.0, lw=1.3, mfc="white" if far else color, ls=style.DASHED if far else "-", label="%g dB, %.0f G" % (r["extinction_dB"], r["field_G"])))
+    x, n, e = np.array([(r["between_deg"], r["n_window"], r["sem_window"]) for r in moved["turned"]]).T
+    dx.errorbar(x, n, e, ls="none", marker="o", ms=5.0, color=color_of[10.0][0], mfc="white", capsize=2, clip_on=False, zorder=5)
+    looks.append(Line2D([], [], color=color_of[10.0][0], marker="o", ms=5.0, lw=0, mfc="white", label="10 dB, 7 G, clouds"))
+    dx.set(xlim=(-3, 93), ylim=(0.0165, 0.3), xticks=(0, 22.5, 45, 67.5, 90), xlabel="angle between the two ellipses (degrees)", ylabel="⟨n⟩")
+    dx.set_xticklabels(["0", "", "45", "", "90"])
+    dx.set_yticks([0.02, 0.03, 0.05, 0.1], ["0.02", "0.03", "0.05", "0.1"])
+    dx.yaxis.set_minor_formatter(style.plt.NullFormatter())
+    order = ("10 dB, 7 G", "10 dB, 7 G, clouds", "15 dB, 6 G", "20 dB, 4 G", "10 dB, 25 G")
+    dx.legend(handles=sorted(looks, key=lambda h: order.index(h.get_label())), loc="upper left", frameon=False, fontsize=style.TICK_PT)
+    for a, letter in ((ax, "a"), (bx, "b"), (cx, "c"), (dx, "d")):
+        style.panel(a, letter, x=-0.02 if letter in "bd" else -0.09, y=1.02)
+    figures.save(fig, IMAGES, "fig5_field", [os.path.join(RESULTS, "high_field.json"), os.path.join(RESULTS, "equal.json"), os.path.join(RESULTS, "transitions.json")])
 
 
 # the tables ----------------------------------------------------------------------------------------------------------------------------------
@@ -327,7 +360,7 @@ def waves_figure(d):
     axs[0].set_ylabel("⟨n⟩")
     ax = axs[2]
     box = ax.get_position()
-    ax.set_position([box.x0 + 0.205, box.y0, box.width - 0.205, box.height])          # room for the names
+    ax.set_position([box.x0 + 0.205, box.y0, box.width - 0.205, box.height])          # space for the names
     m, e, each = WO.together(overview.every_wave(places.top(HERE)))          # the first of them are those of have
     ax.axvspan(m - e, m + e, color=style.LIGHT, alpha=0.8, lw=0, zorder=0)
     ax.axvline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
@@ -382,7 +415,7 @@ def hot_figure(d):
     """<n> of the configurations in pure light for clouds whose sites keep 16 axial levels, and with the atoms of the levels above them, also in light searched with these atoms"""
     found, inks = {r["name"]: r for r in d["hot"]["rows"] if r["extinction_dB"] is None}, {"D2": INK["D2"], "D1": INK["D1"], "ci": INK["D1"], "85": style.OKABE_ITO["bluish_green"], "87": style.OKABE_ITO["vermilion"]}
     found.update({r["case"]: r for r in d.get("hot_elsewhere", {}).get("rows", [])})
-    again = {r["name"]: r["after"] for r in d.get("hot_light", {}).get("rows", [])}
+    again = {r["name"]: r["after"] for r in d.get("hot_light", {}).get("rows", []) if r["extinction_dB"] is None}
     rows = [(name, said) for name, said in HOT_SHOWN if name in found]
     tall = 0.46 * len(rows) + 2.1
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
@@ -495,6 +528,24 @@ def page_values(d):
     v.update(more=" to ".join(dict.fromkeys(("%.0f" % min(more), "%.0f" % max(more)))), exposed_d2=two_figures(total["D2 tone"]), exposed_high=two_figures(total["D2 high"]))
     gain = lambda db: min(c[n][db]["n_window"] for n in ("D2 low", "D2 high")) / c["D2 tone"][db]["n_window"]          # the second tone against the better cloud without it
     v.update(gain_pure=two_figures(gain(None)), gain_20=two_figures(gain(20.0)), gain_10=two_figures(gain(10.0)))
+    if "transitions" in d:                                         # the transition of the opposite component of the pump, and the angle between the two ellipses
+        rows = {"high" if r["field_G"] > 10 else "near": r for r in d["transitions"]["rows"]}
+        for tag, r in rows.items():
+            axis, part = r["across"]["rows"][0], next(p["without"] for p in r["parts"] if p["on"] == [["pump", [1, -1]]])
+            v.update({"opp_field_" + tag: "%.0f" % r["field_G"], "opp_all_" + tag: two_figures(r["every"]), "opp_none_" + tag: two_figures(r["none"]), "opp_without_" + tag: two_figures(r["every"] - part),
+                      "opp_part_" + tag: "%.0f" % (100 * part / (r["every"] - r["none"])), "opp_apart_" + tag: "%.0f" % (axis["own_MHz"] - axis["opposite_MHz"])})
+        rate = lambda key: rows["high"]["across"]["mean"][key] / rows["near"]["across"]["mean"][key]
+        v.update(opp_empties="%.0f" % rate("own"), opp_excites="%.0f" % (1 / rate("opposite")))
+        turned = {(r["field_G"] > 10, r["extinction_dB"], r["without_coupled"]): np.array(r["estimate"]) for r in d["transitions"]["directions"]}
+        v.update(crossed_15="%.0f" % (100 * (1 - turned[False, 15.0, False][-1] / turned[False, 15.0, False][0])),
+                 crossed_other="%.0f" % np.ceil(100 * max(np.ptp(n) / n[0] for (high, dB, off), n in turned.items() if high or dB == 20.0)))
+        clouds = {r["between_deg"]: r for r in d["transitions"]["turned"]}
+        v.update({"turned_%g" % turn: "%.3f ± %.3f" % (r["n_window"], r["sem_window"]) for turn, r in clouds.items()}, turned_less="%.1f" % (clouds[0.0]["n_window"] / clouds[90.0]["n_window"]))
+        low = next(r["y"] for r in d["equal"]["rows"] if (r["name"], r["extinction_dB"]) == (run.SCANNED, 10.0))
+        high = next(r["y"] for r in d["high_field"]["rows"] if (r["tag"], r["R"], r["extinction_dB"]) == ("held", 0.5, 10.0))
+        for tag, y in (("", low), ("_high", high)):                # the probe below the resonance of |1,0> -> |2,0> from the axis to 12 um, and the red sideband below it
+            below, sideband = np.array([run.further_pair(y, r) for r in (0.0, 4.0, 8.0, 12.0)]).T
+            v.update({"zero_below" + tag: "%.0f to %.0f" % (below.min(), below.max()), "zero_sideband": "%.0f to %.0f" % (sideband.min(), sideband.max())})
     if "high_field" in d:                                          # the clock pair with one EOM in the field of 25 G: high_RATIO and quarter_RATIO, the settings, the lowest estimates of the scan and the error of the field that raises the estimate by half
         q = d["high_field"]
         said = lambda dB: "pure" if dB is None else "%g" % dB
@@ -505,9 +556,6 @@ def page_values(d):
                  **{"scan_near_%s" % said(dB): two_figures(min(n for (k, B), n in scan.items() if k == dB and B < 10)) for dB in lowest})
         held = [r for r in q["rows"] if r["tag"] == "held"]
         v.update(high_aom="%.0f to %.0f" % (min(-0.5 * r["y"][4] for r in held), max(-0.5 * r["y"][4] for r in held)), high_pump="%.0f" % -np.mean([r["y"][6] for r in held]), high_delta="%.0f" % np.mean([10 ** r["y"][0] for r in held]))
-        for o in q.get("opposite", []):                            # what the opposite component of one tone alone adds to the estimate at 10 dB
-            tag = "high" if o["field_G"] > 10 else "near"
-            v.update({"opp_%s_%s" % (tone, tag): "%.3f" % (o["estimate"][tone] - o["estimate"]["none"]) for tone in ("control", "probe", "pump")}, **{"opp_field_" + tag: "%.0f" % o["field_G"]})
         if q.get("held"):                                          # the largest difference of the second program for atoms held at a distance from the axis
             v["held_gap"] = "%.0f" % np.ceil(100 * max(abs(r["second"][-1] / r["core"][-1] - 1) for r in q["held"]))
         S = lambda B: run.problem("D2", None).model_at(B).S
@@ -587,6 +635,9 @@ def page_values(d):
         others = [e for r, e in zip(rows, ends) if r["name"] != run.SCANNED and len(e)]          # without the configuration whose further minimum Fig. 14.5 follows
         v.update({"minima_cases": "%d" % sum(len(e) > 0 for e in ends), "minima_most": "%.0f" % (100 * max(0.0, 1 - min(e.min() for e in others))) if others else "0", "minima_searches": "%d" % sum(len(e) for e in ends),
                   "minima_near": "%.0f" % (100 * np.mean(np.concatenate(some) < 1.1)) if some else "0"})
+        good = [(len(r["random"]), sum(n < 1.1 * min([r["estimate"]] + r.get("pumps", []) + r["random"]) for n in r["random"])) for r in rows if "random" in r]          # of each case the searches from random settings, and those that end within 10 percent of the lowest known value
+        if good:
+            v.update(minima_low="%.0f" % (100 * sum(k for _, k in good) / sum(n for n, _ in good)), minima_three="%.0f" % (100 * np.mean([1 - comb(n - k, 3) / comb(n, 3) for n, k in good])), minima_six="%.0f" % (100 * np.mean([k > 0 for _, k in good])))
         tilt = [r["y"][6] for r in d["equal"]["rows"] if r["name"] == "D1 stretched, EOM" and r["extinction_dB"]]
         above = [r["y"][6] for r in d["equal"]["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] in (15.0, 10.0)]
         v["pump_above"] = "%.0f to %.0f" % (min(above), max(above))
@@ -601,12 +652,12 @@ def page_values(d):
             """the change in the group of lower starting levels, the mean over the clouds of one pair of sublevels"""
             n, e = np.array([(r["lower"], r["lower_sem"]) for (name, _), r in q.items() if "lower" in r and pair in name]).T
             return float((n / e ** 2).sum() / (1 / e ** 2).sum()), float((1 / e ** 2).sum() ** -0.5)
-        v.update(pages.hot_content(d["hot"]["rows"]))
+        v.update(pages.hot_content(d["hot"]["rows"], d.get("hot_light", {}).get("rows", [])))
         for r in d.get("hot_elsewhere", {}).get("rows", []):
             key = {"85 D2 stretched": "hot_85d2", "85 D1 stretched": "hot_85d1", "circular D1 stretched": "hot_circular", "circular D1 stretched AOMs": "hot_circular_free"}[r["case"]]
             v.update({key + "_from": plain(r["n_window"]), key + "_all": plain(r["n"])})
         for r in d.get("hot_light", {}).get("rows", []):
-            key = "hot_light_" + pages.HOT_ATOMS[r["name"]]
+            key = "hot_light_" + pages.HOT_ATOMS[r["name"]] + ("" if r["extinction_dB"] is None else "_%g" % r["extinction_dB"])
             v[key] = "%.4f ± %.4f" % (r["after"]["n"], r["after"]["sem"]) if r["after"]["n"] < 0.02 else "%.3f ± %.3f" % (r["after"]["n"], r["after"]["sem"])
         v.update(hot_radius="%.0f" % part(clock)["radius_um"], hot_trapped="%.0f" % (100 * part(clock)["trapped"]), hot_n="%.2f" % part(clock)["n"], hot_atoms="{:,}".format(d["hot"]["atoms"]), hot_clock=said(clock["adds"], clock["sem"]),
                  hot_lower_clock=said(*lower("clock")), hot_near_low="%.4f" % min(near), hot_near_high="%.4f" % max(near), hot_pulses="%.4f" % max(r["adds"] for r in pulses))
@@ -614,7 +665,7 @@ def page_values(d):
 
 
 def page_content():
-    d = load("axis", "beams", "further", "followed", "pump", "plain", "high_field", "search", "final", "equal", "waves", "minima", "component", "hot", "hot_elsewhere", "hot_light")
+    d = load("axis", "beams", "further", "followed", "pump", "plain", "high_field", "transitions", "search", "final", "equal", "waves", "minima", "component", "hot", "hot_elsewhere", "hot_light")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -623,12 +674,12 @@ def page_content():
 
 
 if __name__ == "__main__":
-    data = load("axis", "further", "pump", "plain", "high_field", "final", "equal", "waves", "minima", "hot", "hot_elsewhere", "hot_light")
+    data = load("axis", "further", "pump", "plain", "high_field", "transitions", "final", "equal", "waves", "minima", "hot", "hot_elsewhere", "hot_light")
     paths_figure()
     pump_figure(data)
     configurations_figure(data)
     further_figure(data)
-    if "high_field" in data:
+    if "high_field" in data and "transitions" in data:
         field_figure(data)
     if "equal" in data:
         alike_figure(data)

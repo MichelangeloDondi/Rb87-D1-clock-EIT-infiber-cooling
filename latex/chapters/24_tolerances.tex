@@ -2,15 +2,15 @@
 
 \chapter{Tolerances and tuning}\label{chapters:24_tolerances}
 
-This chapter expresses the design to build now in the tuning parameters of the light, beside the stretched pair in the light of the same modulator. It gives the tolerance of each parameter. It then asks how far $\langle n\rangle$ spreads over the properties of the apparatus that are not measured yet.
+This chapter expresses the design to build now in the tuning parameters of the light, beside the stretched pair in the light of the same modulator. It gives the tolerance of each parameter. It then gives the spread of $\langle n\rangle$ over the properties of the apparatus that are not measured yet.
 
-The laser frequency, the laser power and the frequency of the first drive matter most. One scan of the power and one of the first drive find the settings. In light optimized for each of 32 likely apparatus the clock pair has a median $\langle n\rangle$ of 0.063 and the stretched pair 0.029, both with one EOM. With an AOM for each tone the medians are 0.037 and 0.025. The purity of the light raises $\langle n\rangle$ of the clock pair most, and light in the mode LP$_{02}$ that of the stretched pair. For a measured apparatus an empirical formula with five fitted numbers gives the $\langle n\rangle$ of optimized light.
+The laser frequency, the frequency of the first drive and the powers of the laser and of the returned beam have the largest effect. One scan of the laser power and one of the first drive find the settings. In light optimized for each of 32 likely apparatus the clock pair has a median $\langle n\rangle$ of 0.062 and the stretched pair 0.025, both with one EOM. With an AOM for each tone the medians are 0.035 and 0.023. The purity of the light raises $\langle n\rangle$ of the clock pair most, and light in the mode LP$_{02}$ that of the stretched pair. For a measured apparatus an empirical formula with five fitted numbers gives the $\langle n\rangle$ of optimized light within about 15~percent for the clock pair and 30~percent for the stretched pair.
 
 \section{Tuning parameters of the light}\label{chapters:24_tolerances:tuning-parameters-of-the-light}
 
 \begin{figure}[tbp]
   \centering
-  \pagegraphics{\pageroot/chapters/24_tolerances/images/fig1_knobs.pdf}
+  \pagegraphics{\pageroot/chapters/24_tolerances/images/fig1_parameters.pdf}
   \caption{\pagefig{24.1}{fig:24.1}\textbf{Error of one parameter at a time.} $\langle n\rangle$ between 7 and 10~ms over that of the design, for the clock pair and for the stretched pair in the light of one EOM on the D2 line. The lines are the estimate and the symbols moving clouds. The gray bands show what common equipment holds: 1~MHz for the laser, 2~percent for the powers and 5~mG for the field.}
 \end{figure}
 
@@ -22,9 +22,11 @@ One laser, one EOM with two drives and one AOM make all the light. The laser has
 
 \noindent with $E_{0}^{2}$ proportional to $P$, and the squares of the depths of modulation $\beta_{1}$ and $\beta_{2}$ proportional to $P_{1}$ and $P_{2}$. The returned beam holds the same lines, shifted by $f_A$. One parameter therefore moves several tones at once.
 
-Three parameters matter most (Fig.~\ref{fig:24.1}). In the clock pair $\langle n\rangle$ stays within 25~percent of the design while the laser frequency errs by $-2.0$ to +2.2~MHz, or the first drive by $-6.8$ to +9.4~kHz. In the stretched pair the ranges are $-3.2$ to +2.5~MHz and $-11$ to +13~kHz. The laser power may err by $-11$ to +13~percent in the clock pair. The powers of the two drives and the frequency of the second one hardly matter. The curve of the stretched pair for this frequency ends at $-2$~MHz, since a two-photon resonance that the model leaves out lies below it.
+Four parameters have the largest effect (Fig.~\ref{fig:24.1}). In the clock pair $\langle n\rangle$ stays within 25~percent of the design while the laser frequency deviates by $-2.0$ to +2.2~MHz, or the first drive by $-6.8$ to +9.4~kHz. In the stretched pair the ranges are $-3.2$ to +2.5~MHz and $-11$ to +13~kHz. The laser power may deviate by $-11$ to +13~percent in the clock pair, and the power of the returned beam alone by $-6$ to +9~percent. The powers of the two drives and the frequency of the second one have little effect. The curve of the stretched pair for this frequency ends at $-2$~MHz, since a two-photon resonance that the model leaves out lies below it.
 
-The field separates the two designs. The clock pair does not notice an error of 1~G. The stretched pair tolerates $-8.3$ to +9.3~mG, counted positive where the field is too strong.
+The returned carrier shifts $|2,+1\rangle$, and each percent of its power moves the dark resonance of the clock pair by +1.4~kHz. In the stretched pair this is +0.3~kHz, and $\langle n\rangle$ changes little over the whole range. The returned light leaves the fiber on the path of the forward beam. A beam sampler there sends a part of it to a photodiode, which measures this error in every run with the coupling into the fiber included. The drive power of the AOM can then hold the power, or the first drive follows the shift of the dark resonance. With this resonance back in its place 10~percent less returned light raises $\langle n\rangle$ of the clock pair by only 9~percent.
+
+The field separates the two designs. An error of 1~G has no effect on the clock pair. The stretched pair tolerates $-8.3$ to +9.3~mG, counted positive where the field is too strong.
 
 \section{Resonance positions}\label{chapters:24_tolerances:resonance-positions}
 
@@ -34,7 +36,7 @@ The field separates the two designs. The clock pair does not notice an error of 
   \caption{\pagefig{24.2}{fig:24.2}\textbf{Positions of the two resonances.} Each symbol is a point of Fig.~\ref{fig:24.1} for one of three parameters, at the shifts that its error causes on the axis. The star is the design, and the color is $\langle n\rangle$ over its value there.}
 \end{figure}
 
-Two positions decide the cooling. The dark resonance of the probe and the control must lie at the carrier, within a few kHz. The narrow resonance lies above it by the light shift
+Two positions determine the cooling. The dark resonance of the probe and the control must lie at the carrier, within a few kHz. The narrow resonance lies above it by the light shift
 \begin{equation}
 \delta_\mathrm{s} = \frac{1}{2} \left[ (\Delta^2 + \Omega_\mathrm{c}^2 + \Omega_\mathrm{p}^2)^{1/2} - \Delta \right]
 \pageeq{24.2}{eq:24.2}
@@ -42,36 +44,36 @@ Two positions decide the cooling. The dark resonance of the probe and the contro
 
 \noindent and must meet the red sideband at $\omega_z$. The first drive moves the dark resonance alone (Fig.~\ref{fig:24.2}). The laser frequency changes $\Delta$ and with it the light shift, by $-4.3$~kHz per MHz in the clock pair. The power moves both, the light shift by +3.7~kHz per percent and the dark resonance by +2.4~kHz per percent.
 
-The occupation has a valley in this plane, along which both resonances move together. An error of the power runs along the valley and matters least. Errors of the laser frequency and of the first drive run across it.
+The occupation has a valley in this plane, along which both resonances move together. An error of the power runs along the valley and has the smallest effect. Errors of the laser frequency and of the first drive run across it.
 
-Three parameters act on two positions, so that the power and the first drive reach every point of the plane. An error of the laser frequency needs no correction of its own. For each MHz the power changes by +1.2~percent and the first drive by $-4.2$~kHz, and both resonances are back in their places. In the stretched pair 1~mG moves the dark resonance by +1.4~kHz. The first drive undoes a constant error of the field as well, so that only its changes during a run count.
+Three parameters act on two positions, so that the power and the first drive reach every point of the plane. An error of the laser frequency needs no correction of its own. For each MHz the power changes by +1.2~percent and the first drive by $-4.2$~kHz, and both resonances are back in their places. In the stretched pair 1~mG moves the dark resonance by +1.4~kHz. The first drive undoes a constant error of the field or of the returned power as well, so that only their changes from run to run count.
 
-A laboratory that does not know its errors can thus scan these two parameters alone and read $\langle n\rangle$ with a Raman pulse. \hyperref[chapters:41_sequences:finding-the-settings]{Chapter 41} follows 24 laboratories through such scans, with the counting noise of their runs. One scan of the power and one of the first drive bring them close to the designs.
+A laboratory that does not know its errors can thus scan these two parameters alone and measure $\langle n\rangle$ with a Raman pulse. \hyperref[chapters:41_sequences:tuning-procedure]{Chapter 41} follows 24 laboratories through such scans, with the counting noise of their runs. One scan of the power and one of the first drive bring them close to the designs.
 
 \section{Unmeasured properties of the apparatus}\label{chapters:24_tolerances:unmeasured-properties-of-the-apparatus}
 
 \begin{figure}[tbp]
   \centering
   \pagegraphics{\pageroot/chapters/24_tolerances/images/fig3_apparatus.pdf}
-  \caption{\pagefig{24.3}{fig:24.3}\textbf{The prediction for an apparatus that is only partly known,} with every setting of the light optimized for each of 32 apparatus in (a) and (b). (a) The share of the apparatus whose $\langle n\rangle$ lies below a value. (b) The factor by which each property raises $\langle n\rangle$ between the two ends of its range, from Eq.~\eqref{eq:24.3}, with its error. (c) The clock pair with one EOM in the light of the ideal conditions left as it is, with its tones set again, and in optimized light.}
+  \caption{\pagefig{24.3}{fig:24.3}\textbf{Prediction for a partly known apparatus,} with every setting of the light optimized for each of 32 apparatus in (a) and (b). (a) The share of the apparatus whose $\langle n\rangle$ lies below a value. (b) The factor by which each property raises $\langle n\rangle$ between the two ends of its range, from Eq.~\eqref{eq:24.3}, with its error. (c) The clock pair with one EOM in the light of the ideal conditions left as it is, with its tones set again, and in optimized light.}
 \end{figure}
 
-Seven properties of the apparatus are not known yet. Three belong to the cooling light: its returned part, purity and share in LP$_{02}$. The others are the power and the mode radius of the lattice and the temperature and the number of the atoms. The study draws 32 apparatus from the assumed ranges of \hyperref[chapters:24_tolerances_appendix:c-the-apparatus]{Appendix C} and optimizes the light for each of them (Fig.~\ref{fig:24.3}). The light has 10 to 35~dB, and the field scatters by 10~mG. Both cooling beams have the same profile, as for the best \hyperref[chapters:19_guided_mode:the-launch-of-the-two-cooling-beams]{launch}.
+Seven properties of the apparatus are unknown. Three belong to the cooling light: its returned part, purity and share in LP$_{02}$. The others are the power and mode radius of the lattice and the temperature and number of the atoms. The study draws 32 apparatus from assumed ranges (\hyperref[chapters:24_tolerances_appendix:c-the-apparatus]{Appendix C}) and optimizes the light for each (Fig.~\ref{fig:24.3}). The light has 10 to 35~dB, and the field scatters by 10~mG. Both cooling beams have the same profile, as for the best \hyperref[chapters:19_guided_mode:the-launch-of-the-two-cooling-beams]{launch}.
 
-With one EOM the clock pair has a median $\langle n\rangle$ of 0.063 and the stretched pair 0.029. In 68~percent of the apparatus it lies between 0.041 and 0.085 for the first and between 0.020 and 0.041 for the second. The medians err by up to 11~percent (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/24_tolerances/VALIDATION.md\#the-apparatus}{validation}).
+With one EOM the clock pair has a median $\langle n\rangle$ of 0.062 and the stretched pair 0.025. In 68~percent of the apparatus the two lie between 0.042 and 0.099 and between 0.017 and 0.039. The medians are uncertain by up to 13~percent (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/24_tolerances/VALIDATION.md\#the-apparatus}{validation}).
 
-The light of the ideal conditions, left as it is and with a power that errs by 10~percent rms, leaves the clock pair at a median of 1.8. With its tones set again on the two resonances the median (Fig.~\ref{fig:24.3}$c$) is 0.19, and with every setting optimized 0.063. The option \texttt{-{}-optimize} of \hyperref[docs:testing:simulation-of-one-apparatus]{\texttt{simulate.\allowbreak{}py}} searches the light for a measured apparatus.
+In the light of the ideal conditions, left as it is with an rms error of the power of 10~percent, the clock pair has a median of 1.6 (Fig.~\ref{fig:24.3}$c$). With the tones set again on the two resonances it has 0.20. In unchanged light the returned beam alone moves the dark resonance by 83~kHz rms, 10 times the tolerance of the first drive. The option \texttt{-{}-optimize} of \hyperref[docs:testing:simulation-of-one-apparatus]{\texttt{simulate.\allowbreak{}py}} searches the light for a measured apparatus.
 
-At 25~G the same modulators bring the clock pair to a median of 0.063 (\hyperref[chapters:14_polarization:the-field-as-a-remedy]{chapter 14}). Below 15~dB $\langle n\rangle$ is lower in 6 of 6 apparatus, by a median factor of 1.2. Above 22~dB it is lower in 6 of 16.
+At 25~G the clock pair has a median of 0.070 (\hyperref[chapters:14_polarization:impure-light-in-a-stronger-field]{chapter 14}). This field lowers $\langle n\rangle$ where little light is in LP$_{02}$. With a quarter of the light returned this is below 2.6~percent at 15~dB and 0.8 at 20~dB, and at 10~dB up to 3~percent (\hyperref[chapters:24_tolerances_appendix:e-the-field-for-a-measured-apparatus]{Appendix E}).
 
-With two EOMs or AOMs alone the clock pair has a median of 0.037 and the stretched pair 0.025. That of $^{85}$Rb is 0.040, and \hyperref[chapters:37_best_scheme:the-same-conditions-for-both-methods]{chapter 37} gives those of Raman pulses. In a magnetic shield $\langle n\rangle$ of the stretched pair is lower by 7 $\pm$ 4~percent with one EOM and by 14 $\pm$ 5~percent with two (\hyperref[chapters:39_circular_lattice:the-field-without-and-with-a-shield]{chapter 39}).
+With two EOMs or AOMs alone the clock pair has a median of 0.035 and the stretched pair 0.023. That of $^{85}$Rb is 0.041. In a magnetic shield $\langle n\rangle$ of the stretched pair is lower by 12 $\pm$ 4~percent with one EOM and 10 $\pm$ 5~percent with two (\hyperref[chapters:39_circular_lattice:the-field-without-and-with-a-shield]{chapter 39}).
 
 \section{Empirical formula for a measured apparatus}\label{chapters:24_tolerances:empirical-formula-for-a-measured-apparatus}
 
 \begin{figure}[tbp]
   \centering
   \pagegraphics{\pageroot/chapters/24_tolerances/images/fig4_law.pdf}
-  \caption{\pagefig{24.4}{fig:24.4}\textbf{$\langle n\rangle$ from the properties of the apparatus.} (a) Eq.~\eqref{eq:24.3} against the clouds: those of the 32 apparatus, those that change one condition alone and those that took no part in the fit. The band is 20~percent wide on each side. (b) The parts of $\langle n\rangle$ with half of the light returned.}
+  \caption{\pagefig{24.4}{fig:24.4}\textbf{$\langle n\rangle$ from the properties of the apparatus.} (a) Eq.~\eqref{eq:24.3} against the clouds: those of the 32 apparatus, those that change one condition alone and those of 16 new apparatus, which took no part in the fit. The band is 20~percent wide on each side. (b) The parts of $\langle n\rangle$ with half of the light returned.}
 \end{figure}
 
 Every imperfection adds its own part to $\langle n\rangle$, and less returned light raises all parts together. All these clouds follow
@@ -80,13 +82,13 @@ Every imperfection adds its own part to $\langle n\rangle$, and less returned li
 \pageeq{24.3}{eq:24.3}
 \end{equation}
 
-\noindent with $\varepsilon$ and $x_{02}$ the shares of the light in the wrong polarization and in LP$_{02}$ in percent, and $M$ the mean number of partners in a site. For the clock pair $n_{0} = 16.3$, $n_{\varepsilon} = 18.5$, $n_{02} = 7.3$ and $n_{M} = 3.7$ in units of $10^{-3}$. For the stretched pair they are 6.6, 1.8, 7.9 and 2.6. The exponent $c_{R}$ is 0.35 $\pm$ 0.05 and 0.13 $\pm$ 0.07. The formula is an empirical fit to light optimized for each apparatus. It holds for $R$ from 0.08 to 0.5, from 10 to 35~dB, up to 3~percent of the light in LP$_{02}$ and up to 5 partners.
+\noindent with $\varepsilon$ and $x_{02}$ the shares of the light in the wrong polarization and in LP$_{02}$ in percent, and $M$ the mean number of partners in a site. For the clock pair $n_{0} = 15.8$, $n_{\varepsilon} = 17.0$, $n_{02} = 9.5$ and $n_{M} = 3.6$ in units of $10^{-3}$. For the stretched pair they are 6.3, 1.5, 7.0 and 3.0. The exponent $c_{R}$ is 0.35 $\pm$ 0.04 and 0.09 $\pm$ 0.07. This empirical fit holds for $R$ from 0.08 to 0.5, from 10 to 35~dB, up to 3~percent of the light in LP$_{02}$ and up to 5 partners.
 
-For the clock pair the formula holds within 16~percent rms over the 32 apparatus and within 13~percent when one condition changes. Clouds in other conditions that took no part in the fit lie within 13~percent rms of it. For the stretched pair the three values are 21, 23 and 11~percent. A laboratory that has measured these four properties reads from the formula the $\langle n\rangle$ that light optimized for them reaches. One percent of the light in LP$_{02}$ heats the clock pair as much as 2 partners in a site or as an extinction ratio of 21~dB.
+For the clock pair the formula holds within 14~percent rms over the 32 apparatus and within 7~percent when one condition changes. For the stretched pair the two values are 27 and 19~percent. The test of the formula takes 16 new apparatus, drawn after its form was fixed. The clouds of the clock pair in them lie within 11~percent rms of it, and the largest distance is a factor of 1.2 (\hyperref[chapters:24_tolerances_appendix:d-the-fit-to-the-apparatus]{Appendix D}). With this error the formula gives $\langle n\rangle$ of optimized light for a laboratory that has measured the four properties. One percent of the light in LP$_{02}$ raises $\langle n\rangle$ of the clock pair by the same amount as a mean number of partners of 2.7 or an extinction ratio of 19~dB.
 
-In the formula the purity accounts for 36~percent of the spread of the clock pair near 4~G, the returned light for 23, the light in LP$_{02}$ for 14 and the atoms in a site for 10 (Fig.~\ref{fig:24.3}$b$). These parts are the first-order Sobol indices of the four properties (\hyperref[chapters:24_tolerances_appendix:d-the-fit-to-the-apparatus]{Appendix D}). Their interactions make 1.5~percent, and 15~percent lie outside the formula. At 25~G the purity accounts for 5~percent and the returned light for 37. For the stretched pair the light in LP$_{02}$ accounts for 51~percent. The errors reach 5~percent.
+In the formula the purity accounts for 30~percent of the spread of the clock pair near 4~G, the returned light for 24, the light in LP$_{02}$ for 24 and the atoms in a site for 9 (Fig.~\ref{fig:24.3}$b$). These parts are the first-order Sobol indices of the four properties (\hyperref[chapters:24_tolerances_appendix:d-the-fit-to-the-apparatus]{Appendix D}). Their interactions make 1.7~percent, and 11~percent lie outside the formula. At 25~G the purity accounts for 4~percent and the returned light for 37. For the stretched pair the light in LP$_{02}$ accounts for 40~percent. The errors reach 5~percent.
 
-The formula also gives the gain from a better coupling into the fiber. With at least 35~percent of the light returned, 25~dB or more and at most 0.3~percent in LP$_{02}$ it gives a median of 0.030 for the clock pair and 0.015 for the stretched pair. A centered beam of the right radius leaves less than this share in LP$_{02}$ (\hyperref[chapters:19_guided_mode]{chapter 19}).
+The formula also gives the effect of a better coupling into the fiber. With at least 35~percent of the light returned, 25~dB or more and at most 0.3~percent in LP$_{02}$ it gives a median of 0.029 for the clock pair and 0.015 for the stretched pair. A centered beam of the right radius leaves less than this share in LP$_{02}$ (\hyperref[chapters:19_guided_mode]{chapter 19}).
 
 \section{The AOM of the returned beam}\label{chapters:24_tolerances:the-aom-of-the-returned-beam}
 
@@ -98,12 +100,12 @@ The formula also gives the gain from a better coupling into the fiber. With at l
 
 The returned light passes the AOM twice and is shifted by twice its drive. This shift sets the detunings of the repumper on $F = 2$ and of the probe against the control. A laboratory aligns the AOM to the Bragg angle of the drive that it uses, and the model keeps the returned fraction at $R = 0.5$.
 
-The clock pair is coldest with a drive of 134~MHz. Over the 32 apparatus its best drive lies between 132 and 142~MHz in 68~percent of them. At 118~MHz the estimate is 17~percent higher. \hyperref[chapters:38_changing_light_appendix:e-the-frequency-of-the-aom-behind-the-fiber]{Chapter 38} has the curve in pure light and at 10~dB.
+The clock pair has its lowest $\langle n\rangle$ with a drive of 134~MHz. Over the 32 apparatus its best drive lies between 133 and 142~MHz in 68~percent of them. At 118~MHz the estimate is 17~percent higher. \hyperref[chapters:38_changing_light_appendix:e-the-frequency-of-the-aom-behind-the-fiber]{Chapter 38} has the curve in pure light and at 10~dB.
 
-The stretched pair is coldest at 206~MHz. The drive of the clock pair serves it as well. At 135~MHz it ends at 0.0087 in pure light, in place of 0.0068. At 20~dB the two values are 0.0093 and 0.0071, and at 10~dB 0.011 and 0.0085.
+The stretched pair has its lowest $\langle n\rangle$ at 206~MHz. The drive of the clock pair can also be used for it. At 135~MHz it reaches 0.0087 in pure light, compared with 0.0068. At 20~dB the two values are 0.0093 and 0.0071, and at 10~dB 0.011 and 0.0085.
 
-Its curve has a maximum near 116~MHz. The first sideband of the forward beam is then close to $|1,+1\rangle \to |3',+2\rangle$, a transition that the field of 50~G opens. Without this transition the estimate there is 0.017 in place of 0.025. Below the maximum the pair has a second minimum near 97~MHz, with an estimate of 0.0091.
+Its curve has a maximum near 116~MHz. The first sideband of the forward beam is then close to $|1,+1\rangle \to |3',+2\rangle$, a transition that the field of 50~G opens. Without this transition the estimate there is 0.017, compared with 0.025. Below the maximum the pair has a second minimum near 97~MHz, with an estimate of 0.0091.
 
-\hyperref[docs:first_experiment:the-conditions-of-the-apparatus]{The first experiment} sets these conditions side by side for the clock pair, with a quarter of the light returned in impure light (stage \texttt{first}).
+\hyperref[docs:first_experiment:the-conditions-of-the-apparatus]{The first experiment} compares these conditions for the clock pair, with a quarter of the light returned in impure light (stage \texttt{first}).
 
 The \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/24_tolerances/VALIDATION.md}{validation} lists the ranges and the numerical parameters.

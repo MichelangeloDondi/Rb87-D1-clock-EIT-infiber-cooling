@@ -1,6 +1,6 @@
 {
- "fig1_budget": {
-  "../results/bearing.json": "169f806b4e0cde1ba4cfdb4de23002ab037f0d4f9abba80dbc65b9eed99291fc"
+ "fig1_tolerances": {
+  "../results/tolerances.json": "169f806b4e0cde1ba4cfdb4de23002ab037f0d4f9abba80dbc65b9eed99291fc"
  },
  "fig2_mains": {
   "../results/mains.json": "42c72664914bbded4ca7506996f69e52ae5c368ba1652d63ee047b6539ad2d84"

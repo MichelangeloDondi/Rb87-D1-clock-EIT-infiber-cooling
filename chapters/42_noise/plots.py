@@ -1,7 +1,7 @@
 """The figures of chapter 42 and the generated numbers of its pages.
 
-Fig. 42.1 (images/fig1_budget.png): what each scheme bears of every kind of noise, beside what a laboratory holds without and with the technique that reduces it.
-Fig. 42.2 (images/fig2_mains.png): the stretched pair in the field of the mains, with a trigger, with the light set to it and with a coil that cancels it.
+Fig. 42.1 (images/fig1_tolerances.png): what each scheme tolerates of every kind of noise, beside what a laboratory holds without and with the technique that reduces it.
+Fig. 42.2 (images/fig2_mains.png): the stretched pair in the field of the power line, with a trigger, with the light set to it and with a coil that cancels it.
 Fig. 42.3 (images/fig3_phase.png): the relative phase of two beams, <n> against the linewidth of their beat and the noise that a common laser leaves between two paths."""
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
@@ -16,12 +16,12 @@ import numpy as np                                                 # noqa: E402
 from core import figures, optimize as O, pages, style              # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("mains", "beat", "common", "bearing")
+FILES = ("mains", "beat", "common", "tolerances")
 SCHEMES = {"D2 clock 2": ("clock pair, EIT", style.OKABE_ITO["blue"], "o"), "D2 stretched": ("stretched pair, EIT", style.OKABE_ITO["vermilion"], "s"), "end": ("pulses on |1,−1⟩", style.OKABE_ITO["bluish_green"], "^"),
            "m = 0": ("pulses on |1,0⟩", style.OKABE_ITO["reddish_purple"], "D")}
 # for each kind of noise: its name in the results, what the figure calls it, the unit, the amplitude that a laboratory has without a remedy and with it (assumed), and the remedy
 SOURCES = (("field", "slow error of the field", "mG", 20.0, 2.0, "calibration between the runs, a shield"),
-           ("field at 50 Hz", "field at 50 Hz", "mG", 5.0, 0.5, "trigger on the mains, a coil that cancels it"),
+           ("field at 50 Hz", "field at 50 Hz", "mG", 5.0, 0.5, "trigger on the power line, a coil that cancels it"),
            ("laser frequency", "frequency of the laser", "MHz", 10.0, 0.5, "lock to a line of rubidium"),
            ("two-photon frequency", "two-photon frequency", "kHz", 1.0, 0.001, "sources with a common clock"),
            ("beat of probe and control", "beat of probe and control", "kHz", 0.5, 0.01, "one laser, a common path"),
@@ -30,7 +30,7 @@ SOURCES = (("field", "slow error of the field", "mG", 20.0, 2.0, "calibration be
            ("power of the lattice", "power of the lattice", "%", 5.0, 0.5, "servo at its AOMs"),
            ("depth of the lattice, 600 kHz", "depth of the lattice, 600 kHz", "dB/Hz", -120.0, -140.0, "a quiet laser and amplifier"),
            ("phase of the lattice, 300 kHz", "phase of the lattice, 300 kHz", "dBc/Hz", -120.0, -140.0, "equal paths, quiet synthesizers"))
-two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
+two = pages.plain
 
 
 def path(*names):
@@ -46,8 +46,8 @@ def over(value, tolerance, unit):
     return 10 ** ((value - tolerance) / 20) if unit.startswith("dB") else value / tolerance
 
 
-def budget_figure(d):
-    rows = d["bearing"]["rows"]
+def tolerances_figure(d):
+    rows = d["tolerances"]["rows"]
     tall = 2.30 + 0.66 * len(SOURCES)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
     style.setup()
@@ -61,7 +61,7 @@ def budget_figure(d):
             _, color, marker = SCHEMES[s]
             if s in got:
                 ax.plot([over(got[s], least, unit)], [y], ls="none", marker=marker, ms=5, color=color, zorder=3)
-            else:                                                  # the scheme bears more than the largest amplitude computed
+            else:                                                  # the scheme tolerates more than the largest amplitude computed
                 x, z = max(over(q["largest"], least, unit), 1.0), y + 0.13 * (k - 1.5)
                 ax.plot([x], [z], ls="none", marker=marker, ms=3.2, color=color, mfc="white", zorder=3)
                 ax.annotate("", (1.9 * x, z), (1.12 * x, z), arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8, shrinkA=0, shrinkB=0, mutation_scale=5), zorder=3)
@@ -79,10 +79,10 @@ def budget_figure(d):
     figures.row_names(ax, range(len(SOURCES)), [named(q[0], q[1], q[2]) for q in SOURCES])
     ax.set(xscale="log", xlim=(1e-3, 100), ylim=(len(SOURCES) - 0.5, -0.5), xlabel="amplitude over the tolerance of the most sensitive scheme")
     ax.spines["left"].set_visible(False)
-    ax.text(1.03, -0.85, "what reduces it", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold")
+    ax.text(1.03, -0.85, "technique", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold")
     handles = [style.plt.Line2D([], [], ls="none", marker=m, ms=5, color=c, label=said) for said, c, m in SCHEMES.values()] + [style.plt.Line2D([], [], color=style.MUTED, lw=1.1, marker="<", markevery=[0], ms=4, label="laboratory, without and with the technique")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=5, frameon=False, fontsize=style.TEXT_MIN_PT, handletextpad=0.2, columnspacing=1.2)
-    figures.save(fig, IMAGES, "fig1_budget", path("bearing"))
+    figures.save(fig, IMAGES, "fig1_tolerances", path("tolerances"))
 
 
 def mains_figure(d):
@@ -93,7 +93,7 @@ def mains_figure(d):
     for i, (color, marker, ls) in zip((1, 3, 5), ((style.OKABE_ITO["blue"], "o", "-"), (style.OKABE_ITO["bluish_green"], "^", style.DOTTED), (style.OKABE_ITO["vermilion"], "s", style.DASHED))):
         ax.plot(list(q["phases_deg"]) + [360], n[i].tolist() + [n[i][0]], color=color, marker=marker, ms=3.8, ls=ls, label="%g mG" % A[i])
     ax.axhline(q["steady"], color=style.MUTED, lw=0.7, ls=style.DASHED, zorder=0)
-    ax.set(yscale="log", xlabel="phase of the mains at the start (degrees)", ylabel="⟨n⟩ from 7 to 10 ms", xticks=range(0, 361, 90), xlim=(0, 360))
+    ax.set(yscale="log", xlabel="phase of the power line at the start (degrees)", ylabel="⟨n⟩ from 7 to 10 ms", xticks=range(0, 361, 90), xlim=(0, 360))
     ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
     best = n.min(axis=1)
     lines = (("no trigger, worst phase", n.max(axis=1), style.OKABE_ITO["vermilion"], "s", "-"), ("no trigger, mean", n.mean(axis=1), style.INK, "o", style.DASHED), ("trigger at the best phase", best, style.OKABE_ITO["blue"], "^", "-"),
@@ -136,12 +136,13 @@ def phase_figure(d):
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------------
 def page_values(d):
     v, one = {}, lambda x: "%.0f" % x if abs(x) >= 9.5 else "%.1f" % x
-    if "bearing" in d:
-        rows = d["bearing"]["rows"]
+    v.update(pages.returned_content(os.path.dirname(os.path.dirname(HERE))))          # the returned beam of one EOM, from chapter 24
+    if "tolerances" in d:
+        rows = d["tolerances"]["rows"]
         least = lambda name: min(q["at"] for q in rows[name].values() if q["at"] is not None)
         eit, quiet = ("D2 clock 2", "D2 stretched"), ("depth of the lattice, 600 kHz", "phase of the lattice, 300 kHz")
         gap = [rows[k][s]["at"] - rows[k]["end"]["at"] for k in quiet for s in eit]
-        v.update(pages.noise_content(d["bearing"]), tol_beat=one(least("beat of probe and control")), louder="%.0f to %.0f" % (min(gap), max(gap)))
+        v.update(pages.noise_content(d["tolerances"]), tol_beat=one(least("beat of probe and control")), louder="%.0f to %.0f" % (min(gap), max(gap)))
     far = O.load(os.path.join(os.path.dirname(HERE), "36_raman_cooling", "results"), "errors.json")["clouds"]["one frequency"]
     v["pulses_50"] = one(max(r["n_window"] for r in far if r["kind"] == "field (mG)" and abs(r["value"]) == 50.0) / next(r["n_window"] for r in far if r["kind"] == "none"))
     if "mains" in d:
@@ -175,7 +176,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"budget": (budget_figure, ("bearing",)), "mains": (mains_figure, ("mains",)), "phase": (phase_figure, ("beat", "common"))}
+FIGURES = {"tolerances": (tolerances_figure, ("tolerances",)), "mains": (mains_figure, ("mains",)), "phase": (phase_figure, ("beat", "common"))}
 
 
 if __name__ == "__main__":

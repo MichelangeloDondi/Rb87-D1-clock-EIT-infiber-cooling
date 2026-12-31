@@ -616,6 +616,8 @@ def stretched():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] in ([], ["stretched"]):
         optimize.save(RESULTS, "stretched.json", stretched())
         print("results/stretched.json written")

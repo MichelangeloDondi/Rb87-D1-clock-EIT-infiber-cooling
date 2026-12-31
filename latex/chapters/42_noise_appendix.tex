@@ -15,7 +15,7 @@ The gray arrows of Fig.~\ref{fig:42.1} begin at the noise of a laboratory withou
 Noise & Without & With & Technique \\
 \midrule
 slow error of the field & 20~mG & 2~mG & calibration between the runs, a shield \\
-field at 50~Hz & 5~mG & 0.5~mG & trigger on the mains, a coil that cancels it \\
+field at 50~Hz & 5~mG & 0.5~mG & trigger on the power line, a coil that cancels it \\
 frequency of the laser & 10~MHz & 0.5~MHz & lock to a line of rubidium \\
 two-photon frequency & 1~kHz & 0.001~kHz & sources with a common clock \\
 beat of probe and control & 0.5~kHz & 0.01~kHz & one laser, a common path \\
@@ -28,11 +28,11 @@ phase of the lattice, 300~kHz & $-120$ dBc/Hz & $-140$ dBc/Hz & equal paths, qui
 \end{tabular}}
 \end{table}
 
-The tolerances come from the schemes of \hyperref[chapters:37_best_scheme]{chapter 37} at an extinction ratio of 20~dB, with one error at a time (\hyperref[chapters:38_changing_light:errors-of-the-light]{chapter 38}). Those of the lattice, of the mains and of the beat hold in pure light.
+The tolerances come from the schemes of \hyperref[chapters:37_best_scheme]{chapter 37} at an extinction ratio of 20~dB, with one error at a time (\hyperref[chapters:38_changing_light:errors-of-the-light]{chapter 38}). Those of the lattice, of the power line and of the beat hold in pure light.
 
-\section{The mains}\label{chapters:42_noise_appendix:b-the-mains}
+\section{Field of the power line}\label{chapters:42_noise_appendix:b-field-of-the-power-line}
 
-The field errs by A sin($2\pi$ft + $\varphi$) with $f = 50$~Hz, at the time $t$ of the cooling. In the estimate the field is constant in each of 20 intervals, at the mean of this error, as in \hyperref[chapters:41_sequences_appendix:b-the-field-that-settles]{chapter 41}. From 1.5~ms on they last 0.5~ms. The field of 50~Hz changes little within an atomic process, so that the light sees it as constant in each interval. \hyperref[chapters:29_field_noise:field-drift-during-the-cooling]{Chapter 29} follows faster oscillations with the clouds.
+The error of the field is A sin($2\pi$ft + $\varphi$) with $f = 50$~Hz, at the time $t$ of the cooling. In the estimate the field is constant in each of 20 intervals, at the mean of this error, as in \hyperref[chapters:41_sequences_appendix:b-settling-of-the-field]{chapter 41}. From 1.5~ms on they last 0.5~ms. The field of 50~Hz changes little within an atomic process, so that it is constant in each interval. \hyperref[chapters:29_field_noise:field-drift-during-the-cooling]{Chapter 29} follows faster oscillations with the clouds.
 
 \section{The beat of probe and control}\label{chapters:42_noise_appendix:c-the-beat-of-probe-and-control}
 

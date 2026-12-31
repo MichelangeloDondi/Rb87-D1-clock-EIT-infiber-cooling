@@ -1,20 +1,21 @@
 """The computations of chapter 24. Each stage writes a file in results/, which plots.py and checks.py read:
 
-    python run.py knobs         results/knobs.json     the design to build now and the stretched pair, both in the light of one EOM (chapter 14), with one knob of the laboratory moved at a time (core.bench): the estimate over the
-                                                       range of each knob, and two clouds for each
+    python run.py parameters         results/parameters.json     the design to build now and the stretched pair, both in the light of one EOM (chapter 14), with one parameter of the laboratory moved at a time (core.bench): the estimate over the
+                                                       range of each parameter, and two clouds for each
     python run.py optimized     results/optimized.json the configurations of the D2 line over draws of the properties of the apparatus that are not measured, with every setting of the light and the field searched for each apparatus: both pairs of 87Rb
                                                        in the light of one laser and in that of AOMs alone, and 85Rb in the light of AOMs
     python run.py crossed       results/optimized.json the settings of every apparatus tested against those that the stage optimized found for the others, with two further searches from the best of them
     python run.py shielded      results/shielded.json  the stretched pairs in the same apparatus with a field that repeats from run to run, and crossed_shielded and crossed_single the same test for them and for the cases of the stage single
     python run.py single        results/single.json    the same configurations with one property of the apparatus changed at a time
-    python run.py finer         results/single.json    three further clouds for the cases that the first pages show from here, for their errors
+    python run.py finer         results/single.json    further clouds for the cases that the first pages show from here, for their errors: three, or as many as AGAIN_CLOUDS says
     python run.py finer_optimized results/optimized.json the same for the stage optimized
+    python run.py finer_shielded results/shielded.json and for the stage shielded
     python run.py drives        results/drives.json    both pairs in the light of one EOM against the drive of the AOM of the returned beam, with every other setting optimized for it
-    python run.py now           results/now.json       the stretched pair with the AOM driven at 135 MHz, as for the clock pair, in more atoms, with the course of the cooling in time, and the clock pair in a field that errs
+    python run.py now           results/now.json       the stretched pair with the AOM driven at 135 MHz, as for the clock pair, in more atoms, with the course of the cooling in time, and the clock pair with an error of the field
     python run.py pulses        results/pulses.json    the Raman pulses of chapters 36 and 41 in the same draws and with the same properties changed one at a time, each with every setting optimized
     python run.py crossed_pulses results/pulses.json   every case of the stage pulses against the settings of all others, with a further search where one of them is better
     python run.py finer_pulses  results/pulses.json    three further clouds for the cases that change one condition, or all of them, and with finer_pulses:sets for the 32 apparatus
-    python run.py elsewhere_pulses results/elsewhere_pulses.json five configurations of the pulses in four cases, searched from settings anywhere in their range
+    python run.py elsewhere_pulses results/elsewhere_pulses.json five configurations of the pulses in three cases, searched from settings anywhere in their range
     python run.py shared        results/shared.json    the configurations and the pulses in clouds of further sizes, whose atoms share their sites, and with every condition of the stage single changed at once for one atom in a
                                                        site and for 1e5 atoms
     python run.py first         results/first.json     the clock pair in the light of one EOM near 4 G for other returned fractions in impure light, with every setting searched for each, and under a changed condition in the settings
@@ -22,6 +23,9 @@
     python run.py unchanged     results/unchanged.json the light of the ideal conditions in the draws of the stage optimized: with every tone as the laboratory set it, and with the tones set again on the lines and on the axial frequency of
                                                        each apparatus
     python run.py law           results/law.json      Eq. (24.3): <n> against the properties of the apparatus, from the stages optimized and single, with the part of each property in the spread
+    python run.py fields        results/fields.json    the share of the light in LP02 at which the clock pair with one EOM reaches the same <n> near 4 G and at 25 G, against the extinction ratio, from the fits of Eq. (24.3) in both fields
+    python run.py fresh         results/fresh.json     both pairs in 16 apparatus that had no part in the choice of the form of Eq. (24.3) or in its fit, and a fit to them and all the other cases together
+    python run.py phases        results/phases.json    the estimate of both pairs for every pair of phases between the two guided modes in the lattice and in the cooling light, and its mean over a cloud for every launch of the two
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
@@ -49,6 +53,7 @@ if DRAW:
     config.TRAP_POWER_W, config.MODE_RADIUS_UM = DRAW["power_W"], DRAW["radius_um"]
     config.STARTS = dict(config.STARTS, default=(DRAW["T_uK"], 0.17 * DRAW["T_uK"]))
 import numpy as np                                                 # noqa: E402
+from scipy.interpolate import PchipInterpolator                    # noqa: E402
 from scipy.stats import norm, qmc                                  # noqa: E402
 from core import bench as BE, clouds as CL, d1, ensemble as EN, keep, level_rates as LR, modes as M, optimize as O, pumping as PU, stretched as ST          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
@@ -58,9 +63,10 @@ WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN = "chapter 24"
 CLOUDS = CL.OPTIMIZED                                              # the design to build now and the stretched pair, with the settings of chapter 14
 COUNT = 1100
-# the errors of the knobs in the units of core.bench: the range of the estimate on either side, and the errors of the two clouds
+# the errors of the parameters in the units of core.bench: the range of the estimate on either side, and the errors of the two clouds
 MOVES = {"laser frequency": (8.0, (-4.0, 4.0)), "laser power": (24.0, (-12.0, 12.0)), "first drive, frequency": (30.0, (-15.0, 15.0)), "first drive, power": (45.0, (-30.0, 30.0)),
          "second drive, frequency": (9.0, (-6.0, 6.0)), "second drive, power": (75.0, (-50.0, 50.0))}
+RETURNED = (24.0, (-10.0, -5.0, 5.0, 10.0))                                   # percent, of the power of the returned beam alone
 FIELD_MG = {CLOUDS[0]: (1200.0, (-1000.0, 1000.0)), CLOUDS[1]: (24.0, (-12.0, 12.0))}
 LOWEST = {(CLOUDS[1], "second drive, frequency"): -2.0}            # below it the probe and the weak line of the stretched pair come within 3 MHz of the two-photon resonance of |2,+2> and |2,-2>, which the model leaves out
 POINTS, CURVE = 25, dict(count=24, pairs=(1, 3, 8))               # of each curve, with the design in the middle, and the radii and the pairs of levels of the estimate
@@ -74,7 +80,7 @@ class _Serial:
 
 
 def cloud(name, errors, part, count=COUNT):
-    """a cloud with these errors of the knobs, in this process, with the mean n of each atom between 7 and 10 ms for the paired differences"""
+    """a cloud with these errors of the parameters, in this process, with the mean n of each atom between 7 and 10 ms for the paired differences"""
     x = CL.design(name)
 
     def compute():
@@ -83,57 +89,66 @@ def cloud(name, errors, part, count=COUNT):
     return keep.unit(UNITS, part, [x.tolist(), sorted(errors.items()), count], compute)
 
 
-def _knob(job):
-    name, knob, error, part = job
-    q = cloud(name, {knob: error} if knob else {}, part)
-    print(name, knob, "%+g: %.4f +- %.4f" % (error, q["n_window"], q["sem_window"]), flush=True)
+def _parameter(job):
+    name, parameter, error, part = job
+    q = cloud(name, {parameter: error} if parameter else {}, part)
+    print(name, parameter, "%+g: %.4f +- %.4f" % (error, q["n_window"], q["sem_window"]), flush=True)
     return q
 
 
 def _estimate(job):
-    name, knob, error = job
+    name, parameter, error = job
     try:
-        return min(float(LR.Estimate(BE.bench(name, {knob: error} if knob else {}), CL.design(name), "default", **CURVE).mean()), 3.0)
+        return min(float(LR.Estimate(BE.bench(name, {parameter: error} if parameter else {}), CL.design(name), "default", **CURVE).mean()), 3.0)
     except (ValueError, np.linalg.LinAlgError):
         return 3.0
 
 
-def knobs(names=CLOUDS):
+def set_again(name, change):
+    """the estimate with the returned power changed by so many percent and the tones set again on the two resonances, which the coordinates of the design hold"""
+    x = np.array(CL.design(name), float)
+    x[5] += np.log10(1 + change / 100)
+    return float(LR.Estimate(CL.problem(name), x, "default", **CURVE).mean())
+
+
+def parameters(names=CLOUDS):
     names = [n.replace("_", " ") for n in names]
-    ranges = {n: {k: (max(-wide, LOWEST.get((n, k), -wide)), wide, tuple(max(e, LOWEST.get((n, k), e)) for e in at)) for k, (wide, at) in {**MOVES, "field along the fiber": FIELD_MG[n]}.items()} for n in names}
+    ranges = {n: {k: (max(-wide, LOWEST.get((n, k), -wide)), wide, tuple(max(e, LOWEST.get((n, k), e)) for e in at)) for k, (wide, at) in {**MOVES, "field along the fiber": FIELD_MG[n], "returned power": RETURNED}.items()} for n in names}
     below = lambda low, high: int(round((POINTS - 1) * -low / (high - low)))
     grid = {n: {k: [float(e) for e in np.append(np.linspace(low, 0.0, below(low, high) + 1)[:-1], np.linspace(0.0, high, POINTS - below(low, high)))] for k, (low, high, _) in q.items()} for n, q in ranges.items()}
     fine = [(n, "", 0.0) for n in names] + [(n, k, e) for n in names for k in ranges[n] for e in grid[n][k]]
-    jobs = [(n, "", 0.0, "knob_%s_none" % n.replace(" ", "_")) for n in names] + [(n, k, e, "knob_%s_%d_%g" % (n.replace(" ", "_"), i, e)) for n in names for i, (k, (_, _, at)) in enumerate(ranges[n].items()) for e in at]
+    jobs = [(n, "", 0.0, "parameter_%s_none" % n.replace(" ", "_")) for n in names] + [(n, k, e, "parameter_%s_%d_%g" % (n.replace(" ", "_"), i, e)) for n in names for i, (k, (_, _, at)) in enumerate(ranges[n].items()) for e in at]
     with Pool(WORKERS) as pool:
-        near = dict(zip(fine, keep.unit(UNITS, "knob_estimates", [fine, [CL.design(n).tolist() for n in names], sorted(CURVE.items())], lambda: pool.map(_estimate, fine, chunksize=1))))
-        done = pool.map(_knob, jobs, chunksize=1)
+        near = dict(zip(fine, keep.unit(UNITS, "parameter_estimates", [fine, [CL.design(n).tolist() for n in names], sorted(CURVE.items())], lambda: pool.map(_estimate, fine, chunksize=1))))
+        done = pool.map(_parameter, jobs, chunksize=1)
     out, window = {}, lambda q: dict(window=np.array([np.nan if v is None else v for v in q["window"]]))
     for name in names:
         cld = EN.cloud(COUNT, CAMPAIGN, CL.numerics(name)["levels"], "default")
         base = next(q for q, j in zip(done, jobs) if j[0] == name and not j[1])
         plain = lambda q: {k: v for k, v in q.items() if k != "window"}
         rows = {k: dict(errors=grid[name][k], estimate=[near[name, k, e] for e in grid[name][k]], clouds=[]) for k in ranges[name]}
-        for q, (n, knob, error, _) in zip(done, jobs):
-            if n == name and knob:
+        for q, (n, parameter, error, _) in zip(done, jobs):
+            if n == name and parameter:
                 change = EN.paired(cld, window(q), window(base), base["times_us"], window=True)
-                rows[knob]["clouds"].append(dict(plain(q), error=error, change=float(change[0]), change_sem=float(change[1])))
-        out[name] = dict(base=plain(base), estimate=near[name, "", 0.0], knobs=rows)
-    O.save(RESULTS, "knobs.json", dict(count=COUNT, clouds=out))
+                rows[parameter]["clouds"].append(dict(plain(q), error=error, change=float(change[0]), change_sem=float(change[1])))
+        rows["returned power"]["set_again"] = [set_again(name, e) for e in ranges[name]["returned power"][2]]
+        out[name] = dict(base=plain(base), estimate=near[name, "", 0.0], parameters=rows)
+    O.save(RESULTS, "parameters.json", dict(count=COUNT, clouds=out))
 
 
 # the properties of the apparatus that are not measured: their ranges, uniform unless a mean and a standard deviation are named ------------------
 OWN_DRAWS, SCATTER_OWN_MG = 32, 10.0                               # the apparatus, and the scatter of the field from run to run, alike for every pair
 ATOMS, NUMERICS = 440, dict(nodes=28, levels=16, step_us=2.0)
+SEARCHED, PAIRS = 4, 8                                             # pairs of phases of the two guided modes (core.modes.phases), in the estimate of the search and in the clouds, whose pairs the estimate at the end of the search takes as well
 RANGES = dict(R=(0.08, 0.5), dB=(10.0, 35.0), share=(0.0, 0.03), partners=(0.0, 5.0))
 
 
-def draws(count=OWN_DRAWS):
+def draws(count=OWN_DRAWS, seed=24):
     """the properties of each of count apparatus, from a scrambled Sobol sequence: the returned fraction R (uniform in its logarithm), the extinction ratio of both beams and the angles of their ellipses, the share of LP02 in every
     beam, the power of the lattice, the radius of the mode, the radial temperature of the start and the partners in a site. Every setting of the light is optimized for each, so that the last two properties, a constant error of the
     field and the power of the cooling light at the atoms, change nothing. They stay in the sequence, which fixes the others"""
     k = RANGES
-    u = qmc.Sobol(11, seed=24).random(2 ** int(np.ceil(np.log2(OWN_DRAWS))))[:count]
+    u = qmc.Sobol(11, seed=seed).random(2 ** int(np.ceil(np.log2(OWN_DRAWS))))[:count]
     z = norm.ppf(np.clip(u, 1e-6, 1 - 1e-6))
     return [dict(R=float(k["R"][0] * (k["R"][1] / k["R"][0]) ** q[0]), dB=float(k["dB"][0] + (k["dB"][1] - k["dB"][0]) * q[1]), angles=[float(180 * q[2]), float(180 * q[3])], share=float(k["share"][1] * q[4]),
                  power_W=float(0.5 * (1 + 0.08 * g[5])), radius_um=float(18.2 + 1.6 * q[6]), T_uK=float(100 + 100 * q[7]), field_mG=float(SCATTER_OWN_MG * g[8]), partners=float(k["partners"][1] * q[9]),
@@ -158,7 +173,7 @@ def held(name):
 
 
 def own_problem(name, y, q, error_mG=0.0):
-    """(problem, coordinates) of a configuration of core.optima at its settings y, in the apparatus q and in a field that errs"""
+    """(problem, coordinates) of a configuration of core.optima at its settings y, in the apparatus q and with an error of the field"""
     from core import free as F, optima as OP
     line, pair, light = OP.parts(name)
     more, y = dict(field_error_G=1e-3 * error_mG, extinction_dB=q["dB"]), OP.whole(name, y)
@@ -195,7 +210,9 @@ def optimized_case():
     parts = [(dict(q, angles=turn), node * scatter, share / len(turns)) for turn in turns for node, share in nodes]
     hit = (1e-3 * q["partners"] * CO.met(atoms=M.sample(M.Two(), 4000, 24, (37,))[:2]), tuple(CO.quanta(q["T_uK"]))) if q["partners"] else None
 
-    def value(y, pairs=3, count=12, levels=(1, 3, 8)):              # with eight radii the search finds settings whose rates peak on them, and the cloud ends three times hotter
+    # with eight radii the search finds settings whose rates peak on them, and the cloud ends three times hotter. The clock pair at 25 G takes the pairs of phases of the clouds in the search as well: with 2.4 to 2.9 percent in LP02 the
+    # mean over four pairs lies 9 to 16 percent below that over all phases there, and that over eight 1 to 6 percent
+    def value(y, pairs=PAIRS if q.get("held_G") else SEARCHED, count=12, levels=(1, 3, 8)):
         try:
             p, x = own_problem(name, y, q)
             if hasattr(p, "accepts") and not p.accepts(x):
@@ -220,14 +237,14 @@ def optimized_case():
     else:
         v = [value(np.clip(y, lower, upper)) for y in q["starts"]]
         if not q["rounds"]:                                        # the estimate at given settings
-            print(json.dumps(dict(values=[float(n) for n in v], finer=[] if q.get("quick") else [float(value(np.clip(y, lower, upper), 5, 24)) for y in q["starts"]])))
+            print(json.dumps(dict(values=[float(n) for n in v], finer=[] if q.get("quick") else [float(value(np.clip(y, lower, upper), PAIRS, 24)) for y in q["starts"]])))
             return
         order = [int(i) for i in np.argsort(np.where(np.isfinite(v), v, np.inf)) if np.isfinite(v[i])]
         best, ways = order[0], order[:1]
         if q.get("aom_range_MHz") and not q.get("known"):          # a second way down from a start apart from the first one, since this AOM moves every tone of the returned beam away from where the other chapters found them
             ways += [i for i in order if np.max(np.abs((np.array(q["starts"][i]) - q["starts"][best]) / steps)) > 2][:1]
         y, n, record = min((descent(lambda points: np.log([value(y) for y in points]), np.clip(q["starts"][i], lower, upper), lower, upper, steps, rounds=q["rounds"], tol=GAIN) for i in ways), key=lambda found: found[1])
-        finer = value(y, 5, 24)
+        finer = value(y, PAIRS, 24)
         if q.get("cloudless"):                                     # the estimate alone, without the statistics of a cloud
             print(json.dumps(dict(y=y.tolist(), estimate=float(np.exp(n)), finer=finer, start=float(v[best]), adjusted=None if not np.isfinite(v[0]) else float(v[0]), evaluations=record["evaluations"])))
             return
@@ -235,14 +252,14 @@ def optimized_case():
         p, x = own_problem(name, y, one, error)
         p.secular = p.secular if not error else False
         p.partners = Partners(q["partners"], q["T_uK"]) if q["partners"] else None
-        s = M.evaluate([(p, x, q["share"], q["share"])], ATOMS, label, _Serial(), dict(NUMERICS, levels=24 if q["partners"] else 16), 4, OP.home(name) if q["isotope"] == "87" else p.scheme.probe)[0]
+        s = M.evaluate([(p, x, q["share"], q["share"])], ATOMS, label, _Serial(), dict(NUMERICS, levels=24 if q["partners"] else 16), PAIRS, OP.home(name) if q["isotope"] == "87" else p.scheme.probe, draw=q.get("again", 0))[0]
         clouds.append((share, s))
-    mean = lambda k: float(sum(w * s[k] for w, s in clouds))
+    mean, error = lambda k: float(sum(w * s[k] for w, s in clouds)), float(np.sqrt(sum((w * s["sem_window"]) ** 2 for w, s in clouds)))
     if q.get("again"):
-        print(json.dumps({k: mean(k) for k in ("n_window", "lost_10ms", "P0")}))
+        print(json.dumps(dict({k: mean(k) for k in ("n_window", "lost_10ms", "P0")}, sem_window=error)))
         return
     print(json.dumps(dict(y=y.tolist(), estimate=float(np.exp(n)), finer=finer, start=float(v[best]), adjusted=None if not np.isfinite(v[0]) else float(v[0]), evaluations=record["evaluations"], n_window=mean("n_window"),
-                          sem_window=float(np.sqrt(sum((w * s["sem_window"]) ** 2 for w, s in clouds))), lost_10ms=mean("lost_10ms"), P0=mean("P0"))))
+                          sem_window=error, lost_10ms=mean("lost_10ms"), P0=mean("P0"))))
 
 
 DESIGN_Y = [1.719, -1.064, 24.612, 3.987, -198.247, 3.229, -4.0, -0.087]          # the settings of chapter 13, with the AOM at 99 MHz
@@ -306,21 +323,29 @@ def taken_over(name, k, key):
     return r if r and low <= -0.5 * r["y"][4] <= high else None
 
 
+def found_before(file, part, name, k):
+    """the stored row of a configuration in the case k, as a list of one, or an empty list: the first start of its next search"""
+    path = os.path.join(RESULTS, file)
+    row = O.load(RESULTS, file).get(part, {}).get(name, {}).get(str(k)) if os.path.exists(path) else None
+    return [row] if row else []
+
+
 def _own(name, k, q, key):
     """one configuration (of OWN) in the apparatus q, in a process of its own and kept in units/"""
     if taken_over(name, k, key):
         return taken_over(name, k, key)
     case = ", ".join(name[3:].split(", ")[:2])
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else q
-    near = neighbors(name, k, q, key)
-    q = dict(q, isotope=name[:2], cloud=case, starts=near + own_starts(name[:3] + case, q)[:3 if key != "single" and len(near) > 2 else None], rounds=8, **({"known": True} if key != "single" and len(near) > 2 else {}), **held(name), **({"weak_line": True} if case == "D2 stretched, AOMs" else {}))
+    first = [r["y"] for r in found_before(key + ".json", "clouds", name, k)]
+    near = first + neighbors(name, k, q, key)
+    q = dict(q, isotope=name[:2], cloud=case, starts=near + own_starts(name[:3] + case, q)[:3 if first or (key != "single" and len(near) > 2) else None], rounds=8, **({"known": True} if first or (key != "single" and len(near) > 2) else {}), **held(name), **({"weak_line": True} if case == "D2 stretched, AOMs" else {}))
 
     def compute():
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "optimized_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(q)))
         if r.returncode:
             raise RuntimeError("%s in the apparatus %s failed" % (name, k))
         return json.loads(r.stdout.strip().splitlines()[-1])
-    r = keep.unit(UNITS, "%s_%s_%s" % (key, name.replace(" ", "_").replace(",", ""), k), [{n: v for n, v in q.items() if n != "starts"}, ATOMS], compute)          # the starts may grow with the results of other chapters
+    r = keep.unit(UNITS, "%s_%s_%s" % (key, name.replace(" ", "_").replace(",", ""), k), [{n: v for n, v in q.items() if n != "starts"}, ATOMS, PAIRS], compute)          # the starts may grow with the results of other chapters
     print("%s, %s: %.4f, estimate %.4f, with the light adjusted alone %.4f" % (name, k, r["n_window"], r["estimate"], r["adjusted"] or np.nan), flush=True)
     return dict({n: v for n, v in q.items() if n not in ("starts", "rounds", "cloud", "isotope")}, **r)
 
@@ -357,10 +382,13 @@ def shielded(only=None):
     _owns(only or ("+".join(tag_of(n) for n in SHIELDED),), _apparatus(0.0), "shielded", "shielded.json")
 
 
+OWN_STAYS = bool(int(os.environ.get("OWN_STAYS", "0")))            # of the stage crossed: no further descent from the own settings, which ended there before and gains at most 1 percent, and no cloud, which the stage finer follows
+
+
 def _crossed(name, k, q, found, key):
     """the row of the apparatus k after a comparison of its settings with those of every other one: two searches start from the two best of them all that lie apart, the own ones included, since a search from settings of the same
     estimate may end lower. The stretched pair in the light of one EOM has minima in two fields, near 50 G and near 35 G, and that with independent tones at two detunings of its pump, near -55 MHz and near -10 MHz. No descent goes
-    from one to the other, so that a further search starts from the best settings at the other minimum. The settings that one apparatus gains here may help another one: the row counts how often it was compared"""
+    from one to the other, so that a further search starts from the best settings at the other minimum. The settings found here for one apparatus may give a lower <n> in another one: the row counts how often it was compared"""
     turn = int(found[k].get("crossed", 0)) + 1
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else q
     q = dict(q, isotope=name[:2], cloud=", ".join(name[3:].split(", ")[:2]), **held(name))
@@ -383,13 +411,13 @@ def _crossed(name, k, q, found, key):
             place, far = OTHER_MINIMUM[name]
             there = [i for i, y in enumerate(every) if abs(y[place] - every[best][place]) > far and v[i] < 1.6 * v[best]]
             ways += [min(there, key=lambda i: v[i])] if there else []
-        ends = [case([every[i]], rounds=16, known=True, cloudless=True) for i in dict.fromkeys(ways)]
+        ends = [dict(start=float(v[0]), estimate=float(v[0]), y=every[0]) if i == 0 and OWN_STAYS else case([every[i]], rounds=16, known=True, cloudless=True) for i in dict.fromkeys(ways)]
         out, end = dict(own=float(v[0]), best=float(v[best]), ends=[[r["start"], r["estimate"], r["y"][5]] for r in ends]), min(ends, key=lambda r: r["estimate"], default=None)
-        return dict(out, row=case([end["y"]], rounds=1, known=True)) if end and end["estimate"] < 0.98 * v[0] else out
-    r = keep.unit(UNITS, "%s_%s_%s%s" % (key, tag_of(name), k, "_%d" % turn if turn > 1 else ""), [q, every, ATOMS], compute)
-    print("%s, %s: estimate %.4f, at the best settings of the others %.4f%s" % (name, k, r["own"], r["best"], ", and %.4f after a further search, with a cloud at %.4f in place of %.4f" % (r["row"]["estimate"], r["row"]["n_window"], found[k]["n_window"]) if "row" in r else ""), flush=True)
+        return dict(out, row=end if OWN_STAYS else case([end["y"]], rounds=1, known=True)) if end and end["estimate"] < 0.98 * v[0] else out
+    r = keep.unit(UNITS, "%s_%s_%s%s" % (key, tag_of(name), k, "_%d" % turn if turn > 1 else ""), [q, every, ATOMS, PAIRS], compute)
+    print("%s, %s: estimate %.4f, at the best settings of the others %.4f%s" % (name, k, r["own"], r["best"], ", and %.4f after a further search, with a cloud at %.4f in place of %.4f" % (r["row"]["estimate"], r["row"].get("n_window", np.nan), found[k]["n_window"]) if "row" in r else ""), flush=True)
     better = "row" in r and r["row"]["estimate"] < 0.98 * found[k]["estimate"]
-    return dict({a: v for a, v in found[k].items() if not better or a not in ("clouds", "first")}, **(r["row"] if better else {}), crossed=turn)
+    return dict({a: v for a, v in found[k].items() if a != "before" and (not better or a not in ("clouds", "first"))}, **(dict(r["row"], before=found[k]["n_window"]) if better else {}), crossed=turn)
 
 
 def crossed(only=None, file="optimized.json", scatter_mG=SCATTER_OWN_MG):
@@ -439,7 +467,7 @@ def crossed_single(only=None):
     O.save(RESULTS, "single.json", d)
 
 
-AGAIN = 3                                                          # of the stage finer, the further clouds for each case
+AGAIN = int(os.environ.get("AGAIN_CLOUDS", "3"))                   # of the stage finer, the further clouds for each case
 
 
 def shown_alone(name):
@@ -465,11 +493,17 @@ def _again(name, k, q, row, i, key="again"):
         if r.returncode:
             raise RuntimeError("%s in the apparatus %s failed" % (name, k))
         return json.loads(r.stdout.strip().splitlines()[-1])
-    return keep.unit(UNITS, "%s_%s_%s_%d" % (key, name.replace(" ", "_").replace(",", ""), k, i), [{n: v for n, v in q.items() if n != "starts"}, ATOMS], compute)
+    return keep.unit(UNITS, "%s_%s_%s_%d" % (key, name.replace(" ", "_").replace(",", ""), k, i), [{n: v for n, v in q.items() if n != "starts"}, ATOMS, PAIRS], compute)
+
+
+def last_pass(rows):
+    """the factor by which the last pass changes <n> over the apparatus, as the geometric mean and its error. Where the settings changed, before holds <n> of a cloud at the earlier ones"""
+    x = np.log([r["n_window"] / r.get("before", r["n_window"]) for r in rows])
+    return dict(factor=float(np.exp(x.mean())), sem=float(np.exp(x.mean()) * x.std(ddof=1) / np.sqrt(len(x))))
 
 
 def finer(only=None, file="single.json", cases=None, key="again"):
-    """three further clouds for the cases of shown_alone at the settings of the stage single, on atoms of their own: the mean of the four, whose spread gives the error. A few hot atoms carry much of <n>, so that one cloud of 440 atoms has an
+    """AGAIN further clouds for the cases of shown_alone at the settings of the stage single, each of other atoms and photons: the mean of all of them, whose spread gives the error. A few hot atoms carry much of <n>, so that one cloud of 440 atoms has an
     error of up to 40 percent"""
     d = O.load(RESULTS, file)
     names = [n for n in d["clouds"] if only is None or n.replace(" ", "_").replace(",", "") in (only if isinstance(only, str) else only[0]).split("+")]
@@ -485,11 +519,13 @@ def finer(only=None, file="single.json", cases=None, key="again"):
         for k, row in d["clouds"][n].items():
             first = row.get("first") or {v: row[v] for v in ("n_window", "lost_10ms", "P0")}
             every = ([first] if file == "single.json" else []) + [g for (m, c, *_), g in zip(jobs, got) if (m, c) == (n, k)]          # the cloud that took part in the choice between two optima lies too low on average, and stays out
-            if len(every) < 2:
+            if not every or len(every) < 2 and "sem_window" not in every[0]:
                 continue
             x = [g["n_window"] for g in every]
-            row.update({v: float(np.mean([g[v] for g in every])) for v in ("n_window", "lost_10ms", "P0")}, sem_window=float(np.std(x, ddof=1) / np.sqrt(len(x))), clouds=x, first=first)
+            row.update({v: float(np.mean([g[v] for g in every])) for v in ("n_window", "lost_10ms", "P0")}, sem_window=float(np.std(x, ddof=1) / np.sqrt(len(x))) if len(x) > 1 else every[0]["sem_window"], clouds=x, first=first)
             print("%s, %s: %.4f +- %.4f from" % (n, k, row["n_window"], row["sem_window"]), np.round(x, 4).tolist(), flush=True)
+        if file == "optimized.json":
+            d.setdefault("last_pass", {})[n] = last_pass(d["clouds"][n].values())
     O.save(RESULTS, file, d)
 
 
@@ -521,7 +557,7 @@ def _now_cloud(job):
 
 def now(only=None):
     """the stretched pair with the AOM driven where the clock pair needs it, at 135 MHz, at its settings of the stage single, in as many atoms as chapter 14 follows, with the course of the cooling in time, and the clock pair at
-    the settings of chapter 14 with every tone held while the field errs. now:rows takes the first part alone"""
+    the settings of chapter 14 with every tone held with an error of the field. now:rows takes the first part alone"""
     found, name = O.load(RESULTS, "single.json")["clouds"][NOW_STRETCHED], NOW_STRETCHED
     jobs, rows = [(c, ("now_stretched_%s_%d_%d" % (c.replace(" ", ""), phase, k), "D2 stretched, EOM", found[c]["y"], k, dB, phase)) for c, dB in NOW_CASES.items() for k in range(NOW_CLOUDS) for phase in ((0,) if dB is None else (0, 1))], []
     wrong = [("now_clock_field_%g_%d" % (e, k), "D2 clock, EOM", _design(), k, None, 0, e) for e in FIELD_ERRORS_G for k in range(NOW_CLOUDS)]
@@ -578,7 +614,7 @@ def pulsed_case():
         print("null")
         return
     r = RAP.cloud(name, source, below, x, q)
-    print(json.dumps(dict(x=[float(k) for k in x], estimate=float(np.exp(n)), finer=float(RAP.estimate(name, source, below, x, q, hit, nodes=20, pairs=5)), start=float(np.nanmin(v)), evaluations=record["evaluations"],
+    print(json.dumps(dict(x=[float(k) for k in x], estimate=float(np.exp(n)), finer=float(RAP.estimate(name, source, below, x, q, hit, nodes=20, pairs=RAP.PHASES)), start=float(np.nanmin(v)), evaluations=record["evaluations"],
                           power_uW=RAP.power_uW(name, source, below, x, q), **r)))
 
 
@@ -601,7 +637,7 @@ def _pulsed(name, k, q, key, rounds=14):
     q = dict(q, partners=q["partners"] * MORE_ATOMS) if name.startswith("85") else dict(q)
     if q.pop("ellipses", None):
         q["turns"] = TURNS
-    others = [r["x"] for r in O.load(RESULTS, "pulses.json")["single"][name].values()] if key == "shared" else []
+    others = [r["x"] for r in O.load(RESULTS, "pulses.json")["single"][name].values()] if key == "shared" else [r["x"] for r in found_before("pulses.json", "sets" if key == "pulses" else "single", name, k)]
     q = dict(q, isotope=name[:2], cloud=name, starts=others + pulsed_starts(name, q), rounds=rounds)
 
     def compute():
@@ -705,7 +741,7 @@ def finer_pulses(only=None):
     O.save(RESULTS, "pulses.json", d)
 
 
-ANYWHERE_CASES, ANYWHERE_LOOK, ANYWHERE_ENDS = ("ideal", "20 dB", "10 dB", "LP02 3 percent"), 512, 3          # of the stage elsewhere_pulses: its cases, the random settings of each and the searches from the best of them
+ANYWHERE_CASES, ANYWHERE_LOOK, ANYWHERE_ENDS = ("ideal", "20 dB", "10 dB"), 512, 3          # of the stage elsewhere_pulses: its cases, the random settings of each and the searches from the best of them
 
 
 def _anywhere(job):
@@ -771,7 +807,7 @@ ONE_EOM, SHARED_AGAIN = SHARED_NAMES[:2], 4                        # whose cloud
 
 def shared(only=None):
     """the configurations of EIT cooling and the pulses in clouds of 3e3 and 3e4 atoms, and with every condition changed at once. Each search starts from the settings of the cases that single.json and pulses.json hold, and SHARED_AGAIN
-    clouds with atoms of their own give the value. held has the pairs with one EOM in the light that is best for one atom in a site, for the numbers of atoms that chapter 14 (occupied.json) does not hold"""
+    clouds with atoms and photons of their own give the value. held has the pairs with one EOM in the light that is best for one atom in a site, for the numbers of atoms that chapter 14 (occupied.json) does not hold"""
     names = [n for n in SHARED_NAMES + tuple(PULSES) if n != "85 end, far" and (only is None or tag_of(n) in only[0].split("+"))]
     cases = {k: dict(IDEAL, **q, **({"ellipses": [[0.0, 0.0], [90.0, 90.0]]} if q.get("dB") else {})) for k, q in SHARED.items()}
     alone, many = O.load(RESULTS, "single.json")["clouds"], {k: dict(IDEAL, **q) for k, q in SHARED.items() if not k.startswith("all")}
@@ -917,7 +953,7 @@ def unchanged_case():
             fixed = d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, q["R"], s.B_G, tones)
             p.settings = lambda _, s=fixed: s
         p.case, p.partners = word, Partners(q["partners"], q["T_uK"])          # the word enters the identity of the problem, by which core.trajectories keeps the sites
-        s = M.evaluate([(p, x, q["share"], q["share"])], UNCHANGED_ATOMS, CAMPAIGN, _Serial(), dict(NUMERICS, levels=24), 4, CL.home(UNCHANGED))[0]
+        s = M.evaluate([(p, x, q["share"], q["share"])], UNCHANGED_ATOMS, CAMPAIGN, _Serial(), dict(NUMERICS, levels=24), PAIRS, CL.home(UNCHANGED))[0]
         out[word] = {k: float(s[k]) for k in ("n_window", "sem_window", "lost_10ms", "P0")}
     print(json.dumps(out))
 
@@ -934,7 +970,7 @@ def _unchanged(job):
         if r.returncode:
             raise RuntimeError("the apparatus %d failed" % k)
         return json.loads(r.stdout.strip().splitlines()[-1])
-    out = keep.unit(UNITS, "unchanged_%d" % k, [q, CL.design(UNCHANGED).tolist(), second, UNCHANGED_ATOMS], compute)
+    out = keep.unit(UNITS, "unchanged_%d" % k, [q, CL.design(UNCHANGED).tolist(), second, UNCHANGED_ATOMS, PAIRS], compute)
     print("apparatus %d: %.4f with the light unchanged, %.4f with the tones set again" % (k, *(out[w]["n_window"] for w in ("unchanged", "set again"))), flush=True)
     return dict(q, **{w.replace(" ", "_"): v for w, v in out.items()})
 
@@ -951,6 +987,7 @@ def unchanged():
 LAW = ("87 D2 clock, EOM", "87 D2 clock, EOM, 25 G", "87 D2 stretched, EOM", "87 D2 clock, AOMs", "87 D2 stretched, AOMs", "85 D2 stretched, AOMs")
 HEATS = (("light in LP₀₂", lambda q: 100 * q["share"]), ("atoms in a site", lambda q: q["partners"]), ("impure light", lambda q: 0.0 if q["dB"] is None else 100 * 10 ** (-q["dB"] / 10)))          # percent, partners and percent
 OTHERS = (("initial temperature", lambda q: q["T_uK"] / 100 - 1.5), ("radius of the mode", lambda q: (q["radius_um"] - 19.0) / 0.8), ("power of the lattice", lambda q: (q["power_W"] / 0.5 - 1) / 0.08))          # half of their ranges
+SHUFFLED = 6                                                       # of the stage law, how often <n> is shuffled among the cases
 BETTER = dict(R=(0.35, 0.5), dB=(25.0, 35.0), share=(0.0, 0.003))          # the ranges after work on the coupling of the light into the fiber
 
 
@@ -976,10 +1013,32 @@ def apart(name):
     return out + [dict(IDEAL, R=r.get("R", 0.5), dB=r["extinction_dB"], n_window=r["n_window"], sem_window=r["sem_window"]) for r in rows]
 
 
+def in_range(name, rows):
+    """the rows of the stage single {case: row} with at most the partners of the range of Eq. (24.3), which leaves out the cloud of 1e5 atoms: with 14 partners the collisions heat less for each partner"""
+    most = RANGES["partners"][1] * (MORE_ATOMS if name.startswith("85") else 1.0)
+    return {k: r for k, r in rows.items() if r["partners"] <= most}
+
+
+def columns(rows, back=True):
+    """ln(0.5 / R) and the sources of heat of Eq. (24.3) for rows that hold the properties of an apparatus. The light of AOMs has no returned beam"""
+    return np.array([np.log(0.5 / r["R"]) if back else 0.0 for r in rows]), np.array([[f(r) for _, f in HEATS] for r in rows]).reshape(-1, len(HEATS))
+
+
+OTHER_FORMS = {"the ideal value alone": lambda c, r, H: np.sqrt((c[1] * np.exp(c[0] * r)) ** 2 + c[4] ** 2 * H[:, 2]) + c[2] * H[:, 0] + c[3] * H[:, 1],
+               "the ideal value and the impurity": lambda c, r, H: np.exp(c[0] * r) * np.sqrt(c[1] ** 2 + c[4] ** 2 * H[:, 2]) + c[2] * H[:, 0] + c[3] * H[:, 1],
+               "all but the partners": lambda c, r, H: np.exp(c[0] * r) * (np.sqrt(c[1] ** 2 + c[4] ** 2 * H[:, 2]) + c[2] * H[:, 0]) + c[3] * H[:, 1]}          # what little returned light raises, in other formulas with five numbers
+
+
+def law_fit(x, H, y, back=True, start=(0.2, 0.015, 0.004, 0.002, 0.01), form=heat_law):
+    """the numbers of Eq. (24.3), or of another form, that fit y = ln <n> best"""
+    from scipy.optimize import least_squares
+    on = [back] + 4 * [True]
+    return least_squares(lambda c: np.log(form(np.where(on, c, 0.0), x, H)) - y, start, x_scale=(0.2, 0.01, 0.005, 0.003, 0.005), bounds=((-1.0, 1e-4, 0.0, 0.0, 0.0), np.inf)).x * np.where(on, 1.0, 0.0)
+
+
 def law(only=None):
     """the least-squares fit of ln <n> to Eq. (24.3) over the apparatus of the stage optimized and the cases of the stage single, each with the light optimized for it. The errors come from cases picked again at random, and each
     property has the factor of <n> between the ends of its range and its part in the variance of ln <n> over the ranges, the mean over the other properties taken in both"""
-    from scipy.optimize import least_squares
     sets, alone, out, rng = O.load(RESULTS, "optimized.json")["clouds"], O.load(RESULTS, "single.json")["clouds"], {}, np.random.default_rng(24)
     u = qmc.Sobol(4, seed=25).random(2 ** 12)
 
@@ -989,19 +1048,22 @@ def law(only=None):
         q = [dict(R=k["R"][0] * (k["R"][1] / k["R"][0]) ** a, share=k["share"][1] * b, partners=more * k["partners"][1] * p, dB=k["dB"][0] + (k["dB"][1] - k["dB"][0]) * d) for a, b, p, d in u]
         return np.array([np.log(0.5 / r["R"]) for r in q]), np.array([[f(r) for _, f in HEATS] for r in q])
     for name in LAW:
-        rows, others = [dict(r, kind="apparatus") for r in sets[name].values()] + [dict(r, kind=k) for k, r in alone[name].items()], [dict(r, kind="apart") for r in apart(name)]
+        rows, others = [dict(r, kind="apparatus") for r in sets[name].values()] + [dict(r, kind=k) for k, r in in_range(name, alone[name]).items()], [dict(r, kind="apart") for r in apart(name)]
         back = not name.endswith("AOMs")                           # the light of AOMs has no returned beam
-        terms = lambda rows: (np.array([np.log(0.5 / r["R"]) if back else 0.0 for r in rows]), np.array([[f(r) for _, f in HEATS] for r in rows]).reshape(-1, len(HEATS)))
-        (x, H), y = terms(rows), np.log([r["n_window"] for r in rows])
-
-        def fit(pick, start=(0.2, 0.015, 0.004, 0.002, 0.01)):
-            free = lambda c: np.log(heat_law(np.where([back] + 4 * [True], c, 0.0), x[pick], H[pick])) - y[pick]
-            return least_squares(free, start, x_scale=(0.2, 0.01, 0.005, 0.003, 0.005), bounds=((-1.0, 1e-4, 0.0, 0.0, 0.0), np.inf)).x * np.where([back] + 4 * [True], 1.0, 0.0)
+        (x, H), y = columns(rows, back), np.log([r["n_window"] for r in rows])
+        fit = lambda pick, start=(0.2, 0.015, 0.004, 0.002, 0.01), y=y: law_fit(x[pick], H[pick], y[pick], back, start)
         c = fit(np.arange(len(rows)))
         again = np.array([fit(rng.integers(0, len(rows), len(rows)), np.maximum(c, 2e-4)) for _ in range(200)])
         rest = np.log(heat_law(c, x, H)) - y
         alone_out = np.array([np.log(heat_law(fit(np.delete(np.arange(len(rows)), i), np.maximum(c, 2e-4)), x[i:i + 1], H[i:i + 1]))[0] - y[i] for i in range(len(rows))])
-        k, away = np.array([r["kind"] == "apparatus" for r in rows]), np.log(heat_law(c, *terms(others))) - np.log([r["n_window"] for r in others])
+
+        def predicted(y):
+            """the share of the variance of ln <n> that the formula predicts for each case from a fit to the others, against their mean"""
+            most, every = np.maximum(fit(np.arange(len(y)), y=y), 2e-4), np.arange(len(y))
+            off = [np.log(heat_law(fit(np.delete(every, i), most, y), x[i:i + 1], H[i:i + 1]))[0] - y[i] for i in every]
+            return 1 - float(np.sum(np.square(off)) / np.sum([(np.delete(y, i).mean() - y[i]) ** 2 for i in every]))
+        told, chance = predicted(y), [predicted(np.random.default_rng(100 + i).permutation(y)) for i in range(SHUFFLED)]          # the same with <n> shuffled among the cases, where nothing is left to predict
+        k, away = np.array([r["kind"] == "apparatus" for r in rows]), np.log(heat_law(c, *columns(others, back))) - np.log([r["n_window"] for r in others])
         X = np.column_stack([np.ones(k.sum())] + [[f(r) for r in rows if r["kind"] == "apparatus"] for _, f in OTHERS])
         slope, noise = np.linalg.lstsq(X, -rest[k], rcond=None)[0], None
         noise = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * np.var(-rest[k] - X @ slope, ddof=4))
@@ -1023,7 +1085,7 @@ def law(only=None):
         rise = lambda c: float(np.hypot(c[1], c[4]) - c[1])        # what light of 20 dB adds
         out[name] = dict(exponent=c[0], ideal=c[1], heats=c[2:].tolist(), errors=again.std(axis=0).tolist(), at_20_dB=rise(c), at_20_dB_error=float(np.std([rise(a) for a in again])), apart=len(others),
                          rms_apart=float(np.sqrt(np.mean(away ** 2))), worst_apart=float(np.exp(np.abs(away).max())), rms_sets=float(np.sqrt(np.mean(rest[k] ** 2))), rms_single=float(np.sqrt(np.mean(rest[~k] ** 2))),
-                         left_out=float(np.sqrt(np.mean(alone_out ** 2))), worst=float(np.exp(np.abs(rest).max())), median=better["all"], median_better=better["better"],
+                         left_out=float(np.sqrt(np.mean(alone_out ** 2))), predicted=told, shuffled=chance, worst=float(np.exp(np.abs(rest).max())), median=better["all"], median_better=better["better"],
                          factor={q: dict(value=factor[i], low=float(np.quantile([m[0][i] for m in many], 0.16)), high=float(np.quantile([m[0][i] for m in many], 0.84))) for i, q in enumerate(keys) if i or back},
                          share={q: dict(value=share[i], sem=float(np.std([m[1][i] for m in many]))) for i, q in enumerate(keys) if i or back},
                          interactions=dict(value=joint, sem=float(np.std([m[2] for m in many]))), rest=float(np.var(rest) / (np.var(np.log(heat_law(c, R, S))) + np.var(rest))),
@@ -1031,10 +1093,198 @@ def law(only=None):
                          rows=[dict(kind=r["kind"], n=r["n_window"], sem=r["sem_window"], law=float(np.exp(a) * r["n_window"])) for r, a in zip(rows + others, np.append(rest, away))])
         print("%s: exponent %.2f, ideal %.4f, parts %s, errors %s, rms %.2f and %.2f, left out %.2f, worst %.2f, median %.4f, better %.4f, %d clouds apart: rms %.2f, worst %.2f" % (name, c[0], c[1], np.round(c[2:], 4).tolist(), np.round(again.std(axis=0), 4).tolist(),
               out[name]["rms_sets"], out[name]["rms_single"], out[name]["left_out"], out[name]["worst"], better["all"], better["better"], len(others), out[name]["rms_apart"], out[name]["worst_apart"]), flush=True)
+        print("    of cases left out %.2f of the variance predicted, with shuffled values %.2f to %.2f" % (told, min(chance), max(chance)))
         print("    interactions %.3f(%.0f), outside the formula %.2f" % (joint, 1e3 * out[name]["interactions"]["sem"], out[name]["rest"]))
         print("    factors %s, shares %s, others %s" % ({k: round(v["value"], 2) for k, v in out[name]["factor"].items()}, {k: round(v["value"], 2) for k, v in out[name]["share"].items()},
               {k: "%.2f(%.0f)" % (v["value"], 100 * v["sem"]) for k, v in out[name]["others"].items()}), flush=True)
     O.save(RESULTS, "law.json", dict(clouds=out))
+
+
+NEAR, HIGH = LAW[:2]                                               # of the stage fields: the clock pair in the light of one laser near 4 G and at 25 G
+SAME = dict(returned=(0.5, 0.25, 0.1), dB=np.linspace(10.0, 35.0, 26), partners=1.0, again=200)          # the returned fractions, the extinction ratios and the mean number of partners of its lines, and how often the cases are picked again
+
+
+def same_share(near, high, R, dB, partners, hot=(0.0, 0.0)):
+    """Eq. (24.6): the share of the light in LP02, in percent, at which Eq. (24.3) gives the same <n> with the numbers near and high = (exponent, ideal value, part per percent in LP02, part per partner, part of the wrong polarization) and
+    the parts hot of the hottest atoms. With less light there the configuration high reaches the lower <n>. Zero where it does so for no share"""
+    rest = lambda c, h: np.sqrt(c[1] ** 2 + c[4] ** 2 * 100 * 10 ** (-np.asarray(dB, float) / 10)) + c[3] * partners + h
+    F = (0.5 / R) ** (high[0] - near[0])
+    slope = F * high[2] - near[2]
+    return np.maximum(rest(near, hot[0]) - F * rest(high, hot[1]), 0.0) / slope if slope > 0 else np.full(np.shape(dB), np.inf)
+
+
+def hottest_part(dB, rng=None):
+    """what the hottest atoms, which the clouds leave out, add to <n> of the clock pair near 4 G and at 25 G in chapter 14: monotonic cubic curves in dB through its extinction ratios, with pure light at 35 dB. With rng each value is
+    moved by its error"""
+    rows, out = O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "hot.json")["rows"], []
+    for name in (NEAR, HIGH):
+        q = sorted((35.0 if r["extinction_dB"] is None else r["extinction_dB"], r["adds"] + (rng.normal(0.0, r["sem"]) if rng else 0.0)) for r in rows if r["name"] == name[3:])
+        out.append(PchipInterpolator(*zip(*q))(dB))
+    return out
+
+
+def fields():
+    """the lower <n> of the clock pair near 4 G or at 25 G as a function of the purity, of the light in LP02 and of the returned light: the line between the two from the fits of Eq. (24.3) in both fields, and from a linear fit of
+    ln [<n>(25 G) / <n>(4 G)] over the 32 apparatus alone. The errors come from apparatus and cases picked again at random, the same ones in both fields"""
+    sets, alone, rng = O.load(RESULTS, "optimized.json")["clouds"], O.load(RESULTS, "single.json")["clouds"], np.random.default_rng(31)
+    keys = sorted(sets[NEAR], key=int)
+    cases = [k for k in in_range(NEAR, alone[NEAR]) if k in alone[HIGH]]
+    rows = {n: [sets[n][k] for k in keys] + [alone[n][k] for k in cases] for n in (NEAR, HIGH)}
+    data = {n: (*columns(r), np.log([q["n_window"] for q in r])) for n, r in rows.items()}
+    fit = lambda n, pick, start=(0.2, 0.015, 0.004, 0.002, 0.01): law_fit(*(v[pick] for v in data[n]), start=start)
+    c = [fit(n, np.arange(len(rows[n]))) for n in (NEAR, HIGH)]
+    picks = [np.concatenate([rng.integers(0, len(keys), len(keys)), len(keys) + rng.integers(0, len(cases), len(cases))]) for _ in range(SAME["again"])]
+    again = [[fit(n, pick, np.maximum(q, 2e-4)) for n, q in zip((NEAR, HIGH), c)] for pick in picks]
+    ends = lambda v: dict(low=np.quantile(v, 0.16, axis=0).tolist(), high=np.quantile(v, 0.84, axis=0).tolist())
+    hot, moved = hottest_part(SAME["dB"]), [hottest_part(SAME["dB"], rng) for _ in picks]
+    line = lambda R, hot, moved: dict(share=same_share(*c, R, SAME["dB"], SAME["partners"], hot).tolist(), **ends([same_share(*q, R, SAME["dB"], SAME["partners"], h) for q, h in zip(again, moved)]))
+    lines = {"%g" % R: line(R, hot, moved) for R in SAME["returned"]}
+    without = line(0.25, (0.0, 0.0), [(0.0, 0.0)] * len(picks))      # for the clouds as they are, without the hottest atoms
+    (x, H), known = columns(rows[NEAR][:len(keys)]), slice(len(keys))
+    ratio = data[HIGH][2][known] - data[NEAR][2][known]
+    X, at = np.column_stack([np.ones(len(keys)), x, H]), np.array([10.0, 15.0, 20.0])          # ln(0.5 / R), light in LP02, partners and impure light
+    slopes = lambda pick: np.linalg.lstsq(X[pick], ratio[pick], rcond=None)[0]
+    straight = lambda a: -(a[0] + a[1] * np.log(2) + a[3] * SAME["partners"] + a[4] * 100 * 10 ** (-at / 10)) / a[2]          # at R = 0.25
+    told = np.log(heat_law(c[1], x, H) / heat_law(c[0], x, H))
+    sem = np.sqrt([sum((q["sem_window"] / q["n_window"]) ** 2 for q in (sets[NEAR][k], sets[HIGH][k])) for k in keys])
+    clear = np.abs(ratio) > 2 * sem                                # the apparatus in which the clouds of the two fields differ by more than two standard errors
+    out = dict(partners=SAME["partners"], dB=SAME["dB"].tolist(), numbers={NEAR: c[0].tolist(), HIGH: c[1].tolist()}, hot={NEAR: hot[0].tolist(), HIGH: hot[1].tolist()}, lines=lines, without=without,
+               direct=dict(R=0.25, dB=at.tolist(), share=straight(slopes(np.arange(len(keys)))).tolist(), **ends([straight(slopes(pick[known])) for pick in picks])),
+               right=int(np.sum((told > 0) == (ratio > 0))), clear=int(clear.sum()), clear_right=int(np.sum(((told > 0) == (ratio > 0))[clear])), rms=float(np.sqrt(np.mean((told - ratio) ** 2))), noise=float(np.sqrt(np.mean(sem ** 2))),
+               rows=[dict({w: sets[NEAR][k][w] for w in ("R", "dB", "share", "partners")}, ratio=float(np.exp(r)), sem=float(np.exp(r) * s), told=float(np.exp(v))) for k, r, s, v in zip(keys, ratio, sem, told)])
+    for R, q in lines.items():
+        print("R = %s: the same <n> in both fields with %s percent of the light in LP02 at 10, 15, 20 and 30 dB" % (R, ", ".join("%.1f (%.1f to %.1f)" % tuple(np.interp(v, SAME["dB"], q[w]) for w in ("share", "low", "high")) for v in (10, 15, 20, 30))))
+    print("without the hottest atoms at R = 0.25: %s percent at 10, 15 and 20 dB" % ", ".join("%.1f (%.1f to %.1f)" % tuple(np.interp(v, SAME["dB"], without[w]) for w in ("share", "low", "high")) for v in (10, 15, 20)))
+    print("from the ratio of the 32 apparatus alone at R = 0.25: %s percent at 10, 15 and 20 dB" % ", ".join("%.1f (%.1f to %.1f)" % q for q in zip(out["direct"]["share"], out["direct"]["low"], out["direct"]["high"])))
+    print("the formula names the field with the lower <n> in %d of %d apparatus, and in %d of the %d whose clouds differ by more than two errors. Its ratio misses that of the clouds by %.2f rms, of which %.2f are their errors" % (out["right"], len(keys), out["clear_right"], out["clear"], out["rms"], out["noise"]))
+    O.save(RESULTS, "fields.json", out)
+
+
+FRESH_SEED, FRESH_SETS, FRESH_CLOUDS = 20261230, 16, 3            # of the stage fresh, whose seed is the day after the form of Eq. (24.3) was fixed
+FRESH_PASSES = {"87 D2 clock, EOM": 1, "87 D2 stretched, EOM": 0}  # of the search from the two best settings that lie apart, as in the stage crossed: the clock pair is the one whose estimates still fall there
+
+
+def _fresh(name, k, q, i, **more):
+    """a configuration in the apparatus k of the stage fresh: its light, searched once from the settings of every apparatus of the stage optimized, with a cloud (i = 0), or a further cloud in the light y"""
+    q = dict(q, isotope="87", cloud=name[3:], known=True, rounds=8)
+
+    def compute():
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "optimized_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(q, **more))))
+        if r.returncode:
+            raise RuntimeError("%s in the apparatus %s of the stage fresh failed" % (name, k))
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    return keep.unit(UNITS, "fresh_%s_%s_%d" % (tag_of(name), k, i), [q, more.get("y"), ATOMS, PAIRS], compute)
+
+
+def fresh(only=None):
+    """apparatus that had no part in the choice of the form of Eq. (24.3) or in its fit, drawn from the same ranges with another seed. Their light is searched as in the stages optimized and crossed, and three clouds follow each of them"""
+    cases = {str(k): dict(q, light=1.0, scatter_mG=SCATTER_OWN_MG) for k, q in enumerate(draws(FRESH_SETS, FRESH_SEED))}
+    before = O.load(RESULTS, "fresh.json") if os.path.exists(os.path.join(RESULTS, "fresh.json")) else {}
+    out, together = before.get("clouds", {}), before.get("together", {})
+    for name in (n for n in FRESH_PASSES if only is None or tag_of(n) in only[0].split("+")):
+        known, c = O.load(RESULTS, "optimized.json")["clouds"][name], O.load(RESULTS, "law.json")["clouds"][name]
+        with ThreadPoolExecutor(WORKERS) as pool:
+            once = list(pool.map(lambda k: _fresh(name, k, cases[k], 0, starts=[r["y"] for r in known.values()] + own_starts(name, dict(cases[k], isotope="87", cloud=name[3:]))[:3]), cases))
+            rows = dict(zip(cases, once))
+            for _ in range(FRESH_PASSES[name]):
+                found = {**rows, **{"known %s" % k: r for k, r in known.items()}}
+                rows = dict(zip(cases, pool.map(lambda k: _crossed(name, k, cases[k], found, "fresh_crossed"), cases)))
+            jobs = [(k, i) for k in cases for i in range(1, FRESH_CLOUDS)]
+            more = dict(zip(jobs, pool.map(lambda job: _fresh(name, job[0], cases[job[0]], job[1], starts=[], again=70 + job[1], y=rows[job[0]]["y"])["n_window"], jobs)))
+        out[name] = []
+        for (k, r), first in zip(rows.items(), once):
+            q, n = cases[k], [r["n_window"]] + [more[k, i] for i in range(1, FRESH_CLOUDS)]
+            formula = float(heat_law([c["exponent"], c["ideal"]] + c["heats"], np.array([np.log(0.5 / q["R"])]), np.array([[f(q) for _, f in HEATS]]))[0])
+            out[name].append(dict({key: q[key] for key in ("R", "dB", "share", "partners", "power_W", "radius_um", "T_uK")}, y=r["y"], estimate=r["estimate"], estimate_once=first["estimate"], n_window=float(np.mean(n)),
+                                  sem_window=float(np.std(n, ddof=1) / FRESH_CLOUDS ** 0.5), clouds=n, law=formula))
+            print("%s, %s: %.4f +- %.4f, formula %.4f, estimate %.4f after %.4f" % (name, k, out[name][-1]["n_window"], out[name][-1]["sem_window"], formula, r["estimate"], first["estimate"]), flush=True)
+        rows_of_all = list(known.values()) + out[name] + list(in_range(name, O.load(RESULTS, "single.json")["clouds"][name]).values())          # a fit to all of them, and each apparatus left out of it in turn
+        (x, H), y, every = columns(rows_of_all), np.log([r["n_window"] for r in rows_of_all]), np.arange(len(rows_of_all))
+
+        def left_out(form):
+            """the distances (of the logarithms) of the apparatus from a fit to all the other cases"""
+            most = np.maximum(law_fit(x, H, y, form=form), 2e-4)
+            return [float(np.log(form(law_fit(*(v[every != i] for v in (x, H, y)), start=most, form=form), x[i:i + 1], H[i:i + 1]))[0] - y[i]) for i in range(OWN_DRAWS + FRESH_SETS)]
+        left, others = left_out(heat_law), {k: float(np.sqrt(np.mean(np.square(left_out(f))))) for k, f in OTHER_FORMS.items()}
+        together[name] = dict(numbers=law_fit(x, H, y).tolist(), left_out=float(np.sqrt(np.mean(np.square(left)))), predicted=1 - float(np.mean(np.square(left)) / np.var(y[:OWN_DRAWS + FRESH_SETS])), other_forms=others)
+        print("%s: a fit to all cases has the numbers %s and misses an apparatus left out by %.3f rms, %.2f of the variance, other forms by %s" % (name, np.round(together[name]["numbers"], 4).tolist(), together[name]["left_out"], together[name]["predicted"], [round(v, 3) for v in others.values()]), flush=True)
+        off = np.log([r["n_window"] / r["law"] for r in out[name]])
+        print("%s: rms %.3f, mean factor %.3f, largest factor %.2f" % (name, np.sqrt(np.mean(off ** 2)), np.exp(off.mean()), np.exp(np.abs(off).max())), flush=True)
+    O.save(RESULTS, "fresh.json", dict(atoms=ATOMS * FRESH_CLOUDS, passes=FRESH_PASSES, clouds=out, together=together))
+
+
+PHASED, PHASE_COUNT, PHASED_SHARE, CLOUD_MM = ("87 D2 clock, EOM", "87 D2 stretched, EOM"), 4, 0.01, 1.1          # of the stage phases: the configurations, the phases of either color, the least share in LP02 and the rms length of the cloud (chapter 23)
+
+
+BEATS_MM = tuple(M.beat_length_mm(v) for v in (config.TRAP_WAVELENGTH_NM, 780.24))          # of the lattice and of the cooling light
+
+
+def phased_case():
+    """the estimate of one configuration in one apparatus for every pair of PHASE_COUNT phases between the two modes in the lattice and in the cooling light, with the share of the thermal atoms that the lattice of each phase keeps"""
+    from core import collisions as CO
+    q, name = DRAW, DRAW["cloud"]
+    d1.SECULAR_MIN_MHZ = 3.0
+    hit = (1e-3 * q["partners"] * CO.met(atoms=M.sample(M.Two(), 4000, 24, (37,))[:2]), tuple(CO.quanta(q["T_uK"])))
+    mid, nodes = (np.arange(PHASE_COUNT) + 0.5) * np.pi / PHASE_COUNT, SCATTERED if q["scatter_mG"] and "stretched" in name else ((0.0, 1.0),)
+    kept, n = np.zeros((PHASE_COUNT, PHASE_COUNT)), np.zeros((PHASE_COUNT, PHASE_COUNT))
+    for i, a in enumerate(mid):
+        for j, b in enumerate(mid):
+            lattice, cooling = M.Two(q["share"], float(a)), M.Two(q["share"], float(b))
+            with M.guided(lattice, cooling):
+                way, kept[i, j] = M.paths(lattice, "default", 12)
+                for node, weight in nodes:
+                    p, x = own_problem(name, q["y"], q, node * q["scatter_mG"])
+                    p.struck = hit
+                    n[i, j] += weight * LR.Estimate(p, x, "default", pairs=(1, 3, 8), paths=way).mean()
+    print(json.dumps(dict(n=n.tolist(), kept=kept.tolist())))
+
+
+def phase_series(v):
+    """the cosine series in the two phases (lattice, cooling light) that takes the values v at the midpoints of their intervals, as a function of both"""
+    k = np.arange(len(v))
+    wave = np.cos(np.outer((k + 0.5) * np.pi / len(v), k))
+    c = np.linalg.solve(wave, np.linalg.solve(wave, np.asarray(v, float)).T).T
+    return lambda a, b: np.einsum("...k,kl,...l->...", np.cos(np.asarray(a)[..., None] * k), c, np.cos(np.asarray(b)[..., None] * k))
+
+
+def along_the_cloud(n, kept):
+    """the mean of <n> over a cloud of the rms length CLOUD_MM for launches of the lattice and of the cooling light with any two phases at its middle, over the mean for phases that do not depend on each other. The two colors beat with
+    lengths of their own"""
+    log, share = phase_series(np.log(n)), phase_series(kept)
+    at = lambda a, b: (np.exp(log(a, b)), share(a, b))
+    turn = 2 * np.pi * (np.arange(32) + 0.5) / 32
+    v, w = at(*np.meshgrid(turn, turn))
+    z = CLOUD_MM * np.sqrt(2) * np.linspace(-2.2, 2.2, 89)
+    g = np.exp(-z ** 2 / (2 * CLOUD_MM ** 2))
+    a0, b0 = np.meshgrid(turn, turn)
+    n_, w_ = at(a0[..., None] + 2 * np.pi * z / BEATS_MM[0], b0[..., None] + 2 * np.pi * z / BEATS_MM[1])
+    return ((g * w_ * n_).sum(axis=-1) / (g * w_).sum(axis=-1)).ravel() / float((v * w).sum() / w.sum())
+
+
+def phases(only=None):
+    """the two pairs with one EOM in every apparatus with at least PHASED_SHARE of the light in LP02, at the light of the stage optimized: <n> for every pair of phases of the two modes, and the spread of the means over a cloud between the
+    launches of the two colors"""
+    sets, out = O.load(RESULTS, "optimized.json")["clouds"], {}
+    names = [n for n in PHASED if only is None or tag_of(n) in only[0].split("+")]
+    jobs = [(n, str(k), dict(q, isotope="87", cloud=", ".join(n[3:].split(", ")[:2]), y=sets[n][str(k)]["y"])) for n in names for k, q in _apparatus(SCATTER_OWN_MG).items() if q["share"] >= PHASED_SHARE]
+
+    def of(job):
+        n, k, q = job
+
+        def compute():
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "phased_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(q)))
+            if r.returncode:
+                raise RuntimeError("%s in the apparatus %s failed" % (n, k))
+            return json.loads(r.stdout.strip().splitlines()[-1])
+        return keep.unit(UNITS, "phases_%s_%s" % (tag_of(n), k), [q, PHASE_COUNT], compute)
+    with ThreadPoolExecutor(int(os.environ.get("OWN_WORKERS", WORKERS))) as pool:
+        got = list(pool.map(of, jobs))
+    for (n, k, q), g in zip(jobs, got):
+        v = along_the_cloud(np.array(g["n"]), np.array(g["kept"]))
+        out.setdefault(n, []).append(dict(g, set=int(k), share=q["share"], low=float(np.quantile(v, 0.16)), high=float(np.quantile(v, 0.84)), least=float(v.min()), most=float(v.max())))
+    for n, rows in out.items():
+        print("%s, %d sets: 68 percent of the launches within %.2f to %.2f of the mean over all phases, all of them within %.2f to %.2f" % (n, len(rows), min(r["low"] for r in rows), max(r["high"] for r in rows), min(r["least"] for r in rows), max(r["most"] for r in rows)))
+    O.save(RESULTS, "phases.json", dict(count=PHASE_COUNT, cloud_mm=CLOUD_MM, least_share=PHASED_SHARE, clouds=out))
 
 
 def headline():
@@ -1042,11 +1292,13 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=own, label="%s, median", start="default", what="D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them"))
 
 
-STAGES = dict(first=first, knobs=knobs, unchanged=unchanged, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, law=law, headline=headline)
+STAGES = dict(first=first, parameters=parameters, unchanged=unchanged, fields=fields, fresh=fresh, phases=phases, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, law=law, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["optimized_case"], ["pulsed_case"], ["anywhere_part"], ["unchanged_case"]):
-        {"optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part, "unchanged_case": unchanged_case}[sys.argv[1]]()
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
+    if sys.argv[1:] in (["optimized_case"], ["pulsed_case"], ["anywhere_part"], ["unchanged_case"], ["phased_case"]):
+        {"phased_case": phased_case, "optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part, "unchanged_case": unchanged_case}[sys.argv[1]]()
         sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)

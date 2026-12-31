@@ -81,6 +81,8 @@ ORDER = ["optimum:default", "restart", "resume:default", "continue", "optimum:co
          "transfer", "previous", "field", "near", "fixed", "refine", "highcurves", "sweep", "tolerance", "populations"]
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for arg in sys.argv[1:] or ORDER:
         stage, _, start = arg.partition(":")
         for st in [start] if start else (["default"] if stage in ONCE else STARTS):

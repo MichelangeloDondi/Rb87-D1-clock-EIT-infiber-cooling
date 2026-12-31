@@ -171,7 +171,7 @@ def light_figure(d):
     figures.save(fig, IMAGES, "fig4_light", [])
 
 
-FIGURES = {"fig1_polarizabilities": (polarizability_figure, ()), "fig2_clouds": (clouds_figure, ("held",)), "fig3_searched": (searched_figure, ("held", "searched", "deeper", "rest")), "fig4_light": (light_figure, ())}
+FIGURES = {"fig1_polarizabilities": (polarizability_figure, ()), "fig2_clouds": (clouds_figure, ("held",)), "fig3_searched": (searched_figure, ("held", "searched", "deeper", "rest")), "fig4_light": (light_figure, ()), "figV1_clouds": (lambda d: before_figure(d), ("held",))}
 
 # the numbers and tables of the pages ----------------------------------------------------------------------------------------------------------
 EQUAL_SHIFTS = (("5P₁/₂", 787.633), ("5P₁/₂", 1350.801), ("5P₁/₂", 761.6221), ("5P₁/₂", 727.343), ("5P₃/₂, |m_J| = 1/2", 792.022), ("5P₃/₂, |m_J| = 1/2", 1414.83),
@@ -190,21 +190,20 @@ def equal_shifts():
 
 
 def before():
-    """the clouds of the chapters before, at 1064 nm"""
+    """the clouds of the earlier chapters, at 1064 nm"""
     root = os.path.dirname(HERE)
     rows, pairs = O.load(os.path.join(root, "13_second_drive", "results"), "final.json")["lines"], O.load(os.path.join(root, "17_stretched_pair", "results"), "final.json")["pairs"]
     return {"D2 tone": next(q for q in rows["D2"]["rows"] if q["name"] == "second tone on the EOM"), "D1": next(q for q in rows["D1"]["rows"] if q["name"] == "without the pump"),
             "D1 stretched": pairs["along"]["home"], "D2 stretched": pairs["D2 along"]["home"]}
 
 
-def equal_block():
-    return "\n".join(["| Sublevel of 5P | Sum over states | Published |", "|---|---|---|"] + ["| %s | %.3f | %.3f |" % (n.replace("|m_J|", "m_J").replace("= ", "= ±"), a, b) for n, a, b in equal_shifts()])
-
-
-def before_block(d):
+def before_figure(d):
+    """the clouds at 1064 nm beside those of their chapters"""
     now, old = next(r for r in d["held"]["rows"] if r["wavelength_nm"] == run.STUDY_NM)["clouds"], before()
-    text = lambda q: "%.4f ± %.4f" % (q["n_window"], q["sem_window"])
-    return "\n".join(["| ⟨n⟩ from 7 to 10 ms at 1064 nm | this chapter | chapter of the cloud |", "|---|---|---|"] + ["| %s | %s | %s |" % (NAMES[n], text(now[n]), text(old[n])) for n in NAMES if n in now])
+    short, value = {"D2 tone": "D2 line, clock pair", "D1": "D1 line, clock pair", "D1 stretched": "D1 line, stretched pair", "D2 stretched": "D2 line, stretched pair"}, lambda q: (q["n_window"], q["sem_window"])
+    root = os.path.dirname(HERE)
+    figures.agreement_figure([(short[n], value(now[n]), value(old[n])) for n in NAMES if n in now], IMAGES, [os.path.join(HERE, "results", "held.json")] + [
+        os.path.join(root, c, "results", "final.json") for c in ("13_second_drive", "17_stretched_pair")], "figV1_clouds", ("this chapter", "chapters 13 and 17"), xlim=(0.0, 0.032))
 
 
 LEVELS = (("5S₁/₂", "5s1/2", ("5p1/2", "5p3/2")), ("5P₁/₂", "5p1/2", ("5s1/2", "4d3/2", "6s1/2")), ("5P₃/₂", "5p3/2", ("5s1/2", "4d5/2", "4d3/2", "6s1/2")))
@@ -227,7 +226,7 @@ def terms_block():
 
 
 TAG = {"D2 tone": "d2_tone", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
-two = lambda x: "%.3f" % x if x >= 0.0095 else "%.4f" % x
+two = pages.plain
 
 
 def page_values(d):
@@ -278,7 +277,7 @@ def page_content():
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), terms=terms_block()), values),
-                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), equal=equal_block(), before=before_block(d)), values)})
+                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md")), values)})
 
 
 if __name__ == "__main__":

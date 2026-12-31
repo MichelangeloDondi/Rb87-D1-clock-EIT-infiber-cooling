@@ -3,6 +3,7 @@
     python run.py design        results/design.json    the Raman pulse for the cloud of chapter 10: its transition, its background, the atoms that it needs and its tolerances
     python run.py clouds        results/clouds.json    what the pulse reads of the eight final clouds of chapters 11 to 13, with atoms held and moving
     python run.py spectra       results/spectra.json   the transfer against the detuning before the cooling and for two of these clouds
+    python run.py headline      results/headline.json  what the pulse reads over <n> of all the atoms, for the map of the chapters
 
 core/raman.py holds the pulse, its spectrum and its background. RUN_WORKERS sets the number of processes (default 10).
 """
@@ -267,6 +268,8 @@ def write(name, out):
 STAGES = dict(design=design, clouds=clouds, spectra=spectra, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

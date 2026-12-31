@@ -8,7 +8,7 @@
     python run.py search        results/search.json     rounds of a search of the moving cloud (core.ensemble.search_rounds) from the settings of the axis
     python run.py refine        results/search.json     further rounds for the pair along the fiber, at f_A = AOM_MHZ in the model of the final clouds
     python run.py final         results/final.json      the clouds at the end of the search, from the home sublevel and from an even spread over the ground sublevels
-    python run.py tolerance     results/tolerance.json  the same clouds in a field whose magnitude or angle errs, and in light of a finite purity, while every tone is held
+    python run.py tolerance     results/tolerance.json  the same clouds with an error of the magnitude or of the angle of the field, and in light of a finite purity, while every tone is held
     python run.py second_line   results/second_line.json  the cloud on the D2 line without and with the weak line of the second drive of the EOM
     python run.py impure        results/impure.json     the clouds of both lines in light of other purities, on the D2 line without and with this weak line
     python run.py own           results/own.json        the clouds of both pairs of the D2 line and of this pair on the D1 line in light of 20, 15 and 10 dB, with settings searched for each
@@ -275,7 +275,7 @@ def final(pairs=PAIRS):
 
 
 def tolerance(pairs=PAIRS):
-    """the clouds in a field that errs, in light of a finite purity, at the two phases of the ellipse that lie in the plane of the field, and with less returned light"""
+    """the clouds with an error of the field, in light of a finite purity, at the two phases of the ellipse that lie in the plane of the field, and with less returned light"""
     found, out = O.load(RESULTS, "search.json")["pairs"], {}
     errors = [(0.0, 0.0, None, 0.0, par.R_MAX)] + [(e, 0.0, None, 0.0, par.R_MAX) for e in FIELD_ERRORS_MG] + [(0.0, a, None, 0.0, par.R_MAX) for a in ANGLE_ERRORS_DEG] + [
         (0.0, 0.0, e, f, par.R_MAX) for e in CLOUD_PURITY_DB for f in (0.0, 180.0)] + [(0.0, 0.0, None, 0.0, R) for R in CLOUD_R]
@@ -560,7 +560,7 @@ OWN_FAR = {"D2 stretched": [[1.58, -1.07, 14.7, -6.1, -50.0, 5.9, 26.0, -0.12]],
 
 
 def own_point(case, dB, phase, y, error_mG=0.0):
-    """(problem, coordinates, home sublevel) of a pair at one of the two phases of the ellipse, with the returned fraction at its limit and f_A of the stretched pair at AOM_MHZ, in a field that errs"""
+    """(problem, coordinates, home sublevel) of a pair at one of the two phases of the ellipse, with the returned fraction at its limit and f_A of the stretched pair at AOM_MHZ, with an error of the field"""
     R = float(np.log10(par.R_MAX))
     if case.endswith("clock"):
         p = PU.PumpProblem(case[:2], "eom", field_error_G=1e-3 * error_mG, extinction_dB=dB, angles_deg=((0, 0), (90, 90))[phase])
@@ -672,10 +672,10 @@ def own(only=("",)):
     save("own.json", "pairs", done)
 
 
-def own_moved(y, knob, by):
+def own_moved(y, parameter, by):
     """these settings of the stretched pair with one of them moved (OWN_MOVES)"""
-    z, half = list(y), 0.5 * float(np.log10(1 + by / 100)) if knob in ("power", "probe", "weak") else by
-    for i in dict(power=(0, 7), probe=(1,), weak=(7,), angle=(5,), laser=(2,))[knob]:
+    z, half = list(y), 0.5 * float(np.log10(1 + by / 100)) if parameter in ("power", "probe", "weak") else by
+    for i in dict(power=(0, 7), probe=(1,), weak=(7,), angle=(5,), laser=(2,))[parameter]:
         z[i] += half
     return z
 
@@ -834,18 +834,20 @@ def _own_moved_cloud(args):
 def own_moves():
     """the stretched pair at 10 dB with one of its settings moved, a cloud at each of the two phases"""
     y = next(q["y"] for q in O.load(RESULTS, "own.json")["pairs"]["D2 stretched"] if q["extinction_dB"] == 10.0)
-    jobs = [("own_move_%s_%g_%d" % (knob, by, phase), ("D2 stretched", 10.0, phase, own_moved(y, knob, by), 0)) for knob, by in OWN_MOVES for phase in (0, 1)]
+    jobs = [("own_move_%s_%g_%d" % (parameter, by, phase), ("D2 stretched", 10.0, phase, own_moved(y, parameter, by), 0)) for parameter, by in OWN_MOVES for phase in (0, 1)]
     with Pool(WORKERS) as pool:
         got = pool.map(_own_moved_cloud, jobs, chunksize=1)
-    rows = [dict(knob=knob, by=by, phases=[got[2 * i + phase]["n_window"] for phase in (0, 1)]) for i, (knob, by) in enumerate(OWN_MOVES)]
+    rows = [dict(parameter=parameter, by=by, phases=[got[2 * i + phase]["n_window"] for phase in (0, 1)]) for i, (parameter, by) in enumerate(OWN_MOVES)]
     for q in rows:
-        print("%s %+g: " % (q["knob"], q["by"]), np.round(q["phases"], 4).tolist(), flush=True)
+        print("%s %+g: " % (q["parameter"], q["by"]), np.round(q["phases"], 4).tolist(), flush=True)
     save("own_moves.json", "pairs", {"D2 stretched": rows})
 
 
 STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, own=own, own_moves=own_moves, own_levels=own_levels, own_off=own_off, own_even=own_even, own_fields=own_fields, impure=impure, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] == ["lattice_case"]:
         lattice_case()
         sys.exit()

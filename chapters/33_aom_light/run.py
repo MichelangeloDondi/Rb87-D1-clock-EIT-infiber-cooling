@@ -20,7 +20,8 @@
     python run.py scattered  the same pairs in a field that scatters by 10 mG from run to run, searched from the settings of alike and added to its rows
     python run.py followed   the same pairs at 10 dB from their settings at 20 dB, through ratios between the two
     python run.py lined      the stretched pair of 85Rb on the D2 line in impure light with a weak line as its fifth tone
-    python run.py fields     results/fields.json     the estimate of the same pairs when the field errs and every tone stays
+    python run.py joined     the files of single pairs, as alike:87_D2_clock writes them, in one file for each stage
+    python run.py fields     results/fields.json     the estimate of the same pairs with an error of the field and every tone held
     python run.py vapors     results/vapors.json     the moving clouds of the best pairs of alike.json
     python run.py weak       results/weak.json       the pairs of the D2 line with the same four tones in fields up to 5 G, at the same purities: the estimate of every pair, and the moving clouds of the best one of each isotope
     python run.py headline   results/headline.json   the cloud of chapter 32 that these tones cool, for the first page
@@ -678,7 +679,7 @@ def _erring(job):
 
 
 def fields():
-    """the estimate of the pairs of alike at their settings for pure light and a steady field when the field errs and every tone stays, over that in the right field, for the worse sign"""
+    """the estimate of the pairs of alike at their settings for pure light and a steady field with an error of the field and every tone held, over that in the right field, for the worse sign"""
     out = O.load(RESULTS, "fields.json") if os.path.exists(os.path.join(RESULTS, "fields.json")) else {}
     with Pool(WORKERS) as pool:
         for case in PAIRS:
@@ -831,6 +832,8 @@ def headline():
 STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, one_aom=one_aom, leftover=leftover, two_modulators=two_modulators, mirrored=mirrored, leak=leak, clouds=clouds, waves=waves, guarded=guarded, collisions=collisions, alike=alike, followed=followed, scattered=scattered, lined=lined, fields=fields, vapors=vapors, joined=joined, weak=weak, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if len(sys.argv) == 1:                                         # both isotopes, each in a process of its own
         for isotope in ("85", "87"):
             subprocess.run([sys.executable, os.path.abspath(__file__), *STAGES], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)

@@ -690,6 +690,8 @@ def headline():
 STAGES = dict(optima=optima, chart=chart, polish=polish, wander=wander, equal=equal, held=held, pulses=pulses, causes=causes, photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, scalar=scalar, spread=spread, longer=longer, carried=carried, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] in (["case"], ["equal_case"], ["raman_case"], ["cause_case"]):
         dict(case=case, equal_case=equal_case, raman_case=raman_case, cause_case=cause_case)[sys.argv[1]]()
     else:

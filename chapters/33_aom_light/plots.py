@@ -38,7 +38,7 @@ SHOWN = {"85": "D2 stretched", "87": "D2 clock 2"}                 # the pair wh
 SAID = {"control": "control", "probe": "probe", "dark-state pump": "pump", "F = 2 repumper": "repumper"}
 
 
-two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)          # two significant digits
+two = pages.plain
 
 
 def load(*names):
@@ -579,7 +579,14 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"isotopes": (isotopes_figure, ("vapors",)), "combs": (combs_figure, ("two_modulators",)), "arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak"))}
+def beside_figure(d):
+    """the rise of <n> by light of the laser beside the tones, in moving clouds and in the estimate"""
+    said = {("87", True): "⁸⁷Rb, stretched pair", ("87", False): "⁸⁷Rb, clock pair", ("85", True): "⁸⁵Rb, stretched pair"}
+    rows = [(said[iso, "stretched" in case], (100 * c["rise"], 100 * c["rise_error"]), (100 * (c["estimate"][1] / c["estimate"][0] - 1), None)) for iso, q in d["clouds"].items() for case, c in q.items()]
+    figures.agreement_figure(sorted(rows, reverse=True), IMAGES, [os.path.join(RESULTS, "clouds.json")], "figV2_beside", ("moving clouds", "estimate"), "rise of ⟨n⟩ (percent)", xlim=(0, 65))
+
+
+FIGURES = {"isotopes": (isotopes_figure, ("vapors",)), "combs": (combs_figure, ("two_modulators",)), "arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak")), "beside": (beside_figure, ("clouds",))}
 
 if __name__ == "__main__":
     d = load(*FILES)

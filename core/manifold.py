@@ -365,7 +365,7 @@ def _start_state_point(args):
 
 def run_start_states(problem, directory, workers=WORKERS):
     """<n> at START_STATE_TIMES_US, the population of the axial ground level and that of the clock pair after 10 ms at the default optimum,
-    from each internal state of START_STATES with the thermal axial distribution of the default start: the cost of the start in |1,-1>, which
+    from each internal state of START_STATES with the thermal axial distribution of the default start: the effect of the start in |1,-1>, which
     every chapter assumes, against an incomplete optical pumping. Written to start_states.json"""
     o = O.load(directory, "optimum.json")
     with Pool(min(workers, len(START_STATES))) as pool:
@@ -429,7 +429,7 @@ def run_field_sweep(problem, directory, workers=WORKERS, only=None):
     beside it with a field above 10 G, with the population of each ground sublevel after 10 ms. Every other coordinate is held, referred to
     the transitions shifted at each field, so that each curve shows how the field alone moves <n> and where it leaves the atoms at one set
     of settings, recorded with the settings of each optimum at its own field. Written to field_sweep.json. With only, a tuple of the names
-    "low" and "high", the sweep computes those curves alone and keeps the others from the file written before, so that a costly sweep,
+    "low" and "high", the sweep computes those curves alone and keeps the others from the file written before, so that a long sweep,
     that of a cloud, runs in two waves, each saved when it ends"""
     o = O.load(directory, "optimum.json")
     high = min((q for q in o["refinement"]["other_searches"] if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])
@@ -1106,7 +1106,7 @@ def tilted_rescaled(field, problem, levels, entries, values, fixed=False):
 
 def tilted_again(problem, directory, levels, index=-1, workers=WORKERS, fixed=False):
     """the entries of field.json computed across the axis (by run_field, or by run_field_fixed when fixed) computed again with levels axial
-    levels, which cost less than the problem's own in the coherent model of a tilted field, and multiplied by the zero-tilt ratio at the
+    levels, which take less time than the problem's own in the coherent model of a tilted field, and multiplied by the zero-tilt ratio at the
     axial field of each, from evaluations along the axis with both numbers of levels (tilted_rescaled). At the optimum of chapter 7, with
     its tones held, the ratio of the tilted value to the value without noise agrees between 20 and 46 axial levels within 0.1 percent, and
     the scaled value within 0.2 percent, at eight nodes of the noise quadrature and transverse fields up to 200 mG, where <n> reaches 1.8;

@@ -20,6 +20,7 @@
     python run.py headline   results/headline.json   the numbers of the first page, from the other results
     python run.py errors     results/errors.json     the four schemes and the second clock pair in laboratories with errors of every kind at once, drawn at random, in the estimates of the searches
     python run.py errors_d1  results/errors_d1.json  the same laboratories for the two lights of the D1 line whose sublevels a further tone (chapter 34) or the lattice (chapter 39) shifts
+    python run.py revalue    results/light.json      the estimate of every stored setting again, after a change of core/level_rates.py
 
 The settings start from those of chapters 32 and 36, whose own conditions are read from their results. Every part is stored in units/ and read back by a run that was stopped. A stage runs for one pair as
 light:D2_clock. RUN_WORKERS sets the number of processes (default 8), and
@@ -899,11 +900,15 @@ def one_laser():
 
 STAGES = dict(vapor=vapor, rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, tweezer=tweezer, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
 
+INNER = ("longer_part",)                                           # called by the stage longer_own in a process of its own, and left out of the run of every stage
+
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] in (["one"], ["one_d1"]):
         print(json.dumps((in_laboratory if sys.argv[1] == "one" else in_laboratory_d1)(DRAW)))
         sys.exit()
-    for name in sys.argv[1:] or list(STAGES):
+    for name in sys.argv[1:] or [s for s in STAGES if s not in INNER]:
         print(name, flush=True)
         if name in ALONE and sys.argv[1:] != [name]:
             subprocess.run([sys.executable, os.path.abspath(__file__), name], check=True)

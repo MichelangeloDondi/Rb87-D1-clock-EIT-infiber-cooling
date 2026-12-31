@@ -38,11 +38,20 @@ if "paths" in d:
 if "asked" in d:
     from core import narrow
     q = d["asked"]["87"]
-    off = lambda rows, line, p: [abs(r["terms"]["others_kHz"] / r["terms"]["axial_kHz"] - narrow.asked(r["terms"], p)) for r in rows if r["name"].startswith(line)]
-    gap = {l: max(off(q["rows"], l, q["edge"]["p"])) for l in ("D2", "D1")}
-    report("every optimized light of the D2 line gives the shift of Eq. (34.2) within 0.12 of the axial frequency", gap["D2"] < 0.12, "%.2f, and %.2f on the D1 line" % (gap["D2"], gap["D1"]))
-    deep = np.sqrt(np.mean(np.square([v for e in q["depths"] for v in off(e["rows"], "D2", e["edge"]["p"])])))
-    report("the lights of the D2 line in the other depths have it with a standard deviation below 0.15", deep < 0.15, "%.2f" % deep)
+    off = lambda rows, line, p: [narrow.counted(r["terms"]) - narrow.asked(r["terms"], p) for r in rows if r["name"].startswith(line)]
+    rms = lambda v: float(np.sqrt(np.mean(np.square(v))))
+    two, one, p_e = off(q["rows"], "D2", q["edge"]["p"]), off(q["rows"], "D1", q["edge"]["p"]), q["edge"]["p"]
+    report("the optimized lights of the D2 line give the shift of Eq. (34.2) with a standard deviation below 0.05 of the axial frequency, and each within 0.1", rms(two) < 0.05 and max(map(abs, two)) < 0.1, "%.3f, at most %.2f, and %.2f on the D1 line" % (rms(two), max(map(abs, two)), rms(one)))
+    report("their narrow resonance meets the sideband at the edge within 0.06 of the axial frequency", max(map(abs, two)) * (1 - p_e) < 0.06, "at most %.3f" % (max(map(abs, two)) * (1 - p_e)))
+    deep = rms([v for e in q["depths"] for v in off(e["rows"], "D2", e["edge"]["p"])])
+    report("the lights of the D2 line in the other depths have the shift with a standard deviation below 0.12", deep < 0.12, "%.2f" % deep)
+    at = [r["rms"] for r in q["shares"]]
+    report("no other share of the time brings the lights of the D2 line closer to Eq. (34.2) by more than a tenth", min(at) > 0.9 * rms(two), "smallest %.3f at %g" % (min(at), q["shares"][int(np.argmin(at))]["share"]))
+if "closer" in d:
+    rows = sorted(d["closer"]["rows"], key=lambda r: r["circular"])
+    line, best = next(r for r in rows if r["circular"] == 0), min(rows, key=lambda r: r["n"])
+    report("in linear lattice light the shift of the stretched pair of 85Rb exceeds Eq. (34.2), and the lowest estimate lies nearer to it", line["counted"] - line["asked"] > 0.1 and abs(best["counted"] - best["asked"]) < 0.6 * (line["counted"] - line["asked"]), "%+.2f, and %+.2f at a circular part of %g" % (line["counted"] - line["asked"], best["counted"] - best["asked"], best["circular"]))
+    report("the estimate rises on both sides of its lowest value over the circular part", 0 < rows.index(best) < len(rows) - 1, "lowest at %g, inside %g to %g" % (best["circular"], rows[0]["circular"], rows[-1]["circular"]))
 if "on_axis" in d:
     rows = {r["name"]: r for r in d["on_axis"]["rows"]}
     report("the light that is best for an atom at rest on the axis cools it below the light of the cloud", all(r["rest"] < r["rest_in_the_light_of_the_cloud"] for r in rows.values()), "%d configurations" % len(rows))

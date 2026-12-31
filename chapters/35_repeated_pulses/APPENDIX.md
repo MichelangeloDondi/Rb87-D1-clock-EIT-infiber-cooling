@@ -26,11 +26,11 @@ Each apparatus has the properties of Table 35.1, drawn from a scrambled Sobol se
 | Rabi frequency of the Raman beams | 1 ± 0.1 times 120 kHz |
 | error of the Raman transition | 0 ± 7 kHz, which 5 mG give |
 
-The atoms then see the clean-up of [chapter 30](../30_thermometry_claims/README.md#the-sequence-of-one-run). The trains act on the moving atoms. The atoms in n = 0 pass once, and the 250 atoms that hold most of the excited population pass six times, each time from another point of their orbits. The single pulse of the sideband ratio acts on atoms at the distances that the cloud has after the cooling.
+The atoms then undergo the collection of [chapter 30](../30_thermometry_claims/README.md#the-sequence-of-one-run). The trains act on the moving atoms. The atoms in n = 0 pass once, and the 250 atoms that hold most of the excited population pass six times, each time from another point of their orbits. The single pulse of the sideband ratio acts on atoms at the distances that the cloud has after the cooling.
 
 ## B. The analysis
 
-Both readings are corrected by one number, the median of the true value over the reading. The number for each apparatus comes from the other 31 of its design, so that no measurement knows its own cloud. The uncertainty joins two parts in quadrature. The first is the counting noise, for binomial counts. The second is half of the interval that holds 68 percent of the ratios.
+Both readings are corrected by one number, the median of the true value over the reading. The number for each apparatus comes from the other 31 of its design, so that no measurement uses its own cloud. The uncertainty joins two parts in quadrature. The first is the counting noise, for binomial counts. The second is half of the interval that holds 68 percent of the ratios.
 
 The sideband ratio takes twenty points of the spectrum, and each has a twentieth of the atoms. The train takes 60 percent of the atoms on the red sidebands, 35 percent far from every line and 5 percent on the carrier.
 
@@ -38,7 +38,7 @@ The sideband ratio takes twenty points of the spectrum, and each has a twentieth
 
 Three detunings 60 kHz apart cover the red sideband from 93 to 301 kHz, since an atom at the edge comes closer to the axis on its orbit. The pulses have the shape of the Blackman window, whose spectrum falls fast enough to leave the carrier alone. At rest an atom in n = 0 has a probability below 10⁻⁵ to leave in one pulse.
 
-The light of the shelving stands <!--v:shelve_from-->25<!--/v--> MHz below the line on the axis. The lattice moves this line by 35 MHz between the axis and the wall of the core, and light on resonance on the axis would miss the outer atoms.
+The light of the shelving lies <!--v:shelve_from-->25<!--/v--> MHz below the line on the axis. The lattice moves this line by 35 MHz between the axis and the wall of the core, and light on resonance on the axis would miss the outer atoms.
 
 ## D. One measurement
 

@@ -8,6 +8,7 @@
     python run.py follow_rest, follow_moving       the same files, with the searches started again from their neighbors and from the other kinds where these lie lower
     python run.py wide       results/wide.json     the lowest estimate of the moving cloud for each kind with the detuning free as well, from a search over the whole box
     python run.py clouds     results/clouds.json   the moving clouds with their whole wave functions at the settings of the stage wide
+    python run.py hot        results/hot.json      the clouds of the D1 line with a second control and with a second probe, with every axial level of the start, and again in light searched for them where these atoms raise <n> by more than a tenth
     python run.py across     results/across.json   the rate of cooling at every distance from the axis, for the axial frequency there and for any other one
     python run.py field      results/field.json    the estimate against a steady error of the field, at the settings of the stage wide and of chapter 34, and against the frequency and the light shift of the second control
     python run.py several    results/several.json  the lowest estimates with several further tones at once, from the best known settings and from random ones
@@ -254,6 +255,50 @@ def clouds():
     O.save(RESULTS, "clouds.json", dict(rows=rows))
 
 
+HOT, HIGHER, MOVED = (("D1", "upper"), ("D1", "probes")), dict(count=12, pairs=(1, 3, 8, 14, 20)), 1.1          # of the stage hot: its lights, the estimate that holds the atoms of the highest axial levels, and the rise above which it searches again
+
+
+def _grouped(job):
+    from core import optima as OPT
+    tag, line, kind, x, low, high, k = job
+    return OPT.drawn(UNITS, "hot_%s_%s_%s_%d_%d" % (tag, line, kind, low, k), "%s %s" % (line, kind), x, 40 + k, low, high, OPT.WHOLE[-1][1], scheme=(KINDS[kind], line))
+
+
+def _with_higher(job):
+    line, kind, x = job
+    try:
+        return float(np.log(Estimate(F.FreeProblem(KINDS[kind], line), np.array(x), **HIGHER).mean()))
+    except (ValueError, FloatingPointError, StopIteration, np.linalg.LinAlgError):
+        return np.inf
+
+
+def hot():
+    """the two lights of the D1 line with a further tone, followed with every axial level of the start. Where these atoms raise <n> by more than a tenth, the light is searched again with an estimate that holds them and followed again"""
+    from core import optima as OPT
+    known = {(r["line"], r["kind"]): r for r in O.load(RESULTS, "clouds.json")["rows"]}
+    rows = []
+    with Pool(WORKERS) as pool:
+        def whole(tag, lights):
+            jobs = [(tag, *c, x, low, high, k) for c, x in lights.items() for low, high, many in OPT.WHOLE for k in range(many)]
+            got = pool.map(_grouped, jobs, chunksize=1)
+            return {c: dict(zip(("n", "sem", "lost"), OPT.of_groups([[g for g, j in zip(got, jobs) if j[1:3] == c and j[4] == low] for low, _, _ in OPT.WHOLE])), x=lights[c]) for c in lights}
+        before = whole("before", {c: known[c]["x"] for c in HOT})
+        found = {}
+        for (line, kind), r in before.items():
+            print("%s %s: %.4f +- %.4f with every level, %.4f without" % (line, kind, r["n"], r["sem"], known[line, kind]["n_window"]), flush=True)
+            if r["n"] > MOVED * known[line, kind]["n_window"]:
+                problem = F.FreeProblem(KINDS[kind], line)
+                search = lambda: descent(lambda points: np.array(pool.map(_with_higher, [(line, kind, [float(v) for v in q]) for q in points], chunksize=1)), np.clip(r["x"], problem.lower, problem.upper), problem.lower, problem.upper, problem.steps, rounds=30)
+                y, v = keep.unit(UNITS, "hot_search_%s_%s" % (line, kind), [r["x"], sorted(HIGHER.items())], lambda: [[float(q) for q in s] if n == 0 else float(s) for n, s in enumerate(search()[:2])])
+                found[line, kind] = y
+        after = whole("after", found) if found else {}
+    for c, r in before.items():
+        rows.append(dict(line=c[0], kind=c[1], n_window=known[c]["n_window"], sem_window=known[c]["sem_window"], before=r, after=after.get(c)))
+        if c in after:
+            print("%s %s: %.4f +- %.4f in the light searched for them" % (*c, after[c]["n"], after[c]["sem"]), flush=True)
+    O.save(RESULTS, "hot.json", dict(atoms=COUNT * sum(m for *_, m in OPT.WHOLE), rows=rows))
+
+
 MAP_UM, MAP_KHZ, MAPPED = np.linspace(0.0, 16.0, 81), np.arange(60.0, 421.0, 3.0), (("D1", "one"), ("D1", "upper"), ("D1", "probes"), ("D2", "one"))
 
 
@@ -391,9 +436,11 @@ def headline():
 
 
 STAGES = dict(theory=theory, share=share, paths=paths, rest=lambda: searches(True, "rest.json"), moving=lambda: searches(False, "moving.json"),
-              follow_rest=lambda: follow(True, "rest.json"), follow_moving=lambda: follow(False, "moving.json"), wide=wide, clouds=clouds, across=across, field=field, several=several, headline=headline)
+              follow_rest=lambda: follow(True, "rest.json"), follow_moving=lambda: follow(False, "moving.json"), wide=wide, clouds=clouds, hot=hot, across=across, field=field, several=several, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(RESULTS, exist_ok=True)
     os.makedirs(UNITS, exist_ok=True)
     for name in " ".join(sys.argv[1:]).split() or STAGES:

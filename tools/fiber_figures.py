@@ -994,7 +994,7 @@ def test_fiber():
     (APPARATUS / "unfiltered" / FLIR_FILE.replace(".png", "_processing.json")).write_text(compact_json(record) + "\n", encoding="utf-8",
                                                                                          newline="\n")
     width = style.WIDTH_CM["two"]
-    left, gap = 0.7, 0.6                                # room for the panel letters
+    left, gap = 0.7, 0.6                                # space for the panel letters
     w = 0.5 * (width - left - gap)
     h = w * raw.shape[0] / raw.shape[1]
     fig, ax0 = style.figure("two", height_cm=h + 0.75)

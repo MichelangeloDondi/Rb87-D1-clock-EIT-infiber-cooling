@@ -5,14 +5,14 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. What the control system provides](#a-what-the-control-system-provides) · [B. The field that settles](#b-the-field-that-settles) · [C. The simulated laboratories](#c-the-simulated-laboratories) · [D. The polarization of the pulses](#d-the-polarization-of-the-pulses) · [E. The Raman light of one modulated laser](#e-the-raman-light-of-one-modulated-laser)
+**Contents:** [A. Requirements for the control system](#a-requirements-for-the-control-system) · [B. Settling of the field](#b-settling-of-the-field) · [C. The simulated laboratories](#c-the-simulated-laboratories) · [D. The polarization of the pulses](#d-the-polarization-of-the-pulses) · [E. The Raman light of one modulated laser](#e-the-raman-light-of-one-modulated-laser)
 <!-- end contents -->
 
-## A. What the control system provides
+## A. Requirements for the control system
 
 A sequence uses at most <!--v:outputs-->17<!--/v--> outputs. A field programmable gate array with direct digital synthesizers provides all of them. Its demands follow from the phases of Fig. 41.1.
 
-*__Table 41.1. The outputs and what they need.__ The first column groups outputs of one kind.*
+*__Table 41.1. Requirements of the outputs.__ The first column groups outputs of one kind.*
 
 | Outputs | Kind | Needs |
 |---|---|---|
@@ -24,9 +24,9 @@ A sequence uses at most <!--v:outputs-->17<!--/v--> outputs. A field programmabl
 
 One run with the train has <!--v:events-->219<!--/v--> events, most of them in its <!--v:train_ms-->1.8<!--/v--> ms of pulses. A step of the program of [chapter 38](../38_changing_light/README.md) changes four powers and four frequencies. Eight steps in 10 ms are enough for it ([validation of chapter 38](../38_changing_light/VALIDATION.md#b-the-number-of-intervals)).
 
-## B. The field that settles
+## B. Settling of the field
 
-The coordinates of the light stay fixed, and the field errs by B exp(−(t + t_w)/τ_B) at the time t of the cooling, with B the field of the pair and t_w the wait. In each of eight intervals the error has its mean,
+The coordinates of the light stay fixed, and the error of the field is B exp(−(t + t_w)/τ_B) at the time t of the cooling, with B the field of the pair and t_w the wait. In each of eight intervals the error has its mean,
 
 ```math
 \delta B_{12} = B e^{-t_w/\tau_B} \frac{\tau_B}{t_2 - t_1}\left(e^{-t_1/\tau_B} - e^{-t_2/\tau_B}\right), \qquad (\text{A}41.1)
@@ -36,7 +36,7 @@ in the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). A 
 
 ## C. The simulated laboratories
 
-Each laboratory starts with an error in every parameter of its light, drawn from normal distributions with the widths of Table 41.2. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10 percent and 12 kHz, then half as large. A parabola through ln⟨n⟩ gives the new setting. If it has no minimum within the scan, the lowest of the five points gives it. The two parameters move the two resonances that decide the cooling ([chapter 24](../24_tolerances/README.md#resonance-positions)).
+Each laboratory starts with an error in every parameter of its light, drawn from normal distributions with the widths of Table 41.2. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10 percent and 12 kHz, then half as large. A parabola through ln⟨n⟩ gives the new setting. If it has no minimum within the scan, the lowest of the five points gives it. The two parameters move the two resonances that determine the cooling ([chapter 24](../24_tolerances/README.md#resonance-positions)).
 
 *__Table 41.2. The errors at the start,__ as rms values.*
 
@@ -58,7 +58,7 @@ with S_b defined in the same way. The sum over every excited sublevel of both D 
 
 ## E. The Raman light of one modulated laser
 
-The forward beam holds the lines k of the modulator with the amplitudes J_k(β) at the frequencies ν₀ + kf. The returned beam holds them with √R J_k(β) e^{ikθ} at ν₀ + kf + f_A, where θ is the phase of its modulation at the atoms. With f = ν_hfs − f_A the line k + 1 of the returned beam stands the ground splitting above the line k of the forward one. Every pair of this kind drives |1,−1⟩ → |2,−1⟩.
+The forward beam holds the lines k of the modulator with the amplitudes J_k(β) at the frequencies ν₀ + kf. The returned beam holds them with √R J_k(β) e^{ikθ} at ν₀ + kf + f_A, where θ is the phase of its modulation at the atoms. With f = ν_hfs − f_A the line k + 1 of the returned beam lies the ground splitting above the line k of the forward one. Every pair of this kind drives |1,−1⟩ → |2,−1⟩.
 
 Far below the excited levels all pairs have nearly the same detuning, and the two-photon Rabi frequency is that of two lasers of the same powers times
 

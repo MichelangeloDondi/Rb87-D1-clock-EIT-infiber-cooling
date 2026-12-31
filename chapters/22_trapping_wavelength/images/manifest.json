@@ -2,5 +2,10 @@
  "fig1_polarizabilities": {},
  "fig2_clouds": {},
  "fig3_searched": {},
- "fig4_light": {}
+ "fig4_light": {},
+ "figV1_clouds": {
+  "../../13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
+  "../../17_stretched_pair/results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../results/held.json": "05aa268fcf2e15a5976c252d0568904928a440d263849927a2da63f9f4ef805d"
+ }
 }

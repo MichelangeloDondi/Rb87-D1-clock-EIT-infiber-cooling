@@ -47,5 +47,8 @@
   "../results/validation.json": "c58fb384b5158731ca709360db6c22d9c0468229660b67a7871d964e04120e9a",
   "../results/validation_colder.json": "ab1938a4eb4bf315017fcff9bcd768372d90aeff974a9b3101cd9daa6302fb19",
   "../results/validation_hotter.json": "311c9db98a498a50500139b6b1249ca9a01477ec31eaa732d4a40de91ded3607"
+ },
+ "figV5_published": {
+  "../results/published.json": "9af094c030a7ca9a27473317552ff8a545cf58a71496987feeeee7382d8417bf"
  }
 }

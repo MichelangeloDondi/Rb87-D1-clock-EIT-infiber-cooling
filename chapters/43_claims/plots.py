@@ -26,7 +26,7 @@ IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order", "tone", "free", "again")
 LEVEL = ((style.INK, "-"), (style.OKABE_ITO["vermilion"], "-"), (style.OKABE_ITO["blue"], style.DASHED), (style.OKABE_ITO["bluish_green"], style.DOTTED))
 CLOUDS = {"design to build now": (style.OKABE_ITO["blue"], "o"), "stretched pair with a program": (style.OKABE_ITO["vermilion"], "s"), "after ten cycles of pulses": (style.OKABE_ITO["reddish_purple"], "D")}
-two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
+two = pages.plain
 
 
 def path(*names):
@@ -168,7 +168,7 @@ def toned(d, dB, rest):
 
 
 def asked(r):
-    """S / omega_z that Eq. (34.2) asks for in the light of a row"""
+    """S / omega_z given by Eq. (34.2) in the light of a row"""
     return float(narrow.asked(r["terms"], O.load(run.folder(34), "asked.json")["87"]["edge"]["p"]))
 
 
@@ -280,11 +280,9 @@ def page_values(d):
         edge = {r["target"]: r for r in d["again"]["rows"] if r["r_um"] == max(run.AGAIN_UM)}
         v.update(again_um="%.0f" % max(run.AGAIN_UM), again_none=two(edge[None]["core"]), again_far=two(edge[1.6]["core"]), again_none_second=two(edge[None]["second"]), again_far_second=two(edge[1.6]["second"]))
         v["tone_again"] = "%.0f" % np.ceil(100 * max(abs(r["second"] / r["core"] - 1) for r in d["again"]["rows"]))
-    light = {r["R"]: r["held"]["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "16_light_powers", "results"), "light.json")["clouds"]["D2 tone"]}
-    design = next(r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "13_second_drive", "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
-    v["returned_10"] = "%.0f" % (100 * (light[0.35] / design - 1) * np.log(0.9) / np.log(0.35 / 0.5))          # the rise of <n> with 10 percent less returned light, from that with 30 percent less
+    v.update({k: x for k, x in pages.returned_content(os.path.dirname(os.path.dirname(HERE))).items() if k.startswith("returned")})
     servo = O.load(os.path.join(os.path.dirname(HERE), "38_changing_light", "results"), "servo.json")
-    split = servo["knobs"]["split"]
+    split = servo["parameters"]["split"]
     far = [n / servo["exact"]["D2 clock 2"] for x, n in zip(split["offset"], split["n"]["D2 clock 2"]) if abs(x) == 20]
     v["refute"] = "%.1f to %.1f" % (min(far), max(far))
     return v

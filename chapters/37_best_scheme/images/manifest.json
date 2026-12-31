@@ -1,8 +1,8 @@
 {
  "fig1_against": {
-  "../../24_tolerances/results/optimized.json": "90ac59284b0456424e0d077ce34afa7149c557a2621b3061a050cda5728af882",
-  "../../24_tolerances/results/pulses.json": "0e41878ef14ce958a883734cc35501a270f6c7a0cffdf1cd977683f1cedd7592",
-  "../../24_tolerances/results/single.json": "06d7f92e2e1a150f083d894a61cbf8f2bd6e6738fc13a0f87290c3a7d80fe418"
+  "../../24_tolerances/results/optimized.json": "b444c36d0e169b312d43ff1a0a905c8686f03b4d3c64d16fcb80d5bbf182013c",
+  "../../24_tolerances/results/pulses.json": "f074c0136f51ce286a4fd31ae6017521c17623d724f626d415bfb6fa09511e67",
+  "../../24_tolerances/results/single.json": "b78d50330c1c819e2618b68fd522cc04d52863ddaed4a2a1cdbf1041ccf31c9c"
  },
  "fig2_methods": {
   "../../36_raman_cooling/results/pairs.json": "7220a3b9a5a76cefd9e531da489ea31cdce277f6e22169c8e3833577a0a175ad",
@@ -19,7 +19,7 @@
   "../../34_cooling_channels/results/toned.json": "c771174a91d2a871eca24de2e3e8c30f6835ebb237a181e0da27b66ef21876ad",
   "../../34_cooling_channels/results/toned_field.json": "bc6dd2df6ca2296bc6a501a93ccb2879d5f5190efef158e70a5b144a85f01593",
   "../../36_raman_cooling/results/pairs.json": "7220a3b9a5a76cefd9e531da489ea31cdce277f6e22169c8e3833577a0a175ad",
-  "../../39_circular_lattice/results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69"
+  "../../39_circular_lattice/results/stretched.json": "e239f57fbf2ddca72dcf379f63f3e233a0e91817026a1bff67616ae5af6f0e54"
  },
  "fig4_time": {
   "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",

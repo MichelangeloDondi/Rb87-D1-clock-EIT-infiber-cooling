@@ -292,7 +292,7 @@ def raman_pairs(model, tones, probe, control, limit_MHz=d1.SECULAR_MIN_MHZ, smal
     coupling = lambda a, b: sum(by[a][e][0] * by[b][e][0] / (by[a][e][1] + by[b][e][1]) for e in set(by[a]) & set(by[b]))
     main = abs(coupling((probe, G1), (control, G2)))
     index = {t.name: j for j, t in enumerate(tones)}
-    pairs = model.raman_detunings(tones, probe, control) if smallest or limit_MHz > d1.SECULAR_MIN_MHZ else model.near(tones, probe, control)
+    pairs = model.raman_detunings(tones, probe, control) if smallest else model.near(tones, probe, control, limit_MHz)
     least = min((abs(p[-1]) for p in pairs), default=float("inf"))
     near = {}
     for nj, nk, g, g2, e, det in pairs:
@@ -336,7 +336,7 @@ def pump_rates_by_level(model, tones, probe, control, sublevel, tone):
 
 def evaluate(problem, x, populations=True):
     """<n> after 10 ms from the default initial temperature at the coordinates x, the fraction lost, the ground populations and the
-    near-resonant pairs; a refusal of the model (core.d1.SecularError) is returned with its message instead of <n>"""
+    near-resonant pairs; a refusal of the model (core.d1.SecularError) is returned with its message in place of <n>"""
     s = problem.settings(np.asarray(x, float))
     tones, probe, control = s.tones(problem.model)
     out = dict(config=problem.config, x=list(map(float, x)), pairs=raman_pairs(problem.model, tones, probe, control))

@@ -42,7 +42,7 @@ The theory is the one to try first. Its computation, figures and checks take one
 cd theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
 ```
 
-![The computing time of chapters 1 to 15 and the memory of their processes](../images/cost.png)
+![The computing time of chapters 1 to 15 and the memory of their processes](../images/computing_time.png)
 
 *__Fig. 1. The time and memory to recompute chapters 1 to 15.__ (a) The computing time on a ten-core computer. (b) The memory of the run, as the number of processes times the largest memory of each. Chapters 8 to 10 are computed for the default initial temperature. The last two rows are tools, which take the word `run`.*
 
@@ -62,7 +62,7 @@ In chapter 9 one evaluation computes its nineteen radii on `RUN_WORKERS` process
 
 ## Running one stage
 
-Without arguments, `run.py` reruns the stages of its chapter in the order that produced the stored results. It overwrites the tracked files in `results/`. In chapters 1 to 10 this takes from about 25 minutes to about two days. An interrupted run leaves some of these files new and the others old. Each `run.py` lists its stages and the files they write in its docstring. Run one stage at a time:
+Without arguments, `run.py` reruns the stages of its chapter in the order that produced the stored results. It overwrites the tracked files in `results/`. In chapters 1 to 10 this takes from about 25 minutes to about two days. An interrupted run leaves some of these files new and the others old. Each `run.py` lists its stages and the files they write in its docstring, which `python run.py --help` prints. Run one stage at a time:
 
 ```bash
 cd chapters/02_lattice_motion && ../../.venv/bin/python run.py optimum:default
@@ -76,7 +76,7 @@ git checkout -- chapters/02_lattice_motion/
 
 ## On a cluster
 
-The searches and the clouds of chapters 14 and 28 and of chapters 32 to 38 suit a cluster. Each search and each cloud is stored in `units/` when it ends, so that a task that stops loses little and the next one goes on from there. An array of short tasks also starts sooner than one long job. This job file for SLURM gives each task one line of a list:
+The searches and the clouds of chapters 14 and 28 and of chapters 32 to 38 suit a cluster. Each search and each cloud is stored in `units/` when it ends, so that the next task continues from the stored parts. An array of short tasks also starts sooner than one long job. This job file for SLURM gives each task one line of a list:
 
 ```bash
 #!/bin/bash

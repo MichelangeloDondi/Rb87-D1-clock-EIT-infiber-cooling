@@ -12,6 +12,25 @@ from scipy.special import j0, j1
 import config
 from . import constants as k, polarizability
 
+
+class _Read(type(config)):
+    """config.py once core/ has read it. Many results are kept in memory from there on, so that a later change of a value of the lattice or of the atom would give a mixture of two of them. Another value needs another process.
+    core/ reads the values of LOCKED when it is imported, and the polarization of the lattice light when it first computes a level"""
+    LOCKED = {"TRAP_WAVELENGTH_NM", "TRAP_POWER_W", "MODE_RADIUS_UM", "FIBER_CORE_DIAMETER_UM", "ISOTOPE"}
+
+    def __getattribute__(self, name):
+        if name == "LATTICE_CIRCULAR":
+            _Read.LOCKED.add(name)
+        return super().__getattribute__(name)
+
+    def __setattr__(self, name, value):
+        now = vars(self).get(name)
+        if name in _Read.LOCKED and value != now:
+            raise RuntimeError("config.%s was read as %r and cannot become %r in this process. Set it before core reads it, in a process of its own" % (name, now, value))
+        super().__setattr__(name, value)
+
+
+config.__class__ = _Read
 U01 = 2.404825557695773            # first zero of J0
 MODE_RADIUS_UM = config.MODE_RADIUS_UM
 TRAP_POWER_W = config.TRAP_POWER_W

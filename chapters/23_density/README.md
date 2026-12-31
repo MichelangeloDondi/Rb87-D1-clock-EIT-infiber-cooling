@@ -4,9 +4,9 @@
 [← 22. The trapping wavelength](../22_trapping_wavelength/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [24. Tolerances and tuning →](../24_tolerances/README.md)
 <!-- end nav -->
 
-The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
+The earlier chapters follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
 
-The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design of [chapter 13](../13_second_drive/README.md) then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth. Light with a stronger probe removes a part of this rise ([the last section](#light-for-several-atoms-in-a-site)).
+The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design of [chapter 13](../13_second_drive/README.md) then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v-->, compared with <!--v:n0_d2_tone-->0.027<!--/v--> and <!--v:n0_d2_stretched-->0.010<!--/v--> without collisions. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth. Light with a stronger probe removes a part of this rise ([the last section](#light-for-several-atoms-in-a-site)).
 
 ## The number of atoms in a site
 
@@ -20,7 +20,7 @@ The lattice keeps the atoms of the molasses where they are along the fiber ([cha
 N_\mathrm{s} = \frac{\lambda_\mathrm{t}}{2} \frac{N}{(2\pi)^{1/2} \sigma_z} \qquad (23.1)
 ```
 
-atoms. The atoms captured from the molasses have σ_z = <!--v:length-->1.1<!--/v--> mm, which gives one atom per site for N = <!--v:one_per_site-->5,200<!--/v--> (Fig. 23.1a). An atom of this cloud has on average $`N_\mathrm{s}/2^{1/2}`$ partners in its site. The shape of the cloud matters as much as its length. Spread evenly over <!--v:length-->1.1<!--/v--> mm, 10⁴ atoms would have <!--v:uniform-->4.8<!--/v--> partners each. The results below are therefore given for the number of partners.
+atoms. The atoms captured from the molasses have σ_z = <!--v:length-->1.1<!--/v--> mm, which gives one atom per site for N = <!--v:one_per_site-->5,200<!--/v--> (Fig. 23.1a). An atom of this cloud has on average $`N_\mathrm{s}/2^{1/2}`$ partners in its site. The shape of the cloud has as large an effect as its length. Spread evenly over <!--v:length-->1.1<!--/v--> mm, 10⁴ atoms would have <!--v:uniform-->4.8<!--/v--> partners each. The results below are therefore given for the number of partners.
 
 Three clouds of this length serve as benchmarks in the study. Of 10³ atoms <!--v:alone_1e3-->87<!--/v--> percent have a site for themselves, which the chapters with one atom in a site describe. Of 10⁴ atoms <!--v:alone_1e4-->30<!--/v--> percent are alone, and an atom has <!--v:partners_1e4-->1.4<!--/v--> partners on average. In a cloud of 10⁵ atoms it has <!--v:partners_1e5-->14<!--/v-->.
 
@@ -48,7 +48,7 @@ With one partner an atom collides every <!--v:pair_ms-->110<!--/v--> ms at 200 �
 \frac{d\langle n\rangle}{dN_\mathrm{p}} = \Gamma_1 \int_0^\infty \Delta n(t) dt, \qquad (23.3)
 ```
 
-with Δn(t) the mean occupation that a collision leaves after the time t. The collisions are the same in every cloud, so that the time in which the light removes these quanta decides. The design of chapter 13 takes longest (Fig. 23.2b). Its ⟨n⟩ rises by <!--v:slope_d2_tone-->0.011<!--/v--> per partner, that of the clock pair on the D1 line by <!--v:slope_d1-->0.007<!--/v--> and that of the stretched pairs by <!--v:slope_d2_stretched-->0.005<!--/v-->.
+with Δn(t) the mean occupation that a collision leaves after the time t. The collisions are the same in every cloud, so that ⟨n⟩ depends on the time in which the light removes these quanta. The design of chapter 13 takes longest (Fig. 23.2b). Its ⟨n⟩ rises by <!--v:slope_d2_tone-->0.011<!--/v--> per partner, that of the clock pair on the D1 line by <!--v:slope_d1-->0.007<!--/v--> and that of the stretched pairs by <!--v:slope_d2_stretched-->0.005<!--/v-->.
 
 Few atoms carry this occupation. With ten partners <!--v:P10_d2_tone-->95<!--/v--> percent of the trapped atoms of the design of chapter 13 are in n = 0, and <!--v:P10_d2_stretched-->98<!--/v--> percent of those of the stretched pair on this line.
 
@@ -74,7 +74,7 @@ The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another
 
 ![The largest efficiency of a memory and the mean axial occupation of two clouds of three lengths, against the resonant optical depth](images/fig4_depth.png)
 
-*__Fig. 23.4. A cloud that is cold and optically thick.__ (a) The largest efficiency with which atoms can store a pulse of light and return it, against their resonant optical depth [3]. (b) ⟨n⟩ of the two clouds of the D2 line against the same depth, for three rms lengths. Each line ends at 20 partners in a site.*
+*__Fig. 23.4. Optical depth and axial occupation of the cloud.__ (a) The largest efficiency with which atoms can store a pulse of light and return it, against their resonant optical depth [3]. (b) ⟨n⟩ of the two clouds of the D2 line against the same depth, for three rms lengths. Each line ends at 20 partners in a site.*
 
 A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#optical-memory)). For guided light on the transition of the probe N atoms have the resonant optical depth
 
@@ -84,11 +84,11 @@ D = N \frac{3\lambda^2}{2\pi} a^2 \frac{\langle J_0^2(j_{01} r/a_\mathrm{c}) \ra
 
 with a² the squared dipole factor of the transition, a_c the radius at which the mode vanishes and the mean over the atoms. 10⁴ atoms give <!--v:depth_d2_tone-->0.4<!--/v--> in the clock pair and <!--v:depth_d2_stretched-->1.7<!--/v--> in the stretched pair.
 
-The depth alone limits the efficiency with which atoms can store a pulse of light and return it [3]. It is at most <!--v:eff_10-->49<!--/v--> percent at D = 10, <!--v:eff_100-->91<!--/v--> percent at 100 and <!--v:eff_1000-->99<!--/v--> percent at 1000 (Fig. 23.4a). A good memory therefore needs a depth of 100 or more.
+The depth alone limits the efficiency with which atoms can store a pulse of light and return it [3]. It is at most <!--v:eff_10-->49<!--/v--> percent at D = 10, <!--v:eff_100-->91<!--/v--> percent at 100 and <!--v:eff_1000-->99<!--/v--> percent at 1000 (Fig. 23.4a). An efficient memory therefore needs a depth of 100 or more.
 
 The stretched pair reaches this depth with <!--v:atoms100_d2_stretched-->5.9 × 10⁵<!--/v--> atoms. In a cloud of 10 mm rms length they have <!--v:partners100_d2_stretched-->8.8<!--/v--> partners each and ⟨n⟩ = <!--v:n100_d2_stretched-->0.053<!--/v--> (Fig. 23.4b). The probe transition of the clock pair is weaker. It would take <!--v:atoms100_d2_tone-->2.8 × 10⁶<!--/v--> atoms with <!--v:partners100_d2_tone-->42<!--/v--> partners each, more than this chapter follows.
 
-The memory can use another transition than the cooling. On |1,−1⟩ → |1′,0⟩ of the D2 line the atoms of the clock pair have <!--v:stronger-->4.4<!--/v--> times this depth. There <!--v:atoms100_strong-->6.3 × 10⁵<!--/v--> atoms with <!--v:partners100_strong-->9<!--/v--> partners are enough. The length of the cloud thus decides whether it can be cold and optically thick at once.
+The memory can use another transition than the cooling. On |1,−1⟩ → |1′,0⟩ of the D2 line the atoms of the clock pair have <!--v:stronger-->4.4<!--/v--> times this depth. There <!--v:atoms100_strong-->6.3 × 10⁵<!--/v--> atoms with <!--v:partners100_strong-->9<!--/v--> partners are enough. The length of the cloud thus determines whether it can have a low ⟨n⟩ and a large optical depth at once.
 
 ## Cooling of the motion across the core
 
@@ -100,7 +100,7 @@ A collision takes the axial energy that it gives from the motion across the core
 
 This radial cooling needs a dark state that holds for two close atoms as well. Without it the probe would excite each atom about <!--v:events_dark-->5<!--/v--> times together with a partner in the 0.1 s of Fig. 23.5b, and such a pair can leave the trap. The other tones, from which no dark state protects, do so for <!--v:events_rest-->10<!--/v--> percent of the atoms of this pair. In the clock pair of this line they would excite each atom about <!--v:events_tone-->3<!--/v--> times ([validation](VALIDATION.md#omitted-effects)).
 
-For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig. 23.1a).
+For a low ⟨n⟩ within 10 ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig. 23.1a).
 
 ## Light for several atoms in a site
 
@@ -108,9 +108,9 @@ For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each 
 
 *__Fig. 23.6. Light optimized for the number of atoms.__ ⟨n⟩ from 200/30 µK in pure light, with every setting searched for each cloud ([chapter 24](../24_tolerances/README.md)). The upper axis gives the partners of an atom in its site. The dashed lines keep the light that is best for one atom in a site. (a) EIT cooling of ⁸⁷Rb with one EOM. (b) EIT cooling and Raman pulses of ⁸⁷Rb and (c) of ⁸⁵Rb with light of the 780 nm laser through AOMs. The same vapor gives 2.6 times more ⁸⁵Rb.*
 
-The light that is best for one atom in a site is too slow for several. A search that holds the collisions finds light that cools faster (Fig. 23.6a). The clock pair with one EOM then ends at <!--v:light_clock_1e4-->0.022<!--/v--> in a cloud of 10⁴ atoms and at <!--v:light_clock_1e5-->0.060<!--/v--> in one of 10⁵. With the light for one atom it would end at <!--v:light_held_clock_1e4-->0.037<!--/v--> and <!--v:light_held_clock_1e5-->0.146<!--/v-->. The detuning and the control hardly change. The probe takes <!--v:light_probe_1e4-->2.1<!--/v--> and <!--v:light_probe_1e5-->4.9<!--/v--> times the power, and the mean rate from n = 1 to n = 0 rises from <!--v:light_rate_one-->5<!--/v--> to <!--v:light_rate_1e4-->10<!--/v--> and <!--v:light_rate_1e5-->19<!--/v--> per millisecond.
+The light that is best for one atom in a site is too slow for several. A search that holds the collisions finds light that cools faster (Fig. 23.6a). The clock pair with one EOM then reaches <!--v:light_clock_1e4-->0.022<!--/v--> in a cloud of 10⁴ atoms and <!--v:light_clock_1e5-->0.060<!--/v--> in one of 10⁵. With the light for one atom it would reach <!--v:light_held_clock_1e4-->0.037<!--/v--> and <!--v:light_held_clock_1e5-->0.15<!--/v-->. The detuning and the control change little. The probe takes <!--v:light_probe_1e4-->2.1<!--/v--> and <!--v:light_probe_1e5-->4.9<!--/v--> times the power, and the mean rate from n = 1 to n = 0 rises from <!--v:light_rate_one-->5<!--/v--> to <!--v:light_rate_1e4-->10<!--/v--> and <!--v:light_rate_1e5-->19<!--/v--> per millisecond.
 
-The collisions bring EIT cooling and the pulses closer together. With light of the 780 nm laser the pulses lead in ⁸⁷Rb by a factor of <!--v:light_lead_87_one-->2.4<!--/v--> for one atom in a site, <!--v:light_lead_87_1e4-->1.7<!--/v--> for 10⁴ atoms and <!--v:light_lead_87_1e5-->1.2<!--/v--> for 10⁵ (Fig. 23.6b). In ⁸⁵Rb the factor stays close to that of one atom in a site, <!--v:light_lead_85_one-->1.6<!--/v--> there and <!--v:light_lead_85_1e5-->1.7<!--/v--> at 10⁵, since its atoms heat each other less ([chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor)).
+The collisions reduce the difference between EIT cooling and the pulses. With light of the 780 nm laser ⟨n⟩ of the pulses in ⁸⁷Rb is lower by a factor of <!--v:light_lead_87_one-->2.4<!--/v--> for one atom in a site, <!--v:light_lead_87_1e4-->1.7<!--/v--> for 10⁴ atoms and <!--v:light_lead_87_1e5-->1.2<!--/v--> for 10⁵ (Fig. 23.6b). In ⁸⁵Rb the factor stays close to that of one atom in a site, <!--v:light_lead_85_one-->1.6<!--/v--> there and <!--v:light_lead_85_1e5-->1.7<!--/v--> at 10⁵, since its atoms heat each other less ([chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor)).
 
 ## References
 

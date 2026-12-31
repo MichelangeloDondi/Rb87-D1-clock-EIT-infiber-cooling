@@ -228,7 +228,7 @@ pm = lambda r: "(%.1f ± %.1f) × 10⁻²" % (100 * r["n_window"], 100 * r["sem_
 
 def page_values(d):
     """the numbers that the pages quote"""
-    v = dict(R_now="%.2f" % (NOW * PASS ** 2), R_least="%g" % min(run.LIGHT_R), cause_R="%g" % run.CAUSE_R)
+    v = dict(R_now="%.2f" % (NOW * PASS ** 2), R_least="%g" % min(run.LIGHT_R), cause_R="%g" % run.CAUSE_R, **pages.returned_content(os.path.dirname(os.path.dirname(HERE))))
     for stage, letter, key in (("light", "R", "R"), ("power", "P", "power_W")):
         for name, rows in d[stage]["clouds"].items():
             tag, base = name.lower().replace(" ", "_"), reference(name)

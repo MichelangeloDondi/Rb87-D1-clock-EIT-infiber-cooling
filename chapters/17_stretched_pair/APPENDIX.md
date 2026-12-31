@@ -42,7 +42,7 @@ A model that keeps the coherence of the pair alone misses this effect. Both mode
 
 *__Fig. A17.2. One atom on the axis against the purity of the light.__ ⟨n⟩ after 10 ms at the best settings of the pair along the fiber and of the clock pair for pure light. Both beams carry the orthogonal polarization at the given ratio. The bands span four phases of this weak part.*
 
-At 20 dB the least favorable phase raises ⟨n⟩ of the stretched pair from <!--v:axis_pure_along-->1.8 × 10⁻³<!--/v--> to <!--v:axis_20_along-->0.012<!--/v-->. The clock pair, which starts at <!--v:axis_pure_clock-->7.1 × 10⁻³<!--/v-->, then has <!--v:axis_20_clock-->0.012<!--/v--> as well. One atom at rest on the axis thus loses the advantage of the stretched pair. The moving cloud keeps it at this purity (Fig. 17.6c).
+At 20 dB the least favorable phase raises ⟨n⟩ of the stretched pair from <!--v:axis_pure_along-->1.8 × 10⁻³<!--/v--> to <!--v:axis_20_along-->0.012<!--/v-->. The clock pair, which starts at <!--v:axis_pure_clock-->7.1 × 10⁻³<!--/v-->, then has <!--v:axis_20_clock-->0.012<!--/v--> as well. For one atom at rest on the axis the stretched pair then has no lower ⟨n⟩ than the clock pair. In the moving cloud it still has one at this purity (Fig. 17.6c).
 
 The σ⁻ component takes both sublevels of the pair to m′ = 0. Without these transitions one atom on the axis of the D1 line cools at 10 dB as in pure light.
 
@@ -58,7 +58,7 @@ At 0.25 W the atoms are lost faster, <!--v:lost_D2_0.25W-->10.3<!--/v--> percent
 
 ## E. Impure light with settings of its own
 
-The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz. [Chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) continues these searches for every configuration, and ⟨n⟩ ends up to <!--v:own_further-->24<!--/v--> percent lower there.
+The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz. [Chapter 14](../14_polarization/README.md#optimized-light-at-each-purity) continues these searches for every configuration, and ⟨n⟩ ends up to <!--v:own_further-->24<!--/v--> percent lower there.
 
 *__Table 17.2. The settings optimized for each extinction ratio__ on the D2 line, with the clouds at these settings. The second drive makes the weak line of the stretched pair and the F = 1 pump of the clock pair.*
 
@@ -79,14 +79,14 @@ The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the
 
 The model takes two tones as independent when neither belongs to the pair. A search may therefore not bring any two of them within 5 MHz of a two-photon resonance between two sublevels. This rule keeps the weak line of the stretched pair out of the lowest estimates.
 
-In 50 G the tones empty every sublevel outside the pair near a resonance. The π part of the control lies <!--v:own_far-->0.2<!--/v--> MHz from |2,+2⟩ → |2′,+2⟩, against <!--v:own_far_pure-->22<!--/v--> MHz at the settings of pure light, and <!--v:own_20-->4<!--/v--> MHz from |2,0⟩ → |2′,+1⟩. The weak line, which Table 17.2 counts from |1,−1⟩ → |0′,0⟩, lies <!--v:own_line_off-->0.5<!--/v--> MHz from |1,0⟩ → |1′,+1⟩. The probe lies within <!--v:own_probe-->11<!--/v--> MHz of two transitions of |1,−1⟩.
+In 50 G the tones empty every sublevel outside the pair near a resonance. The π part of the control lies <!--v:own_far-->0.2<!--/v--> MHz from |2,+2⟩ → |2′,+2⟩, compared with <!--v:own_far_pure-->22<!--/v--> MHz at the settings of pure light, and <!--v:own_20-->4<!--/v--> MHz from |2,0⟩ → |2′,+1⟩. The weak line, which Table 17.2 counts from |1,−1⟩ → |0′,0⟩, lies <!--v:own_line_off-->0.5<!--/v--> MHz from |1,0⟩ → |1′,+1⟩. The probe lies within <!--v:own_probe-->11<!--/v--> MHz of two transitions of |1,−1⟩.
 
 Without |1,0⟩ → |1′,+1⟩ ⟨n⟩ at 10 dB is <!--v:own_off_line-->0.093<!--/v-->, and without |2,+2⟩ → |2′,+2⟩ it is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) consists of |1,0⟩ and |2,+2⟩ and no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
 
 In the Helmholtz pair of 10 cm radius this field takes <!--v:own_turns-->560<!--/v--> ampere-turns in each coil. In a weaker field the light has to follow these transitions, the control by Δ and the weak line by the second drive. Each field of Fig. 17.4c has settings of its own, searched in this way for pure light and for light of 10 dB.
 
-The two phases of the searches stand for every phase. Clouds of the stretched pair at 10 dB end at <!--v:own_phases-->0.0089 to 0.010<!--/v--> for six phases around the ellipse.
+The two phases of the searches stand for every phase. Clouds of the stretched pair at 10 dB reach <!--v:own_phases-->0.0089 to 0.010<!--/v--> for six phases around the ellipse.
 
 An error of 10 percent in the power of the laser or of the probe leaves ⟨n⟩ of this pair at 10 dB at or below <!--v:own_moved-->0.011<!--/v-->. So does one of 2° in the angle of the field or of 3 MHz in the frequency of the laser. With 30 percent more or less of the weak line it reaches at most <!--v:own_weak-->0.014<!--/v-->.
 
-From an even spread over the eight ground sublevels the clouds end at <!--v:own_even_10-->0.010<!--/v--> at 10 dB and at <!--v:own_even_pure-->0.0083<!--/v--> in pure light. Impure light heats a few atoms near the edge of the core. With 24 axial levels in place of 16 they climb further, and ⟨n⟩ at 10 dB is <!--v:own_levels_24-->(1.16 ± 0.10) × 10⁻²<!--/v--> against <!--v:own_levels_16-->(9.93 ± 0.22) × 10⁻³<!--/v-->.
+From an even spread over the eight ground sublevels the clouds reach <!--v:own_even_10-->0.010<!--/v--> at 10 dB and <!--v:own_even_pure-->0.0083<!--/v--> in pure light. Impure light heats a few atoms near the edge of the core. With 24 axial levels in place of 16 they reach higher levels. The ⟨n⟩ at 10 dB is then <!--v:own_levels_24-->(1.16 ± 0.10) × 10⁻²<!--/v-->, compared with <!--v:own_levels_16-->(9.93 ± 0.22) × 10⁻³<!--/v-->.

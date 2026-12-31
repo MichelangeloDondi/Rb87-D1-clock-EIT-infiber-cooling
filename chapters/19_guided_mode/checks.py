@@ -18,7 +18,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("shares", "optimized", "launch", "lengths")
+d = plots.load("shares", "optimized", "launch", "launches", "lengths")
 r = np.linspace(0.5, 24.0, 48)
 one, two = M.Two(), M.Two(0.01, 2.0)
 report("without the second mode the profile and its slope are those of core.trap and core.orbits",
@@ -45,6 +45,22 @@ a, b = (M.Two(0.01, f) for f in (0.7, -0.7))
 report("two cooling beams whose phases add to zero have the same profile", np.allclose(a.profile(r), b.profile(r), rtol=1e-12))
 shares = M.shares_of_gaussian(run.GAUSSIAN_UM, 40)
 report("a Gaussian beam of the stage launch has no light in LP02, and its modes hold all the guided power", shares[1] < 2e-6 and abs(shares.sum() - 1) < 1e-9, "%.1e of the power in LP02, %.4f in LP01" % (shares[1], shares[0]))
+value = lambda line, light: d["optimized"]["clouds"]["%s %s" % (line, light)]["clouds"]["searched"]["n_window"]
+pairs = [(value("D1", light), value("D2", light)) for light in ("clock, EOM", "clock, AOMs", "stretched, EOM", "stretched, AOMs") if "D1 " + light in d["optimized"]["clouds"]]
+report("with one percent in LP02 each configuration of the D1 line has a higher <n> than the same one of the D2 line, and the two with the shifting tone lie below all of them", len(pairs) == 4 and all(a > b for a, b in pairs)
+       and max(value("D1", "clock, toned"), value("D1", "stretched, toned")) < min(a for a, _ in pairs), ", ".join("%.4f and %.4f" % q for q in pairs))
+worst = {n: q["clouds"]["worst"]["n_window"] for n, q in d["optimized"]["clouds"].items() if "worst" in q["clouds"]}
+best = {n: d["optimized"]["clouds"][n]["clouds"]["searched"]["n_window"] for n in worst}
+report("at the least favorable launch the clock pair of the D1 line with a pump laser lies below that of the D2 line with one EOM, and each stretched pair of the D2 line below the same one of the D1 line", len(worst) == 11
+       and worst["D1 clock, laser"] < worst["D2 clock, EOM"] and all(worst["D2 stretched, " + light] < worst["D1 stretched, " + light] for light in ("EOM", "AOMs")), ", ".join("%s %.4f" % q for q in worst.items()))
+report("the launch changes no clock pair of the D1 line by more than a third, and both clock pairs of the D2 line by a factor of two or more", all(abs(worst[n] / best[n] - 1) < 1 / 3 for n in worst if n.startswith("D1 clock"))
+       and all(worst[n] > 2 * best[n] for n in worst if n.startswith("D2 clock")), ", ".join("%s %.2f" % (n, worst[n] / best[n]) for n in worst))
+lower = {n: (q["clouds"]["held"]["n_window"] - q["clouds"]["searched"]["n_window"]) / np.hypot(q["clouds"]["held"]["sem_window"], q["clouds"]["searched"]["sem_window"]) for n, q in d["optimized"]["clouds"].items()}
+first = ("D1 clock, laser", "D1 stretched, EOM")
+report("the search for two modes lowers <n> of the clock pair of the D1 line with a pump laser and of the stretched pair of this line with one EOM, and changes the others by less than three standard errors",
+       all(lower[n] > 3 for n in first) and all(abs(v) < 3 for n, v in lower.items() if n not in first), ", ".join("%s %.1f" % q for q in lower.items()))
+wider = {n: plots.width_kHz(n, q["y_two"]) / plots.width_kHz(n, q["y"]) for n, q in d["optimized"]["clouds"].items() if n.startswith("D1")}
+report("the search for two modes widens the narrow resonance of every configuration of the D1 line", len(wider) == 7 and min(wider.values()) > 1.05, "%.2f to %.2f times" % (min(wider.values()), max(wider.values())))
 if "launch" in d:
     q = d["launch"]["clouds"]["D2 clock, EOM"]["sums"]
     a, b = next(r for r in q if r["share"] == run.SEARCH_SHARE and not r["sum_over_pi"]), d["optimized"]["clouds"]["D2 clock, EOM"]["clouds"]["held"]

@@ -5,7 +5,7 @@
 Fig. 28.1 (images/fig1_optimized.png): every scheme with its light optimized in each lattice, against the depth and against the wavelength.
 Fig. 28.2 (images/fig2_held.png): every scheme against the depth of the lattice, with its light held, and the depths that it tolerates.
 Fig. 28.3 (images/fig3_map.png): both pairs of the D2 line in the light of an EOM over the wavelength and the power of the lattice.
-Fig. 28.4 (images/fig4_shifts.png): the tensor light shift, which mixes the excited sublevels of the D2 line, and what it costs the clock pair.
+Fig. 28.4 (images/fig4_shifts.png): the tensor light shift, which mixes the excited sublevels of the D2 line, and its effect on the clock pair.
 Fig. 28.5 (images/fig5_photons.png): the photons that the atoms scatter from the lattice, and the clouds with these photons many times more often.
 Fig. 28.6 (images/fig6_longer.png): clouds followed for 50 ms.
 

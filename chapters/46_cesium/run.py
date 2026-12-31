@@ -349,6 +349,8 @@ STAGES = dict(headline=headline, lines=lines, collisions=collisions, further=fur
 INNER = ("circle_part",)                                           # called by the stage circles in processes of their own, and left out of the run of every stage
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(UNITS, exist_ok=True)
     for name in sys.argv[1:] or [s for s in STAGES if s not in INNER]:
         print(name, flush=True)

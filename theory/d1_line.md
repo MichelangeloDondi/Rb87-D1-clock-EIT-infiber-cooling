@@ -34,7 +34,7 @@ with g_F = <!--v:gF2-->+0.4998<!--/v--> for F = 2 and <!--v:gF1-->−0.5018<!--/
 
 *__Fig. T.9. The sublevels of the D1 line in a magnetic field.__ From the diagonalization of Eq. (T.30). (a, b) The Zeeman shifts of the sublevels of 5S₁/₂ and 5P₁/₂ against the field along the fiber, up to <!--v:B_max-->40<!--/v--> G and without the lattice light. F = 2 is solid and F = 1 dashed, and the two pairs with their excited sublevels are in color. (c) The change of the frequency of the clock pair at the depth of the lattice, and its expansion to second order, Eq. (T.33). The clock field B₀ is dotted. (d) The sensitivity of the clock pair and of the second pair to the field, Eq. (T.36).*
 
-**Discussion.** The sublevels of F = 1 and F = 2 move in opposite directions because the electron spin points the other way relative to F in the two levels: g_F ≃ ±1/2. Every transition of the D1 line therefore moves with the field by an amount set by m_F and m_F′, and the selection rules of Sect. T.17 decide which transitions each tone drives.
+**Discussion.** The sublevels of F = 1 and F = 2 move in opposite directions because the electron spin points the other way relative to F in the two levels: g_F ≃ ±1/2. Every transition of the D1 line therefore moves with the field by an amount set by m_F and m_F′, and the selection rules of Sect. T.17 determine which transitions each tone drives.
 
 ## T.16 The clock pair and the clock field
 
@@ -80,7 +80,7 @@ Two thirds of its decays leave the clock pair. The off-resonant excitation of th
 
 The tones themselves bring most of these atoms back. The control drives |2,−1⟩, |2,0⟩ and |2,+2⟩ to F′ = 2 at nearly its detuning Δ. The probe drives |1,+1⟩ and |1,0⟩. No σ⁻ transition leaves |2,−2⟩. The F = 2 repumper empties it. This repumper is σ⁺ and tuned near the transitions from F = 2 to F′ = 1. The atoms that fall into |1,0⟩ meet the second Λ system of the probe and the control, |1,0⟩–|2′,+1⟩–|2,+2⟩. This system can cool them where they are ([Sect. T.20](magnetic_field.md#t20-the-second-λ-system)). Chapters 3 and 4 add the repumping tones and every eliminated coupling. [DESIGN.md](../docs/DESIGN.md#sign-of-the-acousto-optic-frequency-shift) states which tone empties which sublevel at the optima.
 
-**Discussion.** Every leak heats the atom: each photon scattered outside the dark state kicks the atom, and an atom outside the clock pair is not cooled until it returns. A good configuration either returns the leaked atoms quickly or cools them where they land. The two optima of the field found in chapters 6 and 7 are these two strategies (Sects. T.21 and T.22).
+**Discussion.** Every leak heats the atom: each photon scattered outside the dark state transfers its recoil to the atom, and an atom outside the clock pair is not cooled until it returns. A good configuration either returns the leaked atoms quickly or cools them in the sublevel that they reach. The two optima of the field found in chapters 6 and 7 are these two strategies (Sects. T.21 and T.22).
 
 ## T.19 The light shifts of the lattice
 

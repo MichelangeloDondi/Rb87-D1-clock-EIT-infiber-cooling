@@ -1,7 +1,7 @@
 """The computations of chapter 41. Each stage writes a file in results/, which plots.py and checks.py read:
 
     python run.py settling   results/settling.json  the estimate for both pairs of the D2 line with an error of the field that decays during the cooling, as after the switching of a coil
-    python run.py tuning     results/tuning.json    laboratories that start with errors in every knob of the light and find the settings by scans of two knobs, with the counting noise of a few runs per point
+    python run.py tuning     results/tuning.json    laboratories that start with errors in every parameter of the light and find the settings by scans of two parameters, with the counting noise of a few runs per point
     python run.py found      results/found.json     moving clouds at the settings that the first laboratories find with three runs in each point
     python run.py tables     results/*.csv          the tables of the sequences for a control system
     python run.py one_laser  results/one_laser.json the Raman light of the cooling laser itself, moved below the line: its strength, photons and light shift, the reading of the cooled clouds with it, and the cooling by its pulses
@@ -63,7 +63,7 @@ COUNTED, BACKGROUND = 0.94, 0.006                                  # of chapter 
 
 
 def value(design, errors):
-    """<n> of a design with errors in its knobs, from the estimate"""
+    """<n> of a design with errors in its parameters, from the estimate"""
     p = BE.bench(design, errors)
     try:
         return min(float(LR.Estimate(p, CL.design(design), **F.COARSE).mean()), 3.0)
@@ -79,7 +79,7 @@ def reading(n, atoms, rng):
 
 
 def lowest(values, n):
-    """the value of a knob with the lowest reading, as in chapter 24: the minimum of a parabola through ln <n>, or the lowest point if the parabola has none within the scan"""
+    """the value of a parameter with the lowest reading, as in chapter 24: the minimum of a parabola through ln <n>, or the lowest point if the parabola has none within the scan"""
     a, b, _ = np.polyfit(values, np.log(n), 2)
     low = -b / (2 * a) if a > 0 else np.inf
     return float(low) if min(values) <= low <= max(values) else float(values[int(np.argmin(n))])
@@ -91,13 +91,13 @@ def _laboratory(job):
 
     def compute():
         rng = np.random.default_rng((41, k))
-        now = {knob: float(sd * rng.standard_normal()) for knob, sd in START.items()}
+        now = {parameter: float(sd * rng.standard_normal()) for parameter, sd in START.items()}
         noise = np.random.default_rng((41, k, runs))
         out, errors = [value(design, now)], [dict(now)]
-        for knob, step in STEPS:
-            grid = [now[knob] + j * step for j in (-2, -1, 0, 1, 2)]
-            true = [out[-1] if j == 2 else value(design, {**now, knob: v}) for j, v in enumerate(grid)]
-            now[knob] = lowest(grid, [reading(n, runs * ATOMS, noise) for n in true])
+        for parameter, step in STEPS:
+            grid = [now[parameter] + j * step for j in (-2, -1, 0, 1, 2)]
+            true = [out[-1] if j == 2 else value(design, {**now, parameter: v}) for j, v in enumerate(grid)]
+            now[parameter] = lowest(grid, [reading(n, runs * ATOMS, noise) for n in true])
             out.append(value(design, now))
             errors.append(dict(now))
         return dict(n=out, errors=errors)
@@ -122,7 +122,7 @@ LOWEST = {CL.OPTIMIZED[1]: -2.0}                                   # the error o
 
 
 def _found(job):
-    """a cloud of a design with the errors that a laboratory leaves in its knobs"""
+    """a cloud of a design with the errors that a laboratory leaves in its parameters"""
     from core import ensemble as EN
     from core.lattices import Serial
     design, k = job
@@ -411,12 +411,14 @@ def pumped():
 def headline():
     q = O.load(RESULTS, "tuning.json")
     runs = len(q["steps"]) * q["points"] * 3
-    O.save(RESULTS, "headline.json", dict(n_10ms=float(np.median(np.array(q["designs"][DESIGNS[0]]["runs"]["3"])[:, -1])), start="default", label="%s, tuned", what="the design to build now after a tuning of %d runs from errors in every knob, estimate" % runs, runs=runs))
+    O.save(RESULTS, "headline.json", dict(n_10ms=float(np.median(np.array(q["designs"][DESIGNS[0]]["runs"]["3"])[:, -1])), start="default", label="%s, tuned", what="the design to build now after a tuning of %d runs from errors in every parameter, estimate" % runs, runs=runs))
 
 
 STAGES = dict(settling=settling, tuning=tuning, found=found, tables=tables, one_laser=one_laser, second_laser=second_laser, near=near, trains=trains, pumped=pumped, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         STAGES[name]()

@@ -19,6 +19,10 @@
   "../results/powers.json": "2e3bc6bc394aa0293fd48edae76cd36e96903ce723846b06f2297b8b479c1cc4",
   "../results/retuned.json": "f48342ff8bb97bdffce4822301b09b125f5ca8256a77e362951cc68f0e0b486a"
  },
+ "figV1_numerics": {
+  "../results/levels.json": "4c81489985458ed72fa3812f0bc1d4c6c45fd7f29ce358f0c0552f9d4cb20bae",
+  "../results/numerics.json": "953b4dc8eb609481dda5656419657b9c774a90c67f3ce7184d1266a36ff2f0c9"
+ },
  "figv1_estimate": {
   "../results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac"
  }

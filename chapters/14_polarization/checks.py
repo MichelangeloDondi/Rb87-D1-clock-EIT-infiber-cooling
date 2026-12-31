@@ -19,7 +19,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final", "equal", "occupied", "waves", "hot")
+d = plots.load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final", "equal", "occupied", "waves", "hot", "transitions")
 far = lambda a, b: abs(a["n_window"] - b["n_window"]) / np.hypot(a["sem_window"], b["sem_window"])                  # the distance of two clouds in standard errors
 before = {k: q["cloud"] for k, q in O.load(run.CLOUDS11, "cloud.json")["points"].items()}
 before.update({"%s tone" % l: next(r for r in O.load(run.CLOUDS13, "final.json")["lines"][l]["rows"] if r["name"].startswith("second tone")) for l in run.LINES})
@@ -65,5 +65,14 @@ if "hot" in d:
     gap = [(r["lower"] / r["lower_sem"], r["name"]) for r in d["hot"]["rows"] if "lower" in r]
     least = min(r["adds"] / r["sem"] for r in d["hot"]["rows"])
     report("atoms that start in the levels 8 to 11 end alike in sites with 16 and with 24 levels within three standard errors, and the levels above 15 lower no value", max(abs(g) for g, _ in gap) < 3 and least > -3, "%.1f standard errors at most over %d clouds" % (max(abs(g) for g, _ in gap), len(gap)))
+if "transitions" in d:
+    near = d["transitions"]["rows"][0]
+    part = next(p["without"] for p in near["parts"] if p["on"] == [["pump", [1, -1]]])
+    report("in impure light near 7 G the opposite component of the pump on |1,-1> causes more than half of the additional heating", part > 0.5 * (near["every"] - near["none"]), "%.4f of %.4f" % (part, near["every"] - near["none"]))
+    whole, without = ([r for r in d["transitions"]["directions"] if r["without_coupled"] == off and r["field_G"] == near["field_G"]][0] for off in (False, True))
+    report("without the coupling of |1,0> and |2,0> the angle between the two ellipses changes the estimate by less than one percent", np.ptp(without["estimate"]) < 0.01 * without["estimate"][0], "%.1f percent" % (100 * np.ptp(without["estimate"]) / without["estimate"][0]))
+    pairs = [(r["n_window"] / whole["estimate"][whole["between_deg"].index(r["between_deg"])], r) for r in d["transitions"]["turned"]]
+    fall = [r["n_window"] for _, r in pairs]
+    report("clouds lie within a factor of 1.5 of the estimate at every angle between the ellipses, and <n> falls with this angle", all(1 / 1.5 < q < 1.5 for q, _ in pairs) and fall == sorted(fall, reverse=True), ", ".join("%.2f at %g degrees" % (q, r["between_deg"]) for q, r in pairs))
 chapter.refinement(HERE, plots.page_content())
 finish()

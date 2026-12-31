@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The assumed laboratory](#a-the-assumed-laboratory) · [B. The mains](#b-the-mains) · [C. The beat of probe and control](#c-the-beat-of-probe-and-control) · [D. The common laser](#d-the-common-laser)
+**Contents:** [A. The assumed laboratory](#a-the-assumed-laboratory) · [B. Field of the power line](#b-field-of-the-power-line) · [C. The beat of probe and control](#c-the-beat-of-probe-and-control) · [D. The common laser](#d-the-common-laser)
 <!-- end contents -->
 
 ## A. The assumed laboratory
@@ -18,7 +18,7 @@ The gray arrows of Fig. 42.1 begin at the noise of a laboratory without the tech
 | Noise | Without | With | Technique |
 |---|---|---|---|
 | slow error of the field | 20 mG | 2 mG | calibration between the runs, a shield |
-| field at 50 Hz | 5 mG | 0.5 mG | trigger on the mains, a coil that cancels it |
+| field at 50 Hz | 5 mG | 0.5 mG | trigger on the power line, a coil that cancels it |
 | frequency of the laser | 10 MHz | 0.5 MHz | lock to a line of rubidium |
 | two-photon frequency | 1 kHz | 0.001 kHz | sources with a common clock |
 | beat of probe and control | 0.5 kHz | 0.01 kHz | one laser, a common path |
@@ -29,11 +29,11 @@ The gray arrows of Fig. 42.1 begin at the noise of a laboratory without the tech
 | phase of the lattice, 300 kHz | −120 dBc/Hz | −140 dBc/Hz | equal paths, quiet synthesizers |
 <!-- end sources -->
 
-The tolerances come from the schemes of [chapter 37](../37_best_scheme/README.md) at an extinction ratio of 20 dB, with one error at a time ([chapter 38](../38_changing_light/README.md#errors-of-the-light)). Those of the lattice, of the mains and of the beat hold in pure light.
+The tolerances come from the schemes of [chapter 37](../37_best_scheme/README.md) at an extinction ratio of 20 dB, with one error at a time ([chapter 38](../38_changing_light/README.md#errors-of-the-light)). Those of the lattice, of the power line and of the beat hold in pure light.
 
-## B. The mains
+## B. Field of the power line
 
-The field errs by A sin(2πft + φ) with f = 50 Hz, at the time t of the cooling. In the estimate the field is constant in each of 20 intervals, at the mean of this error, as in [chapter 41](../41_sequences/APPENDIX.md#b-the-field-that-settles). From 1.5 ms on they last 0.5 ms. The field of 50 Hz changes little within an atomic process, so that the light sees it as constant in each interval. [Chapter 29](../29_field_noise/README.md#field-drift-during-the-cooling) follows faster oscillations with the clouds.
+The error of the field is A sin(2πft + φ) with f = 50 Hz, at the time t of the cooling. In the estimate the field is constant in each of 20 intervals, at the mean of this error, as in [chapter 41](../41_sequences/APPENDIX.md#b-settling-of-the-field). From 1.5 ms on they last 0.5 ms. The field of 50 Hz changes little within an atomic process, so that it is constant in each interval. [Chapter 29](../29_field_noise/README.md#field-drift-during-the-cooling) follows faster oscillations with the clouds.
 
 ## C. The beat of probe and control
 

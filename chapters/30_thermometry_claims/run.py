@@ -7,6 +7,7 @@
     python run.py removal       results/removal.json    resonant light on the atoms left in F = 2: how many leave their sites, and how much of the light of the count they still absorb
     python run.py trials        results/trials.json     simulated measurements: spectra with counting noise, and the <n> of the cloud that an analysis infers from them
     python run.py causes        results/causes.json     why the pulse reads less than <n> after the clean-up: with a weaker pulse, with the same axial levels at every distance from the axis, and with both
+    python run.py headline      results/headline.json   <n> of all the atoms over the reading after the clean-up, in light of at least 20 dB, for the map of the chapters
 
 A stage runs for one cloud as clouds:D2_tone. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10)."""
 import os
@@ -313,6 +314,8 @@ def headline():
 STAGES = dict(sequence=sequence, clouds=clouds, readings=readings, removal=removal, trials=trials, causes=causes, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)
         if ":" in name:

@@ -55,6 +55,7 @@ class Lattice:
         larger = _site(float(power_W), 1.5)[0]
         ok = (np.abs(self.E - larger[:len(self.E)]) < 1e-6) & (self.E0 + self.E < self.U_MHz)    # converged, and below U above the bottom
         self.bound = int(np.argmin(ok)) if not ok.all() else len(ok)   # the first level that is not converged, or above U
+        self._there = {}
 
     def energies(self, N):
         return TWO_PI * self.E[:N]
@@ -66,14 +67,26 @@ class Lattice:
     def depth_operator(self, N):
         """the matrix of the depth operator S(z) between the N lowest levels: dE_n / dU = S_nn, and the force of the depth on an axial state
         psi is -<psi|S|psi> dU (Hellmann and Feynman)"""
-        Vk = self.V[:, :N]
-        phase = self.eta_t * self.lam
-        S = np.where(np.abs(phase) <= np.pi / 2, np.sin(phase) ** 2, 1.0)
-        return Vk.T @ (self.W * S[None, :]) @ self.W.T @ Vk
+        phase, X = self.eta_t * self.lam, self.on_grid(N)
+        return X.T @ (np.where(np.abs(phase) <= np.pi / 2, np.sin(phase) ** 2, 1.0)[:, None] * X)
+
+    def on_grid(self, N):
+        """the N lowest levels (columns) on the grid of positions"""
+        if N not in self._there:
+            self._there[N] = self.W.T @ self.V[:, :N]
+        return self._there[N]
 
     def recoil(self, N, eta):
-        Vk = self.V[:, :N]
-        return Vk.T @ (self.W * np.exp(1j * eta * self.lam)[None, :]) @ self.W.T @ Vk
+        X = self.on_grid(N)
+        return X.T @ (np.exp(1j * eta * self.lam)[:, None] * X)
+
+
+@lru_cache(maxsize=4)
+def _grid(scale=1.0):
+    """of the basis of scale x NB states of the oscillator: the position z / z_0 on its grid, its eigenvectors, and the square of a - a^dagger"""
+    a = osc.lowering(int(scale * NB))
+    lam, W = np.linalg.eigh(a + a.T)
+    return lam, W, (a - a.T) @ (a - a.T)
 
 
 @lru_cache(maxsize=4)
@@ -83,11 +96,10 @@ def _site(power_W, scale=1.0):
     wz = trap.axial_frequency_kHz(power_W) * 1e-3
     U = trap.depth_MHz(power_W)
     eta_t = k.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * trap.lamb_dicke(power_W)      # k_t z_0
-    a = osc.lowering(int(scale * NB))
-    lam, W = np.linalg.eigh(a + a.T)                               # the position z / z_0 on its grid
+    lam, W, momentum = _grid(scale)
     phase = eta_t * lam
     V = np.where(np.abs(phase) <= np.pi / 2, U * np.sin(phase) ** 2, U)
-    kinetic = -(wz / 4) * ((a - a.T) @ (a - a.T))                  # p^2 / 2m in units of h x MHz
+    kinetic = -(wz / 4) * momentum                                 # p^2 / 2m in units of h x MHz
     E, vec = np.linalg.eigh(kinetic + (W * V[None, :]) @ W.T)
     return E - E[0], _fix_signs(vec), lam, W, float(E[0])
 

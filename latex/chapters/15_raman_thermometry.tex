@@ -2,7 +2,7 @@
 
 \chapter{Raman thermometry}\label{chapters:15_raman_thermometry}
 
-The chapters before predict the mean axial occupation $\langle n\rangle$ of the atoms in the lattice inside the fiber. Inside the core the cloud cannot be imaged after a free expansion. Raman sideband spectroscopy reads $\langle n\rangle$ in the trap instead \cite{Monroe1995_4011,Kaufman2012_041014}. Inside a hollow-core fiber it has read $\langle n\rangle = 0.25$ after Raman sideband cooling \cite{Leong2020_5295}. This chapter designs the measurement for the apparatus. It computes the spectra that both lines should give, and what the pulse reads of every final cloud.
+The earlier chapters predict the mean axial occupation $\langle n\rangle$ of the atoms in the lattice inside the fiber. Inside the core the cloud cannot be imaged after a free expansion. Raman sideband spectroscopy therefore measures $\langle n\rangle$ in the trap \cite{Monroe1995_4011,Kaufman2012_041014}. Inside a hollow-core fiber it has given $\langle n\rangle = 0.25$ after Raman sideband cooling \cite{Leong2020_5295}. This chapter designs the measurement for the apparatus. It computes the spectra that both lines should give, and the value that the pulse gives for every final cloud.
 
 \section{Optics and timing}\label{chapters:15_raman_thermometry:optics-and-timing}
 
@@ -12,7 +12,7 @@ The chapters before predict the mean axial occupation $\langle n\rangle$ of the 
   \caption{\pagefig{15.1}{fig:15.1}\textbf{The optics and the timing of the thermometry.} (a) The Raman beams (wine), the cooling light (blue), the lattice light (red) and the detection light (olive) around the fiber. (b) The order of the light and of the axial field in one run, not to scale.}
 \end{figure}
 
-Two Raman beams travel along the fiber in opposite directions and drive the transition $|1,-1\rangle \to |2,-1\rangle$ (Fig.~\ref{fig:15.1}a). One 780~nm laser at 781.25~nm supplies both, 500~GHz below the D2 line. Beam 1 drives $F = 1$ and enters with the cooling light. Beam 2 is the lower sideband of an electro-optic modulator and enters from the other end. A cavity filters out its carrier, since carrier and sideband together would drive the transition by two photons of one direction, which do not see the motion. The two linear polarizations are crossed.
+Two Raman beams travel along the fiber in opposite directions and drive the transition $|1,-1\rangle \to |2,-1\rangle$ (Fig.~\ref{fig:15.1}a). One 780~nm laser at 781.25~nm supplies both, 500~GHz below the D2 line. Beam 1 drives $F = 1$ and enters with the cooling light. Beam 2 is the lower sideband of an electro-optic modulator and enters from the other end. A cavity filters out its carrier, since carrier and sideband together would drive the transition by two photons of one direction, which do not depend on the motion. The two linear polarizations are crossed.
 
 One run follows Fig.~\ref{fig:15.1}$b$. After the cooling the pump stays on a little longer and moves the last atoms out of $|1,0\rangle$ and $|1,+1\rangle$, mostly to $F = 2$. A resonant pulse then removes the atoms in $F = 2$. The axial field rises to a few gauss within about 1~ms, which separates the lines of the three sublevels of $F = 1$ by 1.40~MHz/$G$. The Raman pulse transfers atoms on the carrier or on one sideband. The detection counts the atoms in $F = 2$ and then those in $F = 1$. Runs without the removal and the Raman pulse give the survival.
 
@@ -42,23 +42,23 @@ For a thermal distribution Eq.~\eqref{eq:15.2} is exact at any $\eta_R$, through
   \caption{\pagefig{15.2}{fig:15.2}\textbf{The Raman spectra of the two lines.} The transfer per atom of the pulse of the design, 50~$\mu$s long, against the two-photon detuning $\delta$. The dashed line holds before the cooling. The solid lines are the atoms in $|1,-1\rangle$ after 10~ms. (a) The D2 line with the second tone on the EOM (\hyperref[chapters:13_second_drive]{chapter 13}). (b) The D1 line without a pump (\hyperref[chapters:10_trajectories]{chapter 10}). Circles mark the sampled points, and the gray band is the background of the Raman beams and of the atoms left in $F = 2$.}
 \end{figure}
 
-Before the cooling the red sideband is nearly as strong as the blue one. After 10~ms its highest point falls from 0.16 to $5.5\times10^{-3}$ for the design of \hyperref[chapters:13_second_drive]{chapter 13} and to $1.8\times10^{-3}$ for the cloud of the D1 line. The two clouds also differ in the pump, so that these numbers do not compare the lines. The blue sideband keeps 0.24 and 0.25. The red peak of the design of chapter 13 therefore stands far above the background, and that of the D1 line about ten times above it.
+Before the cooling the red sideband is nearly as strong as the blue one. After 10~ms its highest point falls from 0.16 to $5.5\times10^{-3}$ for the design of \hyperref[chapters:13_second_drive]{chapter 13} and to $1.8\times10^{-3}$ for the cloud of the D1 line. The two clouds also differ in the pump, so that these numbers do not compare the lines. The blue sideband keeps 0.24 and 0.25. The red peak of the design of chapter 13 therefore lies far above the background, and that of the D1 line about ten times above it.
 
 Each sideband spreads from 301~kHz on the axis to 93~kHz at the edge of the trapped population, since the axial frequency follows the local depth. Its outer edge comes from the atoms on the axis and tests the guided mode of the model. The carrier stays narrow, because the lattice shifts the two ground states nearly alike.
 
-The areas weight each site by $p(r) ^{2} M$, which is largest near the axis. With all the atoms of the cloud of chapter 10 taken in $|1,-1\rangle$ the pulse reads $\langle n\rangle_R = 1.63\times10^{-2}$, 7~percent below $\langle n\rangle = 1.75\times10^{-2}$. The reading depends on where the hot atoms are. With the same $\langle n\rangle$ at every radius it is exact within 0.1~percent. It is 22~percent low if $\langle n\rangle$ rises as 1/$p(r)$ toward the edge, and 14~percent high if $\langle n\rangle$ falls as $p(r)$.
+The areas weight each site by $p(r) ^{2} M$, which is largest near the axis. With all the atoms of the cloud of chapter 10 taken in $|1,-1\rangle$ the pulse gives $\langle n\rangle_R = 1.63\times10^{-2}$, 7~percent below $\langle n\rangle = 1.75\times10^{-2}$. The reading depends on where the hot atoms are. With the same $\langle n\rangle$ at every radius it is exact within 0.1~percent. It is 22~percent low if $\langle n\rangle$ rises as 1/$p(r)$ toward the edge, and 14~percent high if $\langle n\rangle$ falls as $p(r)$.
 
 \section{The reading of the final clouds}\label{chapters:15_raman_thermometry:the-reading-of-the-final-clouds}
 
 \begin{figure}[tbp]
   \centering
   \pagegraphics{\pageroot/chapters/15_raman_thermometry/images/fig3_clouds.pdf}
-  \caption{\pagefig{15.3}{fig:15.3}\textbf{The reading of the final clouds of \hyperref[chapters:11_d2_line]{chapters 11 to 13}.} (a) $\langle n\rangle$ after 10~ms of all the atoms and of the atoms in $|1,-1\rangle$, and the value that the pulse of the design reads. (b) The share of the atoms in $|1,-1\rangle$, the sublevel that the pulse addresses. (c) The atoms per point that read $\langle n\rangle$ to $\pm20$~percent.}
+  \caption{\pagefig{15.3}{fig:15.3}\textbf{The reading of the final clouds of \hyperref[chapters:11_d2_line]{chapters 11 to 13}.} (a) $\langle n\rangle$ after 10~ms of all the atoms and of the atoms in $|1,-1\rangle$, and the value that the pulse of the design gives. (b) The share of the atoms in $|1,-1\rangle$, the sublevel that the pulse addresses. (c) The atoms per point that give $\langle n\rangle$ to $\pm20$~percent.}
 \end{figure}
 
-With a pump nearly every atom is in $|1,-1\rangle$, and the reading is 0.6 to 0.8 times $\langle n\rangle$ of all the atoms (Fig.~\ref{fig:15.3}). The few atoms in the other sublevels are hot and make most of the difference. For the D2 line with the second tone the pulse reads 0.8 times $\langle n\rangle$ and needs $3.6\times10^{3}$ atoms per point.
+With a pump nearly every atom is in $|1,-1\rangle$, and the reading is 0.6 to 0.8 times $\langle n\rangle$ of all the atoms (Fig.~\ref{fig:15.3}). The few atoms in the other sublevels have a high $\langle n\rangle$ and cause most of the difference. For the D2 line with the second tone the pulse gives 0.8 times $\langle n\rangle$ and needs $3.6\times10^{3}$ atoms per point.
 
-Without a pump and near zero field more of the atoms are in other sublevels. On the D1 line these hold about half of $\langle n\rangle$, and the pulse reads 0.5 times $\langle n\rangle$. On the D2 line 51~percent of the atoms are in $|1,-1\rangle$, and the pulse reads 0.8 times $\langle n\rangle$. A second pulse on $|1,0\rangle \to |2,0\rangle$ reads the atoms in $|1,0\rangle$.
+Without a pump and near zero field more of the atoms are in other sublevels. On the D1 line these hold about half of $\langle n\rangle$, and the pulse gives 0.5 times $\langle n\rangle$. On the D2 line 51~percent of the atoms are in $|1,-1\rangle$, and the pulse gives 0.8 times $\langle n\rangle$. A second pulse on $|1,0\rangle \to |2,0\rangle$ measures the atoms in $|1,0\rangle$.
 
 A test of the model therefore compares the measured areas with the computed ones.
 
@@ -74,7 +74,7 @@ With other powers of the light and of the lattice, or from another initial tempe
   \caption{\pagefig{15.4}{fig:15.4}\textbf{The choice of the Raman transition.} For the pulse that transfers 0.2 at the highest blue point after 10~ms: (a) the share of the atoms that the Raman beams scatter into $F = 2$, and (b) the light shift of the transition. The circles mark the design at 500~GHz.}
 \end{figure}
 
-The transition $|1,-1\rangle \to |2,-1\rangle$ is driven by the vector part of the two-photon coupling. Its Rabi frequency falls as 1/$\Delta_R$, and at a fixed pulse the background falls as 1/$\Delta_R$ as well (Fig.~\ref{fig:15.4}a). At 500~GHz the background is $7.8\times10^{-5}$ per atom, 2.7~percent of the red peak. It is then comparable with a residual of $10^{-4}$ in $F = 2$, so that a larger detuning gains little. At the peak of the pulse the two beams carry 122 and 125~$\mu$W. They lower both ground states by 151~kHz, 1.3~percent of the depth of the lattice, and shift the transition by 2.1~kHz. Beams of $\sigma^{+}$ polarization would shift it by 83~kHz through the vector light shift.
+The transition $|1,-1\rangle \to |2,-1\rangle$ is driven by the vector part of the two-photon coupling. Its Rabi frequency falls as 1/$\Delta_R$, and at a fixed pulse the background falls as 1/$\Delta_R$ as well (Fig.~\ref{fig:15.4}a). At 500~GHz the background is $7.8\times10^{-5}$ per atom, 2.7~percent of the red peak. It is then comparable with a residual of $10^{-4}$ in $F = 2$, so that a larger detuning has little effect. At the peak of the pulse the two beams carry 122 and 125~$\mu$W. They lower both ground states by 151~kHz, 1.3~percent of the depth of the lattice, and shift the transition by 2.1~kHz. Beams of $\sigma^{+}$ polarization would shift it by 83~kHz through the vector light shift.
 
 The clock transition $|1,-1\rangle \to |2,+1\rangle$ needs $\Delta m = 2$, which the coupling reaches through the hyperfine splitting of the excited states alone. Its Rabi frequency falls as fast as the scattering, and its background is 174 times the red peak. Its two beams would need 1292 and 589~mW.
 
@@ -85,10 +85,10 @@ The pulse of the design has the area $A = 9.7$ and a two-photon Rabi frequency o
 \begin{figure}[tbp]
   \centering
   \pagegraphics{\pageroot/chapters/15_raman_thermometry/images/fig5_reach.pdf}
-  \caption{\pagefig{15.5}{fig:15.5}\textbf{The atoms that the measurement needs.} The atoms per point of the spectrum that read $\langle n\rangle$ to $\pm20$~percent. (a) Against $\langle n\rangle$, for three fractions of the atoms left in $F = 2$ by the removal pulse. The circles mark the cloud after 10~ms and a cloud at $\langle n\rangle = 0.05$. (b) Against the noise of the count, with $10^{3}$ atoms per shot and $10^{-4}$ left in $F = 2$. The vertical line marks the noise of a count by absorption.}
+  \caption{\pagefig{15.5}{fig:15.5}\textbf{Number of atoms for the measurement.} The atoms per point of the spectrum that give $\langle n\rangle$ to $\pm20$~percent. (a) Against $\langle n\rangle$, for three fractions of the atoms left in $F = 2$ by the removal pulse. The circles mark the cloud after 10~ms and a cloud at $\langle n\rangle = 0.05$. (b) Against the noise of the count, with $10^{3}$ atoms per shot and $10^{-4}$ left in $F = 2$. The vertical line marks the noise of a count by absorption.}
 \end{figure}
 
-Each sideband is sampled at 9 points from 80 to 320~kHz, and two points far from every line measure the background. The cloud after 10~ms needs $5.5\times10^{3}$ atoms per point for $\pm20$~percent on $\langle n\rangle_R$ (Fig.~\ref{fig:15.5}a). A cloud at $\langle n\rangle = 0.05$ needs $1.5\times10^{3}$, and the 20 points of its spectrum $2.9\times10^{4}$ atoms in all. With $10^{-3}$ in place of $10^{-4}$ left in $F = 2$ the first number grows 3.4 times.
+Each sideband is sampled at 9 points from 80 to 320~kHz, and two points far from every line measure the background. The cloud after 10~ms needs $5.5\times10^{3}$ atoms per point for $\pm20$~percent on $\langle n\rangle_R$ (Fig.~\ref{fig:15.5}a). A cloud at $\langle n\rangle = 0.05$ needs $1.5\times10^{3}$, and the 20 points of its spectrum $2.9\times10^{4}$ atoms in all. With $10^{-3}$ of the atoms left in $F = 2$, compared with $10^{-4}$, the first number grows 3.4 times.
 
 The noise of the count is part of the design. With $10^{3}$ atoms per shot the red points of a cloud at $\langle n\rangle = 0.05$ transfer 3.0 atoms on average. A noise of one atom per shot multiplies the atoms per point after 10~ms by 3.7 (Fig.~\ref{fig:15.5}$b$).
 
@@ -110,7 +110,7 @@ These numbers assume binomial counts and a known number of atoms at every shot. 
   \caption{\pagefig{15.6}{fig:15.6}\textbf{The systematic effects in the reading after 10~ms.} Filled circles: the bias from atoms that are hotter away from the axis, which the model computes. Open squares: the largest change by each other effect. The dashed line is the statistical goal of $\pm20$~percent.}
 \end{figure}
 
-The largest effect is the distribution of the hot atoms (Fig.~\ref{fig:15.6}). In chapter 10 the population outside $n = 0$ is 15~percent below $\langle n\rangle$, against 2~percent for a thermal distribution. A few hot atoms thus carry part of $\langle n\rangle$. A cloud with such hot atoms is read 17 to 19~percent low.
+The largest effect is the distribution of the hot atoms (Fig.~\ref{fig:15.6}). In chapter 10 the population outside $n = 0$ is 15~percent below $\langle n\rangle$, against 2~percent for a thermal distribution. A few hot atoms thus carry part of $\langle n\rangle$. The reading of a cloud with such atoms is 17 to 19~percent too low.
 
 The axial field moves every line by 1.40~kHz/mG. A shift toward lower $\delta$ brings the inner red points toward the carrier, which the strong pulse broadens. The field must stay within about 14~mG of its calibrated value. The carrier measured between the scans tracks a slow drift.
 

@@ -2,11 +2,11 @@
  "fig1_uses": {
   "../../37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
   "../../39_circular_lattice/results/storage.json": "74b508c7a7516bd2bf836320bf3f933dde883a6586a6f13f63c9d42c4e1c3d01",
-  "../results/release.json": "3851244defb33fa71ff6b82576aebb22439c5f30466b90339bcee43485157053",
+  "../results/release.json": "a749f0c9ff7819e2a8bb73b2c41fdb64478786c05b29e6327b7ed572cec3d1ab",
   "../results/sensing.json": "9ee9dce5b53948262ef9409faa3f3ab7fb2533899afee4f073035574e8e27204"
  },
  "fig2_release": {
-  "../results/release.json": "3851244defb33fa71ff6b82576aebb22439c5f30466b90339bcee43485157053"
+  "../results/release.json": "a749f0c9ff7819e2a8bb73b2c41fdb64478786c05b29e6327b7ed572cec3d1ab"
  },
  "fig3_sensing": {
   "../results/sensing.json": "9ee9dce5b53948262ef9409faa3f3ab7fb2533899afee4f073035574e8e27204"

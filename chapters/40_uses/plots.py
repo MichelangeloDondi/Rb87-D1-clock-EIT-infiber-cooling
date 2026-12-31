@@ -123,7 +123,7 @@ def sensing_figure(d):
         y = float(np.interp(n, s["grid"], s["atoms"]))
         ax.plot([n], [y], ls="none", marker="o", ms=5, color=color)
         ax.text(n * (1.25 if side == "left" else 0.75), y * (0.72 if side == "left" else 1.25), said, ha=side, va="center", fontsize=style.TICK_PT)
-    ax.set(xscale="log", yscale="log", xlabel="⟨n⟩", ylabel="atoms counted to see 0.01 quanta", xlim=(1e-3, 4), ylim=(5, 3e5), xticks=[0.001, 0.01, 0.1, 1], xticklabels=["0.001", "0.01", "0.1", "1"])
+    ax.set(xscale="log", yscale="log", xlabel="⟨n⟩", ylabel="atoms counted to resolve 0.01 quanta", xlim=(1e-3, 4), ylim=(5, 3e5), xticks=[0.001, 0.01, 0.1, 1], xticklabels=["0.001", "0.01", "0.1", "1"])
     w = s["shared"]
     for key, color, ls, said, at, side in (("loaded", BLUE, style.DASHED, "as loaded", (150, 6.5), "left"), ("rate_per_s", VERMILION, "-", "cooled", (1.6e4, 0.093), "left"),
                                            ("intensity_per_s", ORANGE, (0, (4, 1.4, 1, 1.4)), "cooled, intensity noise", (125, 0.72), "left"), ("alone", GREEN, style.DOTTED if hasattr(style, "DOTTED") else ":", "cooled, one atom\nin each site", (450, 0.024), "left")):

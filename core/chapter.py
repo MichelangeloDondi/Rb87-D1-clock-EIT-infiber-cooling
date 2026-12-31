@@ -25,7 +25,7 @@ def starts(results):
 
 
 def _after(v, N):
-    """<n> after 10 ms at N axial levels from a validation file of either pipeline"""
+    """<n> after 10 ms at N axial levels from a validation file of either program"""
     e = v["N=%d" % N]
     return e["n_10ms"] if isinstance(e, dict) else e
 

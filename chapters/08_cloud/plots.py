@@ -85,7 +85,7 @@ def page_content():
     blocks.update(text)
     if os.path.exists(os.path.join(RESULTS, "optimum_highfield.json")) and os.path.exists(os.path.join(RESULTS, "field_sweep.json")):
         blocks.update(pages.highfield_block(PROBLEM, RESULTS, CHAPTER, HIGH_NUMBERS, HIGH_NAMES,
-                                            "that begins at the optimum at high field of chapter 7, within ±%g G," % PROBLEM.B_RANGE_G))
+                                            "that begins at the optimum at high field of chapter 7 and covers ±%g G" % PROBLEM.B_RANGE_G))
         PROBLEM.settings(np.array(o["refinement"]["x"]))
     blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}

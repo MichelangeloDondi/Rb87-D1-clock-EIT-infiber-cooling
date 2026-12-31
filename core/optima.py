@@ -23,6 +23,7 @@ from . import d1, ensemble as EN, free as F, keep, level_rates as LR, optimize a
 NAMES = ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs", "D1 clock, EOM", "D1 stretched, EOM", "D1 clock, laser", "D1 clock, AOMs", "D1 stretched, AOMs")
 FREE = ("AOMs", "toned")                                            # the light whose tones are independent: "D1 clock, toned" and "D1 stretched, toned" have the tone that shifts the two sublevels as well (chapters 33 and 34)
 HIGH_G, HIGH_FIELD = 25.0, [1.858, -1.027, -28.038, -21.491, -239.429, 25.0, -6.606, -0.237]          # a further minimum of "D2 clock, EOM", in a field of about 25 G (chapter 14, stage high_field). The searches from KNOWN stay below 10 G
+MODE_PHASES = 3                                                     # of the two modes of every beam where a share of its light is in LP02: the pairs of phases over which the estimate averages (chapter 19)
 FINE = dict(count=12, pairs=(1, 3, 8))                             # the radii and the pairs of levels of the estimate. Twice the radii change it by at most four percent
 ANGLES, PHASES = ((0, 0), (90, 90)), (0.0, 180.0)                  # of the ellipse of impure light (degrees), whose mean is the value at an extinction ratio
 WEAK = {"D2": ((1, -1), (0, 0)), "D1": ((1, -1), (1, 0))}          # the transition from which the detuning of the weak line of the second drive counts
@@ -91,7 +92,7 @@ def whole(name, y):
 
 
 def point(name, y, dB=None, phase=0, error_mG=0.0):
-    """(problem, coordinates) of the configuration at the settings y, in light of an extinction ratio (dB, None for pure light) at one of two phases of its ellipse, in a field that errs"""
+    """(problem, coordinates) of the configuration at the settings y, in light of an extinction ratio (dB, None for pure light) at one of two phases of its ellipse, with an error of the field"""
     line, pair, light = parts(name)
     y = whole(name, y)
     if light in FREE:
@@ -108,7 +109,7 @@ def point(name, y, dB=None, phase=0, error_mG=0.0):
 DRIVEN = ("F = 1 repumper", "dark-state pump", "weak line")          # the tones that the two drives of the EOM make for the atoms
 
 
-def knobs(name, y, dB=None):
+def parameters(name, y, dB=None):
     """what a laboratory sets for the light of one EOM at the settings y: the carrier below the closed line F = 2 -> F' = 3 of the free atom (F' = 2 on the D1 line), the two drives of the EOM with their indices at the wavelength
     of the atoms, the drive of the AOM with the fraction that returns, and the field"""
     from .optics import beta_for
@@ -182,8 +183,8 @@ def _fast(p, x, start, count, pairs):
 
 @np.errstate(invalid="ignore")                                     # light that cannot meet the cooling condition has no Rabi frequency: the square root and the estimate are nan
 def estimate(job):
-    """the fast estimate for the job (name, y, extinction ratio, phase, error of the field in mG, start, partners in the site), or nan where the model refuses the settings"""
-    name, y, dB, phase, error_mG, start, partners = tuple(job) + (0.0,) * (7 - len(job))
+    """the fast estimate for the job (name, y, extinction ratio, phase, error of the field in mG, start, partners in the site, share of every beam in LP02), or nan where the model refuses the settings"""
+    name, y, dB, phase, error_mG, start, partners, share = tuple(job) + (0.0,) * (8 - len(job))
     try:
         p, x = point(name, y, dB, phase)
         if hasattr(p, "accepts") and not p.accepts(x):             # judged in the right field, since an error of some milligauss moves the two-photon resonances of the other tones by far less than their distances
@@ -192,25 +193,28 @@ def estimate(job):
             p, x = point(name, y, dB, phase, error_mG)
         if partners:
             p.struck = struck(partners)
+        if share:
+            from .modes import estimate as of_two_modes
+            return min(of_two_modes(p, x, share, MODE_PHASES, start, FINE["pairs"]), 5.0)
         return _fast(p, x, start, **FINE)
     except (ValueError, np.linalg.LinAlgError):
         return np.nan
 
 
-def mean_estimates(name, points, pool, dB=None, start="default", partners=0.0):
+def mean_estimates(name, points, pool, dB=None, start="default", partners=0.0, share=0.0):
     """the estimates of several settings, each the mean over the phases of the ellipse"""
     phases = (0,) if dB is None else (0, 1)
-    v = pool.map(estimate, [(name, [float(q) for q in y], dB, f, 0.0, start, partners) for y in points for f in phases], chunksize=1)
+    v = pool.map(estimate, [(name, [float(q) for q in y], dB, f, 0.0, start, partners, share) for y in points for f in phases], chunksize=1)
     return np.reshape(v, (len(points), len(phases))).mean(axis=1)
 
 
-def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, known=False, report=None, partners=0.0, apart=0.0):
+def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, known=False, report=None, partners=0.0, apart=0.0, share=0.0):
     """the lowest estimate that core.search.descent finds from the best of the starts: dict(y, n, starts, evaluations). known says that the first start is the end of an earlier search, which stays when no
     other start lies below it. The starts from which it descends differ from each other by more than apart steps in one setting or more"""
     from .search import descent
     _, lower, upper, steps = box(name)
     starts = [np.clip(np.array(whole(name, s), float), lower, upper).tolist() for s in starts]
-    v = mean_estimates(name, starts, pool, dB, start, partners)
+    v = mean_estimates(name, starts, pool, dB, start, partners, share)
     order, found, count = [int(i) for i in np.argsort(np.where(np.isfinite(v), v, np.inf)) if np.isfinite(v[i])], None, len(starts)
     if not order:
         raise ValueError("the model refuses every start of " + name)
@@ -221,7 +225,7 @@ def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, know
         if len(chosen) < best and all(np.max(np.abs(np.subtract(starts[i], starts[j])) / steps) > apart for j in chosen):
             chosen.append(i)
     for i in chosen:
-        y, value, record = descent(lambda points: np.log(mean_estimates(name, points, pool, dB, start, partners)), starts[i], lower, upper, steps, rounds=rounds, report=report)
+        y, value, record = descent(lambda points: np.log(mean_estimates(name, points, pool, dB, start, partners, share)), starts[i], lower, upper, steps, rounds=rounds, report=report)
         count += record["evaluations"]
         if found is None or value < found[1]:
             found = (y.tolist(), float(value))
@@ -333,23 +337,35 @@ def between(start, kept, low, high, count, k):
     return Atoms(pos[i // wide], vel[i // wide], low + i % wide), float(q.sum())
 
 
-def drawn(units, key, name, y, k, low, high, kept, dB=None, phase=0, count=1100, start="default"):
+WHOLE = ((0, 12, 4), (12, 16, 2), (16, 24, 2))                      # of a cloud with every axial level: the groups of starting levels, with the clouds of 1,100 atoms for each. The sites keep the last level
+
+
+def of_groups(groups):
+    """(<n> from 7 to 10 ms of a cloud with every axial level, its standard error, the atoms lost) from the clouds of drawn() for each group of WHOLE"""
+    kept, quanta, error = 0.0, 0.0, 0.0
+    for c in groups:
+        a, n = c[0]["share"] * float(np.mean([g["trapped"] for g in c])), float(np.average([g["n"] for g in c], weights=[g["trapped"] for g in c]))
+        kept, quanta, error = kept + a, quanta + a * n, error + (a * float(np.sqrt(np.sum([g["sem"] ** 2 for g in c]))) / len(c)) ** 2
+    return quanta / kept, error ** 0.5 / kept, 1 - kept
+
+
+def drawn(units, key, name, y, k, low, high, kept, dB=None, phase=0, count=1100, start="default", scheme=None):
     """the moving atoms of the cloud that start in the axial levels from low to below high, where the sites keep the levels below kept: their share of the cloud, the part of them that is trapped until 10 ms, their mean <n> from 7
-    to 10 ms with its standard error, and their median distance from the axis at the start (between)"""
+    to 10 ms with its standard error, and their median distance from the axis at the start (between). scheme = (core.free.Scheme, line) gives independent tones that have no name here"""
     from .lattices import Serial
 
     def compute():
         atoms, share = between(start, kept, low, high, count, k)
-        p, x = point(name, y, dB, phase)
-        _, r = EN.evaluate(p, [x], count, "by level %d %d" % (low, k), Serial(), state=p.scheme.probe if config.ISOTOPE == 85 else home(name), start=start, numerics=dict(EN.FAST_TENSOR, batch=10 * count, levels=kept), keep=True, atoms=atoms)[0]
+        p, x = (F.problem(*scheme, dB, phase), np.array(y, float)) if scheme else point(name, y, dB, phase)
+        _, r = EN.evaluate(p, [x], count, "by level %d %d" % (low, k), Serial(), state=p.scheme.probe if scheme or config.ISOTOPE == 85 else home(name), start=start, numerics=dict(EN.FAST_TENSOR, batch=10 * count, levels=kept), keep=True, atoms=atoms)[0]
         n = r["window"][np.isfinite(r["window"])]
         return dict(share=share, trapped=len(n) / count, n=float(n.mean()), sem=float(n.std(ddof=1) / np.sqrt(len(n))), radius_um=float(np.median(np.hypot(*atoms.pos.T))))
     return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, k, low, high, kept, count, start, config.TRAP_POWER_W], compute)
 
 
-def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, start="default", partners=0.0, nodes=28, state=None):
+def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, start="default", partners=0.0, nodes=28, state=None, share=0.0):
     """the moving cloud of count atoms at the settings y, dealt among the processes of a pool: the summary of core.ensemble.evaluate, with the 28 radii of chapter 24 in place of 40, since each process computes the light at
-    every radius. The atoms start in the ground sublevel state, by default in that of the configuration"""
+    every radius. The atoms start in the ground sublevel state, by default in that of the configuration. With a share of every beam in LP02 each process takes another pair of phases of the two modes, four of them at least"""
     from .collisions import Partners
     p, x = point(name, y, dB, phase, error_mG)
     if error_mG:
@@ -357,6 +373,10 @@ def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, 
     if partners:
         p.partners = Partners(partners, config.STARTS[start][0])
     kept = max(levels(start), SHARED_LEVELS) if partners else levels(start)
+    if share:
+        from . import modes
+        batches = max(processes, 4)
+        return modes.evaluate([(p, x, share, share)], -(-count // batches) * batches, "equal freedom 0", pool, dict(EN.FAST_TENSOR, nodes=nodes, levels=kept), batches, state or home(name), start)[0]
     return EN.evaluate(p, [x], count, "equal freedom 0", pool, state=state or home(name), start=start, numerics=dict(EN.FAST_TENSOR, nodes=nodes, batch=-(-count // processes), levels=kept))[0]
 
 
@@ -364,7 +384,7 @@ def frozen(name, y, dB=None, phase=0):
     """the tones of the configuration in the lattice of this process, as numbers: their frequencies from the free atom, their powers and polarizations, and the further numbers of its settings, the field among them"""
     p, x = point(name, y, dB, phase)
     s = p.settings(x)
-    tones = [asdict(t) for t in s.tones(p.model_at(s.B_G))[0]]
+    tones = [{k: v for k, v in asdict(t).items() if k != "spared" or v} for t in s.tones(p.model_at(s.B_G))[0]]
     for t in tones:
         for k, v in t.items():
             if isinstance(v, complex):

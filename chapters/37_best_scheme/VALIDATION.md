@@ -16,11 +16,11 @@
 
 The searches use estimates, and the clouds give the values. Over the conditions of Fig. 37.2 the ratio of the cloud to the estimate has the median <!--v:ratio_mid-->1.1<!--/v-->, and 80 percent of the ratios lie between <!--v:ratio_first-->0.9<!--/v--> and <!--v:ratio_last-->1.3<!--/v-->.
 
-From 400/60 µK the clouds of the pulses hold 24 axial levels and those of EIT cooling 16. With 24 levels the stretched pair ends at <!--v:hot_levels-->(10.0 ± 2.4) × 10⁻³<!--/v--> from there, since one atom in some thousands climbs to them ([chapter 32](../32_free_tones/VALIDATION.md#c-the-numerics-of-the-clouds)). The order of the schemes stays the same.
+From 400/60 µK the clouds of the pulses hold 24 axial levels and those of EIT cooling 16. With 24 levels the stretched pair reaches <!--v:hot_levels-->(10.0 ± 2.4) × 10⁻³<!--/v--> from there, since one atom in some thousands climbs to them ([chapter 32](../32_free_tones/VALIDATION.md#c-the-numerics-of-the-clouds)). The order of the schemes stays the same.
 
 ## C. The collisions
 
-The clouds with several atoms in a site use the collisions of [chapter 23](../23_density/VALIDATION.md) for both methods. A collision gives several quanta, so that these clouds hold 24 axial levels in place of 16. Without partners the pulses on |1,−1⟩ then end at <!--v:levels_24-->(4.42 ± 0.44) × 10⁻⁴<!--/v-->, against <!--v:levels_16-->(5.12 ± 0.62) × 10⁻⁴<!--/v--> with 16 levels.
+The clouds with several atoms in a site use the collisions of [chapter 23](../23_density/VALIDATION.md) for both methods. A collision gives several quanta, so that these clouds hold 24 axial levels in place of 16. Without partners the pulses on |1,−1⟩ then reach <!--v:levels_24-->(4.42 ± 0.44) × 10⁻⁴<!--/v-->, compared with <!--v:levels_16-->(5.12 ± 0.62) × 10⁻⁴<!--/v--> with 16 levels.
 
 A sum tests the clouds. The rise of ⟨n⟩ per partner is
 
@@ -38,7 +38,7 @@ Two approximations remain. A site on the axis binds 48 levels, and the clouds ho
 
 *__Fig. V37.1. The two approximations of the collisions.__ ⟨n⟩ of the pulses on |1,−1⟩ and of the stretched pair with <!--v:crossed_partners-->5<!--/v--> partners at fixed settings. The clouds hold 24 or 40 axial levels. The partners have all the velocities of the thermal distribution or those of bound atoms alone.*
 
-Clouds test both at once (Fig. V37.1). With 40 levels and bound partners the pulses end at <!--v:crossed_end-->(1.076 ± 0.079) × 10⁻²<!--/v--> and the stretched pair at <!--v:crossed_stretched-->(1.571 ± 0.052) × 10⁻²<!--/v-->. The clouds of this chapter give <!--v:crossed_base_end-->(1.066 ± 0.033) × 10⁻²<!--/v--> and <!--v:crossed_base_stretched-->(1.678 ± 0.031) × 10⁻²<!--/v--> at the same settings. The changes are <!--v:crossed_change_end-->+1 ± 8<!--/v--> and <!--v:crossed_change_stretched-->−6 ± 4<!--/v--> percent.
+Clouds test both at once (Fig. V37.1). With 40 levels and bound partners the pulses reach <!--v:crossed_end-->(1.076 ± 0.079) × 10⁻²<!--/v--> and the stretched pair <!--v:crossed_stretched-->(1.571 ± 0.052) × 10⁻²<!--/v-->. The clouds of this chapter give <!--v:crossed_base_end-->(1.066 ± 0.033) × 10⁻²<!--/v--> and <!--v:crossed_base_stretched-->(1.678 ± 0.031) × 10⁻²<!--/v--> at the same settings. The changes are <!--v:crossed_change_end-->+1 ± 8<!--/v--> and <!--v:crossed_change_stretched-->−6 ± 4<!--/v--> percent.
 
 ## D. The noise of the lattice
 
@@ -52,11 +52,11 @@ Clouds test both at once (Fig. V37.1). With 40 levels and bound partners the pul
 
 Two experiments cooled ⁸⁵Rb by EIT in free-space lattices, on the D1 line near F′ = 3 and near zero field. `core/lattice_eit.py` computes an atom that moves along one axis of a site, with every sublevel of both hyperfine levels and every coherence. The light has the directions, polarizations and detunings of the papers. Several Rabi frequencies are tried. The first paper gives 4.64 MHz for the control without the transition and the number of beams that this value refers to.
 
-In the lattice of three dimensions six beams of the control and six of the probe meet, and each pair returns at its own frequency [1]. Their phases are drawn at random for each of <!--v:try_sites-->48<!--/v--> sites. After the 2 ms of the experiment the model ends at <!--v:try_six-->0.27 ± 0.04<!--/v-->, against 0.17 ± 0.04 measured. After 5 ms it reaches <!--v:try_six_later-->0.15 ± 0.02<!--/v--> (Fig. V37.2a). The paper reads ⟨n⟩ from the sidebands of a thermal distribution. The atoms of the model above the ground level then give <!--v:tried_six-->0.23<!--/v--> ± <!--v:tried_six_sem-->0.03<!--/v-->. A tenth of the sites lie below <!--v:try_six_low-->0.064<!--/v--> and a tenth above <!--v:try_six_high-->0.60<!--/v-->.
+In the lattice of three dimensions six beams of the control and six of the probe meet, and each pair returns at its own frequency [1]. Their phases are drawn at random for each of <!--v:try_sites-->48<!--/v--> sites. After the 2 ms of the experiment the model reaches <!--v:try_six-->0.27 ± 0.04<!--/v-->, against 0.17 ± 0.04 measured. After 5 ms it reaches <!--v:try_six_later-->0.15 ± 0.02<!--/v--> (Fig. V37.2a). The paper derives ⟨n⟩ from the sidebands of a thermal distribution. The atoms of the model above the ground level then give <!--v:tried_six-->0.23<!--/v--> ± <!--v:tried_six_sem-->0.03<!--/v-->. A tenth of the sites lie below <!--v:try_six_low-->0.064<!--/v--> and a tenth above <!--v:try_six_high-->0.60<!--/v-->.
 
-In the other experiment the control forms a standing wave in the plane of the lattice [2]. With the powers of the paper the model ends at <!--v:try_plane-->0.48 ± 0.04<!--/v--> over all sites and at <!--v:try_plane_cold-->0.26<!--/v--> for their colder half. The paper fits two temperatures to the cloud and gives 0.07 ± 0.04 for the colder part, below the model. It also lowers the probe at the end, which the model leaves out.
+In the other experiment the control forms a standing wave in the plane of the lattice [2]. With the powers of the paper the model reaches <!--v:try_plane-->0.48 ± 0.04<!--/v--> over all sites and <!--v:try_plane_cold-->0.26<!--/v--> for their colder half. The paper fits two temperatures to the cloud and gives 0.07 ± 0.04 for the colder part, below the model. It also lowers the probe at the end, which the model leaves out.
 
-The three-level theory predicts 0.01 [2]. The returned control is not the reason for the higher values of the model. With the whole control in one beam against the probe every site sees the same light. The model then ends at <!--v:try_oneway-->1.44 ± 0.08<!--/v--> after 3.5 ms and at <!--v:try_oneway_later-->0.54 ± 0.04<!--/v--> after 2.5 times this time.
+The three-level theory predicts 0.01 [2]. The returned control is not the reason for the higher values of the model. With the whole control in one beam against the probe every site receives the same light. The model then reaches <!--v:try_oneway-->1.44 ± 0.08<!--/v--> after 3.5 ms and <!--v:try_oneway_later-->0.54 ± 0.04<!--/v--> after 2.5 times this time.
 
 ## F. One atom in an optical tweezer
 
@@ -64,11 +64,11 @@ The three-level theory predicts 0.01 [2]. The returned control is not the reason
 
 *__Fig. V37.3. The model with the light of a third experiment.__ ⟨n⟩ of one atom in an optical tweezer [3], for two angles between the probe and a mode across the axis. The square and the dashed line are the measured end and time constant, and the dotted line is the theory of three levels as the paper states it.*
 
-The third experiment cooled one ⁸⁷Rb atom in an optical tweezer at 851 nm on the D2 line [3]. `core/tweezer.py` computes it with every sublevel of F = 2 and of 5P₃/₂, for <!--v:tw_atoms-->480<!--/v--> atoms at each angle. The atom ended at 1.18 ± 0.05 quanta, and the theory of three levels gives 0.002.
+The third experiment cooled one ⁸⁷Rb atom in an optical tweezer at 851 nm on the D2 line [3]. `core/tweezer.py` computes it with every sublevel of F = 2 and of 5P₃/₂, for <!--v:tw_atoms-->480<!--/v--> atoms at each angle. The atom had 1.18 ± 0.05 quanta after the cooling, and the theory of three levels gives 0.002.
 
-With the probe at 45° to both modes across the axis the model ends at <!--v:tw_45-->0.57 ± 0.01<!--/v--> (Fig. V37.3). At 20° to one mode and 70° to the other the mean of the two is <!--v:tw_20-->1.07 ± 0.02<!--/v-->. The paper does not state this angle.
+With the probe at 45° to both modes across the axis the model reaches <!--v:tw_45-->0.57 ± 0.01<!--/v--> (Fig. V37.3). At 20° to one mode and 70° to the other the mean of the two is <!--v:tw_20-->1.07 ± 0.02<!--/v-->. The paper does not state this angle.
 
-The control drives the dark sublevel |2,−2⟩ to F′ = 3. The dark state therefore sends out <!--v:tw_bright-->47<!--/v--> photons per ms, against <!--v:tw_dark-->0.16<!--/v--> with F′ = 2 alone, and <!--v:tw_upper-->94<!--/v--> percent of all photons come from F′ = 3. Without this level half of the atoms end below <!--v:tw_without-->0.001<!--/v-->, as in the theory of three levels. With it their median is <!--v:tw_median-->0.54<!--/v-->. The dark sublevels of this study belong to F = 1, 6.8 GHz from the light of the control.
+The control drives the dark sublevel |2,−2⟩ to F′ = 3. The dark state therefore sends out <!--v:tw_bright-->47<!--/v--> photons per ms, compared with <!--v:tw_dark-->0.16<!--/v--> with F′ = 2 alone, and <!--v:tw_upper-->94<!--/v--> percent of all photons come from F′ = 3. Without this level ⟨n⟩ of half of the atoms is below <!--v:tw_without-->0.001<!--/v-->, as in the theory of three levels. With it their median is <!--v:tw_median-->0.54<!--/v-->. The dark sublevels of this study belong to F = 1, 6.8 GHz from the light of the control.
 
 ## Reproduction
 

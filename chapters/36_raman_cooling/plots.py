@@ -7,7 +7,7 @@ Fig. 36.2 (images/fig2_tests.png): three tests of the model, the published cooli
 Fig. 36.3 (images/fig3_time.png): <n> against the time for the four schemes of Raman cooling and for EIT cooling of the two designs of the D2 line, from three initial temperatures.
 Fig. 36.4 (images/fig4_across.png): the rate of the cooling against the distance from the axis for pulses of three lengths and for EIT cooling.
 Fig. 36.5 (images/fig5_pairs.png): the pumping light of the pulses on m = 0, and the pulses on three pairs of sublevels in a field that scatters and in impure light.
-Fig. 36.6 (images/fig6_errors.png): two schemes of Raman cooling and the EIT clouds in impure light, in a field that errs and with Raman beams of another power.
+Fig. 36.6 (images/fig6_errors.png): two schemes of Raman cooling and the EIT clouds in impure light, with an error of the field and with Raman beams of another power.
 Fig. V36.1 (images/figv1_whole.png): one atom at rest with its whole density matrix against the chain of the model, cycle by cycle.
 Fig. V36.2 (images/figv2_published.png): the published cooling against the detuning of its pulses and against the time, and short pulses in the same lattice.
 
@@ -264,7 +264,7 @@ ERROR_AXES = {"extinction ratio (dB)": ("purity", "extinction ratio (dB)"), "fie
 
 
 def errors_figure(d):
-    """two schemes of Raman cooling and two clouds of EIT cooling from 200/30 uK, (a) in light of a finite extinction ratio, (b) in a field that errs and (c) with Raman beams of another power, with every
+    """two schemes of Raman cooling and two clouds of EIT cooling from 200/30 uK, (a) in light of a finite extinction ratio, (b) with an error of the field and (c) with Raman beams of another power, with every
     other setting held. Of two signs of the field the worse one is drawn"""
     eit = overview.configurations(os.path.dirname(os.path.dirname(HERE)))
     fig, axs = style.figure("two", 7.0, ncols=3, sharey=True)

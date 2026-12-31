@@ -26,7 +26,7 @@ A calibrated noise of the depth also tests the cooling. On the axis <!--v:th_par
 
 A modulation of the lattice power near 2ω_z gives a first value of ω_z before the Raman beams are installed. It drives the transition n = 0 → 2, at <!--v:th_nu02-->596<!--/v--> kHz on the axis and <!--v:th_nu02_cut-->184<!--/v--> kHz at the edge of the trapped population, and the atoms leave the trap. The loss spectrum also shows the spread of ω_z across the core.
 
-A microwave pulse on |1,−1⟩ → |2,−1⟩ sees the carrier alone, since its Lamb–Dicke parameter is <!--v:th_eta_mw-->2 × 10⁻⁶<!--/v-->. It calibrates the axial field. In a lattice that depends on the internal state such a pulse has motional sidebands, which read the axial ground level of Cs atoms after EIT cooling [2]. Here this would need a circular component of the lattice light ([Sect. T.19](../../theory/d1_line.md#t19-the-light-shifts-of-the-lattice)).
+A microwave pulse on |1,−1⟩ → |2,−1⟩ drives the carrier alone, since its Lamb–Dicke parameter is <!--v:th_eta_mw-->2 × 10⁻⁶<!--/v-->. It calibrates the axial field. In a lattice that depends on the internal state such a pulse has motional sidebands, which read the axial ground level of Cs atoms after EIT cooling [2]. Here this would need a circular component of the lattice light ([Sect. T.19](../../theory/d1_line.md#t19-the-light-shifts-of-the-lattice)).
 
 ## C. The addressed atoms against the conditions of the apparatus
 

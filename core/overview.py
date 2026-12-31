@@ -1,6 +1,6 @@
 """The figures of the first page that show results of several chapters side by side, all from the files that the chapters and the tools store:
 
-    designs_figure(root)        images/designs.png       the light of the three designs, and their <n> when the field along the fiber errs
+    designs_figure(root)        images/designs.png       the light of the three designs, and their <n> with an error of the field along the fiber
     clouds_figure(root)         images/clouds.png        <n> of the ten final clouds, what the Raman pulse reads of them, and the atoms that reach the axial ground level
     limits_figure(root)         images/limits.png        by how much each source of residual heat raises <n>
     conditions_figure(root)     images/conditions.png    the configurations of the D2 line with one condition of the apparatus changed at a time, with the light optimized for each
@@ -46,7 +46,7 @@ def field_errors(root):
 
 def designs_figure(root):
     """(a to c) the light of the three designs: the lasers, the two modulators and the tones that each beam carries into the fiber, in the colors of the level schemes;
-    (d) <n> of the moving cloud when the field along the fiber errs and every tone is held"""
+    (d) <n> of the moving cloud with an error of the field along the fiber and every tone held"""
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.6 * style.CM))
     style.setup()
     ax = fig.add_axes([0.004, 0.0, 0.6, 1.0])
@@ -303,8 +303,8 @@ def limits_figure(root):
     row_names(ax, y, [r[0] for r in rows])
     ax.set(xlim=(1, 4.6), ylim=(len(rows) - 0.4, -0.6), xlabel="factor on ⟨n⟩ after 10 ms")
     head = dict(transform=ax.transAxes, va="bottom", fontsize=style.TEXT_MIN_PT + 1)
-    ax.text(-0.012, 1.03, "source of the residual heat", ha="right", **head)
-    ax.text(1.05, 1.03, "what removes it", ha="left", **head)
+    ax.text(-0.012, 1.03, "source of the residual ⟨n⟩", ha="right", **head)
+    ax.text(1.05, 1.03, "remedy", ha="left", **head)
     save(fig, os.path.join(root, "images"), "limits", [os.path.join(root, "images", "optics.json")] + [os.path.join(places.folder(root, c), "results", f) for c, f in (
         ("06_second_dark_state", "optimum.json"), ("07_f1_interference", "optimum.json"), ("07_f1_interference", "previous.json"), ("07_f1_interference", "field.json"),
         ("10_trajectories", "optimum.json"), ("11_d2_line", "minima.json"))])
@@ -363,7 +363,7 @@ def implementations_figure(root):
     ax.set_xticks([0.003, 0.01, 0.03, 0.1], ["0.003", "0.01", "0.03", "0.1"])
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     ax.spines["left"].set_visible(False)
-    ax.text(1.03, -0.80, "what it adds", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold")
+    ax.text(1.03, -0.80, "additional components", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.17, 1.0), ncol=3, frameon=False, fontsize=style.TICK_PT, handletextpad=0.3)
     save(fig, os.path.join(root, "images"), "implementations", [os.path.join(places.folder(root, c), "results", f) for c, f in (
         ("14_polarization", "equal.json"), ("34_cooling_channels", "clouds.json"), ("37_best_scheme", "after.json"), ("39_circular_lattice", "clouds.json"))])
@@ -439,7 +439,7 @@ def high_rows(root, R=0.5):
 
 def fair_rows(root):
     """{configuration of chapter 24: {condition of the apparatus: row}}, with every setting of the light optimized for each condition. The cases of SHARED_CASES are the clouds of chapters 14, 33 and 37, so that a case has one
-    value on every page. Less returned light comes from chapter 16"""
+    value on every page. Less returned light comes from chapter 16, and one percent of the light of AOMs in LP02 from chapter 19"""
     out, one, more, heavy = fair_rows_alone(root), alike(root), occupied(root), same_vapor(root)
     for name, rows in out.items():
         case = name[3:]
@@ -453,6 +453,8 @@ def fair_rows(root):
         for r in _load(root, "16_light_powers", "returned.json")["rows"]:          # less returned light for the light of one EOM
             if name == "87 " + r["name"] and not r["held"] and "R %g" % r["R"] in rows:
                 rows["R %g" % r["R"]] = r
+        if name in ("87 D2 clock, AOMs", "87 D2 stretched, AOMs"):          # with one percent of the light in LP02 the clouds of chapter 19 hold five times the atoms
+            rows["LP02 1 percent"] = _load(root, "19_guided_mode", "optimized.json")["clouds"][case]["clouds"]["searched"]
         if name == NOW_HIGH:                                       # the clouds of chapter 14 in this field
             rows.update({c: high_rows(root)[dB] for c, (dB, number) in SHARED_CASES.items() if not number}, **{"R 0.25": high_rows(root, 0.25)[None]})
         if "clock" in case and "ideal" in rows:                    # a scatter of 10 mG leaves the clock pair as it is
@@ -566,7 +568,7 @@ def first_figure(root):
     save(fig, os.path.join(root, "images"), "first", [os.path.join(places.folder(root, c), "results", f) for c, f in (("24_tolerances", "first.json"), ("19_guided_mode", "launch.json"), ("45_lattice_light", "experiment.json"), ("47_launch", "centered.json"), ("47_launch", "displaced.json"))])
 
 
-def ledger_figure(root):
+def atom_number_figure(root):
     """the atoms of the simulated experiment (experiment.py) from the molasses to the counts: (a) the share of the molasses after each step, with that of the step before, and (b) <n> after each step"""
     q = _load(root, "45_lattice_light", "experiment.json")
     r = next(v for v in q["rows"] if v["partners"] and v["extinction_dB"] == 20.0)
@@ -598,7 +600,7 @@ def ledger_figure(root):
     bx.set_xticks(range(4), ["in the\ncore", "after the\ncooling", "collected", "from the\ncounts"], fontsize=style.TEXT_MIN_PT)
     for a, letter, x in ((ax, "a", 0.0), (bx, "b", 0.0)):
         style.panel(a, letter, x=x, y=1.02)
-    save(fig, os.path.join(root, "images"), "ledger", [os.path.join(places.folder(root, "45_lattice_light"), "results", "experiment.json")])
+    save(fig, os.path.join(root, "images"), "atom_number", [os.path.join(places.folder(root, "45_lattice_light"), "results", "experiment.json")])
 
 
 LATTICE_NOISE_DB = -115                    # the relative intensity noise of the lattice light near twice the axial frequency (dB/Hz) of rates_figure and of docs/LIMITATIONS.md
@@ -816,7 +818,7 @@ def workflow_figure(root):
     """for START_HERE.md: (a) the files of a chapter in the order in which they are used, (b) which chapter reads the results of which"""
     read = needs(root)
     rows = sorted({k for q in read.values() for k in q})
-    top, low = 4.35, max(8.3, 1.75 + 0.275 * len(rows))            # the heights of the two parts (cm), the second one with room for a label in each row
+    top, low = 4.35, max(8.3, 1.75 + 0.275 * len(rows))            # the heights of the two parts (cm), the second one with space for a label in each row
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, (top + low) * style.CM))
     ax = fig.add_axes([0.0, low / (top + low), 1.0, top / (top + low)])
     ax.set(xlim=(0, style.WIDTH_CM["two"]), ylim=(1.95, 1.95 + top), xticks=[], yticks=[])
@@ -872,7 +874,7 @@ def cost_figure(root):
     for q, letter in ((ax, "a"), (bx, "b")):
         q.set(ylim=(len(COST) - 0.4, -0.6))
         style.panel(q, letter, y=1.01)
-    save(fig, os.path.join(root, "images"), "cost", [])
+    save(fig, os.path.join(root, "images"), "computing_time", [])
 
 # the map of the chapters: a small drawing for each, on axes that run from 0 to 1 -----------------------------------------------------------------------------------------
 GRAY, FILL = style.MUTED, "#DCE7F2"
@@ -1154,8 +1156,8 @@ def _heavier(ax):
         _levels(ax, y, 0.5 + 0.14 * np.arange(-m, m + 1), 0.05, color=color)
 
 
-def _knobs(ax):
-    """a curve of the occupation against a setting, with the range that a laboratory may err"""
+def _parameters(ax):
+    """a curve of the occupation against a setting, with the range of the errors of a laboratory"""
     x = np.linspace(0.06, 0.94, 200)
     ax.add_patch(style.plt.Rectangle((0.36, 0.06), 0.30, 0.86, fc=style.LIGHT, ec="none", alpha=0.6))
     ax.plot([0.06, 0.94], [0.06, 0.06], color=GRAY, lw=0.9)
@@ -1297,7 +1299,7 @@ def _cesium(ax):
 ICONS = {"launch": _launch, "cesium": _cesium, "lattice_light": _two_beams, "tripods": _tripod, "sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
-         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
+         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _parameters,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
          "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions, "changing_light": _program, "circular_lattice": _turning, "uses": _pulse_stored}
 TITLES = {"launch": "launch into\nthe fiber", "cesium": "cesium in the\nsame lattice", "lattice_light": "pulses with the\nlattice light", "tripods": "tripods and\ndouble EIT", "sequences": "experimental\nsequences", "noise": "noise and its\nmitigation", "claims": "estimators of\nthe occupation", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "sixteen D1\nsublevels", "eom_aom": "four tones\nof one laser",
@@ -1595,7 +1597,7 @@ def configurations(root):
 # and whether the field is tilted from the fiber, which takes a second pair of coils
 ADDED = ("EOMs\nin all", "light from\nboth ends", "795 nm\nlaser", "field\n(G)", "held\nto", "tilted\nfield")
 _CLOCK, _STRETCHED = "clock pair |1,−1⟩, |2,+1⟩", "stretched pair |1,+1⟩, |2,+1⟩"
-# configuration: its label, its additions in the order of ADDED, and the error of the field that it bears
+# configuration: its label, its additions in the order of ADDED, and the error of the field that it tolerates
 BEST = {"D2 tone": ("D2 line, second EOM tone,\n" + _CLOCK, (1, 0, 0, 0, 0, 0), "1 G"), "D2 stretched": ("D2 line,\n" + _STRETCHED, (1, 0, 0, 0, 1, 1), "10 mG"), "D1": ("D1 line, no pump,\n" + _CLOCK, (0, 0, 1, 0, 1, 0), "20 mG"),
         "D1 laser": ("D1 line, 780 nm pump,\n" + _CLOCK, (0, 0, 1, 1, 0, 0), "1 G"), "D1 stretched": ("D1 line,\n" + _STRETCHED, (0, 0, 1, 0, 1, 1), "20 mG")}
 _HEAVY = "stretched pair |2,+2⟩, |3,+2⟩"
@@ -1670,7 +1672,7 @@ ALIKE = {"D1 clock, EOM": ("D1 line, one EOM,\n" + _CLOCK, (1, 0, 0)), "D1 stret
          "D1 clock, AOMs": ("D1 line, independent tones,\n" + _CLOCK, (1, 0, 0)), "D1 stretched, AOMs": ("D1 line, independent tones,\n" + _STRETCHED, (1, 1, 0))}
 MORE_85 = 0.7217 / 0.2783                                          # atoms of 85Rb for each atom of 87Rb from the same vapor
 HEAVY = {"D2 stretched": "⁸⁵Rb, D2 line,\n" + _HEAVY, "D1 clock 1": "⁸⁵Rb, D1 line,\nend pair |2,−2⟩, |3,0⟩", "D1 stretched": "⁸⁵Rb, D1 line,\n" + _HEAVY}
-BORNE_RISE = 1.5                                                   # of <n>, which gives the error of the field that a configuration bears
+BORNE_RISE = 1.5                                                   # of <n>, which gives the error of the field that a configuration tolerates
 
 
 def borne_mG(root):
@@ -1695,7 +1697,7 @@ def rises_at(errors_mG, rise):
 
 
 def high_borne(root):
-    """the error of the field (mG) that the clock pair with one EOM bears in the field of 25 G, in pure light and at 20 dB, from chapter 14"""
+    """the error of the field (mG) that the clock pair with one EOM tolerates in the field of 25 G, in pure light and at 20 dB, from chapter 14"""
     out = []
     for q in _load(root, "14_polarization", "high_field.json")["errors"]:
         if q["field_G"] > 10:
@@ -1710,7 +1712,7 @@ def high_turned(root):
 
 
 def borne_with_aoms(root):
-    """{(isotope, pair of chapter 33): the error of the field (mG) that it bears in the light of AOMs}, from chapter 33, and for the clock pair of the D1 line of 87Rb from chapter 34"""
+    """{(isotope, pair of chapter 33): the error of the field (mG) that it tolerates in the light of AOMs}, from chapter 33, and for the clock pair of the D1 line of 87Rb from chapter 34"""
     out, there = {}, lambda chapter, file: chapter in places.numbered(root) and os.path.exists(os.path.join(places.folder(root, chapter), "results", file))
     if there("33_aom_light", "fields.json"):
         out = {(iso, case): rises_at(q["errors_mG"], q["rise"]) for iso, rows in _load(root, "33_aom_light", "fields.json").items() for case, q in rows.items()}
@@ -1729,7 +1731,7 @@ def said_field(mG):
 
 def alike_rows(root):
     """the rows of results_figure, as dicts: the group and the label, the pair, <n> by the extinction ratio (n), the standard error in pure light (sem), whether the configuration takes a laser at 795 nm, a field that holds and
-    a tilted field (additions), the field in pure light (strength, in G) and its error that it bears (field), and (median, low, high) over the apparatus without and with a shield (open, shielded) or None"""
+    a tilted field (additions), the field in pure light (strength, in G) and its error that it tolerates (field), and (median, low, high) over the apparatus without and with a shield (open, shielded) or None"""
     borne, wide, quiet = borne_mG(root), spread_rows(root), spread_rows(root, "shielded.json")
     rows = []
 
@@ -1748,7 +1750,7 @@ def alike_rows(root):
     found = {}
     for r in _load(root, "14_polarization", "equal.json")["rows"]:
         found.setdefault(r["name"], {})[r["extinction_dB"]] = r
-    for name, rows_ in toned_rows(root).items():                  # independent tones hold every one that helps
+    for name, rows_ in toned_rows(root).items():                  # independent tones hold every one that lowers <n>
         found[name] = {dB: r for (dB, partners), r in rows_.items() if not partners}
     for group, light in ((ONE_EOM, "EOM"), (TWO_EOMS, "AOMs")):
         for name, (label, additions) in ALIKE.items():
@@ -1777,7 +1779,7 @@ def heavy_rows(root):
 
 
 def lone_rows(root, isotope, case):
-    """the rows of a pair with one atom in a site, in the light of AOMs alone with every tone that helps: of 85Rb those of heavy_rows, of 87Rb those of chapter 33"""
+    """the rows of a pair with one atom in a site, in the light of AOMs alone with every tone that lowers <n>: of 85Rb those of heavy_rows, of 87Rb those of chapter 33"""
     path = os.path.join(places.folder(root, "33_aom_light"), "results", "vapors.json") if "33_aom_light" in places.numbered(root) else ""
     rows = heavy_rows(root).get(case, []) if isotope == "85" else _load(root, "33_aom_light", "vapors.json").get(isotope, {}).get(case, {}).get("rows", []) if os.path.exists(path) else []
     return [r for r in rows if not r["partners"]]
@@ -1812,7 +1814,7 @@ def toned_rows(root):
 
 
 def shifted_rows(root):
-    """{label: (pair, light, additions, error of the field that it bears, {(extinction ratio, partners): row})} of the stretched pair of the D1 line in circular lattice light (chapter 39)"""
+    """{label: (pair, light, additions, error of the field that it tolerates, {(extinction ratio, partners): row})} of the stretched pair of the D1 line in circular lattice light (chapter 39)"""
     out, there = {}, lambda chapter, file: chapter in places.numbered(root) and os.path.exists(os.path.join(places.folder(root, chapter), "results", file))
     if there("39_circular_lattice", "stretched.json"):
         q = _load(root, "39_circular_lattice", "stretched.json")["circular"]["-1"]["D1 stretched, EOM"]
@@ -1850,6 +1852,7 @@ def hottest_rows(root):
     folder = os.path.join(places.folder(root, "14_polarization"), "results")
     read = lambda name: O.load(folder, name)["rows"] if os.path.exists(os.path.join(folder, name)) else []
     out = {(r["name"], r["extinction_dB"]): (r["n_window"], r["n_window"] + r["adds"], r["sem"]) for r in read("hot.json")}
+    out.update({(r["name"], r["extinction_dB"]): (out[r["name"], r["extinction_dB"]][0], r["after"]["n"], r["after"]["sem"]) for r in read("hot_light.json") if r["after"]["n"] < r["before"]["n"] and (r["name"], r["extinction_dB"]) in out})          # in the light searched with these atoms, where it ends lower
     labels = {"85 D2 stretched": HEAVY["D2 stretched"], "85 D1 stretched": HEAVY["D1 stretched"], "circular D1 stretched": "D1 line, circular lattice,\n" + _STRETCHED}          # by the label of their row in results_figure
     out.update({(labels[r["case"]], None): (r["n_window"], r["n"], float(np.hypot(r["sem"], r["sem_window"]))) for r in read("hot_elsewhere.json") if r["case"] in labels})
     return out
@@ -1926,7 +1929,7 @@ def results_figure(root):
                loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6, handletextpad=0.5)
     for a, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
         style.panel(a, letter, x=0.0, y=1 + 0.18 / (tall - 3.65))
-    files = [("14_polarization", "equal.json"), ("14_polarization", "hot.json"), ("14_polarization", "hot_elsewhere.json"), ("14_polarization", "high_field.json"), ("14_polarization", "occupied.json"), ("14_polarization", "errors.json"), ("24_tolerances", "single.json"), ("24_tolerances", "optimized.json"), ("24_tolerances", "shielded.json"), ("33_aom_light", "vapors.json"),
+    files = [("14_polarization", "equal.json"), ("14_polarization", "hot.json"), ("14_polarization", "hot_elsewhere.json"), ("14_polarization", "hot_light.json"), ("14_polarization", "high_field.json"), ("14_polarization", "occupied.json"), ("14_polarization", "errors.json"), ("24_tolerances", "single.json"), ("24_tolerances", "optimized.json"), ("24_tolerances", "shielded.json"), ("33_aom_light", "vapors.json"),
              ("33_aom_light", "fields.json"), ("37_best_scheme", "together.json"), ("34_cooling_channels", "occupied.json"), ("34_cooling_channels", "toned.json"), ("34_cooling_channels", "toned_field.json"), ("39_circular_lattice", "stretched.json")]
     paths = [os.path.join(places.folder(root, c), "results", f) for c, f in files if c in places.numbered(root)]
     save(fig, os.path.join(root, "images"), "results", [p for p in paths if os.path.exists(p)])
@@ -1934,7 +1937,7 @@ def results_figure(root):
 
 def depth_figure(root):
     """the schemes in lattices of other depths and wavelengths (chapter 28), with the light of an EOM or as pulses: <n> against the depth at 1064 nm (a) on the D2 line and (b) on the D1 line and with the Raman pulses, and (c) on
-    the D2 line against the wavelength at the depth of the study. The thick lines have the light optimized in each lattice, and the thin ones hold that of the study. (d) The depths that every scheme bears with its light held"""
+    the D2 line against the wavelength at the depth of the study. The thick lines have the light optimized in each lattice, and the thin ones hold that of the study. (d) The depths that every scheme tolerates with its light held"""
     path = os.path.join(places.folder(root, "28_lattice_map"), "results")
     if not all(os.path.exists(os.path.join(path, name + ".json")) for name in ("equal", "held", "pulses")):
         return
@@ -2227,12 +2230,12 @@ def questions_figure(root):
             page.add_patch(style.Arrow((x0 + WIDE + 0.02, H - 0.30 - side / 2), (x0 + WIDE + GAP - 0.02, H - 0.30 - side / 2), color=style.INK, lw=1.1))
     for x, (need, color) in zip((3.6, 7.9, 12.2), NEEDS.items()):
         page.add_patch(FancyBboxPatch((x, 0.16), 0.62, 0.30, boxstyle="round,pad=0.0,rounding_size=0.06", fc="white", ec=color, lw=1.6))
-        page.text(x + 0.80, 0.31, "needs %s" % need.replace("new light", "new light or parts"), ha="left", va="center", **SMALL)
+        page.text(x + 0.80, 0.31, "requires %s" % need.replace("new light", "new light or parts"), ha="left", va="center", **SMALL)
     save(fig, os.path.join(root, "images"), "questions", [])
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, results_figure, conditions_figure, implementations_figure, fiber_figure, clouds_figure, limits_figure, first_figure, ledger_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+    for draw in (designs_figure, results_figure, conditions_figure, implementations_figure, fiber_figure, clouds_figure, limits_figure, first_figure, atom_number_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
                  optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, steps_figure, workflow_figure, cost_figure, tests_figure, model_figure, cards_figure, examples_figure, experiment_figure, minimal_figure, questions_figure):
         draw(root)
 

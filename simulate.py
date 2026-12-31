@@ -6,6 +6,7 @@
     python simulate.py --returned 0.25 --optimize          a quarter of the light returned, with the light searched again for it
     python simulate.py --aom 60 100 --optimize             an AOM driven between 60 and 100 MHz in the returned beam, with light for it
     python simulate.py --start 400 60 --partners 1.4       a hotter cloud of 10^4 atoms, which share their sites
+    python simulate.py --second-mode 1 --optimize          one percent of every beam in the next guided mode, with light for it
     python simulate.py --power 1 --optimize                1 W in each lattice beam, with light for this lattice
     python simulate.py --purity 10 --elsewhere             whether other settings cool better: a thousand tried anywhere, and searches from the best three
     python simulate.py --tones                             the frequency, the power and the polarization of every tone, and what the laboratory sets
@@ -37,6 +38,7 @@ apparatus = parser.add_argument_group("the apparatus")
 apparatus.add_argument("--purity", type=between(3, 80, "dB"), metavar="DB", help="the extinction ratio of every beam in dB (default: pure light)")
 apparatus.add_argument("--returned", type=between(0.01, 1), metavar="R", default=0.5, help="the power of the returned light over that of the forward light (default %(default)s)")
 apparatus.add_argument("--aom", type=between(1, 5000, "MHz"), nargs=2, metavar=("LOW", "HIGH"), help="the range of the drive of the AOM of the returned beam in MHz (default: any drive)")
+apparatus.add_argument("--second-mode", type=between(0, 20, "%"), metavar="PERCENT", default=0.0, help="the share of the power of every beam in the LP02 mode in percent. Both cooling beams have the same profile (default 0)")
 apparatus.add_argument("--field-error", type=between(-5000, 5000, "mG"), metavar="MG", default=0.0, help="a steady error of the magnetic field in mG (default 0)")
 apparatus.add_argument("--power", type=between(0.02, 20, "W"), metavar="W", default=0.5, help="the power of each lattice beam (default %(default)s)")
 apparatus.add_argument("--wavelength", type=between(820, 2000, "nm"), metavar="NM", default=1064.0, help="the wavelength of the lattice (default %(default)s)")
@@ -59,6 +61,8 @@ def outputs(given):
     start = next((name for name, T in config.STARTS.items() if tuple(T) == tuple(given.start)), "chosen")
     config.STARTS[start] = tuple(given.start)
     os.environ["RETURNED_R"] = "%g" % given.returned
+    if given.elsewhere and given.second_mode:
+        parser.error("--elsewhere searches with all the light in LP01")
     if given.aom and given.aom[0] >= given.aom[1]:
         parser.error("--aom takes the lower end of the range first")
     drives = tuple(given.aom) if given.aom and given.light == "eom" else ()
@@ -84,19 +88,19 @@ def outputs(given):
     y = given.settings or known["y"]
     print("scheme     %s pair of the %s line, %s" % (given.pair, given.line, {"eom": "one laser with an EOM and an AOM", "aoms": "an AOM for each tone", "laser": "one laser with an EOM and an AOM, and a second laser as the pump"}[given.light]))
     print("lattice    %.0f nm, %g W in each beam: depth %.0f uK, axial frequency %.0f kHz" % (config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), trap.axial_frequency_kHz()))
-    print("light      %s, a returned fraction of %g" % ("pure" if given.purity is None else "extinction ratio of %g dB" % given.purity, given.returned) + (", an AOM driven between %g and %g MHz" % drives if drives else "") + (", without F' = %s" % ", ".join(map(str, given.without)) if given.without else ""))
+    print("light      %s, a returned fraction of %g" % ("pure" if given.purity is None else "extinction ratio of %g dB" % given.purity, given.returned) + (", %g percent of every beam in LP02" % given.second_mode if given.second_mode else "") + (", an AOM driven between %g and %g MHz" % drives if drives else "") + (", without F' = %s" % ", ".join(map(str, given.without)) if given.without else ""))
     print("atoms      from %g uK across and %g uK along the fiber, %g partners in a site" % (*given.start, given.partners), flush=True)
     initializer = dict(initializer=_prepare, initargs=(tuple(given.without), start, tuple(given.start), (given.power, given.wavelength, given.mode_radius)))
     with Pool(given.processes, **initializer) as pool:
         if given.optimize:
-            found = OP.search(name, [r["y"] for r in rows] + known_settings(name, OP), pool, given.purity, start, partners=given.partners)
+            found = OP.search(name, [r["y"] for r in rows] + known_settings(name, OP), pool, given.purity, start, partners=given.partners, share=0.01 * given.second_mode)
             y = found["y"]
             print("search     %d settings of the light tried: %s" % (found["evaluations"], json.dumps([round(v, 3) for v in y])), flush=True)
         if given.tones:
             show_tones(name, y, given, OP, aom)
             return {}
         phases = (0,) if given.purity is None else (0, 1)
-        estimate = sum(OP.estimate((name, y, given.purity, f, given.field_error, start, given.partners)) for f in phases) / len(phases)
+        estimate = sum(OP.estimate((name, y, given.purity, f, given.field_error, start, given.partners, 0.01 * given.second_mode)) for f in phases) / len(phases)
         print("estimate   <n> = %.2g" % estimate if estimate == estimate else "estimate   not computed", flush=True)
         if given.elsewhere:
             q = OP.other_minima(name, y, pool, given.purity, searches=3, start=start, partners=given.partners)
@@ -106,7 +110,7 @@ def outputs(given):
                 print("           The lowest end lies %.0f percent below the estimate above: --settings '%s'" % (100 * (1 - ends[0]["n"] / q["known"]), json.dumps([round(v, 4) for v in ends[0]["y"]])))
             return dict(estimate=estimate, elsewhere=[e["n"] for e in ends])
         try:
-            clouds = [OP.sample(pool, given.processes, name, y, given.purity, f, given.field_error, -(-given.atoms // len(phases)), start, given.partners) for f in phases]
+            clouds = [OP.sample(pool, given.processes, name, y, given.purity, f, given.field_error, -(-given.atoms // len(phases)), start, given.partners, share=0.01 * given.second_mode) for f in phases]
         except d1.SecularError as e:
             print("cloud      not computed: under these conditions two tones of this light come near a two-photon resonance that the model leaves out (%s).\n           --optimize finds light without one" % e)
             return dict(estimate=estimate)
@@ -115,7 +119,7 @@ def outputs(given):
     print("cloud      <n> = %.2g +- %.1g from %d atoms\n           %.1f percent of them lost, %.0f percent of the others in n = 0" % (mean("n_window"), error, given.atoms, 100 * mean("lost_10ms"), 100 * mean("P0")))
     curve = [sum(c["n_t"][i] for c in clouds) / len(clouds) for i in range(len(clouds[0]["n_t"]))]
     print("time (ms)  " + "  ".join("%6.4g" % (1e-3 * v) for v in clouds[0]["times_us"]) + "\n<n>        " + "  ".join("%6.2g" % v for v in curve))
-    study = (given.power, given.wavelength, given.mode_radius, given.returned, given.field_error, given.partners) == (0.5, 1064.0, 19.0, known.get("R", 0.5), 0.0, 0.0) and start == "default" and not given.without
+    study = (given.power, given.wavelength, given.mode_radius, given.returned, given.field_error, given.partners, given.second_mode) == (0.5, 1064.0, 19.0, known.get("R", 0.5), 0.0, 0.0, 0.0) and start == "default" and not given.without
     if study and known["extinction_dB"] == given.purity and not (given.settings or given.optimize or given.aom):
         print("chapter 14 <n> = %.2g +- %.1g for the same case, from %d atoms" % (known["n_window"], known["sem_window"], 1100 * (len(known["clouds"]) if isinstance(known["clouds"], list) else known["clouds"])))
     if given.plot:
@@ -163,7 +167,7 @@ def show_tones(name, y, given, OP, aom):
         print("%-24s %+13.3f %15.3g   %-12s   %s" % (t.name, t.f_MHz, 1e6 * aom.power_W(line, abs(t.rabi0_MHz)), "sigma+" if t.q > 0 else "sigma-", "forward" if t.direction > 0 else "backward"))
     print("The detuning counts from the center of gravity of the line. The power is that at the atoms.\n")
     if given.light == "eom":
-        k = OP.knobs(name, y, given.purity)
+        k = OP.parameters(name, y, given.purity)
         print("in the laboratory:")
         print("  the laser                %.1f MHz %s the line %s of the free atom" % (abs(k["carrier_MHz"]), "below" if k["carrier_MHz"] < 0 else "above", k["closed"]))
         for order, (f, index, tone) in zip(("first", "second"), sorted(k["drives"], reverse=True)):

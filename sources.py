@@ -183,7 +183,7 @@ def build(asked=()):
             for (folder, *_), values, read in pool.imap_unordered(generate, [(folder, None, None, 1.0, 5) for folder in folders]):
                 if values is None and not twelve:
                     raise SystemExit("the content of %s fails: %s" % (folder or "the pages of the repository", read))
-                if values is None:                                  # a figure of this folder has no room for twelve digits: the next passes test it
+                if values is None:                                  # a figure of this folder has no space for twelve digits: the next passes test it
                     print("%s keeps its digits: %s" % (folder, read), flush=True)
                     continue
                 still[folder], files[folder] = values, [path for path in read if path.endswith(".json") and "manifest" not in path]

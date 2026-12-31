@@ -344,6 +344,8 @@ def headline():
 STAGES = dict(train=train, phase=phase, apparatus=apparatus, echo=echo, trials=trials, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     if sys.argv[1:] == ["one"]:
         print(json.dumps(measured(DRAW["cloud"], DRAW)))
         sys.exit()

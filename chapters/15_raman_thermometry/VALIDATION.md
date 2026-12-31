@@ -10,7 +10,7 @@
 
 ## A. The identities of the reading
 
-The checks compare the matrix elements of the recoil with their sum rule and with their limit for small η_R. A thermal distribution gives the ratio of Eq. (15.2) at η_R = 0.05, 0.22 and 0.6. A resonance that moves during the pulse leaves the area of its line unchanged. The transition |1,−1⟩ → |2,+1⟩ vanishes without the hyperfine splitting of the excited level, as its selection rule asks.
+The checks compare the matrix elements of the recoil with their sum rule and with their limit for small η_R. A thermal distribution gives the ratio of Eq. (15.2) at η_R = 0.05, 0.22 and 0.6. A resonance that moves during the pulse leaves the area of its line unchanged. The transition |1,−1⟩ → |2,+1⟩ vanishes without the hyperfine splitting of the excited level, as its selection rule requires.
 
 ## B. The pulse across the core
 

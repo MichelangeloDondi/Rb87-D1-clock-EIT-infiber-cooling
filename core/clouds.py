@@ -48,7 +48,7 @@ def home(name):
 
 
 def problem(name, quick=False, every_path=None):
-    """the problem of a cloud, on the D2 line with the whole tensor light shift unless quick asks for the block model. The paths of a photon through the excited hyperfine levels interfere on the
+    """the problem of a cloud, on the D2 line with the whole tensor light shift unless quick selects the block model. The paths of a photon through the excited hyperfine levels interfere on the
     D2 line and add as rates on the D1 line and in the block model. every_path True or False sets this for any cloud (chapter 13). With True it holds every coherence"""
     p = _problem(name, quick)
     if every_path is not None and bool(every_path) != getattr(p, "every_path", False):
@@ -78,7 +78,7 @@ def _problem(name, quick):
 
 
 def in_light(name, dB=None, angles=(0.0, 0.0), field_mG=0.0):
-    """the problem of a cloud of the D2 line in light of the extinction ratio dB, with the ellipses of the two beams at these angles (degrees), and in a field that errs by field_mG along its direction"""
+    """the problem of a cloud of the D2 line in light of the extinction ratio dB, with the ellipses of the two beams at these angles (degrees), and with the error field_mG of the field along its direction"""
     more = dict(extinction_dB=dB, field_error_G=1e-3 * field_mG)
     if kind(name) == "stretched":
         y = optimized(name) if name in OPTIMIZED else None

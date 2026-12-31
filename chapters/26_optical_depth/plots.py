@@ -81,7 +81,7 @@ def smooth(t, y):
 
 
 def at_power(d, name, power):
-    return next(q for q in d["budget"]["clouds"][name] if q["power"] == power)
+    return next(q for q in d["photons"]["clouds"][name] if q["power"] == power)
 
 
 def occupation(q):
@@ -103,7 +103,7 @@ GRID_TAU, GRID_F, TABLES = np.linspace(np.log(0.02), np.log(60.0), 500), np.lins
 def cold(d, name):
     """<n> of the cold atoms against the power f of the probe over that of the design, a + b/f + c f: the other light heats as long as the cooling by the probe lasts, and a strong probe widens the narrow resonance.
     The three constants come from the clouds at the powers computed, and none is negative"""
-    rows = d["budget"]["clouds"][name]
+    rows = d["photons"]["clouds"][name]
     f, n, e = (np.array([q[k] if k in q else 0.05 * q["n_late"] for q in rows], float) for k in ("power", "n_late", "n_late_sem"))
     a, b, c = nnls(np.column_stack([np.ones(len(f)), 1 / f, f]) / e[:, None], n / e)[0]
     return lambda x: a + b / x + c * x
@@ -111,7 +111,7 @@ def cold(d, name):
 
 def table(d, name):
     """ln<n> of an atom at the logarithms GRID_TAU of the effective time and GRID_F of the power of the probe over that of the design: smooth curves through the clouds at the three powers, whose late part follows cold"""
-    rows = d["budget"]["clouds"][name]
+    rows = d["photons"]["clouds"][name]
     key = (name, tuple(q["n_late"] for q in rows))
     if key not in TABLES:
         at = {}
@@ -137,7 +137,7 @@ def looked_up(q, tau, f):
 
 def march(d, name, atoms, ends=False, end_ms=COOLING_MS, entry=1.0):
     """the probe through the cloud, slice by slice, Eq. (26.2): the times, the power of the probe in every slice over that of the design, and <n> of its atoms. The probe enters with the
-    power entry. With ends it comes from both ends in turn, so quickly that an atom sees the mean of the two"""
+    power entry. With ends it comes from both ends in turn, so quickly that an atom experiences the mean of the two"""
     t, W = run.TIMES_MS, taken(d, name)[0]
     G, h = smooth(t, np.maximum.accumulate(np.maximum(W, 1e-6))), 1e-3
     n = table(d, name)
@@ -193,7 +193,7 @@ def light_figure(d):
     fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.17, top=0.80, wspace=0.24)
     x = (np.arange(SLICES) + 0.5) / SLICES
-    q = np.array(d["budget"]["clouds"][name][0]["photons"]) - np.array(d["budget"]["clouds"][name][0]["lower"])
+    q = np.array(d["photons"]["clouds"][name][0]["photons"]) - np.array(d["photons"]["clouds"][name][0]["lower"])
     lost = atoms * np.gradient(q, run.TIMES_MS).max() / flux(name, "control")          # of the control, at most
     ax.fill_between(x, 1 - lost * (1 - x), 1.0, color=style.COLOR["control"], alpha=0.5, lw=0)
     ax.plot(x, 1 - lost * (1 - x), color=style.COLOR["control"], lw=1.6)
@@ -205,7 +205,7 @@ def light_figure(d):
                                                                                                                    for ms, ls in ((1.0, style.DOTTED), (5.0, style.DASHED), (20.0, "-"))],
                loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=2.4)
     for cloud, look in LOOK.items():
-        if cloud in d["budget"]["clouds"]:
+        if cloud in d["photons"]["clouds"]:
             bx.plot(run.TIMES_MS, taken(d, cloud)[0], lw=1.4, **look)
     bx.set(xscale="log", yscale="log", xlim=(0.02, 15), ylim=(0.05, 60), xlabel="time (ms)", ylabel="photons taken from the probe")
     bx.set_xticks([0.1, 1, 10], ["0.1", "1", "10"])
@@ -214,7 +214,7 @@ def light_figure(d):
                ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=2.4)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.10, y=1.03)
-    figures.save(fig, IMAGES, "fig1_light", [os.path.join(RESULTS, "budget.json")])
+    figures.save(fig, IMAGES, "fig1_light", [os.path.join(RESULTS, "photons.json")])
 
 
 def cloud_figure(d):
@@ -233,7 +233,7 @@ def cloud_figure(d):
     bar.ax.set_gid("decoration")
     ax.set(xlabel="atoms passed by the probe / N", ylabel="time (ms)", xlim=(0, 1), ylim=(0, 30))
     for cloud in ("D2 tone", "D2 stretched"):
-        if cloud in d["budget"]["clouds"]:
+        if cloud in d["photons"]["clouds"]:
             t, _, n = march(d, cloud, DEPTH / depth_per_atom(cloud), end_ms=30.0)
             for k, lw in ((0, 0.9), (-1, 2.0)):
                 bx.plot(t[1:], n[1:, k], lw=lw, **LOOK[cloud])
@@ -244,7 +244,7 @@ def cloud_figure(d):
                        Line2D([], [], lw=2.0, label="last atoms", **ink)], loc="upper right", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=2.4)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.10, y=1.03)
-    figures.save(fig, IMAGES, "fig2_cloud", [os.path.join(RESULTS, "budget.json")])
+    figures.save(fig, IMAGES, "fig2_cloud", [os.path.join(RESULTS, "photons.json")])
 
 
 ATOMS = np.concatenate([np.geomspace(1e5, 1.2e6, 6)[:-1], np.geomspace(1.2e6, 3e7, 36)])
@@ -255,7 +255,7 @@ def atoms_figure(d):
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.155, top=0.73, wspace=0.08)
     for ax, ends, letter in zip(axs, (False, True), "ab"):
         for cloud, look in LOOK.items():
-            if cloud in d["budget"]["clouds"]:
+            if cloud in d["photons"]["clouds"]:
                 s, w = curves.through(np.log(ATOMS), np.log([warmest(d, cloud, N, ends) for N in ATOMS]))
                 ax.plot(np.exp(s), np.exp(w), lw=1.4, **look)
                 N = DEPTH / depth_per_atom(cloud)
@@ -266,7 +266,7 @@ def atoms_figure(d):
         style.panel(ax, letter, x=-0.03, y=1.03)
     axs[0].set_ylabel("⟨n⟩ of the warmest atoms")
     fig.legend(handles=[Line2D([], [], lw=1.4, label=NAMES[n], **LOOK[n]) for n in LOOK], loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.4)
-    figures.save(fig, IMAGES, "fig3_atoms", [os.path.join(RESULTS, "budget.json")])
+    figures.save(fig, IMAGES, "fig3_atoms", [os.path.join(RESULTS, "photons.json")])
 
 
 FIGURES = {"fig1_light": light_figure, "fig2_cloud": cloud_figure, "fig3_atoms": atoms_figure}
@@ -277,7 +277,7 @@ def page_values(d):
     v = dict(depth="%.0f" % DEPTH, atoms_most=pages.sci(ATOMS[-1], 0), count="{:,}".format(run.COUNT), slices="%d" % SLICES, step="%g" % STEP_MS, cooling="%.0f" % COOLING_MS,
              control_over_probe="%.0f" % (flux("D2 tone", "control") / flux("D2 tone")))
     at = lambda ms: int(round(ms / STEP_MS))
-    for name in d["budget"]["clouds"]:
+    for name in d["photons"]["clouds"]:
         tag, (Nc, rate), atoms = TAG[name], crossing(d, name), DEPTH / depth_per_atom(name)
         _, power, warm = march(d, name, atoms)
         v.update({"flux_" + tag: pages.sci(flux(name), 1), "rate_" + tag: two(rate) if rate < 0.95 else "%.1f" % rate, "Nc_" + tag: pages.nval(Nc), "settled_" + tag: two(settled(d, name)),
@@ -299,15 +299,15 @@ def page_values(d):
         show = lambda x: "%.1f" % x if x >= 0.95 else two(x)
         v.update({"rest_%s_%s" % (key, TAG[n]): show(q[n][case]) for n in q for key, case in (("all", "every transition"), ("without", "without them"))}, rest_um="%.0f" % d["transitions"]["r_um"],
                  rest_atoms="%d" % d["transitions"]["atoms"])
-    names = list(d["budget"]["clouds"])
+    names = list(d["photons"]["clouds"])
     double = [(np.array(at_power(d, n, 2.0)["lower"]), taken(d, n)) for n in names]                    # Eq. (26.1) against the clouds at twice the power, which it does not use
     v["photon_check"] = "%.0f" % np.ceil(100 * max(abs((W[0] + W[1] / 2)[-1] / q[-1] - 1) for q, W in double))
     hot = [at_power(d, n, 1.0)["n"][k] / at_power(d, n, f)["n"][k] for n in names for f in (QUARTER, 2.0) for k in range(len(run.TIMES_MS)) if at_power(d, n, 1.0)["n"][k] > 0.2]
     v["scaling"] = "%.1f" % max(max(hot), 1 / min(hot))
     v.update({"lost_%s" % TAG[n]: "%.0f" % (100 * (1 - at_power(d, n, 1.0)["trapped"])) for n in names})
-    if "D1 tone" in d["budget"]["clouds"]:                        # both lines in the light of one EOM with a second drive
+    if "D1 tone" in d["photons"]["clouds"]:                        # both lines in the light of one EOM with a second drive
         v.update(more_d1="%.0f" % (crossing(d, "D1 tone")[0] / crossing(d, "D2 tone")[0]))
-    if "D1" in d["budget"]["clouds"]:
+    if "D1" in d["photons"]["clouds"]:
         v.update(flux_ratio_d1="%.1f" % (flux("D1") / flux("D2 tone")))
     return v
 
@@ -321,28 +321,28 @@ def reabsorbed(name, atoms, length_mm, T_uK=200.0):
     return float(column * 3 * (1e-3 * line["wavelength_nm"]) ** 2 / (2 * np.pi) * M.S.a(1, ground, (2, ground[1] + 1)) ** 2)
 
 
-def budget_block(d):
+def photons_block(d):
     """Table 26.1: one atom and the probe of each cloud"""
     rows = ["| Cloud | photons of the probe per ms | taken by a cold atom per ms | N_c | atoms for the optical depth %.0f |" % DEPTH, "|---|---|---|---|---|"]
-    for name in d["budget"]["clouds"]:
+    for name in d["photons"]["clouds"]:
         Nc, rate = crossing(d, name)
         rows.append("| %s | %s | %s | %s | %s |" % (NAMES[name], pages.sci(flux(name), 1), two(rate) if rate < 0.95 else "%.1f" % rate, pages.nval(Nc), pages.nval(DEPTH / depth_per_atom(name))))
     return "\n".join(rows)
 
 
 def page_content():
-    d = load("budget", "transitions")
+    d = load("photons", "transitions")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
-                                 "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), budget=budget_block(d)), values),
+                                 "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), photons=photons_block(d)), values),
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
 if __name__ == "__main__":
-    d = load("budget", "transitions")
+    d = load("photons", "transitions")
     for name, draw in FIGURES.items():
-        if (not sys.argv[1:] or name in sys.argv[1:]) and "budget" in d:
+        if (not sys.argv[1:] or name in sys.argv[1:]) and "photons" in d:
             draw(d)
     if not sys.argv[1:]:
         pages.sync_all(HERE, page_content())

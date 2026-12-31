@@ -2,29 +2,37 @@
 
 [← README](../README.md) · [Start here](../START_HERE.md) · [Limitations](LIMITATIONS.md) · [Index](INDEX.md)
 
-Each question below says what the study already knows, what is missing and where to begin. Fig. 1 places them along the path of the atoms.
+Each question below gives the known results, the missing part and the first step. Fig. 1 places them along the path of the atoms.
 
-![The eleven open questions along the path of the atoms, colored by what each one needs first](../images/questions.png)
+![The eleven open questions along the path of the atoms, colored by the first requirement of each](../images/questions.png)
 
-*__Fig. 1. The open questions__ along the path of the atoms, from the core of the fiber to the use of the cooled cloud. The color says what each one needs first.*
+*__Fig. 1. The open questions__ along the path of the atoms, from the core of the fiber to the use of the cooled cloud. The color gives the first requirement of each one.*
 
 ## In the apparatus
 
 ![The mean axial occupation of the configurations on the D2 line with one condition of the apparatus changed at a time, with the light optimized for each condition](../images/conditions.png)
 
-*__Fig. 2. What the unknown conditions can change.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The clouds of ⁸⁵Rb hold 2.6 times the atoms, as they come from the same vapor.*
+*__Fig. 2. Effect of the unknown conditions.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The clouds of ⁸⁵Rb hold 2.6 times the atoms, as they come from the same vapor.*
 
 ### 1. The atoms in the core
 
-The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Their temperature and number there are not measured. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that its shape should give their radial extent.
+The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Their temperature and number there are not measured. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, compared with <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that its shape should give their radial extent.
 
 ### 2. The returned light and its purity
 
-With a quarter of the light returned in place of a half ⟨n⟩ of the clock pair with one EOM goes from <!--v:fair_ideal_cn-->0.016<!--/v--> to <!--v:fair_R25_cn-->0.019<!--/v-->, in optimized light. At an extinction ratio of 10 dB it ends at <!--v:fair_dB10_cn-->0.053<!--/v-->, and at <!--v:fair_dB10_ch-->0.028<!--/v--> in [a field of 25 G](../chapters/14_polarization/README.md#the-field-as-a-remedy). The atoms can measure the purity of each beam inside the fiber. This begins with the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
+When the returned light falls from a half to a quarter of the forward light, ⟨n⟩ of the clock pair with one EOM rises from <!--v:fair_ideal_cn-->0.016<!--/v--> to <!--v:fair_R25_cn-->0.019<!--/v-->. At an extinction ratio of 10 dB it reaches <!--v:fair_dB10_cn-->0.053<!--/v-->, and <!--v:fair_dB10_ch-->0.028<!--/v--> in [a field of 25 G](../chapters/14_polarization/README.md#impure-light-in-a-stronger-field). The atoms can measure the purity of each beam inside the fiber. This begins with the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
+
+Elliptical light can also cool. The control and the probe with one opposite circular component each couple |1,0⟩ and |2,0⟩ with the strength
+
+```math
+|\Omega_2|^2 \propto \varepsilon \sin^2(\alpha_p - \alpha_c),
+```
+
+where ε is the share of the opposite component and α_p − α_c the angle between the polarization ellipses of the two beams. Near its red sideband this coupling cools the atoms that left the dark state for |1,0⟩. At 10 dB crossed ellipses lower ⟨n⟩ by a quarter in unchanged light ([chapter 14](../chapters/14_polarization/README.md#impure-light-in-a-stronger-field)). Open is the light that uses this cooling best. The [estimate](../chapters/32_free_tones/APPENDIX.md#a-the-estimate) lies far too low where it takes over the work of the pump, so that a search has to compare clouds.
 
 ### 3. The second guided mode
 
-One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.020<!--/v--> for the best launch, in optimized light. In unchanged light the launch at the two ends of the fiber puts it between <!--v:launch_sums_cn_low-->0.020<!--/v--> and <!--v:launch_sums_cn_high-->0.094<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). An iris in front of each launch lens should bring the pair to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). The median over 32 likely sets of conditions then falls from <!--v:fair_median_cn-->0.063<!--/v--> to <!--v:launch_sets_iris-->0.051<!--/v-->. Two radii of the iris show whether the modes of the fiber follow the model.
+In optimized light one percent in the LP₀₂ mode raises ⟨n⟩ of this pair to <!--v:fair_lp1_cn-->0.025<!--/v--> for the best launch. In unchanged light it lies, by the launch at the two ends of the fiber, between <!--v:launch_sums_cn_low-->0.023<!--/v--> and <!--v:launch_sums_cn_high-->0.088<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). An iris in front of each launch lens should lower it to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). The median over 32 likely sets of conditions then falls from <!--v:fair_median_cn-->0.062<!--/v--> to <!--v:launch_sets_iris-->0.051<!--/v-->. Two radii of the iris show whether the modes of the fiber follow the model.
 
 ## In the model
 
@@ -40,7 +48,7 @@ for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across t
 
 ### 5. The probe and the control swapped
 
-The strong control drives |2,+1⟩ and the dark state is mostly |1,−1⟩. Swapped, the strong field drives |1,−1⟩ → |2′,0⟩, whose dipole factor is 1/12 in place of 1/4. It needs three times the power for the same Rabi frequency, and the dark state lies mostly in |2,+1⟩, which other tones empty. Free tones allow both assignments. A search from the swapped one with the problem of [`core/free.py`](../core/free.py) decides between them, as those of [chapter 32](../chapters/32_free_tones/README.md) do for each pair.
+The strong control drives |2,+1⟩ and the dark state is mostly |1,−1⟩. Swapped, the strong field drives |1,−1⟩ → |2′,0⟩. The dipole factor of this transition is 1/12, compared with 1/4. It needs three times the power for the same Rabi frequency, and the dark state lies mostly in |2,+1⟩, which other tones empty. Free tones allow both assignments. A search from the swapped one with the problem of [`core/free.py`](../core/free.py) determines which of them reaches the lower ⟨n⟩, as those of [chapter 32](../chapters/32_free_tones/README.md) do for each pair.
 
 ### 6. Joint variation of all parameters
 
@@ -80,7 +88,7 @@ The cooling light acts along the fiber alone, and the atoms keep their radial te
 
 *__Fig. 3. The two rubidium isotopes and cesium.__ (a) The hyperfine interval of the ground level. (b) That of the excited level of the D1 line. (c) The number of ground sublevels.*
 
-⁸⁵Rb gives 2.6 times more atoms from the same vapor and ends as cold as ⁸⁷Rb on the D1 line and hotter on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium in the lattice of the study ends below ⁸⁷Rb in pure light, at <!--v:cesium_d1s-->0.0029<!--/v--> on the D1 line ([chapter 46](../chapters/46_cesium/README.md)). Open are its cooling with one laser and an EOM at 9.2 GHz, and the number of atoms that a molasses brings into the core. A lattice near 935 nm shifts both levels of the D2 line of cesium alike. The tensor part of the shift still spreads the sublevels of F′ = 5 over 16 percent of the depth. `ISOTOPE` in [`config.py`](../config.py) selects the atom, and its data stand in [`core/constants.py`](../core/constants.py).
+⁸⁵Rb gives 2.6 times more atoms from the same vapor and reaches the same ⟨n⟩ as ⁸⁷Rb on the D1 line and a higher one on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium in the lattice of the study reaches a lower ⟨n⟩ than ⁸⁷Rb in pure light, <!--v:cesium_d1s-->0.0029<!--/v--> on the D1 line ([chapter 46](../chapters/46_cesium/README.md)). Open are its cooling with one laser and an EOM at 9.2 GHz, and the number of atoms that a molasses brings into the core. A lattice near 935 nm shifts both levels of the D2 line of cesium alike. The tensor part of the shift still spreads the sublevels of F′ = 5 over 16 percent of the depth. `ISOTOPE` in [`config.py`](../config.py) selects the atom, and its data are in [`core/constants.py`](../core/constants.py).
 
 ### 11. The release of the cooled atoms
 

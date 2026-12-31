@@ -57,7 +57,7 @@ def sequence_figure(d):
             h = {"on": np.full_like(t, 0.62), "moved": np.full_like(t, 0.62), "low": np.full_like(t, 0.25), "ramp": 0.62 * (1 - u), "bell": 0.62 * (0.42 - 0.5 * np.cos(2 * np.pi * u) + 0.08 * np.cos(4 * np.pi * u))}[shape]
             ax.fill_between(t, y, y + h, color=c, lw=0)
     at = {k: tuple(v) for k, v in steps.items()}
-    for a, b, text in ((cut, 0, "cooling\n10 ms"), at["clean-up"] + ("clean-up\n%.0f µs" % np.ptp(at["clean-up"]),), at["removal"] + ("removal\n%.0f µs" % np.ptp(at["removal"]),),
+    for a, b, text in ((cut, 0, "cooling\n10 ms"), at["clean-up"] + ("collection\n%.0f µs" % np.ptp(at["clean-up"]),), at["removal"] + ("removal\n%.0f µs" % np.ptp(at["removal"]),),
                        at["Raman pulse"] + ("Raman\n%.0f µs" % np.ptp(at["Raman pulse"]),), (at["first count"][0], at["second count"][1], "two counts\n%.0f µs each" % np.ptp(at["first count"]))):
         ax.axvspan(a, b, color=style.LIGHT, alpha=0.22, lw=0, zorder=0)
         ax.text(0.5 * (a + b), n + 0.05, text, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
@@ -99,7 +99,7 @@ def cloud_figure(d):
         band(axs[0], q[name], lambda r: 100 * (1 - r["share_home"]), LOOK[name])
         band(axs[1], q[name], lambda r: r["n"], LOOK[name])
         band(axs[1], q[name], lambda r: r["n_home"], dict(LOOK[name], ls=style.DOTTED, marker="."))
-    axs[0].set(yscale="log", ylabel="atoms outside the\nhome sublevel (percent)", ylim=(2, 30))
+    axs[0].set(yscale="log", ylabel="atoms outside the\naddressed sublevel (percent)", ylim=(2, 30))
     axs[1].set(yscale="log", ylabel="⟨n⟩ after 10 ms", ylim=(0.006, 0.25))
     axs[0].set_yticks([2, 5, 10, 20], ["2", "5", "10", "20"])
     axs[1].set_yticks([0.01, 0.02, 0.05, 0.1, 0.2], ["0.01", "0.02", "0.05", "0.1", "0.2"])
@@ -110,7 +110,7 @@ def cloud_figure(d):
         ax.set_xlabel("extinction ratio (dB)")
         style.panel(ax, letter, y=1.02)
     fig.legend([style.plt.Line2D([], [], ms=4, lw=1.1, **LOOK[n]) for n in NAMES] + [style.plt.Line2D([], [], color=style.INK, lw=1.1, ls=style.DOTTED, marker=".")],
-               list(NAMES.values()) + ["(b) atoms in the home sublevel"], loc="upper left", ncol=3, bbox_to_anchor=(0.07, 1.0))
+               list(NAMES.values()) + ["(b) atoms in the addressed sublevel"], loc="upper left", ncol=3, bbox_to_anchor=(0.07, 1.0))
     figures.save(fig, IMAGES, "fig2_clouds", [os.path.join(RESULTS, "readings.json")])
 
 

@@ -18,7 +18,7 @@ The clouds of this chapter follow the atoms and the random numbers of the final 
 
 ## C. The settings of the design
 
-The design keeps the settings that the search of chapter 12 finds in small steps from the cloud without a pump. Fig. V13.1 looks for a colder cloud far beyond these steps.
+The design keeps the settings that the search of chapter 12 finds in small steps from the cloud without a pump. Fig. V13.1 maps ⟨n⟩ at settings far beyond these steps.
 
 ![The mean occupation of the cloud with the second tone at 108 settings of the control and the probe](images/figV1_map.png)
 
@@ -30,7 +30,7 @@ The design lies in the lowest region of the map. On the same atoms its own setti
 
 An independent program computes one atom at rest from the spins up ([`core/product_states.py`](../../core/product_states.py)). Its states are products of the electron spin, the nuclear spin and the orbital angular momentum along the fiber, and the field is a vector. The light acts on the orbital part alone. The selection rules, the line strengths and the polarizations about the field are results of this program, which shares only the measured constants with the model.
 
-With the amplitudes of the paths added the two programs agree. The energies of the sublevels differ by less than 1 kHz. After 10 ms the populations of all the ground sublevels agree within <!--v:second_gap-->0.20<!--/v--> percentage points for the D2 design and for both stretched pairs, whose field is tilted from the fiber. With the rates added the model gives <!--v:rest_rates-->8.5<!--/v--> percent of the atoms in |1,+1⟩ for the D2 design, against <!--v:rest_second-->5.0<!--/v--> percent in the independent program. The test runs as [`core/test_product_states.py`](../../core/test_product_states.py).
+With the amplitudes of the paths added the two programs agree. The energies of the sublevels differ by less than 1 kHz. After 10 ms the populations of all the ground sublevels agree within <!--v:second_gap-->0.20<!--/v--> percentage points for the D2 design and for both stretched pairs, whose field is tilted from the fiber. With the rates added the model gives <!--v:rest_rates-->8.5<!--/v--> percent of the atoms in |1,+1⟩ for the D2 design, compared with <!--v:rest_second-->5.0<!--/v--> percent in the independent program. The test runs as [`core/test_product_states.py`](../../core/test_product_states.py).
 
 The interference leaves the best settings of the D2 design where they were. One round of a search with <!--v:around_count-->1,100<!--/v--> trajectories per point moves each setting to both sides. The lowest point lies <!--v:around_gain-->3<!--/v--> percent below the design, within the standard error of <!--v:around_error-->6<!--/v--> percent.
 

@@ -14,7 +14,7 @@ A chapter writes its content topic by topic (split=True), each part as the page 
 where it stands: the text of the topics in README.md, one section each with its figures, and the appendix and the validation beside
 README.md, with their links rewritten (relink). A generated section with a figure (fano_block, interference_block, field_block) is two
 blocks: NAME, the figure and a short caption, and NAME_text, the figure, its full caption and its text, which README.md shows. Without
-split, every function returns a single block. A chapter may also ask for figures in place of tables, in the same two blocks: the light
+split, every function returns a single block. A chapter may also request figures in place of tables, in the same two blocks: the light
 shifts and the scattering of the clock states (processes_block), the optimum of each initial temperature (starts_block), the initial
 internal states (start_states_block) and the validation (convergence_blocks), and the field section without its table of the noise averages
 (field_block, table=False); core.figures draws each of them.
@@ -447,7 +447,7 @@ def sync_all(directory, content):
 
 def cloud_field_values(root):
     """the moving cloud of the D1 line at high field against that near zero field (chapter 11): the ratio of <n> after 10 ms, and the atoms lost, with the
-    largest change of <n> near zero field while the field errs by up to 20 mG, and <n> at the clock field with the pump of the second drive (chapter 13)"""
+    largest change of <n> near zero field with an error of the field by up to 20 mG, and <n> at the clock field with the pump of the second drive (chapter 13)"""
     from . import optimize as O
     q = O.load(os.path.join(places.folder(root, "11_d2_line"), "results"), "cloud.json")["points"]
     low, high = q["D1"]["cloud"], q["D1 high"]["cloud"]
@@ -544,7 +544,7 @@ def best_content(root):
 HOT_ATOMS = {"D2 clock, EOM": "clock", "D2 clock, EOM, 25 G": "field", "D1 stretched, EOM": "d1s", "D1 clock, laser": "laser"}          # the first pair of the study, and the three whose light hardly cools the atoms of the highest axial levels
 
 
-def hot_content(rows):
+def hot_content(rows, light=()):
     """what the atoms of the axial levels that the clouds leave out do to <n> (chapter 14, results/hot.json): their share of the cloud (hot_share, percent), and from 100/15 uK (hot_cold); for each pair of HOT_ATOMS <n> without them
     (hot_NAME_from) and with them (hot_NAME_all), with _20 and _10 at these extinction ratios (dB); and the most that they add to any other pair or to the pulses (hot_others)"""
     from . import optima as OPT
@@ -554,9 +554,26 @@ def hot_content(rows):
             key = "hot_" + HOT_ATOMS[r["name"]]
             dB = "" if r["extinction_dB"] is None else "_%g" % r["extinction_dB"]
             v.update({key + dB + "_from": plain(r["n_window"]), key + dB + "_all": "%.4f ± %.4f" % whole(r) if (key, dB) == ("hot_clock", "") else plain(whole(r)[0])})
+    v.update({"hot_%s%s_light" % (HOT_ATOMS[r["name"]], "" if r["extinction_dB"] is None else "_%g" % r["extinction_dB"]): plain(min(r["after"]["n"], r["before"]["n"])) for r in light})          # in the light searched with these atoms (stage hot_light), or in the light before where that ends lower
+    v.update({"hot_%s_%g_before" % (HOT_ATOMS[r["name"]], r["extinction_dB"]): plain(r["before"]["n"]) for r in light if r["extinction_dB"]})
     clock = next(r for r in rows if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None)
     v.update(hot_clock_two=plain(whole(clock)[0]), hot_share="%.1f" % (100 * next(g["share"] for g in clock["parts"] if g["low"] == 16)), hot_cold="%.2f" % (100 * OPT.starts("colder", 24)[2][:, 16:].sum()),
              hot_others="%.3f" % max(r["adds"] for r in rows if HOT_ATOMS.get(r["name"], "clock") == "clock"))
+    return v
+
+
+def second_mode_content(root):
+    """<n> with one percent of every beam in LP02 (chapter 19), in light searched for it: lp_laser of the long-term design with its pump laser and lp_toned_clock of the clock pair with the shifting tone at the most favorable launch of the
+    two cooling beams, and lp_laser_worst and lp_design_worst of the long-term design and of the design to build now at the least favorable one"""
+    from . import optimize as O
+    path = os.path.join(places.folder(root, "19_guided_mode"), "results") if "19_guided_mode" in places.numbered(root) else ""
+    if not os.path.exists(os.path.join(path, "optimized.json")):
+        return {}
+    clouds = O.load(path, "optimized.json")["clouds"]
+    v = {"lp_" + key: plain(clouds[name]["clouds"]["searched"]["n_window"]) for key, name in (("laser", "D1 clock, laser"), ("toned_clock", "D1 clock, toned")) if name in clouds}
+    if os.path.exists(os.path.join(path, "launches.json")):
+        worst = O.load(path, "launches.json")["clouds"]
+        v.update({"lp_%s_worst" % key: plain(worst[name]["cloud"]["n_window"]) for key, name in (("laser", "D1 clock, laser"), ("design", "D2 clock, EOM")) if name in worst})
     return v
 
 
@@ -582,7 +599,7 @@ def alike_content(root):
         for name, rows in overview.occupied(root).items():
             v.update({"oc_%s_%g" % (name.replace(", ", "_").replace(" ", "_").replace("'", "").lower(), n): plain(r["n_window"]) for n, r in rows.items()})
     if os.path.exists(os.path.join(path, "hot.json")):            # <n> in pure light with the atoms of the axial levels that the clouds leave out
-        v.update(hot_content(O.load(path, "hot.json")["rows"]))
+        v.update(hot_content(O.load(path, "hot.json")["rows"], O.load(path, "hot_light.json")["rows"]))
     v.update(wave_content(root))
     return v
 
@@ -670,7 +687,8 @@ def design_content(root):
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
         values.update({k: v for k, v in highfield_values(O.load(results, "highfield.json")).items() if k in ("hf_axial10", "hf_rel10")})
     values.update({k: v for k, v in designs_content(root).items() if k == "design_later"}, **wavelength_content(root),
-                  **{k: v for k, v in alike_content(root).items() if k in ("eq_d2_clock_eom_pure", "eq_d1_clock_eom_pure", "eq_d1_clock_laser_pure", "eq_d2_clock_aoms_pure", "eq_d1_clock_aoms_pure")})   # the choice of the line (Transition)
+                  **{k: v for k, v in alike_content(root).items() if k in ("eq_d2_clock_eom_pure", "eq_d1_clock_eom_pure", "eq_d1_clock_laser_pure", "eq_d2_clock_aoms_pure", "eq_d1_clock_aoms_pure")},
+                  **{k: v for k, v in second_mode_content(root).items() if k != "lp_design_worst"})   # the choice of the line (Transition)
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
@@ -722,8 +740,7 @@ def fair_content(root):
     """the values of the configurations of the D2 line with every setting optimized for each condition of the apparatus (chapter 24): fair_CONDITION_CONFIGURATION, the medians and the 68 percent ranges over the unmeasured apparatus
     fair_median_, fair_from_ and fair_to_, and the clouds of both isotopes from the same vapor (chapter 33): vapor_ISOTOPE_PAIR_CONDITION"""
     from . import optimize as O
-    two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
-    out, there = {}, lambda chapter, file: os.path.join(places.folder(root, chapter), "results", file)
+    two, out, there = plain, {}, lambda chapter, file: os.path.join(places.folder(root, chapter), "results", file)
     from . import overview
     for name, rows in overview.fair_rows(root).items():
         out.update({"fair_%s_%s" % (FAIR_CASES[case], FAIR_KEYS[name]): two(r["n_window"]) for case, r in rows.items() if case in FAIR_CASES})
@@ -743,8 +760,11 @@ def fair_content(root):
     for name, (gain, error) in overview.shield_gain(root).items():          # percent, how much lower <n> is over the apparatus in a field that repeats
         if name in FAIR_KEYS:
             out.update({"fair_gain_" + FAIR_KEYS[name]: "%.0f" % (100 * gain), "fair_gain_%s_error" % FAIR_KEYS[name]: "%.0f" % max(1, 100 * error)})
-    if overview.high_rows(root):                                  # G, the error of the field that the clock pair bears at 25 G
+    if overview.high_rows(root):                                  # G, the error of the field that the clock pair tolerates at 25 G
         out.update(high_bears="%.1f" % (1e-3 * overview.high_borne(root)), high_turned="%.0f" % overview.high_turned(root))
+    if os.path.exists(there("24_tolerances", "fields.json")):          # percent, the light in LP02 at which the clock pair reaches the same <n> near 4 G and at 25 G with a quarter of the light returned
+        same = O.load(os.path.dirname(there("24_tolerances", "fields.json")), "fields.json")
+        out.update(same_20="%.1f" % np.interp(20, same["dB"], same["lines"]["0.25"]["share"]))
     dense = [rows["1e5 atoms"]["n_window"] for name, rows in overview.fair_rows(root).items() if "1e5 atoms" in rows]
     out.update({"fair_least_a5": two(min(dense))} if dense else {})          # the coldest configuration of the D2 line in a cloud of 1e5 atoms
     if os.path.exists(there("24_tolerances", "optimized.json")):
@@ -764,11 +784,34 @@ def fair_content(root):
     return out
 
 
-def noise_content(bearing):
+def noise_content(tolerances):
     """the smallest amplitudes of the noise of chapter 42 at which <n> of any scheme rises by half, for the pages that name them"""
     one = lambda x: "%.0f" % x if abs(x) >= 9.5 else "%.1f" % x
-    least = lambda name: min(q["at"] for q in bearing["rows"][name].values() if q["at"] is not None)
-    return dict(tol_laser=one(least("laser frequency")), tol_ratio="%.0f" % least("control alone"), tol_field="%.0f" % least("field"), tol_phase="−%.0f" % abs(least("phase of the lattice, 300 kHz")), tol_mains="%.0f" % least("field at 50 Hz"), tol_trigger="%.0f" % bearing.get("trigger_mG", 0))
+    least = lambda name: min(q["at"] for q in tolerances["rows"][name].values() if q["at"] is not None)
+    return dict(tol_laser=one(least("laser frequency")), tol_ratio="%.0f" % least("control alone"), tol_field="%.0f" % least("field"), tol_phase="−%.0f" % abs(least("phase of the lattice, 300 kHz")), tol_mains="%.0f" % least("field at 50 Hz"), tol_trigger="%.0f" % tolerances.get("trigger_mG", 0))
+
+
+def returned_content(root):
+    """the design to build now with an error of the power of the returned beam (chapter 24): the errors in percent at which <n> has risen by a quarter, and <n> over that of the design with 10 percent less power, in the clouds, and
+    in the estimate with the tones set again on the two resonances (percent)"""
+    with open(os.path.join(root, "chapters", "24_tolerances", "results", "parameters.json"), encoding="utf-8") as fh:
+        q = json.load(fh)["clouds"]["D2 clock, EOM"]
+    r, n0 = q["parameters"]["returned power"], q["base"]["n_window"]
+    e, n = np.array(r["errors"]), np.log(np.array(r["estimate"]) / q["estimate"] / 1.25)
+    at = [float(np.interp(0.0, *(v[np.argsort(n[side])] for v in (n[side], e[side])))) for side in (e <= 0, e >= 0)]
+    less = next(c for c in r["clouds"] if c["error"] == -10.0)
+    return dict(back_less="%.0f" % abs(at[0]), back_more="%.0f" % at[1], returned_held="%.1f" % (1 + less["change"] / n0), returned_10="%.0f" % (100 * (r["set_again"][0] / q["estimate"] - 1)))
+
+
+def formula_error(root):
+    """how near the formula of chapter 24 comes to the clouds of the clock pair in an apparatus outside its fit, in percent to the nearest 5: the larger of the root mean squares over the apparatus drawn after its form was fixed and over
+    the cases left out of the fit in turn"""
+    there = os.path.join(root, "chapters", "24_tolerances", "results")
+    with open(os.path.join(there, "fresh.json"), encoding="utf-8") as fh:
+        off = [np.log(r["law"] / r["n_window"]) for rows in json.load(fh)["clouds"].values() for r in rows]
+    with open(os.path.join(there, "law.json"), encoding="utf-8") as fh:
+        left = json.load(fh)["clouds"]["87 D2 clock, EOM"]["left_out"]
+    return "%.0f" % (5 * np.rint(20 * max(left, float(np.sqrt(np.mean(np.square(off)))))))
 
 
 def first_content(root):
@@ -792,7 +835,7 @@ def first_content(root):
     for key, n in (("gauss", [r["n_window"] for r in axis["Gaussian"]]), ("iris", [r["n_window"] for r in beside["clouds"] if r["um"] == 0]), ("beside", [r["n_window"] for r in beside["clouds"] if r["um"] == 2.0])):
         v.update({"launch_%s_low" % key: plain(min(n)), "launch_%s_high" % key: plain(max(n)), "launch_%s_mean" % key: plain(float(np.mean(n)))})
     n = [r["iris"]["n_window"] for r in read("47_launch", "sets")["rows"]]          # the likely sets of conditions with an iris of fixed size for every beam
-    v.update(law_near="%.0f" % (5 * np.ceil(20 * read("24_tolerances", "law")["clouds"]["87 D2 clock, EOM"]["rms_apart"])))          # how near the formula of chapter 24 comes to clouds that took no part in its fit, rounded up to 5 percent
+    v.update(law_near=formula_error(root))
     v.update(left_median=two_figures(float(np.median([r["unchanged"]["n_window"] for r in read("24_tolerances", "unchanged")["rows"]]))))          # the light of the ideal conditions, left as it is in the 32 sets of conditions
     v.update(launch_sets_iris=plain(float(np.median(n))), launch_sets_from=plain(float(np.quantile(n, 0.16))), launch_sets_to=plain(float(np.quantile(n, 0.84))))
     v.update(launch_gauss_other="%.1f" % (100 * optics["gaussian"]["outside"]), launch_iris_other="%.2f" % (100 * next(r for r in optics["sizes"] if abs(r["size"] - 1) < 1e-6)["outside"]))
@@ -802,8 +845,8 @@ def first_content(root):
     v.update(run_captured=plain(100 * run["captured"]), run_carried="%.0f" % (100 * run["carried"]), run_kept="%.0f" % (100 * r["trapped"]), run_home="%.0f" % (100 * r["home"]), run_whole=plain(100 * inside * r["trapped"] * r["home"]), run_level="%.1f" % run["level"], run_after=plain(r["after"]),
              run_across="%.0f" % run["across_uK"], run_along="%.0f" % run["along_uK"], run_molasses=sci(1e4 / inside, 1), run_ms="%.0f" % run["time_ms"])
     y, R = next(r["y"] for r in first["rows"] if (r["R"], r["extinction_dB"]) == (0.25, 20.0)), OPT.R
-    OPT.R = float(np.log10(0.25))                                  # the knobs of the light with a quarter of it returned
-    k, OPT.R = OPT.knobs("D2 clock, EOM", y, 20.0), R
+    OPT.R = float(np.log10(0.25))                                  # the parameters of the light with a quarter of it returned
+    k, OPT.R = OPT.parameters("D2 clock, EOM", y, 20.0), R
     v.update(first_field="%.1f" % y[5], first_aom="%.0f" % abs(k["aom_MHz"]), first_drives=" and ".join("%.3f GHz" % (1e-3 * d[0]) for d in k["drives"]))
     return v
 
@@ -858,13 +901,13 @@ THEMES = (
      "The power, the wavelength, the mode and the polarization of the light that holds the atoms.",
      ("16_light_powers", "19_guided_mode", "22_trapping_wavelength", "25_lp02_lattice", "28_lattice_map", "39_circular_lattice", "47_launch")),
     ("Raman pulses",
-     "They read ⟨n⟩ inside the fiber, they cool as well, and the lattice laser can drive them.",
+     "They measure ⟨n⟩ inside the fiber and can also cool the atoms. The lattice laser can drive them.",
      ("15_raman_thermometry", "30_thermometry_claims", "35_repeated_pulses", "36_raman_cooling", "37_best_scheme", "45_lattice_light")),
     ("The experiment",
-     "The loading and the tolerances, the noise and the sequences of a run, and what a reading can claim.",
+     "The loading and the tolerances, the noise and the sequences of a run, and the interpretation of a measurement.",
      ("20_transport", "24_tolerances", "29_field_noise", "41_sequences", "42_noise", "43_claims")),
     ("Applications and other atoms",
-     "What the cooled cloud is worth, and the same design for another atom.",
+     "Applications of the cooled cloud, and the same design for another atom.",
      ("31_rubidium85", "40_uses", "46_cesium")),
 )
 
@@ -1209,7 +1252,7 @@ def root_content(root):
     return out
 
 
-OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_", "run_", "first_", "launch_", "hot_", "cc_", "light_")           # the values of chapters 14, 19, 24, 28, 32 and 45 for every scheme and case, of which the pages quote a few
+OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_", "run_", "first_", "launch_", "hot_", "cc_", "light_", "back_", "returned_")           # the values of chapters 14, 19, 24, 28, 32 and 45 for every scheme and case, of which the pages quote a few
 
 
 def root_missing(root):
@@ -1360,11 +1403,11 @@ def designs_content(root):
 
 
 def light_content(root):
-    """the light of the design to build now as its laser and its modulators make it (core.optima.modulators and knobs): the drives and the indices of the EOM, the AOM, the laser and the field"""
+    """the light of the design to build now as its laser and its modulators make it (core.optima.modulators and parameters): the drives and the indices of the EOM, the AOM, the laser and the field"""
     from . import clouds, optima
     name = clouds.OPTIMIZED[0]
     y = clouds.optimized(name)
-    q, k = optima.modulators(name, y), optima.knobs(name, y)
+    q, k = optima.modulators(name, y), optima.parameters(name, y)
     return dict(light_f1="%.2f" % (1e-3 * q["eom_MHz"]), light_f2="%.2f" % (1e-3 * q["second_tone_MHz"]), light_beta="%.2f" % q["beta"], light_beta2="%.3f" % q["second_beta"], light_shift=("%.0f" % q["aom_MHz"]).replace("-", "−"),
                 light_aom="%.0f" % k["aom_MHz"], light_sum="%.2f" % (1e-3 * (q["eom_MHz"] + q["aom_MHz"])), light_laser="%.0f" % -k["carrier_MHz"], light_field="%.1f" % k["field_G"])
 
@@ -1483,6 +1526,7 @@ def headline_content(root):
         from . import modes
         low, high = (100 * modes.match(n)[0] for n in ("10W__3", "6.5W__20"))
         values.update(md_low="%.1f" % low, md_high="%.1f" % high, md_beat="%.0f" % modes.beat_length_mm(1064.0))
+        values.update({k: v for k, v in second_mode_content(root).items() if k != "lp_toned_clock"})          # which docs/DESIGN.md quotes alone
     path = os.path.join(places.folder(root, "20_transport"), "results")           # the atoms carried from the molasses into the core (chapter 20)
     if os.path.exists(os.path.join(path, "cases.json")):
         q = O.load(path, "cases.json")["rows"][0]
@@ -1504,6 +1548,7 @@ def headline_content(root):
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
     values.update({k: v for k, v in uses_content(root).items() if k not in ("use_shift", "use_bear_stretched", "use_bear_end")})          # those of docs/DESIGN.md
     values.update(first_content(root))
+    values.update(returned_content(root))
     if "41_sequences" in places.numbered(root):
         from . import sequence as SQ
         run = SQ.measurement()
@@ -1514,7 +1559,7 @@ def headline_content(root):
             middle = np.median(np.array(tuned["designs"][design]["runs"]["1"]), axis=0)
             values.update({"seq_start_" + k: plain(middle[0]), "seq_tuned_" + k: plain(middle[2]), "seq_design_" + k: plain(tuned["designs"][design]["exact"])})
     if "42_noise" in places.numbered(root):
-        values.update(noise_content(O.load(os.path.join(places.folder(root, "42_noise"), "results"), "bearing.json")))
+        values.update(noise_content(O.load(os.path.join(places.folder(root, "42_noise"), "results"), "tolerances.json")))
     values.update(fair_content(root))
     if "43_claims" in places.numbered(root):
         said = O.load(os.path.join(places.folder(root, "43_claims"), "results"), "limits.json")
@@ -1715,7 +1760,7 @@ def start_state_changes(st):
     return {k: 100 * (n[k] / ref - 1) for k in ("F = 1, equal", "F = 2, equal", "all eight, equal")}
 
 
-# the figures that take the place of tables on a split page (chapter 7 asks for them): each function returns the blocks NAME, the figure with
+# the figures that take the place of tables on a split page (chapter 7 requests them): each function returns the blocks NAME, the figure with
 # its short caption for README.md, and NAME_text, the figure with its caption for a page of details/, whose images lie one folder further up;
 # the figures are drawn by the functions of the same names in core/figures.py --------------------------------------------------------------
 def _figure_blocks(name, alt, image, short, caption):
@@ -2067,7 +2112,7 @@ def far_note(problem, results, chapter):
         return ("The rows without a letter in the table are %d couplings of the tones to the other ground hyperfine level, %s GHz from "
                 "resonance. %s" % (len(far), span, where))
     place = "At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis"
-    where = ("%s, a model without them would give ⟨n⟩ after 10 ms = %s in place of %s, %s percent less."
+    where = ("%s a model without them gives ⟨n⟩ = %s after 10 ms and the model with them %s, a difference of %s percent."
              % (place, sci(near["n_10ms"], 2), sci(full["n_10ms"], 2), percent_text(rel)))
     return ("The rows without a letter in the table are %d couplings of the tones to the other ground hyperfine level, %s GHz from "
             "resonance. %s" % (len(far), span, where))
@@ -2088,14 +2133,14 @@ def far_block(problem, results, chapter, number):
     width = o["settings"].get("narrow_width_kHz")
     outside = ""
     if abs(near["outside_10ms"] / full["outside_10ms"] - 1) > 0.05:          # where the couplings change where the atoms are
-        outside = ". That model would also leave %s of the atoms outside the clock pair after 10 ms in place of %s" % (
+        outside = ". Without them %s of the atoms are outside the clock pair after 10 ms, and with them %s" % (
             _pct_of(near["outside_10ms"]), _pct_of(full["outside_10ms"]))
     return ("Each tone also drives the sublevels of the other ground hyperfine level, %s GHz from resonance: %d of the %d couplings of "
-            "the tones (Fig. %d.%d). The dark state lies mostly in |1,−1⟩, and there these weak couplings act in two ways. They "
-            "shift it: through them %s %s |1,−1⟩ by %s kHz%s. The probe must be placed with this shift. And they excite it: with "
-            "them, the eliminated couplings excite |1,−1⟩ at %s s⁻¹ in place of %s s⁻¹. Every photon scattered heats the axial motion "
-            "and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them "
-            "would give ⟨n⟩ after 10 ms = %s in place of %s. This value is %s percent lower, and the stationary ⟨n⟩ is %s percent lower%s "
+            "the tones (Fig. %d.%d). The dark state lies mostly in |1,−1⟩, which these weak couplings shift and excite. "
+            "Through them %s %s |1,−1⟩ by %s kHz%s. The probe must be placed with this shift. With them "
+            "the eliminated couplings excite |1,−1⟩ at %s s⁻¹, and without them at %s s⁻¹. Every photon scattered heats the axial motion "
+            "and may leave the atom outside the clock pair. In the unchanged tones of the optimum a model without these couplings "
+            "gives ⟨n⟩ = %s after 10 ms, and the model with them %s. The first value is %s percent lower, and the stationary ⟨n⟩ is %s percent lower%s "
             "(`python run.py far`). The model keeps every coupling of every tone."
             % (far_range(problem, o), d["far_couplings"], d["couplings"], chapter, number, by, "lower" if shift[0] < 0 else "raise", "%.1f" % abs(shift[0]),
                ", against a narrow resonance %.0f kHz wide" % width if width else "", "%.0f" % full["rate_g1_per_s"],
@@ -2204,7 +2249,7 @@ def lowest_text(f):
     at = f.spectrum([c["nu_kHz"] * SP.TWO_PI * 1e-3])[0] / f.S0
     if at <= 1.1 * low["S"] or c["depth"] < SEARCH_PRECISION:          # the same place, or an exact dark state (depth_text)
         return ""
-    return " The rate S = −2 Im A is lowest at ν/2π = %s kHz instead, where it is %s S₀." % (signed(low["nu_kHz"], 1), _small(low["S"]))
+    return " The rate S = −2 Im A is lowest at ν/2π = %s kHz, where it is %s S₀." % (signed(low["nu_kHz"], 1), _small(low["S"]))
 
 
 def match_text(c):
@@ -2680,7 +2725,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
     ratio = muB / s_high["Delta_MHz"]
     if abs(ratio - 1.0) < 0.1:
         match = "matches"
-        minimum = ("The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and "
+        minimum = ("The minimum lies near μ_B B = ħΔ, where the probe lies midway between the transitions out of |1,0⟩ and |1,+1⟩ and "
                    "empties both quickly ([Sect. T.23](%s))." % HIGH_FIELD_ANCHOR)
     else:
         match = "is %.2f times" % ratio
@@ -2691,7 +2736,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
                    "Γ/2π = %.2f MHz, and empty these sublevels on resonance ([Sect. T.23](%s))."
                    % ( near[0][0], det(near[0]), state(near[0]), near[1][0], det(near[1]), state(near[1]),
                       high["Gamma_MHz"], HIGH_FIELD_ANCHOR))
-    p1 = ("The two optima differ in what happens to the atoms that leave the clock pair. Two times in three |2′,0⟩ decays out of this pair, into "
+    p1 = ("The two optima differ in the return of the atoms that leave the clock pair. Two times in three |2′,0⟩ decays out of this pair, into "
           "|1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](%s)). At %s the narrow resonance of the second Λ system lies near that of the clock system "
           "([%s](%s)). The atoms in |1,0⟩ are cooled where they are.\n\n"
           "At %s the Zeeman energy %s the detuning of the probe and the control,\n\n```math\n\\mu_B B/h = %.1f\\ \\mathrm{MHz}, \\qquad "
@@ -2778,7 +2823,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
                           percent_text(abs(100 * (far["n_10ms"] / ref - 1))),
                           "" if far["n_10ms"] > ref else " The search varies the field along the axis alone, so this optimum may "
                           "still improve across it."))
-        p_field.append("The sign of the field matters here as well. With the field reversed to B = %s and every other setting referred to "
+        p_field.append("The sign of the field has an effect here as well. With the field reversed to B = %s and every other setting referred to "
                        "the shifted transitions, the Zeeman shifts move the tones away from the leak transitions. ⟨n⟩ after 10 ms is then %s."
                        % (field_text(hf["reversed"]["B_G"]), nval(hf["reversed"]["n_10ms"])))
     fd_path = os.path.join(results, "field.json")
@@ -2836,7 +2881,7 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
             "sideband as r grows (b). " % (rows[0]["Delta_MHz"], rows[-1]["Delta_MHz"]))
     if r_star is not None:
         text += ("At the optimum it lies ε/2π = %.0f kHz above the red sideband on the axis, more than its half-width of %.0f kHz, and "
-                 "reaches it at r = %.1f µm. Near this radius an atom cools best (a). At r = %.1f µm it reaches ⟨n⟩ = %s after 10 ms, against "
+                 "reaches it at r = %.1f µm. Near this radius an atom has the lowest ⟨n⟩ (a). At r = %.1f µm it reaches ⟨n⟩ = %s after 10 ms, against "
                  "%s on the axis. Half of the atoms of the cloud lie within %.1f µm of the axis (c). The optimum gives up the cooling of the few "
                  "atoms on the axis for that of the many near this radius.\n\n"
                  % (eps[0], 0.5 * rows[0]["gamma_plus_kHz"], r_star, best["r_um"], nval(best["n_10ms"]), sci(n[0]), r_half))
@@ -2868,7 +2913,7 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
         # the short caption states where an atom cools best, and where the closed form brings the narrow resonance onto the red sideband
         short = ("*__Fig. %d.%d. Cooling across the fiber core.__ ⟨n⟩ after 10 ms of an atom frozen at the distance r from the axis (a), the offset of its narrow resonance "
                  "from the local red sideband (b), and the radial distribution of the atoms for each initial temperature (c). An atom "
-                 "cools best at r = %.1f µm%s.*" % (chapter, number, best["r_um"], "" if r_star is None else
+                 "has the lowest ⟨n⟩ at r = %.1f µm%s.*" % (chapter, number, best["r_um"], "" if r_star is None else
                                                     ", and the narrow resonance reaches the red sideband at r = %.1f µm" % r_star))
         return _section("sites", "Cooling across the fiber core", image, caption, text, short)
     return "![Cooling across the fiber core](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
@@ -2892,7 +2937,7 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
             "There an atom at rest relaxes at %.2f ms⁻¹, against %.2f ms⁻¹ on the axis. A moving atom passes through these sites in turn. Its ⟨n⟩ "
             "falls in steps, one at each passage through the region of best cooling, and stays above n_s of the sites it crosses (c). The "
             "cloud reaches %s after 10 ms, against %s for the same atoms at rest at their starting positions (b). Every orbit that reaches "
-            "beyond the region of best cooling gains from the motion (d).\n\n"
+            "beyond the region of best cooling reaches a lower ⟨n⟩ through the motion (d).\n\n"
             "The cloud leaves out the bound atoms whose orbits cross the cut and the atoms above the depth of the trap "
             "([which atoms](../../docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10))."
             % (sci(local[0]["n_s"]), sci(best["n_s"]), best["r_um"], sci(edge["n_s"]), edge["r_um"],
@@ -2983,7 +3028,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
                             % (where(lowest["n_10ms"]), where(lowest["n_10ms_qs"])))
     if moved:
         readme["discussion_optimum"] = ("The search moves the optimum away from that of chapter %d (Sect. %d.4), so that the quasi-static "
-                                        "description errs on both ⟨n⟩ and the settings that minimize it." % (chapter - 1, chapter))
+                                        "description deviates in ⟨n⟩ and in the settings that minimize it." % (chapter - 1, chapter))
     else:
         higher = all(p["difference"] > 0 and p["n_10ms"] > last["n_10ms"] for p in last["points"])
         readme["discussion_optimum"] = (
@@ -3066,7 +3111,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
 
 
 def trajectories_result(o, tr, prev, qs, chapter):
-    """the key result of chapter 10 in the paragraph below its introduction (form_content with own_result), as result_block gives it, with the standard
+    """the main result of chapter 10 in the paragraph below its introduction (form_content with own_result), as result_block gives it, with the standard
     errors of the trajectories: <n> after 10 ms from the default initial temperature, the mean over the atoms still trapped, the population of
     the axial ground level, and, at the optimum of the previous chapter, the trajectories with the radial recoil (results/previous.json)
     against the quasi-static description of that chapter. Where the search of the trajectories keeps the optimum of the previous chapter, the
@@ -3107,11 +3152,11 @@ def search_outcome(o, start, chapter):
                   for p in pts]
         z = [d / e for d, e in common]
         if min(z) > 0 and all(p["n_10ms"] > its[-1]["n_10ms"] for p in pts):
-            return ("The search ended at its first iteration, after %d evaluations. Every neighbor of the optimum of chapter %d raises ⟨n⟩ "
+            return ("The search stopped at its first iteration, after %d evaluations. Every neighbor of the optimum of chapter %d raises ⟨n⟩ "
                     "after 10 ms. It does so in the difference of the two means and over the trajectories trapped in both runs. The second "
                     "rise is %.1f to %.1f standard errors (Fig. %d.4b). Among these neighbors the trajectories therefore keep the settings "
                     "of chapter %d within the resolution of the search." % (evaluations, chapter - 1, min(z), max(z), chapter, chapter - 1))
-        return ("The search ended at its first iteration, after %d evaluations. No neighbor of the optimum of chapter %d lowers ⟨n⟩ after "
+        return ("The search stopped at its first iteration, after %d evaluations. No neighbor of the optimum of chapter %d lowers ⟨n⟩ after "
                 "10 ms by more than the resolution, so that the trajectories keep the settings of chapter %d (Fig. %d.4b)."
                 % (evaluations, chapter - 1, chapter - 1, chapter))
     names = {0: ("Δ/2π", "%.1f", " MHz"), 1: ("Ω_p/Ω_c", "%.3g", ""), 2: ("ε/2π", "%+.1f", " kHz"), 3: ("δ_eff/2π", "%+.1f", " kHz"),
@@ -3434,7 +3479,7 @@ def bar_block(directory):
 
 
 def result_block(results, previous, chapter, table=True):
-    """the key result of a chapter, in one plain paragraph below its introduction: <n> after 10 ms at the optimum from the default initial
+    """the main result of a chapter, in one plain paragraph below its introduction: <n> after 10 ms at the optimum from the default initial
     temperature and the population of the axial ground level; from chapter 2 on, what the refinement of the chapter does by itself, at the
     settings of the previous optimum, and what re-optimizing the settings then gives. With table, it points to Table N.1, the
     settings of the optimum"""

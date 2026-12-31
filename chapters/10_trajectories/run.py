@@ -101,6 +101,8 @@ STAGES = dict(loss=run_loss, fixed=lambda: TR.run_fixed(PROBLEM, PREVIOUS, RESUL
 ORDER = ["fixed", "previous", "optimum", "validation", "map"]
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(RESULTS, exist_ok=True)
     for stage in sys.argv[1:] or ORDER:
         t0 = time.time()

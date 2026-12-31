@@ -1,8 +1,8 @@
 {
- "n_window": 0.01574304012472218,
- "eit": 0.02490928585300251,
+ "n_window": 0.018060737115713994,
+ "eit": 0.02262686992596387,
  "start": "default",
- "label": "pulses 0.016,\nEIT 0.025",
+ "label": "pulses 0.018,\nEIT 0.023",
  "what": "Raman pulses and EIT cooling with light of one laser through AOMs, medians over 32 sets of conditions",
  "best": {
   "Raman pulses": [

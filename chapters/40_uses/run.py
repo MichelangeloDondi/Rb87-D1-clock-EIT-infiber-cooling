@@ -68,18 +68,18 @@ def transferred(density, v, tau_us, wavelength_nm=780.241):
 
 
 def lowered(final, ramp_ms, hold_ms=5.0, count=2000):
-    """the share of the atoms that stay in the guide while the depth across the core falls smoothly to final times its value within ramp_ms, and the ratio of the radial temperatures"""
+    """the share of the atoms that stay in the guide while the depth across the core falls smoothly to final times its value within ramp_ms, and their kinetic energy across the core at the end over that of the same atoms before"""
     pos, vel, _ = ST.thermal_atoms("default", count)
     wall, dt, lost = cloud.wall_radius_um(), 1.0, np.zeros(count, bool)
     s = lambda t: final if t >= ramp_ms * 1e3 else (1 - (1 - np.sqrt(final)) * (3 * (t / (1e3 * ramp_ms)) ** 2 - 2 * (t / (1e3 * ramp_ms)) ** 3)) ** 2
-    acc, before = OB.acceleration(pos), 0.5 * (vel ** 2).sum(axis=1).mean()
+    acc, before = OB.acceleration(pos), (vel ** 2).sum(axis=1)
     for i in range(int((ramp_ms + hold_ms) * 1e3)):
         vel += 0.5 * dt * acc
         pos += dt * vel
         acc = s(i + 1.0) * OB.acceleration(pos)
         vel += 0.5 * dt * acc
         lost |= np.hypot(pos[:, 0], pos[:, 1]) > wall
-    return float(1 - lost.mean()), float(0.5 * (vel[~lost] ** 2).sum(axis=1).mean() / before)
+    return float(1 - lost.mean()), float((vel[~lost] ** 2).sum(axis=1).mean() / before[~lost].mean())
 
 
 def release():
@@ -232,6 +232,8 @@ def headline():
 STAGES = dict(release=release, sensing=sensing, merit=merit, headline=headline)
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     os.makedirs(RESULTS, exist_ok=True)
     for name in sys.argv[1:] or list(STAGES):
         STAGES[name]()

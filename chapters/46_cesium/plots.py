@@ -189,7 +189,7 @@ def clouds_figure(d):
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------------------------------
-two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
+two = pages.plain
 TAG = {"D1 stretched": "d1_stretched", "D1 clock 2": "d1_clock", "D2 stretched": "d2_stretched", "D2 clock 2": "d2_clock"}
 
 

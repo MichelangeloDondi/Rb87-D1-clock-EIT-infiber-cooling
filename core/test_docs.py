@@ -87,6 +87,7 @@ LAST_CHAPTER = max([int(f.split("/")[1][:2]) for f in TRACKED if re.match(r"chap
 LAST_ON_DISK = max([LAST_CHAPTER] + [int(d[:2]) for d in places.numbered(ROOT)])
 BANNED = [(re.compile(p, re.I), why) for p, why in (
     (r"\brather than\b", "banned phrasing"), (r"\bnot only\b", "banned phrasing"), (r"\bnot just\b", "banned phrasing"),
+    (r"\binstead of\b", "banned phrasing"), (r"\bin a nutshell\b", "banned phrasing"), (r"\bbottom line\b", "banned phrasing"), (r"\bknobs?\b", "a parameter"), (r"\blevers?\b", "a parameter"), (r"\bsanity checks?\b", "a test"),
     (r"\bacoustic shift\b", "the acousto-optic frequency shift"), (r"\bacousto-optic shift\b", "the acousto-optic frequency shift"),
     (r"\bplacement\b", "the light shift of the narrow dressed state"),
     (r"\b(default|colder|hotter|each|every|three) starts?\b", "the initial temperature"))]
@@ -107,8 +108,8 @@ report("the breach finder catches $$, \\tag, spacing macros and bare $ math",
 report("the breach finder catches a macro that GitHub refuses, and passes the allowed ones",
        len(breaches("```math\nS = -2\\operatorname{Im}A \\qquad (1)\n```")) == 1 and not breaches("```math\nS = -2\\mathrm{Im}[A] \\qquad (1)\n```"))
 report("the term finder catches each banned expression and a chapter beyond the last, and passes the allowed ones",
-       len(term_breaches("rather than; not only; not just; the acoustic shift; the acousto-optic shift; the placement; the default start; "
-                         "three starts; Chapter %d includes them; chapters 8 to %d address it" % (LAST_CHAPTER + 5, LAST_CHAPTER + 2))) == 10
+       len(term_breaches("rather than; not only; not just; instead of; in a nutshell; the bottom line; a knob; two levers; a sanity check; the acoustic shift; the acousto-optic shift; the placement; the default start; "
+                         "three starts; Chapter %d includes them; chapters 8 to %d address it" % (LAST_CHAPTER + 5, LAST_CHAPTER + 2))) == 16
        and not term_breaches("a displacement of the atom; each atom starts in |1,-1>; the acousto-optic frequency shift; chapter %d; "
                              "chapters 8 to %d and %d; `placement` in code" % (LAST_CHAPTER, LAST_CHAPTER, LAST_CHAPTER)))
 # the table of the atomic data on the pages (core.constants.ATOMIC_DATA) quotes the values the model uses: each number of the table, its digits

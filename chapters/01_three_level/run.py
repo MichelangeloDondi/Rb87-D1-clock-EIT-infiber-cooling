@@ -81,6 +81,8 @@ STAGES = dict(map=lambda st: optimize.run_map(MODEL, RESULTS, st), optimum=lambd
 ONCE = {"transfer", "slowest", "published"}
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        sys.exit(print(__doc__))
     for arg in sys.argv[1:] or ["benchmark"] + list(STAGES):
         stage, _, start = arg.partition(":")
         for st in ([start] if start else ["default"] if stage in ONCE else STARTS if stage in STAGES else [None]):
