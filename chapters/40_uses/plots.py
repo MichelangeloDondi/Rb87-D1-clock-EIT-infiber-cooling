@@ -91,7 +91,7 @@ def uses_figure(d):
     ax.spines["left"].set_visible(False)
     head = dict(transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 0.5, fontweight="bold")
     ax.text(1.04, -0.78, "further step", **head)
-    ax.text(1.53, -0.78, "trade-off", **head)
+    ax.text(1.53, -0.78, "limit", **head)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.215, 1.005), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, handletextpad=0.3, columnspacing=1.0)
     figures.save(fig, IMAGES, "fig1_uses", path("release", "sensing", "storage", "after"))
 
@@ -103,7 +103,7 @@ def release_figure(d):
     for name, (said, color, ls) in LOOK.items():
         q = r["cases"][name]
         v, f = np.array(q["v_mm_s"]), np.array(q["density"]) * 1e-3 * 100
-        ax.plot(v, np.maximum(f, 1e-9), color=color, ls=ls, lw=style.DATA_PT, label=said)
+        ax.plot(v, np.where(f > 0, f, np.nan), color=color, ls=ls, lw=style.DATA_PT, label=said)
         bx.plot(r["taus_us"], q["transferred"], color=color, ls=ls, lw=style.DATA_PT)
     ax.set(yscale="log", xlim=(-60, 60), ylim=(0.01, 30), xlabel="velocity along the fiber (mm/s)", ylabel="atoms (percent per mm/s)")
     bx.axvline(PULSE_US, color=style.FRAME, lw=0.5, zorder=0)

@@ -62,6 +62,15 @@ if "followed" in d and "terms" in d["followed"]["87"]["D1 F'2 one"]["shifting to
 if "again" in d:
     q = [abs(r["second"][-1] / r["core"][-1] - 1) for rows in d["again"]["87"]["rows"].values() for r in rows]
     report("the independent program gives <n> of a held atom within ten percent, with the shifting tone and without it", max(q) < 0.10, "largest difference %.0f percent" % (100 * max(q)))
+if "one_laser" in d:                                         # the light of chapter 14 with one EOM: the narrow resonance at three distances from the axis, against the stored one
+    from core import optima, optimize as O, spectrum
+    off, lights = [], {r["name"]: r["y"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["extinction_dB"] is None}
+    for name, q in d["one_laser"]["87"].items():
+        problem, x = optima.point(name, lights[name])
+        for k in (0, len(q["r_um"]) // 2, -1):
+            f = spectrum.in_cloud(problem, x, q["r_um"][k])
+            off.append(max(abs(1e3 * v / (2 * np.pi) - q[key][k]) for v, key in ((f.peak()[0], "resonance_kHz"), (f.narrow()[1], "width_kHz"), (f.sideband, "sideband_kHz"))))
+    report("the narrow resonance in the light of one laser recomputes to the stored one", max(off) < 1e-3, "largest difference %.1e kHz at %d points" % (max(off), len(off)))
 outside = []
 for case, r in s.items():
     lower, upper = run.bounds(*case.split(" ", 1))

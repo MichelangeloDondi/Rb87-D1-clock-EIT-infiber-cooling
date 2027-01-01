@@ -8,7 +8,7 @@ A focused beam overlaps with cold atoms over its Rayleigh length, a millimeter f
 
 ![The gain of five uses of the cloud over the cloud as loaded, after the cooling and with a further step, and the limit of each use](../chapters/40_uses/images/fig1_uses.png)
 
-*__Fig. 1. Five uses of the cooled cloud.__ The gain over the cloud as loaded, after 10 ms of cooling with one laser at an extinction ratio of 20 dB and with one further step. An open diamond has this step without the cooling. The last column names the limit of each use ([chapter 40](../chapters/40_uses/README.md)).*
+*__Fig. 1. Five uses of the cooled cloud.__ The gain over the cloud as loaded, after 10 ms of cooling with one laser at an extinction ratio of 20 dB and with one further step. The step with ten cycles of Raman pulses is computed in pure light. An open diamond has this step without the cooling. The last column names the limit of each use ([chapter 40](../chapters/40_uses/README.md)).*
 
 The axial cooling acts on one of the three motions. Uses that depend on the velocity or on the level along the fiber gain directly. These are interferometers, motional states and sensors of heating. A memory with both beams from one end depends on the motion across the core. It gains from the polarization of the lattice, with or without the cooling.
 
@@ -20,7 +20,7 @@ An interferometer has most of its gain at ⟨n⟩ ≈ 0.1 (Fig. 2a). Experiments
 
 The number of atoms limits all these uses. A memory takes several 10⁵ atoms (Fig. 2c). A sensor of heating works best with about <!--v:use_best_atoms-->2500<!--/v-->, because the atoms of a shared site heat each other. Experiments with motional states lie between the two. With the light optimized for each cloud ⟨n⟩ is <!--v:use_light_ideal-->0.016<!--/v--> for one atom in a site, <!--v:use_light_1e4-->0.022<!--/v--> for 10⁴ atoms and <!--v:use_light_1e5-->0.060<!--/v--> for 10⁵ ([chapter 23](../chapters/23_density/README.md#light-for-several-atoms-in-a-site)).
 
-Cold atoms inside hollow-core fibers have shown slow light and all-optical switching at low light levels [1]. They have given Lamb–Dicke spectroscopy toward a fiber-based lattice clock [2]. The sections below name the experiments closest to each use.
+Cold atoms inside hollow-core fibers have shown slow light and all-optical switching at low light levels [1]. Strontium atoms in an optical lattice in such a fiber have given a spectral line 7.8 kHz wide, with fewer than one atom in a site on average [2]. This is a step toward a lattice clock in a fiber. The sections below name the experiments closest to each use.
 
 ## Optical memory
 
@@ -30,7 +30,7 @@ After the cooling <!--v:use_home-->98<!--/v--> percent of the atoms are in |1,�
 
 ![The returned part of a stored light pulse against the storage time, for the clock pair in linear and in circular lattice light and for the stretched pair](../chapters/39_circular_lattice/images/fig2_storage.png)
 
-*__Fig. 3. The memory in the cooled cloud.__ The light that comes back into the guided mode after a storage time, over that of a pulse returned at once ([chapter 39](../chapters/39_circular_lattice/README.md)).*
+*__Fig. 3. The memory in the cooled cloud.__ The calculated light that comes back into the guided mode after a storage time, over that of a pulse returned at once. The atoms are in the axial ground level and at 200 µK across the core. The thin line marks 90 percent ([chapter 39](../chapters/39_circular_lattice/README.md)).*
 
 In linear lattice light the light that a pulse returns stays above 90 percent of its initial value up to <!--v:use_t_linear-->0.41<!--/v--> ms. Circular light and a field of <!--v:use_zero-->5.25<!--/v--> G extend this to <!--v:use_t_still-->87<!--/v--> ms without a further pulse, and a field <!--v:use_lower-->22<!--/v--> mG lower to <!--v:use_t_best-->142<!--/v--> ms. Two echo pulses give a similar time in linear light. Their errors leave atoms in the sublevel from which the light is retrieved. A telecom fiber of 0.2 dB/km loses the same 10 percent within 11 µs.
 
@@ -48,15 +48,15 @@ An atom that falls inside the fiber measures the acceleration along it, close to
 
 *__Fig. 4. The atoms after the release.__ (a) The axial velocities when the lattice is switched off or lowered slowly, and those of a thermal cloud at 1.1 µK. (b) The part of the atoms on the axis that a π pulse of two photons moves ([chapter 40](../chapters/40_uses/README.md)).*
 
-Those methods cool all motions to about 1 µK. EIT cooling followed by a slow release leaves <!--v:use_T_low-->75<!--/v--> nK along the fiber. A pulse of 20 µs then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis ([chapter 40](../chapters/40_uses/README.md#release-and-interferometers)). The two approaches complement each other, since one acts across the core and the other along it.
+Those methods cool the motion across the core to about 1 µK. EIT cooling followed by a slow release leaves <!--v:use_T_low-->75<!--/v--> nK along the fiber. A pulse of 20 µs then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis ([chapter 40](../chapters/40_uses/README.md#release-and-interferometers)). The two approaches complement each other, since one acts across the core and the other along it.
 
 The motion across the core limits this use. One lattice beam is switched off for the release, and the other one guides the atoms with a quarter of the depth. Only <!--v:use_guide-->54<!--/v--> percent of the atoms stay in this guide, and four times its power would hold them all. The pulse has the profile of the mode as well, so that it moves at most <!--v:use_across-->76<!--/v--> percent of a cloud at 200 µK.
 
-This use still requires cooling across the core. Our group studies it with the control beam in the LP11 and LP21 modes. The best release of the atoms for an interferometer is [an open question](OPEN_QUESTIONS.md#11-the-release-of-the-cooled-atoms).
+This use still requires cooling across the core. Our group studies it with the control beam in the LP₁₁ and LP₂₁ modes. The best release of the atoms for an interferometer is [an open question](OPEN_QUESTIONS.md#11-the-release-of-the-cooled-atoms).
 
 ## Motional states and sensors of noise
 
-Schrödinger cat states of the axial motion have been prepared on about 15000 atoms in a fiber at once [6], and squeezed states in free space [9]. Imperfect cooling was one cause that kept the squeezing below its ideal value [9]. Every atom above the ground level is an error of the initial state. For a thermal distribution this is 20 percent of the atoms at the lowest ⟨n⟩ measured in a fiber. The cooling would leave <!--v:use_above-->2.0<!--/v--> percent, and Raman pulses after it 0.2 percent in pure light. The motion across the core remains and changes the axial frequency of each atom.
+Schrödinger cat states of the axial motion have been prepared on about 15000 atoms in a fiber at once [6], and squeezed states in free space [9]. Imperfect cooling was one cause that kept the squeezing below its ideal value [9]. Every atom above the ground level is an error of the initial state. For a thermal distribution this is 20 percent of the atoms at the lowest ⟨n⟩ measured in a fiber. In pure light the cooling would leave <!--v:use_above_pure-->1.3<!--/v--> percent, and Raman pulses after it 0.2 percent. At an extinction ratio of 20 dB the cooling would leave <!--v:use_above-->2.0<!--/v--> percent. The motion across the core remains and changes the axial frequency of each atom.
 
 The same atoms are a sensor inside the fiber. Intensity noise of spectral density S heats at twice the axial frequency ν_z [11],
 
@@ -82,7 +82,7 @@ The clock pair stores a phase as it stores light. In circular lattice light at <
 \frac{\delta\nu}{\nu} = \frac{1}{2\pi\nu T N^{1/2}}, \qquad (2)
 ```
 
-in one run, <!--v:use_clock-->4.7 × 10⁻¹²<!--/v--> for 10⁴ atoms and 50 ms. The coherence of this pair has lasted more than a second on an atom chip [12]. Coherent superpositions of ⁸⁵Rb have been carried over a centimeter in a fiber and kept for hundreds of milliseconds [4].
+in one run, <!--v:use_clock-->4.7 × 10⁻¹²<!--/v--> for 10⁴ atoms and 50 ms. The coherence of this pair has lasted more than a second on an atom chip [12]. Coherent superpositions of ⁸⁵Rb have been carried over a centimeter in a fiber and kept for hundreds of milliseconds [4]. The closest experiment to a clock in such a fiber is the spectroscopy of ⁸⁸Sr in a lattice that leaves the 689 nm line unshifted [2].
 
 The transition of the stretched pair shifts by 1.4 kHz/mG and measures the field at the atoms. The clock pair keeps its phase because its frequency depends little on the field. The noise of the field limits the time of every pair that measures it.
 
@@ -94,7 +94,7 @@ The study computes no figure of merit for the three uses below.
 
 Photons interact when each of them excites an atom to a Rydberg level that blocks its neighbors. Rydberg levels of cold atoms have been excited inside a hollow-core fiber [8]. In a fiber with a core of 60 µm the shift of the level 29S corresponded to an electric field of 2.0 ± 1.3 V/cm at the atoms [8]. Higher levels interact over a longer range and move more in the same field. This field has to be measured first in the fiber of the design.
 
-Superradiance and subradiance along a waveguide depend on the axial positions of the atoms [14]. On the axis the cooling narrows their rms spread from 34 nm to 14 nm. The lattice period of 532 nm is not a multiple of half this wavelength, so that the column has no Bragg order. A lattice at another wavelength could give one.
+Strontium atoms in a lattice inside a hollow-core fiber have shown superradiance on a narrow transition into the guided mode, up to 55 times faster than the emission of one atom [16]. Superradiance and subradiance along a waveguide depend on the axial positions of the atoms [14]. On the axis the cooling narrows their rms spread from 34 nm to 14 nm. The lattice period of 532 nm is not a multiple of half the wavelength of the 780 nm light, so that the column has no Bragg order. A lattice at another wavelength could give one.
 
 In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The motion across the core has been cooled to about 1 µK inside a fiber [7]. Both together lead toward a gas in one dimension over the length of the fiber.
 
@@ -125,3 +125,4 @@ A wait in the dark between the cooling and the measurement then gives the heatin
 13. CRYST³, EU project 964531, [cryst3.com](https://www.cryst3.com).
 14. M. Fasser, L. Ostermann, H. Ritsch, and C. Hotter, Optica Quantum **2**, 397 (2024).
 15. Y.-F. Hsiao, P.-J. Tsai, H.-S. Chen, S.-X. Lin, C.-C. Hung, C.-H. Lee, Y.-H. Chen, Y.-F. Chen, I. A. Yu, and Y.-C. Chen, Phys. Rev. Lett. **120**, 183602 (2018).
+16. S. Okaba, D. Yu, L. Vincetti, F. Benabid, and H. Katori, Commun. Phys. **2**, 136 (2019).

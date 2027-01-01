@@ -32,7 +32,7 @@ where ε is the share of the opposite component and α_p − α_c the angle betw
 
 ### 3. The second guided mode
 
-In optimized light one percent in the LP₀₂ mode raises ⟨n⟩ of this pair to <!--v:fair_lp1_cn-->0.025<!--/v--> for the best launch. In unchanged light it lies, by the launch at the two ends of the fiber, between <!--v:launch_sums_cn_low-->0.023<!--/v--> and <!--v:launch_sums_cn_high-->0.088<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). An iris in front of each launch lens should lower it to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). The median over 32 likely sets of conditions then falls from <!--v:fair_median_cn-->0.062<!--/v--> to <!--v:launch_sets_iris-->0.051<!--/v-->. Two radii of the iris show whether the modes of the fiber follow the model.
+In optimized light one percent in the LP₀₂ mode raises ⟨n⟩ of this pair to <!--v:fair_lp1_cn-->0.025<!--/v--> for the best launch. In unchanged light it lies, by the launch at the two ends of the fiber, between <!--v:launch_sums_cn_low-->0.023<!--/v--> and <!--v:launch_sums_cn_high-->0.088<!--/v-->. The photographs of the guided light need about this share. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). An iris in front of each launch lens should lower it to <!--v:launch_iris_mean-->0.019<!--/v--> on average ([chapter 47](../chapters/47_launch/README.md)). The median over 32 assumed sets of conditions then falls from <!--v:fair_median_cn-->0.062<!--/v--> to <!--v:launch_sets_iris-->0.051<!--/v-->. Two radii of the iris show whether the modes of the fiber follow the model.
 
 ## In the model
 
@@ -52,7 +52,7 @@ The strong control drives |2,+1⟩ and the dark state is mostly |1,−1⟩. Swap
 
 ### 6. Joint variation of all parameters
 
-The study moves one parameter at a time, or draws several from their likely ranges ([chapter 24](../chapters/24_tolerances/README.md)). The empirical formula of this chapter gives the shares of four properties of the apparatus in the spread of ⟨n⟩. An analysis of the variance over all the parameters gives the share of each of them and of each pair. It starts from the function `draws` and the stage `optimized` of [`run.py`](../chapters/24_tolerances/run.py) in chapter 24, with more draws.
+The study moves one parameter at a time, or draws several from assumed ranges ([chapter 24](../chapters/24_tolerances/README.md)). The empirical formula of this chapter gives the shares of four properties of the apparatus in the spread of ⟨n⟩. An analysis of the variance over all the parameters gives the share of each of them and of each pair. It starts from the function `draws` and the stage `optimized` of [`run.py`](../chapters/24_tolerances/run.py) in chapter 24, with more draws.
 
 ## In the light and the fiber
 

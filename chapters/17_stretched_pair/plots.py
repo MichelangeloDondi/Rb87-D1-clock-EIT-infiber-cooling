@@ -438,7 +438,7 @@ def page_values(d):
                  collected_20=both([r for r in bare if r["extinction_dB"] == 20.0], "trapped", lambda x: "%.0f" % (100 * x)), line_15=both(of("D2 along", 15.0)), D1_15=both(of("along", 15.0)), clock_15=two(clock))
     if "own" in d and "D2 along" in d["final"]["pairs"]:          # the clock pair of the D2 line with its settings optimized alike, over this pair in 29 and in 50 G
         pure = {k: next(r["n_window"] for r in d["own"]["pairs"][k] if r["extinction_dB"] is None) for k in ("D2 clock", "D2 stretched")}
-        v.update(alike_D2="%.1f" % (pure["D2 clock"] / d["final"]["pairs"]["D2 along"]["home"]["n_window"]), alike_50="%.1f" % (pure["D2 clock"] / pure["D2 stretched"]))
+        v.update(alike_D2="%.1f" % (pure["D2 clock"] / d["final"]["pairs"]["D2 along"]["home"]["n_window"]))
     if "own_even" in d:                                           # from an even spread over the ground sublevels
         q = d["own_even"]["pairs"]["D2 stretched"]
         v.update(own_even_10=two(q["10"]["n_window"]), own_even_pure=two(q["pure"]["n_window"]),
@@ -524,6 +524,7 @@ def page_values(d):
     impure = pages.polarization_values(os.path.dirname(ROOT)).get("pol_n_d2_tone_20")                    # the design of chapter 13 at 20 dB (chapter 14)
     if impure and "n_20dB_D2" in v:
         v.update(clock_20dB_D2=impure, gain_20dB_D2="%.1f" % (float(impure) / float(v["n_20dB_D2"])))
+    v.update({k: q for k, q in pages.alike_content(os.path.dirname(os.path.dirname(HERE))).items() if k in ("eq_ratio_pure", "eq_d2_stretched_eom_10", "eq_d2_clock_eom_10")})          # the common search (chapter 14)
     return v
 
 

@@ -88,4 +88,4 @@ The same tones cool atoms in other traps. In a free-space lattice or a tweezer t
 2. Y. Wang, S. Chai, T. Billotte, Z. Chen, M. Xin, W. S. Leong, F. Amrani, B. Debord, F. Benabid, and S.-Y. Lan, Phys. Rev. Research **4**, L022058 (2022).
 3. CRYST³, EU project 964531, [cryst3.com](https://www.cryst3.com).
 4. N.-C. Chiu *et al.*, Nature **646**, 1075 (2025).
-5. L. Pache, A. Glicenstein, P. Schneeweiss, J. Volz, A. Rauschenbeutel, and R. Pennetta, [arXiv:2605.13387](https://arxiv.org/abs/2605.13387) (2026).
+5. L. Pache, A. Glicenstein, P. Schneeweiss, J. Volz, A. Rauschenbeutel, and R. Pennetta, PRX Quantum **7**, 043010 (2026).

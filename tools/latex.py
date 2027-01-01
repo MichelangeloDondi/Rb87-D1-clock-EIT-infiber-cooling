@@ -33,13 +33,13 @@ def pages():
 
 
 # the text ---------------------------------------------------------------------------------------------------------------------------------------
-SUPER, SUB = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ⁽⁾", "0123456789-+n()")), dict(zip("₀₁₂₃₄₅₆₇₈₉₊₋ₘₙ", "0123456789+-mn"))
+SUPER, SUB = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ⁽⁾", "0123456789-+n()")), dict(zip("₀₁₂₃₄₅₆₇₈₉₊₋ₘₙₖ", "0123456789+-mnk"))
 GREEK = dict(zip("αβγδεζηθκλμνξπρστφχψωΓΔΘΛΞΠΣΦΨΩϑ", ("alpha beta gamma delta varepsilon zeta eta theta kappa lambda mu nu xi pi rho sigma tau varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega vartheta").split()))
 SIGNS = {"−": "-", "×": r"\times", "±": r"\pm", "∓": r"\mp", "≈": r"\approx", "≃": r"\simeq", "≤": r"\leq", "≥": r"\geq", "≪": r"\ll", "≫": r"\gg", "→": r"\to", "↔": r"\leftrightarrow", "∝": r"\propto", "≠": r"\neq",
          "√": r"\surd", "∂": r"\partial", "∞": r"\infty", "←": r"\leftarrow", "▲": r"\blacktriangle", "▼": r"\blacktriangledown", "·": r"\cdot", "†": r"^\dagger", "‖": r"\|", "≲": r"\lesssim", "⊗": r"\otimes", "°": r"^\circ", "′": "'", "ħ": r"\hbar", "ℓ": r"\ell",
          "𝒩": r"\mathcal{N}", "𝒜": r"\mathcal{A}", "𝓛": r"\mathcal{L}", "𝓥": r"\mathcal{V}", "ℰ": r"\mathcal{E}", "½": r"\tfrac{1}{2}", "⟨": r"\langle ", "⟩": r"\rangle", "ṙ": r"\dot r", "Ĥ": r"\hat H", "Ŝ": r"\hat S"}
 LETTER = "A-Za-zα-ωΑ-Ωϑħℓ𝒩𝒜𝓛𝓥ℰĤŜṙ"
-TAIL = r"(?:′|_(?:\{[^}]{1,12}\}|[A-Za-z0-9]+|[α-ωΑ-Ω])′?|[₀-₉₊₋ₘₙ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+|†)"
+TAIL = r"(?:′|_(?:\{[^}]{1,12}\}|[A-Za-z0-9]+|[α-ωΑ-Ω])′?|[₀-₉₊₋ₘₙₖ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+|†)"
 MARK = {"\u0302": r"\hat", "\u0303": r"\tilde", "\u0304": r"\bar"}                                              # the signs that stand above a letter
 ATOM = (r"⟨[^⟩|]{1,16}\|(?:[^|⟩]{1,40}\|)?[^⟩|]{1,16}⟩"                                                      # a matrix element or an overlap
         + r"|\|[^|⟩\s][^|⟩]{0,36}⟩(?:⟨[^|⟩]{1,36}\|)?|⟨[^⟩|]{1,24}⟩(?:%s)*" % TAIL                           # a ket, a projector, a mean value

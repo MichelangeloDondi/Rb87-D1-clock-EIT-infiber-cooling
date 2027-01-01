@@ -149,7 +149,7 @@ def page_content():
         st = O.load(RESULTS, "start_states.json")
         blocks.update(pages.start_states_block(st, CHAPTER, *FIGURES["start_states"]))
         ch = pages.start_state_changes(st)
-        readme.update(start_low=pages.signed(min(ch.values()), 0), start_high=pages.signed(max(ch.values()), 0))
+        readme.update(start_low="%.0f" % min(ch.values()), start_high="%.0f" % max(ch.values()))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     if os.path.exists(os.path.join(RESULTS, "field.json")):
         blocks.update(pages.field_block(field(), f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False, f2=f2))

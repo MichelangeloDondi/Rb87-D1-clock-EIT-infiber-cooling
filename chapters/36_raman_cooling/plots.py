@@ -191,7 +191,7 @@ def across_figure(d):
         f, hot, error = (np.array(v) for v in zip(*rows))
         bx.errorbar(f, 100 * hot, 100 * error, color=color, marker=marker, ms=4.2, lw=style.DATA_PT, elinewidth=0.8, label="250 µs pulses at %.0f kHz" % delta)
         bx.axvline(delta, color=color, lw=0.8, ls=style.DOTTED)
-    bx.set(xlim=(372, 225), ylim=(0, 62), xlabel="mean sideband of the orbit (kHz)", ylabel="atoms above n = 0 (percent)")
+    bx.set(xlim=(372, 225), ylim=(0, 62), xlabel="mean sideband of the orbit (kHz)", ylabel="atoms above half a quantum (percent)")
     bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, fontsize=style.TEXT_MIN_PT, labelspacing=0.3)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.02, y=1.29)

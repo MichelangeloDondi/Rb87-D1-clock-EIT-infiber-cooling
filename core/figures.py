@@ -1475,8 +1475,8 @@ def design_modulators():
 
 
 def optics_axes(ax2, root):
-    """draws on ax2 the optics of the cooling light of the design to build now (chapter 14, the D2 line) and of the 1064 nm lattice, not to scale, every line as wide as the
-    logarithm of its power there. Returns the frequencies f_EOM, f_2 and f_A (GHz), the back-reflection R and power(n, m), the power of the line n f_EOM + m f_2 over that of
+    """draws on ax2 the optics of the cooling light of the design to build now (chapter 14, the D2 line) and of the 1064 nm lattice, not to scale, the width of every line
+    linear in the logarithm of its power there. Returns the frequencies f_EOM, f_2 and f_A (GHz), the back-reflection R and power(n, m), the power of the line n f_EOM + m f_2 over that of
     the laser"""
     from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse, Polygon
     from scipy.special import jv
@@ -1607,7 +1607,7 @@ def optics_axes(ax2, root):
     B = spot + 0.03 * du                                                      # the first block
     ax2.add_patch(Polygon([B + a * 0.05 * du + b * 0.1 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
                           fc=style.INK, ec="none", zorder=4))
-    ax2.text(*(B + 0.13 * dn), "block 1", va="bottom", **text)
+    ax2.text(*(B + 0.22 * dn + 0.05 * du), "block 1", va="bottom", **text)
     # on the way back the light that the second pass does not diffract goes straight on, up and off the fiber axis, to a second block on the side of the fiber
     end = np.array([xa0, top]) - 0.47 * du
     ax2.plot([xa0, end[0]], [top, end[1]], color=style.LIGHT, lw=width((1 - AOM) * AOM * FIBER), solid_capstyle="butt", zorder=2)
@@ -1656,7 +1656,7 @@ def optics_axes(ax2, root):
     ax2.text(x0 + 0.75, yc + 2.32, "carrier and sideband after one pass of the AOM", **small)
     ax2.plot([x0, x0 + 0.6], [yc + 2.06] * 2, color=style.LIGHT, lw=width((1 - AOM) * FIBER))
     ax2.text(x0 + 0.75, yc + 2.06, "light that each pass of the AOM leaves undiffracted, blocked", **small)
-    ax2.text(x0, yc + 1.78, "line width ∝ log of the power", **small)
+    ax2.text(x0, yc + 1.78, "line width linear in log(power)", **small)
     for i in range(4):                                                   # sample widths at 1 to 1e-3 of the power of the laser
         ax2.plot([x0 + 2.62 + 0.42 * i, x0 + 2.86 + 0.42 * i], [yc + 1.78] * 2, color=style.INK, lw=width(10.0 ** -i), solid_capstyle="butt")
         ax2.text(x0 + 2.74 + 0.42 * i, yc + 1.68, ("1", "10⁻¹", "10⁻²", "10⁻³")[i], fontsize=style.TEXT_MIN_PT, ha="center", va="top")
@@ -2018,9 +2018,8 @@ def _sci_text(x):
     return "%.1f × 10%s" % (x / 10 ** k, str(k).replace("-", "⁻").translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")))
 
 
-def concept_fano(root):
-    """(chapter, optimum, Fano profile): the latest chapter of one atom on the axis, its default optimum and the excitation spectrum of the
-    clock Lambda system there (core.spectrum.of), which Fig. 1b draws and the caption of Fig. 1 quotes"""
+def axis_fano(root):
+    """the excitation spectrum of the clock Lambda system (core.spectrum.of) at the default optimum of the latest chapter of one atom on the axis, whose lowest value docs/LIMITATIONS.md quotes"""
     import importlib.util
     from . import optimize as O, spectrum as SP
     chapter = latest_chapter(root, on_axis=True)
@@ -2028,16 +2027,25 @@ def concept_fano(root):
     run = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(run)
     o = O.load(os.path.join(places.folder(root, chapter), "results"), "optimum.json")
-    return chapter, o, SP.of(run.PROBLEM, run.PROBLEM.settings(np.array(o["refinement"]["x"])))
+    return SP.of(run.PROBLEM, run.PROBLEM.settings(np.array(o["refinement"]["x"])))
+
+
+def design_light(root):
+    """(results file, {extinction ratio: row}, Fano profile): the clouds in the light of the design to build now, optimized for each purity (chapter 14), and the excitation spectrum of its clock Lambda system in pure light for
+    an atom on the axis, which Fig. 1b of the README draws and its caption quotes"""
+    from . import optima, optimize as O, spectrum as SP
+    path, name = os.path.join(places.folder(root, "14_polarization"), "results"), "D2 clock, EOM"
+    rows = {r["extinction_dB"]: r for r in O.load(path, "equal.json")["rows"] if r["name"] == name}
+    return os.path.join(path, "equal.json"), rows, SP.in_cloud(*optima.point(name, rows[None]["y"]), 0.0)
 
 
 def concept_figure(root):
     """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the clock Lambda system
-    on a logarithmic scale, with its values at the carrier and the two sidebands and their ratio marked, at the
-    default optimum of the latest chapter (concept_fano), and (c) <n> of the moving cloud against time for the three designs of the README"""
+    on a logarithmic scale, with its values at the carrier and the two sidebands and their ratio marked, for an atom on the axis in the
+    light of the design to build now (design_light), and (c) <n> of the moving cloud against time in this light, for three purities"""
     from matplotlib.patches import Rectangle
     from . import spectrum as SP
-    chapter, o, f = concept_fano(root)
+    source, clouds, f = design_light(root)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.2 * style.CM))
     fig.set_gid(style.TEXT_OFF_DATA)                                         # no label on the curve or on a line that guides the eye
     style.setup()
@@ -2092,7 +2100,7 @@ def concept_figure(root):
     kHz = SP.TWO_PI * 1e-3
     clock = style.COLOR["interference sublevel"]                            # the clock Lambda system, vermilion as in Figs. 7.5 and 7.6
     S = f.spectrum(nu) / f.S0
-    bottom, top = 1e-5, 6.0
+    bottom, top = 1e-4, 3.0
     ax2.fill_between(nu / kHz, bottom, S, color=clock, alpha=0.14, lw=0, zorder=1)
     ax2.plot(nu / kHz, S, color=clock, lw=style.DATA_PT, zorder=3)
     m = f.metrics()                                                          # S at the carrier and the two sidebands, over S_0
@@ -2102,7 +2110,7 @@ def concept_figure(root):
         ax2.text(x, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax2.transData, ax2.transAxes),
                  fontsize=style.TEXT_MIN_PT, ha="center", va="bottom", linespacing=1.0)
         ax2.plot([x], [value], marker="o", ms=3.6, color=style.INK, mec="white", mew=0.6, ls="none", zorder=5)
-    ax2.text(red + 26.0, m["red"], _sci_text(m["red"]), fontsize=style.TEXT_MIN_PT, ha="left", va="center")
+    ax2.text(red - 24.0, 1.25 * m["red"], _sci_text(m["red"]), fontsize=style.TEXT_MIN_PT, ha="right", va="bottom")          # above the dotted line, since the narrow resonance peaks on the other side of the sideband
     ax2.text(blue - 30.0, m["blue"] * 3.6, _sci_text(m["blue"]), fontsize=style.TEXT_MIN_PT, ha="right", va="center")
     ax2.text(0.0, m["carrier"] * 0.32, _sci_text(m["carrier"]), fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     xa = 0.25 * blue                        # the ratio of the two sidebands, drawn where the spectrum lies below both of them, with its
@@ -2116,23 +2124,15 @@ def concept_figure(root):
     ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), yscale="log", ylim=(bottom, top))
     style.panel(ax2, "b", y=1.1)
     ax3 = fig.add_axes([0.80, 0.2, 0.18, 0.62])
-    looks = {"now": dict(color=style.COLOR["D2 line"], ls="-", marker="s", lw=style.DATA_PT + 0.3), "model": dict(color=ME, ls=style.DASHED, marker="o", mfc="white", lw=style.DATA_PT),
-             "later": dict(color=ME, ls="-", marker="D", lw=style.DATA_PT)}
-    names = {"now": "D2, to build now", "model": "D1, model system", "later": "D1, long term"}
-    sources = []
-    shown, light = designs(root), os.path.join(places.folder(root, "14_polarization"), "results", "equal.json")
-    with open(light, encoding="utf-8") as f:                       # the design to build now with its light optimized
-        shown["now"] = (light, next(r for r in json.load(f)["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None))
-    for k, (key, (path, q)) in enumerate(shown.items()):
-        t, n_t = np.array(q["times_us"]) * 1e-3, np.array(q["n_t"])
-        ax3.plot(t, n_t, ms=3.0, label=names[key], zorder=3 + k, **looks[key])
-        sources.append(path)
+    for k, (dB, name, look) in enumerate(((10.0, "10 dB", dict(ls=style.DOTTED, marker="^")), (20.0, "20 dB", dict(ls=style.DASHED, marker="o", mfc="white")), (None, "pure light", dict(ls="-", marker="s")))):
+        t, n_t = np.array(clouds[dB]["times_us"]) * 1e-3, np.array(clouds[dB]["n_t"])
+        ax3.plot(t, n_t, ms=3.0, lw=style.DATA_PT, color=style.COLOR["D2 line"], label=name, zorder=3 + k, **look)
     ax3.set(yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(0, 10.6), ylim=(1e-2, 12.0), xticks=[0, 5, 10])           # a linear time, on which the three curves part
     ax3.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.7, borderaxespad=0.1, labelspacing=0.25)
     style.panel(ax3, "c", y=1.1)
     top = 0.2 + 1.1 * 0.62                                                   # the panel labels of (b) and (c), in the coordinates of the figure
     style.panel(ax, "a", x=0.06, y=(top - 0.08) / 0.80)
-    save(fig, os.path.join(root, "images"), "concept", [os.path.join(places.folder(root, chapter), "results", "optimum.json")] + sorted(set(sources)))
+    save(fig, os.path.join(root, "images"), "concept", [source])
 
 
 def designs(root):

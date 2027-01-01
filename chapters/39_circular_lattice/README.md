@@ -8,7 +8,7 @@ A memory for light keeps a pulse as a superposition of two ground sublevels in e
 
 Circular light and a field of <!--v:zero-->5.25<!--/v--> G remove the shift from the clock pair. In a uniform field a stored pulse then returns 90 percent of what comes back at once for <!--v:t_still-->87<!--/v--> ms, compared with <!--v:t_linear-->0.41<!--/v--> ms in linear light. The gradient of the field along the cloud limits this time. In the cloud of this study coils can keep it small enough without a magnetic shield, and none of the cooling schemes needs one ([below](#the-field-without-and-with-a-shield)).
 
-The clock pair cools in this lattice as well, and slightly further. With the light of the EOM ⟨n⟩ falls from <!--v:n_eom_lin_clock_pure-->0.016<!--/v--> to <!--v:n_eom_plus_still_pure-->0.014<!--/v--> in the field of the memory. One lattice and one field therefore serve the cooling and the storage. The same light gives the stretched pair of the D1 line the light shift that EIT cooling needs across the core, and its ⟨n⟩ falls from <!--v:circle_one_lin-->0.0064<!--/v--> to <!--v:circle_one_plus-->0.0034<!--/v-->.
+The clock pair cools in this lattice as well, and slightly further. With the light of the EOM and in the field of the memory ⟨n⟩ falls from <!--v:n_eom_lin_still_pure-->0.015<!--/v--> in linear to <!--v:n_eom_plus_still_pure-->0.014<!--/v--> in circular lattice light. One lattice and one field therefore serve the cooling and the storage. The same light gives the stretched pair of the D1 line the light shift that EIT cooling needs across the core, and its ⟨n⟩ falls from <!--v:circle_one_lin-->0.0064<!--/v--> to <!--v:circle_one_plus-->0.0034<!--/v-->.
 
 ## The light shift of the clock pair
 

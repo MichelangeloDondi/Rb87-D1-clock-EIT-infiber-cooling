@@ -40,7 +40,7 @@ The high field empties |1,0⟩ (Fig. 11.2b). On the D2 line <!--v:pop_high_d2-->
 
 ## The optima of the two lines
 
-The D1 line gives the lower ⟨n⟩ at both fields. Near zero field ⟨n⟩ is <!--v:ratio_low-->3.1<!--/v--> times lower than on the D2 line, and at high field <!--v:ratio_high-->2.1<!--/v--> times. The light of the D2 line is easier to make. Its F = 2 repumper lies below the control by the smaller hyperfine interval of 5P₃/₂, so that the AOM runs at <!--v:aom_d2-->100 to 111<!--/v--> MHz, compared with <!--v:aom_d1-->488<!--/v--> MHz. One atom on the axis also needs less returned light there, R = <!--v:R_d2_low-->0.50<!--/v-->, <!--v:R_d2_high-->0.24<!--/v--> and <!--v:R_d2_top-->0.07<!--/v--> at the three optima. In the moving cloud both lines reach the bound of 0.5.
+The D1 line gives the lower ⟨n⟩ at both fields. Near zero field ⟨n⟩ is <!--v:ratio_low-->3.1<!--/v--> times lower than on the D2 line, and at high field <!--v:ratio_high-->2.1<!--/v--> times. The F = 2 repumper of the D2 line lies below the control by the smaller hyperfine interval of 5P₃/₂, so that the AOM runs at <!--v:aom_d2-->100 to 111<!--/v--> MHz, compared with <!--v:aom_d1-->488<!--/v--> MHz. At high field one atom on the axis also needs less returned light, R = <!--v:R_d2_high-->0.24<!--/v--> and <!--v:R_d2_top-->0.07<!--/v-->. Near zero field R reaches its bound of <!--v:R_d2_low-->0.50<!--/v-->. In the moving cloud both lines reach the bound of 0.5.
 
 The neighbors of F′ = 2 limit the cooling on the D2 line. In |1,−1⟩ itself its atoms stay at ⟨n⟩ = <!--v:n1m1_d2-->1.4 × 10⁻²<!--/v--> near zero field, against <!--v:n1m1_d1-->1.6 × 10⁻³<!--/v--> on the D1 line. The control and the probe reach |1′,0⟩, |0′,0⟩ and |3′,0⟩ from the same detuning as |2′,0⟩, and no superposition of the clock states is dark on all of these paths ([Sect. T.26](../../theory/four_paths.md#t26-no-exact-dark-state)).
 
@@ -61,7 +61,7 @@ The neighbors of F′ = 2 limit the cooling on the D2 line. In |1,−1⟩ itself
 | back-reflection R | 0.50 | 0.50 | 0.50 | 0.24 | 0.07 | 0.50 | 0.50 | 0.50 | 0.50 |
 <!-- end optima -->
 
-*Table 11.1. The settings of the lowest points of Fig. 11.2 with every setting free, and those of the [moving clouds](#the-moving-cloud). The drive frequency of the AOM is |f_A|/2, in a double pass.*
+*Table 11.1. The settings of the lowest points of Fig. 11.2 with every setting free, and those of the [moving clouds](#the-moving-cloud). The drive frequency of the AOM is |f_A|/2, in a double pass. On the D2 line the settings hold for the full tensor light shift, and Fig. 11.1 shows those of the block model near zero field.*
 
 </details>
 
@@ -85,7 +85,7 @@ Fig. 11.4 leaves out one feature of the D2 line at a time. With the tones held, 
 
 *__Fig. 11.4. The weight of each feature of the D2 line.__ ⟨n⟩ after 10 ms at the two optima when one feature is left out, over its value in the block model, with the tones held and set again. The last row adds the whole tensor term in the coherent model.*
 
-The two neighbors of F′ = 2 act in different ways. F′ = 3 shifts the levels, and a model without it sets the lasers wrong. At the tones of the whole model ⟨n⟩ then rises <!--v:f3_held-->5.4 to 67<!--/v--> times, and with the tones set again only <!--v:f3_set-->1.0 to 1.5<!--/v--> times. F′ = 1 repumps, since the F = 2 repumper returns the atoms through this level. Without it ⟨n⟩ rises <!--v:f1_off-->1.9 to 13<!--/v--> times, whether the tones are held or set again.
+The two neighbors of F′ = 2 act in different ways. F′ = 3 shifts the levels, and a model without it sets the lasers wrong. At the tones of the block model ⟨n⟩ then rises <!--v:f3_held-->5.4 to 67<!--/v--> times, and with the tones set again only <!--v:f3_set-->1.0 to 1.5<!--/v--> times. F′ = 1 repumps, since the F = 2 repumper returns the atoms through this level. Without it ⟨n⟩ rises <!--v:f1_off-->1.9 to 13<!--/v--> times, whether the tones are held or set again.
 
 F′ = 0 raises ⟨n⟩ by at most <!--v:f0_off-->6<!--/v--> percent. The cycling transition changes it by at most <!--v:cycling-->2<!--/v--> percent, since the F = 2 repumper empties |2,−2⟩.
 
@@ -97,7 +97,7 @@ The probe leaves the control by ν_p − ν_c = f_EOM + f_A, where f_A = −2f_A
 
 *__Fig. 11.5. ⟨n⟩ after 10 ms against steps of the EOM frequency and of the AOM shift f_A, near zero field, relative to its value without steps.__ (a) The D1 line. (b) The D2 line. The black dashed line marks f_EOM + f_A constant. The white lines are the contours 1.1 (solid) and 2 (dashed). Every other setting is held.*
 
-Along that line a step of 40 kHz changes ⟨n⟩ by at most <!--v:rf_along-->0.01<!--/v--> percent on either line. A step of <!--v:rf_step-->10<!--/v--> kHz of one modulator alone raises it by <!--v:rf_across_d1-->10<!--/v--> percent on the D1 line and by <!--v:rf_across_d2-->5<!--/v--> percent on the D2 line. One synthesizer that drives both modulators through a fixed ratio thus removes its own slow drift from the Raman detuning. The search for the resonance can scan f_EOM alone and leave the AOM at its best diffraction efficiency.
+Along that line a step of 40 kHz changes ⟨n⟩ by at most <!--v:rf_along-->0.01<!--/v--> percent on either line. A step of <!--v:rf_step-->10<!--/v--> kHz of one modulator alone raises it by <!--v:rf_across_d1-->10<!--/v--> percent on the D1 line and by <!--v:rf_across_d2-->5<!--/v--> percent on the D2 line. With one reference clock for both synthesizers the Raman detuning drifts only by the relative drift of this clock times f_EOM + f_A ≈ 6.83 GHz. The search for the resonance can scan f_EOM alone and leave the AOM at its best diffraction efficiency.
 
 ## The moving cloud
 

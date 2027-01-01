@@ -342,6 +342,7 @@ def page_values(d):
                  err_field_10="%.1f" % max(off("field", "D2 stretched", 10, 10)), err_field_20="%.1f" % max(off("field", "D2 stretched", 20, 20)), err_area="%.1f" % max(off("first", "end", 0.1, 0.1)))
     if "tests" in d:
         v["finer_estimate"] = "%.0f" % (100 * max(abs(r["intervals_16"] / r["intervals_8"] - 1) for r in d["tests"]["estimate"]))
+    v.update({k: q for k, q in pages.alike_content(os.path.dirname(os.path.dirname(HERE))).items() if k in ("eq_d2_stretched_aoms_pure", "eq_d2_clock_aoms_pure")})          # constant light of the common search (chapter 14)
     return v
 
 

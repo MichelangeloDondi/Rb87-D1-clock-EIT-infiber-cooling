@@ -553,21 +553,15 @@ def closer():
 
 def one_laser(count=37):
     """the clock pair with the light of one laser and one EOM on both lines: the narrow resonance from the spectrum of a weak probe, its full width at half maximum, the red sideband (kHz) and the rate of cooling from n = 1 (1/ms)"""
-    from dataclasses import replace
-    from types import SimpleNamespace
-    from core import cloud, level_rates, narrow, optima, spectrum
+    from core import level_rates, narrow, optima, spectrum
     out = {}
     for name in ("D2 clock, EOM", "D1 clock, EOM"):
         r = next(r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] is None)
         p, x = optima.point(name, r["y"])
-        s = p.settings(np.asarray(x, float))
-        e, (tones, probe, control) = level_rates.Estimate(p, x, count=count), s.tones(p.model_at(s.B_G))
+        e = level_rates.Estimate(p, x, count=count)
         used, rows = e.share.sum(0) > 0, []
         for q in e.radii[used]:
-            site = cloud.Site(p, q)
-            model = site.model(s)
-            here = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones]
-            f = spectrum.d1(SimpleNamespace(model=model, motion=site.motion), SimpleNamespace(tones=lambda _: (here, probe, control)), next(k for k, b in enumerate(model.coherent) if tuple(b["ground"]) == ((1, -1), (2, 1))))
+            f = spectrum.in_cloud(p, x, q)
             rows.append([1e3 * v / (2 * np.pi) for v in (f.peak()[0], f.narrow()[1], f.sideband)])
         at, width, red = np.transpose(rows).tolist()
         out[name] = dict(r_um=e.radii[used].tolist(), resonance_kHz=at, width_kHz=width, sideband_kHz=red, cooling=(1e3 * e.down[used, 0]).tolist(), terms=narrow.terms(name, r["y"]))

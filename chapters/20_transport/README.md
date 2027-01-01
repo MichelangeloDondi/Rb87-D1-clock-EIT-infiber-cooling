@@ -60,6 +60,8 @@ At twice the axial frequency the reflection modulates the curvature of the sites
 
 At 5.3 cm/s the frequency difference is <!--v:beat_slow-->100<!--/v--> kHz. This is the axial frequency <!--v:meets-->3<!--/v--> mm above the tip, and the lattice passes the resonance slowly (Fig. 20.3a). With a reflected power of 10⁻⁴ only <!--v:weak_slow_carried-->54<!--/v--> percent of the captured atoms arrive. Their mean occupation is <!--v:weak_slow_n-->7.8<!--/v-->, against <!--v:still_slow_n-->1.0<!--/v--> without a reflection.
 
+In a hollow-core fiber strontium atoms moving at 5.3 cm/s were heated by about 300 µK/s [2], which the authors attribute to a reflection of about 0.5 percent.
+
 The design accelerates to 1 m/s and brakes inside the fiber at 100 m/s². The sites are deep there, and the passage is slow. At a reflection of 10⁻⁴ it carries <!--v:weak_design_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_design_n-->4.1<!--/v-->. At 10⁻³ it carries <!--v:strong_design_carried-->55<!--/v--> percent.
 
 A motion that is smooth over the whole way gives no lower occupation. Along one polynomial of fifth order, whose velocity and acceleration vanish at both ends, the lattice passes the resonance while it brakes inside the fiber. In <!--v:ms_smooth-->24<!--/v--> ms it carries <!--v:weak_smooth_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_smooth_n-->3.9<!--/v-->. A slower motion of this kind stays longer at the resonance.
@@ -83,3 +85,4 @@ The number and the temperature of the atoms in the core are therefore the first 
 ## References
 
 1. G. T. Hickman and M. Saffman, Phys. Rev. A **101**, 063411 (2020).
+2. S. Okaba, T. Takano, F. Benabid, T. Bradley, L. Vincetti, Z. Maizelis, V. Yampol'skii, F. Nori, and H. Katori, Nat. Commun. **5**, 4096 (2014).

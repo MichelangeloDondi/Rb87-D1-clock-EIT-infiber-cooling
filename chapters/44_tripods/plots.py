@@ -254,6 +254,8 @@ def page_values(d):
                         apart += [(k["kind"], abs(m - u)) for m, u in zip(tops_here, found)]
         v.update({"apart_" + kind: "%.0f" % np.ceil(max(v for name, v in apart if name == kind)) for kind in ("one", "upper")})
         v.update(top_one="%.1f" % tops(own["D1", "one"])[0], top_near="%.1f" % a, top_far="%.1f" % b)
+        seen = np.interp(r, q["visited_um"], q["visited"])          # the time that the atoms spend at each distance
+        v.update({"reach_" + k["line"].lower(): "%.0f" % (100 * (seen @ np.array(k["own"])) / (seen @ np.maximum(np.max(k["rate"], axis=1), k["own"]))) for k in q["rows"] if k["kind"] == "one"})          # percent of the highest rate for any axial frequency
     if "several" in d:
         low = {}
         for r in d["several"]["rows"]:

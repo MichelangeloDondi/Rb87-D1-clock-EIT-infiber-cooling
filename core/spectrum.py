@@ -184,6 +184,21 @@ def d1(problem, s, block=0):
                 (_ket(ga, False), _ket(gb, False)), G)
 
 
+def in_cloud(problem, x, r_um, ground=((1, -1), (2, 1))):
+    """the Fano profile of the coherent Lambda system with the two ground sublevels ground, at the distance r_um from the axis, for a problem of the moving cloud at its settings x: every tone with the intensity of the guided
+    mode there, and the lattice with its depth there"""
+    from dataclasses import replace
+    from types import SimpleNamespace
+    from .cloud import Site
+    s = problem.settings(np.asarray(x, float))
+    tones, probe, control = s.tones(problem.model_at(s.B_G))
+    site = Site(problem, r_um)
+    model = site.model(s)
+    here = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones]
+    block = next(k for k, b in enumerate(model.coherent) if tuple(b["ground"]) == ground)
+    return d1(SimpleNamespace(model=model, motion=site.motion), SimpleNamespace(tones=lambda _: (here, probe, control)), block)
+
+
 def of(problem, s):
     """the Fano profile of the clock Lambda system for either kind of problem"""
     return d1(problem, s) if hasattr(problem.model, "coherent") else threelevel(s, problem.motion)

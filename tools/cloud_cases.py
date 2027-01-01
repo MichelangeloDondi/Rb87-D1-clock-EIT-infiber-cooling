@@ -45,10 +45,8 @@ CASES = (dict(name="as designed"),
          dict(name="1.4 partners in a site", partners=1.4),
          dict(name="excited sublevels in their own potential", own=True))
 CLOUDS = CL.OPTIMIZED + ("D2 tone", "D2 stretched")                # the design to build now and the stretched pair (chapter 14), and the clouds of chapters 13 and 17
-COUNT = 1100                                                       # the atoms of a cloud, and four times as many in the cases below, where the change is small or a few hot atoms decide it
-MANY = {CL.OPTIMIZED[0]: ("mode radius 17 µm", "mode radius 21 µm", "lattice power × 0.8", "lattice power × 1.25", "field off by 10 mG", "start at 100/15 µK", "start at 400/60 µK", "1 percent in LP02"),
-        CL.OPTIMIZED[1]: ("mode radius 21 µm", "field off by 10 mG", "start at 400/60 µK", "1 percent in LP02")}
-MOST = {(CL.OPTIMIZED[0], "1 percent in LP02"): 8}                 # and eight times as many where the hot atoms carry the largest part of <n>
+COUNT = 1100                                                       # the atoms of a cloud of chapters 13 and 17. The two clouds of chapter 14 hold four times as many, since a few hot atoms decide <n>
+MOST = {(CL.OPTIMIZED[0], "1 percent in LP02"): 8, **{(k, "1.4 partners in a site"): 8 for k in CL.OPTIMIZED}}          # and eight times as many where the hot atoms carry the largest part of it
 PAIRS = 8                                                          # of the phases of the two guided modes in the lattice and in the cooling light (core.modes.phases)
 CAMPAIGN, PHASES, ANGLES = "cloud cases", 4, (0.0, 90.0)           # the phases of a standing wave at the center of the site, and the angles of the ellipses of impure light, whose mean is the value at an extinction ratio
 STATES = {"even": {(F, m): 1.0 for F in (1, 2) for m in range(-F, F + 1)}, "F = 2": {(2, m): 1.0 for m in range(-2, 3)}}
@@ -56,7 +54,7 @@ STATES = {"even": {(F, m): 1.0 for F in (1, 2) for m in range(-F, F + 1)}, "F = 
 
 def atoms(c, name):
     """the atoms of a cloud in a case"""
-    return COUNT * MOST.get((name, c["name"]), 4 if c["name"] in MANY.get(name, ()) else 1)
+    return COUNT * MOST.get((name, c["name"]), 4 if name in CL.OPTIMIZED else 1)
 
 
 def settings(name):

@@ -4,7 +4,7 @@
 [← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [37. Cooling schemes under equal conditions →](../37_best_scheme/README.md)
 <!-- end nav -->
 
-Raman sideband cooling has reached the lowest axial occupation measured inside a hollow-core fiber ([test of the model](#tests-of-the-model)). This chapter cools the clouds of the study with it, in the same lattice and in the same 10 ms, and compares the result with EIT cooling on the D2 line. The atoms start at the three initial temperatures of [chapter 18](../18_initial_temperature/README.md) and move across the core as before.
+Raman sideband cooling of ⁸⁵Rb has reached ⟨n⟩ = 0.25 inside a hollow-core fiber [1], to my knowledge the lowest axial occupation measured there. This chapter cools the clouds of the study with it, in the same lattice and in the same 10 ms, and compares the result with EIT cooling on the D2 line. The atoms start at the three initial temperatures of [chapter 18](../18_initial_temperature/README.md) and move across the core as before.
 
 The pulses cool faster and to a lower ⟨n⟩ than EIT cooling with the light of one laser, from every initial temperature. From 200/30 µK pulses of one frequency reach ⟨n⟩ = <!--v:p_one_frequency_default-->0.0011<!--/v--> between 7 and 10 ms, compared with <!--v:p_d2_tone_default-->0.027<!--/v--> for the design of [chapter 13](../13_second_drive/README.md) and <!--v:own_clock_pure-->0.016<!--/v--> for the design to build now. They take the two beams of the thermometry and about <!--v:cycles_one_frequency_default-->450<!--/v--> timed cycles. [Chapter 37](../37_best_scheme/README.md) compares both methods with the same freedom of the light and under the same conditions.
 
@@ -34,13 +34,13 @@ with p(r) the profile of the guided mode and η_R the Lamb–Dicke parameter of 
 
 The clouds hold the motion along the fiber and the two sublevels of a pulse as quantum states. The motion across the core is a classical orbit, and the pumping light acts through rates.
 
-The first test is the published cooling in a hollow-core fiber [1], with its 120 cycles of 250 µs. The spectrum before the cooling gives the Rabi frequency, <!--v:spec_rabi-->45<!--/v--> kHz (Fig. 36.2a). After the cooling the areas of the two sidebands give ⟨n⟩ = 0.25 in the experiment. Its pulses are tuned to the axial frequency. The model gives <!--v:read_axis-->0.46<!--/v--> with pulses at this frequency on the axis. With the lower frequencies away from the axis, <!--v:within_low-->295<!--/v--> to <!--v:within_high-->345<!--/v--> kHz, it gives <!--v:read_low-->0.18<!--/v--> to <!--v:read_high-->0.22<!--/v-->.
+The first test is the published cooling in a hollow-core fiber [1], with its 120 cycles of 250 µs of Raman light and 25 µs of pumping light. The spectrum before the cooling gives the Rabi frequency, <!--v:spec_rabi-->45<!--/v--> kHz (Fig. 36.2a). The areas of the two sidebands after it give ⟨n⟩ = 0.25. With pulses at the axial frequency on the axis the model gives <!--v:read_axis-->0.46<!--/v-->. With the lower frequencies away from the axis, <!--v:within_low-->295<!--/v--> to <!--v:within_high-->345<!--/v--> kHz, it gives <!--v:read_low-->0.18<!--/v--> to <!--v:read_high-->0.22<!--/v-->. The measured value lies inside this range. After the cooling the model stays below the measured carrier and blue sideband.
 
-This reading holds for a thermal distribution, which the long pulses do not leave. In the first case only <!--v:cold_axis-->75<!--/v--> percent of the atoms end in n = 0, and the others keep <!--v:hot_quanta-->4<!--/v--> quanta on average. Their orbits lie away from the axis, where the pulses miss their sideband (Fig. 36.4b). ⟨n⟩ of all the atoms is <!--v:true_axis-->1.0<!--/v-->. Pulses of 20 µs cover these sidebands and would reach <!--v:pub_short-->2 × 10⁻³<!--/v--> there.
+This reading holds for a thermal distribution, which the long pulses do not leave. In the first case only <!--v:cold_axis-->75<!--/v--> percent of the atoms end in n = 0, and the others keep <!--v:hot_quanta-->4<!--/v--> quanta. Their orbits lie away from the axis, where the pulses miss their sideband (Fig. 36.4b). ⟨n⟩ of all the atoms is <!--v:true_axis-->1.0<!--/v-->. Pulses of 20 µs cover these sidebands and would reach <!--v:pub_short-->2 × 10⁻³<!--/v--> there.
 
-The second test keeps every coherence of the pumping light. After twelve cycles the rates of the model lie up to <!--v:gap_end-->51<!--/v--> percent above the whole density matrix for the pulses on |1,−1⟩ (Fig. 36.2b). On |1,0⟩ the two agree within <!--v:gap_zero-->16<!--/v--> percent. The model lies above the measurement.
+The second test keeps every coherence of the pumping light. After twelve cycles the rates of the model lie up to <!--v:gap_end-->51<!--/v--> percent above the whole density matrix for the pulses on |1,−1⟩ (Fig. 36.2b). On |1,0⟩ the two agree within <!--v:gap_zero-->16<!--/v--> percent.
 
-In the third test the whole motion of an atom is a wave function in three dimensions ([Appendix E](APPENDIX.md#e-the-motion-in-three-dimensions)). After 0.5 ms the wave functions of <!--v:motion_atoms-->896<!--/v--> atoms give ⟨n⟩ = <!--v:moved_end_500-->0.45 ± 0.05<!--/v--> for the pulses on |1,−1⟩, and their classical orbits <!--v:orbit_end_500-->0.50 ± 0.04<!--/v--> (Fig. 36.2c). After 2 ms the two give <!--v:moved_end_2000-->0.033 ± 0.014<!--/v--> and <!--v:orbit_end_2000-->0.026 ± 0.005<!--/v-->. The other schemes agree as well. With pulses of 120 µs ⟨n⟩ stays at <!--v:moved_long_2000-->1.24 ± 0.07<!--/v--> after 2 ms.
+In the third test the whole motion of an atom is a wave function in three dimensions ([Appendix E](APPENDIX.md#e-the-motion-in-three-dimensions)). After 0.5 ms the wave functions of <!--v:motion_atoms-->896<!--/v--> atoms give ⟨n⟩ = <!--v:moved_end_500-->0.45 ± 0.05<!--/v--> for the pulses on |1,−1⟩, and their classical orbits <!--v:orbit_end_500-->0.50 ± 0.04<!--/v--> (Fig. 36.2c). After 2 ms the two give <!--v:moved_end_2000-->0.033 ± 0.014<!--/v--> and <!--v:orbit_end_2000-->0.026 ± 0.005<!--/v-->. With pulses of 120 µs ⟨n⟩ stays at <!--v:moved_long_2000-->1.24 ± 0.07<!--/v--> after 2 ms.
 
 ## The cooling from three temperatures
 
@@ -64,7 +64,7 @@ The long pulses of the published cooling show this effect in a cloud. With pulse
 
 The search gives short pulses for this reason. Pulses of 17 µs cover the sidebands of nearly every atom. Their rate changes by <!--v:rate_flat-->3<!--/v--> percent out to 8 µm, falls to half at <!--v:half_um-->12<!--/v--> µm and holds <!--v:rate_14-->4<!--/v--> per millisecond at 14 µm. Such a pulse needs a peak Rabi frequency of 210 kHz on the axis, close to its detuning from the carrier. The smooth shape brings the atoms on the carrier back to where they started.
 
-EIT cooling is slower than the pulses at every distance, by a factor of <!--v:eit_slower-->4<!--/v--> on the axis.
+EIT cooling is slower than the pulses of 17 µs at every distance, by a factor of <!--v:eit_slower-->4<!--/v--> on the axis.
 
 ## Degenerate Raman cooling
 
@@ -86,7 +86,7 @@ At θ_B = 5° a pulse of 17 µs with a peak Rabi frequency of 210 kHz moves <!--
 
 ![The pumping light that leaves |1,0⟩ dark, and the mean occupation of three pairs against the scatter of the field and the extinction ratio](images/fig5_pairs.png)
 
-*__Fig. 36.5. Pulses on three pairs of sublevels.__ (a) The pumping light of the pulses on |1,0⟩ on the D2 line. (b) ⟨n⟩ from 200/30 µK against the scatter of the field from run to run and (c) against the extinction ratio. Every point has settings of its own.*
+*__Fig. 36.5. Pulses on three pairs of sublevels.__ (a) The pumping light of the pulses on |1,0⟩ on the D2 line. Equal letters mark the two ends of a coupling, and a star marks a tone within a linewidth of a transition. (b) ⟨n⟩ from 200/30 µK against the scatter of the field from run to run and (c) against the extinction ratio. Every point has settings of its own.*
 
 The transition |1,0⟩ → |2,0⟩ moves by 3.7 Hz/mG at 3.23 G, 380 times less than |1,−1⟩ → |2,−1⟩. Its pumping light runs along the fiber with both circular polarizations (Fig. 36.5a). On F = 1 → F′ = 0 this light leaves |1,0⟩ dark, since F′ = 0 holds m′ = 0 alone. On F = 2 its σ⁻ part drives F′ = 2 and its σ⁺ part F′ = 1. With one frequency for both parts some superpositions of F = 2 can stay dark ([validation](VALIDATION.md#b-one-atom-with-its-whole-density-matrix)).
 

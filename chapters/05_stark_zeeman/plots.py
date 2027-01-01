@@ -58,7 +58,7 @@ def page_content():
     # the scattering out of |1,-1> at the optimum of chapter 4, in its model without field and lattice light
     p4 = d1.CombProblem(d1.Model(d1.Structure(0.0, 0.0)))
     t4, pr4, c4 = p4.settings(np.array(O.load(PREVIOUS, "optimum.json")["refinement"]["x"])).tones(p4.model)
-    readme.update(rate4=pages.sci(sum(d1.clock_rates(p4.model, t4, pr4, c4)[d1.G1].values()), 1),
+    readme.update(rate4=pages.plain2(sum(d1.clock_rates(p4.model, t4, pr4, c4)[d1.G1].values())),
                   self_change=pages.factor(np.exp(pages.first_start(o)[1]) / O.load(PREVIOUS, "optimum.json")["n_10ms"]))
     # the grid of the map and the times of the axial populations of Fig. 5.4b
     m = O.load(RESULTS, "map.json")

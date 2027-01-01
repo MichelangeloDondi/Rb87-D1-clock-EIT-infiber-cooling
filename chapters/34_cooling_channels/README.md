@@ -6,7 +6,7 @@
 
 The light of the earlier chapters cools through one Λ system. Its control shifts the excited dressed state by the axial frequency at one distance from the axis, and the cooling is slower at the others. A second Λ system with another light shift could cool the atoms that the first one leaves. This chapter gives the free tones of [chapter 32](../32_free_tones/README.md) a second and a third cooling channel.
 
-On the D1 line a second probe lowers ⟨n⟩ of the clock pair from <!--v:n_clock_d1-->0.014<!--/v--> to <!--v:n_both_d1-->0.0074<!--/v-->. The stretched pair alone reaches <!--v:n_stretched_d1-->0.0093<!--/v--> there. On the D2 line the stretched pair alone gives the lowest ⟨n⟩, and the search turns every further tone off. A second control lowers ⟨n⟩ only through F′ = 1 of the D1 line, and a third one has no further effect.
+On the D1 line a second probe lowers ⟨n⟩ of the clock pair from <!--v:n_clock_d1-->0.014<!--/v--> to <!--v:n_both_d1-->0.0074<!--/v-->, and a second control to <!--v:n_controls_d1-->0.0099<!--/v-->. The stretched pair alone reaches <!--v:n_stretched_d1-->0.0093<!--/v--> there. On the D2 line the stretched pair alone gives the lowest ⟨n⟩, and the search turns every further tone off. A third channel has no further effect.
 
 ## Available cooling channels
 
@@ -64,7 +64,7 @@ with δ_c the light shift by the control through |2′,0⟩ on the axis and δ_L
 
 The second channel uses |2,−1⟩, which moves with the field against |1,−1⟩ by 1.4 kHz/mG. The two channels therefore need a steady field, as the stretched pair does (Fig. 34.4a). At fixed settings an error of 10 mG raises the estimate from <!--v:field_both_0-->0.0059<!--/v--> to <!--v:field_both_10-->0.011<!--/v--> at most, and one of 20 mG to <!--v:field_both_20-->0.041<!--/v-->. The stretched pair with a second probe is less sensitive and stays at <!--v:field_swapped_20-->0.0092<!--/v--> with 20 mG. The clock pair alone keeps its value within 100 mG.
 
-With settings optimized for a field that scatters by 20 mG the two clouds with two channels reach <!--v:n_both_d1_mG20-->0.011<!--/v--> and <!--v:n_mirror_d1_mG20-->0.0095<!--/v-->, below the clock pair at <!--v:n_clock_d1-->0.014<!--/v--> (Fig. 34.4b). At 20 dB they reach <!--v:n_both_d1_20dB-->0.0082<!--/v--> and <!--v:n_mirror_d1_20dB-->0.0090<!--/v-->. Two channels give the lowest ⟨n⟩ of EIT cooling on the D1 line under each of these conditions. With several atoms in a site the two probes on |1,−1⟩ reach <!--v:n_both_1.4-->0.015<!--/v--> in a cloud of 10⁴ atoms and <!--v:n_both_14-->0.050<!--/v--> in one of 10⁵, with light optimized for their collisions.
+With settings optimized for a field that scatters by 20 mG the two clouds with two channels reach <!--v:n_both_d1_mG20-->0.011<!--/v--> and <!--v:n_mirror_d1_mG20-->0.0095<!--/v-->, below the clock pair at <!--v:n_clock_d1-->0.014<!--/v--> (Fig. 34.4b). At 20 dB they reach <!--v:n_both_d1_20dB-->0.0082<!--/v--> and <!--v:n_mirror_d1_20dB-->0.0090<!--/v-->. They stay below the clock pair alone under each of these conditions. With several atoms in a site the two probes on |1,−1⟩ reach <!--v:n_both_1.4-->0.015<!--/v--> in a cloud of 10⁴ atoms and <!--v:n_both_14-->0.050<!--/v--> in one of 10⁵, with light optimized for their collisions.
 
 ## Light shift by a further tone
 

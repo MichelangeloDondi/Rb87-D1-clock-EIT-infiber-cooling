@@ -6,7 +6,7 @@
 
 The lattice is the standing wave of two counter-propagating 1064 nm beams of <!--v:power-->500<!--/v--> mW each, with a 532 nm period. Each beam passes an acousto-optic modulator driven near <!--v:aom-->110<!--/v--> MHz. A small difference Δf between the two drive frequencies moves the lattice at λΔf/2. This makes the lattice an optical conveyor belt [1].
 
-The atoms are cooled in a molasses about 3 to 4 mm across, <!--v:height-->7<!--/v--> mm above the fiber tip. The light at 780 nm of the magneto-optical trap and of the molasses comes from an all-fiber laser system [2]. The measured temperature of the molasses is about <!--v:T_mol-->4<!--/v--> µK. The atoms are loaded into the lattice there and carried by the moving lattice into the fiber. In the apparatus, trapping in the lattice is demonstrated. The transport into the hollow core is under test. An optical conveyor belt has carried cold atoms into a hollow-core fiber with an efficiency of about 40 percent [3].
+The atoms are cooled in a molasses about 3 to 4 mm across, <!--v:height-->7<!--/v--> mm above the fiber tip. The light at 780 nm of the magneto-optical trap and of the molasses comes from an all-fiber laser system [2]. The measured temperature of the molasses is about <!--v:T_mol-->4<!--/v--> µK. The atoms are loaded into the lattice there and carried by the moving lattice into the fiber. In the apparatus, trapping in the lattice is demonstrated. The transport into the hollow core is under test. Moving lattices have carried ⁸⁸Sr atoms [6] and rubidium atoms into hollow-core fibers, the latter with an efficiency of about 40 percent [3].
 
 ![The depth and the radius of the lattice beams and the temperatures of the atoms against the height above the fiber tip](../images/loading.png)
 
@@ -127,3 +127,4 @@ Figs. 7 to 10 show the two photographs of the [transverse profile](#transverse-i
 3. M. Langbecker, R. Wirtz, F. Knoch, M. Noaman, T. Speck, and P. Windpassinger, New J. Phys. **20**, 083038 (2018).
 4. E. A. J. Marcatili and R. A. Schmeltzer, Bell Syst. Tech. J. **43**, 1783 (1964).
 5. B. Debord, M. Alharbi, T. Bradley, C. Fourcade-Dutin, Y. Y. Wang, L. Vincetti, F. Gérôme, and F. Benabid, Opt. Express **21**, 28597 (2013).
+6. S. Okaba, T. Takano, F. Benabid, T. Bradley, L. Vincetti, Z. Maizelis, V. Yampol'skii, F. Nori, and H. Katori, Nat. Commun. **5**, 4096 (2014).

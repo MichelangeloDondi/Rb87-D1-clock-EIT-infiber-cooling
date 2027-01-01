@@ -133,7 +133,7 @@ At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 �
 
 ![The values of second calculations against those of the study, and the model over the measured values of nine published quantities](../images/tests.png)
 
-*__Fig. 5. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for nine published quantities. The blue bars hold the range of the model where a parameter is open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
+*__Fig. 5. Two kinds of tests.__ (a) Every ⟨n⟩ of a second program against that of the study, and for the two-level atom the share of atoms that a sweep transfers. The band spans 20 percent. (b) The model over the measurement for nine published quantities. The blue bars hold the range of the model where a parameter is open, for the three-dimensional lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
 
 The second programs share only the measured constants with the study, or take one step in another way:
 
@@ -141,11 +141,11 @@ The second programs share only the measured constants with the study, or take on
 - *Product states* build the atom from its nuclear and electronic spins, without the matrix elements of the study (chapters [14](../chapters/14_polarization/VALIDATION.md#c-the-trajectories) and [34](../chapters/34_cooling_channels/VALIDATION.md#c-the-shifting-tone)).
 - The *density matrix* keeps every coherence that the pulses of [chapter 36](../chapters/36_raman_cooling/VALIDATION.md#b-one-atom-with-its-whole-density-matrix) leave out.
 - A *two-level atom* on its orbit repeats the sweeps of [chapter 45](../chapters/45_lattice_light/VALIDATION.md).
-- A master equation written *from scratch* repeats [chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results).
+- An *independent master equation* repeats [chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results).
 
-The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the range of the model holds the measurement. In a cubic lattice ⟨n⟩ of the model lies above the measured one, with overlapping errors. For one atom in a tweezer it lies below.
+The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms in a fiber and with the cooling of one ion in time. For Raman cooling in a fiber the pulses have the axial frequency. Over its values across the core the model spans the measurement. In a three-dimensional lattice ⟨n⟩ lies above the measured one, with overlapping errors. For one atom in a tweezer it lies below.
 
-Two values of ⟨n⟩ disagree. In a flat lattice in free space ⟨n⟩ of the model is <!--v:ex_flat-->4 to 7<!--/v--> times the measured one. The experiment lowered its probe at the end and gives the value of the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion had a much higher ⟨n⟩ than the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are the next step.
+Two values of ⟨n⟩ disagree. In a two-dimensional lattice in free space ⟨n⟩ of the model is <!--v:ex_flat-->4 to 7<!--/v--> times the measured one. The experiment lowered its probe at the end and gives the value of the colder part of the cloud ([chapter 37](../chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). One ion had a much higher ⟨n⟩ than the model, which contains no heating by its trap ([chapter 1](../chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)). EIT cooling inside a hollow-core fiber has no published measurement yet. The [measurements that test the model](MEASUREMENT.md) are the next step.
 
 ## Sources of the numbers
 

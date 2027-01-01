@@ -2,6 +2,31 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.3.1
+
+One factor on the page of the limitations was wrong, and sentences of several pages contradicted a value or a paper. No ⟨n⟩ of a configuration changes.
+
+**Added:**
+
+- The spectroscopy and the superradiance of strontium atoms in a lattice inside a hollow-core fiber (Okaba et al. 2014 and 2019) in the [applications](docs/APPLICATIONS.md), and the heating of these atoms by a reflection in [chapter 20](chapters/20_transport/README.md#stray-reflection-of-a-lattice-beam).
+
+**Fixed:**
+
+- [Limitations](docs/LIMITATIONS.md#independent-atoms) gave a factor of 1.4 ± 0.1 by which the collisions in a cloud of 10⁴ atoms raise ⟨n⟩ of the design to build now in unchanged light. It is 2.1 ± 0.2, in agreement with chapter 23. Every factor of Fig. 1 there now comes from 4,400 or 8,800 atoms, and the others change within their errors.
+- [Design choices](docs/DESIGN.md#cooling-scheme) listed Okaba et al. (2014) with the cooling experiments. Their paper reports spectroscopy.
+- [Design choices](docs/DESIGN.md#cooling-scheme) gave the three orders of magnitude of Wang et al. (2022) for the sensitivity of their interferometer. They belong to its interrogation time.
+- [Chapter 11](chapters/11_d2_line/README.md#the-frequencies-of-the-two-modulators) said that one synthesizer for both modulators removes its drift from the Raman detuning. The relative drift of the reference clock enters with 6.83 GHz.
+- [Chapter 36](chapters/36_raman_cooling/README.md#tests-of-the-model) said that the model lies above the measurement. The measured 0.25 lies inside the range of the model.
+- [Chapter 44](chapters/44_tripods/README.md#two-distances-from-the-axis) said that a second control has no effect on the D2 line. The search leaves it off there.
+- Chapters 17, 34, 38 and 39 each had a sentence that contradicted one of their values.
+- Fig. 2a of the [first experiment](docs/FIRST_EXPERIMENT.md) drew the two lowest bars slightly too long.
+
+**Changed:**
+
+- On the first page Fig. 1 holds the spectrum and the cooling of the design to build now, and Fig. 4 the five configurations for the laser at 780 nm. The comparison with Raman pulses names the pair of sublevels of each value, and the simulated run its conditions.
+- [Results](docs/RESULTS.md) leaves out the configurations that one chapter alone concerns.
+- The pages say that the 32 sets of conditions are drawn from assumed ranges ([list](chapters/24_tolerances/APPENDIX.md#c-the-apparatus)).
+
 ## 3.3.0
 
 The clouds with light in the second guided mode average over independent phases of the lattice and of the cooling light. Chapter 24 gives the tolerance of the design to build now to the power of its returned beam.

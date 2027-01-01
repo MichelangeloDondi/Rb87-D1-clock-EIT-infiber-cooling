@@ -63,7 +63,7 @@ An atom cools where the narrow resonance meets its axial frequency. Away from th
 
 The second control puts its dark point near this crossing. The resonance splits there into the two branches of Eq. (44.2), which cross the axial frequency at <!--v:top_near-->5.2<!--/v--> and <!--v:top_far-->10.6<!--/v--> µm (Fig. 44.4b). Each branch cools more slowly than the single resonance does at its best place. Together they reach more of the orbits, which lowers ⟨n⟩ of the cloud. A second probe opens a second channel with another pair of sublevels and gives nearly the same picture (Fig. 44.4c, [chapter 34](../34_cooling_channels/README.md#the-rate-across-the-core)).
 
-On the D2 line the resonance of one control stays near the axial frequency from the axis to 14 µm, because the next hyperfine level shifts the pair. A second branch has no effect there.
+On the D2 line the resonance of one control stays near the axial frequency from the axis to 14 µm, because the next hyperfine level shifts the pair. In the mean over the atoms the rate is <!--v:reach_d2-->67<!--/v--> percent of the highest one for any axial frequency, compared with <!--v:reach_d1-->17<!--/v--> percent on the D1 line. The search leaves the second control off there.
 
 ## Additional tone
 

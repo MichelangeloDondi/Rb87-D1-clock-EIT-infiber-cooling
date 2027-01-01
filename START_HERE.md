@@ -62,7 +62,7 @@ Each chapter is one page, its `README.md`. It opens with the result. The level s
 A change goes where it belongs, never into the results or into generated text. The modeling choices are in [`config.py`](config.py), the physics and the methods in [`core/`](core/README.md) and the stages of a chapter in its `run.py`. After a change:
 
 1. Run the unit tests concerned, for example `.venv/bin/python core/test_d1.py`.
-2. Recompute the affected chapters in the order of their numbers, each with `run.py` and then `plots.py`. A change to a chapter leaves those out of date that read it, directly or through others (Fig. 2b). The theory reads chapters 6 and 7.
+2. Recompute the affected chapters in the order of their numbers, each with `run.py` and then `plots.py`. A change to a chapter leaves those out of date that read it, directly or through others (Fig. 2b). Where an open circle marks a later chapter, run the earlier one once more after it. The theory reads chapters 6 and 7.
 3. Run `run_checks.py`.
 
 `run.py` without arguments overwrites the stored results of its chapter, which takes from 25 minutes to two days. `run.py --help` prints its stages. Run [one stage at a time](docs/REPRODUCTION.md#running-one-stage) instead, after timing one evaluation and checking the memory. Git restores the tracked files of a chapter:

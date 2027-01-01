@@ -64,7 +64,7 @@ def page_content():
     blocks["parameters"] = pages.cloud_par_table(CHAPTER)             # in the words of the split page
     s = o["settings"]
     prev = O.load(PREVIOUS, "optimum.json")
-    readme.update(B=pages.field_text(s["B_G"]), B_prev=pages.field_text(prev["settings"]["B_G"]),
+    readme.update(B=pages.field_text(s["B_G"]),
                   second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))))
     if os.path.exists(os.path.join(RESULTS, "sites.json")):
         sites = O.load(RESULTS, "sites.json")

@@ -120,7 +120,7 @@ Nearly every atom that stays trapped is in n = 0 all the same. The smaller cloud
 
 The stretched pairs take a field that repeats from run to run. In light optimized for a steady field ⟨n⟩ on the D1 line rises by half when the field deviates by <!--v:borne_85_d1s-->4<!--/v--> mG for ⁸⁵Rb and by <!--v:borne_87_d1s-->3<!--/v--> mG for ⁸⁷Rb. With a scatter by 10 mG and light optimized for it they reach <!--v:sv_85_d1s_10mG-->0.013<!--/v--> and <!--v:sv_87_d1s_10mG-->0.0074<!--/v-->. The clock pair of ⁸⁷Rb tolerates an error of a tenth of a gauss. In ⁸⁵Rb the pair that is insensitive to the field shares its atoms with three other Λ systems ([chapter 31](../31_rubidium85/README.md#the-moving-clouds)). The isotope ⁸⁵Rb therefore suits the uses that need many atoms in the ground level. These optima lie between 23 and 50 G. In a field of at most 5 G the stretched pair of ⁸⁷Rb ends on the D2 line at <!--v:weak_87_stretched_pure-->0.0083<!--/v--> in pure light and at <!--v:weak_87_stretched_10-->0.033<!--/v--> at 10 dB. The clock pair then reaches <!--v:weak_87_clock_pure-->0.013<!--/v--> and <!--v:weak_87_clock_10-->0.055<!--/v-->, and the stretched pair of ⁸⁵Rb <!--v:weak_85_stretched_pure-->0.038<!--/v--> and <!--v:weak_85_stretched_10-->0.10<!--/v-->.
 
-The collisions cause this difference. An atom with N partners in its site gains axial quanta at the rate
+The collisions cause the difference between the isotopes in dense clouds. An atom with N partners in its site gains axial quanta at the rate
 
 ```math
 \left( \frac{\mathrm{d}\langle n \rangle}{\mathrm{d}t} \right)_\mathrm{coll} = N \gamma \overline{\Delta n}, \qquad (33.4)
