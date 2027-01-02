@@ -36,6 +36,8 @@ The phase between the two modes returns after <!--v:ph_lattice-->2.0<!--/v--> mm
 
 A cloud meets only a part of the pairs, which the launch of the two colors determines. With at least <!--v:ph_least-->1<!--/v--> percent in LP₀₂ the clock pair lies within <!--v:ph_from_cn-->1<!--/v--> to <!--v:ph_to_cn-->12<!--/v--> percent of the average in 68 percent of the launches. In every launch it lies between <!--v:ph_min_cn-->0.85<!--/v--> and <!--v:ph_max_cn-->1.27<!--/v--> times the average (Fig. V24.1b). For the stretched pair these ranges are <!--v:ph_from_sn-->1<!--/v--> to <!--v:ph_to_sn-->10<!--/v--> percent and <!--v:ph_min_sn-->0.87<!--/v--> to <!--v:ph_max_sn-->1.13<!--/v--> times (Fig. V24.1c).
 
+In these clouds both cooling beams have the same phase between the two modes, as for the best launch. For the average over all launches (Fig. 24.3c) the returned light has a phase of its own, in four clouds of 440 atoms for each apparatus. The choice of the 32 apparatus gives this median an error of <!--v:launch_sets-->8<!--/v--> percent, and the atoms give <!--v:launch_atoms-->3<!--/v--> percent.
+
 ## The Raman pulses in the same apparatus
 
 [Fig. 37.1](../37_best_scheme/README.md#the-same-conditions-for-both-methods) compares EIT cooling with Raman pulses in these apparatus and under each condition alone. The pulses have the same guided modes, partners, purity and scatter of the field. The two Raman beams have crossed linear polarizations. With the share ε² of the light in the wrong one the first beam has the polarization

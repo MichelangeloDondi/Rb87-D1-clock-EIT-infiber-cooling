@@ -10,7 +10,7 @@ I designed a scheme that cools the axial motion by electromagnetically induced t
 
 The design to build now takes the light of one laser at 780 nm. In ideal conditions the atoms reach a calculated ⟨n⟩ = <!--v:fair_ideal_cn-->0.016<!--/v--> within 10 ms. Ideal conditions mean purely polarized light in one guided mode, of which half returns, in a steady field with one atom in each site.
 
-Seven properties of the apparatus are not known yet. For the cooling light they are the returned fraction, the purity and the share in the second guided mode LP₀₂. The others are the power and the mode radius of the lattice, and the temperature and the number of the atoms. The study draws 32 sets of them from [assumed ranges](chapters/24_tolerances/APPENDIX.md#c-the-apparatus) and optimizes the light for each set. When both cooling beams have the same profile in the fiber, ⟨n⟩ lies between <!--v:fair_from_cn-->0.042<!--/v--> and <!--v:fair_to_cn-->0.099<!--/v--> in 68 percent of the sets.
+Seven properties of the light, the lattice and the atoms are not known yet. The study draws 32 sets of them from [assumed ranges](chapters/24_tolerances/APPENDIX.md#c-the-apparatus) and optimizes the light for each set. At the most favorable launch of the two cooling beams into the fiber ⟨n⟩ lies between <!--v:fair_from_cn-->0.042<!--/v--> and <!--v:fair_to_cn-->0.099<!--/v--> in 68 percent of the sets. Averaged over all launches it lies between <!--v:fair_launch_from-->0.069<!--/v--> and <!--v:fair_launch_to-->0.15<!--/v-->. With an iris in front of each launch lens the calculated range is <!--v:launch_sets_from-->0.038<!--/v--> to <!--v:launch_sets_to-->0.067<!--/v--> ([chapter 47](chapters/47_launch/README.md#statistics-over-the-likely-conditions)).
 
 I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms into a hollow-core fiber. We have trapped atoms above the fiber tip and are testing transport into the core.
 
@@ -31,7 +31,7 @@ The light at 780 nm comes from the all-fiber laser system that I co-developed ([
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
-*__Fig. 2. Generation of the cooling light and loading of the atoms.__ (a) The optics I designed for the D2 line. The width of each line follows the logarithm of its power, for 70 percent coupled at each entry into the hollow core and 85 percent diffracted at each pass of the AOM ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
+*__Fig. 2. Generation of the cooling light and loading of the atoms.__ (a) The optics I designed for the D2 line. The width of each line follows the logarithm of its power, for 70 percent coupled at each entry into the hollow core and 85 percent diffracted at each pass of the AOM ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). (c) The computed spectrum of the light at the atoms for a resolution of 20 MHz and an assumed noise floor of 10⁻⁴, with the further lines of the two drives in gray. (d) The end face of the fiber, 316 µm wide with a hollow core of 49 µm.*
 
 <img src="images/apparatus/atoms_in_lattice_40ms.png" alt="⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip" width="480">
 
@@ -49,7 +49,7 @@ This light lies close to the level F′ = 3. The light shifts through this level
 
 ![The mean axial occupation of the configurations on the D2 line with one EOM, with two and with AOMs alone, and what each configuration takes](images/configurations.png)
 
-*__Fig. 4. Configurations of EIT cooling with the laser at 780 nm.__ Each row has its pair of ground sublevels |F,m_F⟩, and every setting is optimized for each case. (a) The calculated ⟨n⟩ of the moving cloud with one atom in a site. The open symbols are clouds that start in every axial level. The bars hold 68 percent of the 32 sets of conditions and their median, in a field that repeats (upper bar) or varies by 10 mG from run to run (lower bar). The bar of ⁸⁵Rb holds for the varying field. The dashed line is the 0.25 that [Leong et al. (2020)](https://doi.org/10.1038/s41467-020-19030-2) measured after Raman sideband cooling of ⁸⁵Rb in a hollow-core fiber. (b) Devices and field of each configuration, with the EOM of the measurement included. An error of the field as large as the value under "held to" raises ⟨n⟩ by half.*
+*__Fig. 4. Configurations of EIT cooling with the laser at 780 nm.__ Each row has its pair of ground sublevels |F,m_F⟩, and every setting is optimized for each case. (a) The calculated ⟨n⟩ of the moving cloud with one atom in a site. The open symbols are clouds that start in every axial level. The bars hold 68 percent of the 32 sets of conditions and their median for the most favorable launch, in a field that repeats (upper bar) or varies by 10 mG from run to run (lower bar). The bar of ⁸⁵Rb holds for the varying field. The dashed line is the 0.25 that [Leong et al. (2020)](https://doi.org/10.1038/s41467-020-19030-2) measured after Raman sideband cooling of ⁸⁵Rb in a hollow-core fiber. (b) Devices and field of each configuration, with the EOM of the measurement included. An error of the field as large as the value under "held to" raises ⟨n⟩ by half.*
 
 The stretched pair |1,+1⟩, |2,+1⟩ reaches a lower ⟨n⟩ with the same laser and EOM, in a field of 50 G that has to repeat within about 8 mG. [The results](docs/RESULTS.md) give the values of every configuration, also for the D1 line and for cesium.
 
@@ -73,7 +73,7 @@ Light left at the settings of the ideal conditions, with an rms error of 10 perc
 
 *__Fig. 6. Comparison of the model with second programs and published experiments.__ (a) Every ⟨n⟩ that a second program computed against that of the study, and for the two-level atom the share of the atoms that a sweep transfers. The band is 20 percent wide on each side. The values of the wave functions come from 150 or 300 atoms for each set of settings, and a few hot atoms cause their scatter. (b) The model over the measurement for nine published quantities. The blue bars hold the range of the model where a parameter is open, for the three-dimensional lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
 
-A second program holds the whole motion of an atom as a wave function in three dimensions. Over the <!--v:wave_all-->6,150<!--/v--> atoms of <!--v:wave_cases-->39<!--/v--> sets of settings it gives <!--v:wave_ratio-->0.99 ± 0.05<!--/v--> times the ⟨n⟩ of the classical orbits that the study takes ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)). Two published values of ⟨n⟩ after EIT cooling lie outside a factor of two (Fig. 6b). For atoms in a two-dimensional lattice in free space the model gives <!--v:ex_flat-->4 to 7<!--/v--> times the measured value, and for one trapped ion less than a fifth of it. [Testing the simulation](docs/TESTING.md#second-programs-and-published-experiments) gives the possible causes.
+A second program holds the whole motion of an atom as a wave function in three dimensions. Over the <!--v:wave_all-->6,150<!--/v--> atoms of <!--v:wave_cases-->39<!--/v--> sets of settings it gives <!--v:wave_ratio-->0.99 ± 0.05<!--/v--> times the ⟨n⟩ of the classical orbits that the study takes ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)). Two published values of ⟨n⟩ after EIT cooling disagree with the model (Fig. 6b). For atoms in a two-dimensional lattice in free space the model gives <!--v:ex_flat-->1.9 to 2.7<!--/v--> times the measured value, and for one trapped ion less than a fifth of it. [Testing the simulation](docs/TESTING.md#second-programs-and-published-experiments) gives the tests of possible causes.
 
 After [the installation](START_HERE.md#running-the-checks) one command cools a cloud under conditions of your choice within a minute or two:
 
@@ -117,7 +117,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.3.1 (2027), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 3.3.2 (2027), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

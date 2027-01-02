@@ -25,20 +25,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
-from core import constants as C, curves, figures, optimize as O, overview, pages, raman_cooling as RC, style, trap          # noqa: E402
+from core import constants as C, curves, figures, lattice_eit as LE, optimize as O, overview, pages, raman_cooling as RC, style, trap          # noqa: E402
 
 CHAPTER, ROOT = 37, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
 minus = lambda text: text.replace("-", "−")
-FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own", "vapor", "tweezer")
+FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own", "vapor", "tweezer", "released", "stray")
 OTHERS = {"free": ("32_free_tones", "clouds.json"), "channels": ("34_cooling_channels", "clouds.json"), "channel_conditions": ("34_cooling_channels", "conditions.json"), "pulses": ("36_raman_cooling", "pairs.json"),
           "published": ("36_raman_cooling", "published.json"), "levels": ("32_free_tones", "levels.json")}
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
 WINE, INDIGO = "#882255", "#332288"
-LOOK = {"end": dict(color=WINE, marker="o"), "m = 0": dict(color=INDIGO, marker="^"), "D2 clock": dict(color=style.COLOR["D2 line"], marker="s"), "D2 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="D")}
+LOOK = {"end": dict(color=WINE, marker="^"), "m = 0": dict(color=INDIGO, marker="v"), "D2 clock": dict(color=style.OKABE_ITO["blue"], marker="s"), "D2 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="o")}
 SAID = {"end": "pulses on |1,−1⟩", "m = 0": "pulses on |1,0⟩", "D2 clock": "EIT, clock pair", "D2 stretched": "EIT, stretched pair"}
-ONE_LASER = dict(color=style.OKABE_ITO["vermilion"], marker="D", mfc="white", ls=(0, (2.2, 1.2)))          # the stretched pair in the light of one laser with an EOM, which in impure light ends below that of four free tones
+ONE_LASER = dict(color=style.OKABE_ITO["vermilion"], marker="o", mfc="white", ls=(0, (2.2, 1.2)))          # the stretched pair in the light of one laser with an EOM, which in impure light ends below that of four free tones
 FAMILIES = (("Raman pulses", ("end", "m = 0")), ("EIT cooling", ("D2 clock", "D2 stretched")))
 STEADY = ("m = 0", "D2 clock")                                     # the schemes that a scatter of 100 mG leaves as they are
 
@@ -281,8 +281,8 @@ def after_figure(d):
 
 
 LABORATORY = {"end": ("end", SAID["end"], LOOK["end"]), "m = 0": ("zero", SAID["m = 0"], LOOK["m = 0"]), "D2 stretched": ("stretched", SAID["D2 stretched"], LOOK["D2 stretched"]),
-              "D2 clock 2": ("clock", "EIT, clock pair, F′ = 2", LOOK["D2 clock"]), "D2 clock 1": ("other", "EIT, clock pair, F′ = 1", dict(LOOK["D2 clock"], marker="v")),
-              "toned": ("toned", "EIT on D1, shifting tone", dict(color=style.OKABE_ITO["bluish_green"], marker="P")), "circled": ("circled", "EIT on D1, circular lattice", dict(color=style.OKABE_ITO["blue"], marker="^"))}          # the tag of its values, label and look of a row
+              "D2 clock 2": ("clock", "EIT, clock pair, F′ = 2", LOOK["D2 clock"]), "D2 clock 1": ("other", "EIT, clock pair, F′ = 1", dict(LOOK["D2 clock"], mfc="white")),
+              "toned": ("toned", "EIT on D1, shifting tone", dict(color=style.OKABE_ITO["bluish_green"], marker="P")), "circled": ("circled", "EIT on D1, circular lattice", dict(color=style.OKABE_ITO["reddish_purple"], marker="X"))}          # the tag of its values, label and look of a row
 
 
 def laboratories_of(d):
@@ -391,7 +391,7 @@ def of_the_model(d):
 CASES = (("ideal", "ideal"), ("20 dB", "20 dB"), ("10 dB", "10 dB"), ("LP02 1 percent", "1 percent in LP₀₂"), ("1e4 atoms", "10⁴ atoms"), ("1e5 atoms", "10⁵ atoms"), ("10 mG", "field ±10 mG"), ("all", "all of them"), ("sets", "32 sets"))
 SOURCES = (("⁸⁷Rb, the 780 nm laser with AOMs", ("87 D2 clock, AOMs", "87 D2 stretched, AOMs"), ("87 m = 0, near", "87 end, near")), ("⁸⁵Rb, the 780 nm laser with AOMs", ("85 D2 stretched, AOMs",), ("85 end, near",)),
            ("⁸⁷Rb, one EOM or a further laser", (overview.NOW_HIGH, "87 D2 stretched, EOM"), ("87 m = 0, far", "87 end, far")))
-PAIR = {"clock": ("o", "EIT, clock pair"), "stretched": ("D", "EIT, stretched pair"), "m = 0": ("s", "pulses on |1,0⟩"), "end": ("^", "pulses on |F,−F⟩")}
+PAIR = {"clock": ("s", "EIT, clock pair", style.OKABE_ITO["blue"]), "stretched": ("o", "EIT, stretched pair", style.OKABE_ITO["vermilion"]), "m = 0": ("v", "pulses on |1,0⟩", WINE), "end": ("^", "pulses on |F,−F⟩", WINE)}
 pair_of = lambda name: next(k for k in PAIR if k in name)
 
 
@@ -402,7 +402,7 @@ def lowest(q, names, case):
 
 def against_figure(d):
     """the lowest configuration of EIT cooling and of the pulses in the same conditions, one flaw of the apparatus at a time, all of them together and the median over 32 apparatus, for three sources of light"""
-    q, colors = d["methods"], (style.OKABE_ITO["blue"], WINE)
+    q = d["methods"]
     fig, axes = style.figure("two", 7.8, ncols=3, sharey=True)
     fig.subplots_adjust(left=0.125, right=0.99, bottom=0.205, top=0.925, wspace=0.06)
     for ax, letter, (title, *methods) in zip(axes, "abc", SOURCES):
@@ -410,11 +410,11 @@ def against_figure(d):
             best = [lowest(q, names, case) for names in methods]
             if None in best:
                 continue
-            a, b = (q[n][case][0] for n in best)
+            (a, b), colors = (q[n][case][0] for n in best), [PAIR[pair_of(n)][2] for n in best]
             ax.plot([a, b], [i, i], color=colors[0] if a < b else colors[1], lw=1.0, alpha=0.5, zorder=1)
             for n in methods[0]:                                  # the clock pair, which tolerates an error of the field of a few tenths of a gauss, where it is not the lowest
                 if "clock" in n and n != best[0] and case in q[n]:
-                    ax.plot([q[n][case][0]], [i + 0.15 * (case == "sets")], ls="none", marker="o", ms=4.6, mfc="white", color=colors[0], mew=1.0, zorder=2)
+                    ax.plot([q[n][case][0]], [i + 0.15 * (case == "sets")], ls="none", marker=PAIR["clock"][0], ms=4.4, mfc="white", color=PAIR["clock"][2], mew=1.0, zorder=2)
             close = abs(np.log(a / b)) < 0.2                       # two markers that would cover each other stand one above the other
             for n, color, dy in zip(best, colors, (0.15, -0.15)):
                 v, e = q[n][case]
@@ -427,7 +427,7 @@ def against_figure(d):
         style.panel(ax, letter, x=0.075, y=1.02)
     for i, (_, said) in enumerate(CASES):
         axes[0].text(-0.03, i, said, transform=axes[0].get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
-    handles = [style.plt.Line2D([], [], ls="none", marker=m, ms=5, color=colors[0] if said.startswith("EIT") else colors[1], mfc="white" if m == "o" else None, label=said) for m, said in PAIR.values()]
+    handles = [style.plt.Line2D([], [], ls="none", marker=m, ms=5, color=color, mfc="white" if said == PAIR["clock"][1] else None, label=said) for m, said, color in PAIR.values()]
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6)
     figures.save(fig, IMAGES, "fig1_against", [os.path.join(ROOT, "24_tolerances", "results", f) for f in ("single.json", "optimized.json", "pulses.json")])
 
@@ -440,10 +440,11 @@ def in_the_tweezer(q, angle):
 
 
 def experiments_figure(d):
-    """the model of EIT cooling with the light of two published experiments: (a) <n> against the time for the lattice of three dimensions and (b) the share of the sites whose atoms end below <n>, for both"""
+    """the model of EIT cooling with the light of two published experiments: (a) <n> against the time for the lattice of three dimensions, (b) the share of the sites whose atoms end below <n>, for both, and (c) the momenta of the
+    atoms of the plane lattice after its slow release, with the two Gaussians of a fit and the colder part that the paper states"""
     q = d["experiments"]
-    fig, (ax, bx) = style.figure("two", 6.3, ncols=2)
-    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.165, top=0.85, wspace=0.24)
+    fig, (ax, bx, cx) = style.figure("two", 6.3, ncols=3)
+    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.165, top=0.80, wspace=0.34)
     six = q["cases"]["six"]
     best = min(six["rows"], key=lambda r: r["n"][2])["rabi_MHz"]
     colors = (style.OKABE_ITO["sky_blue"], style.OKABE_ITO["blue"], style.OKABE_ITO["bluish_green"], style.OKABE_ITO["vermilion"])
@@ -455,20 +456,37 @@ def experiments_figure(d):
     ax.set(yscale="log", ylim=(0.08, 3), xlim=(0, 5.4), xlabel="cooling time (ms)", ylabel="⟨n⟩")
     ax.set_yticks(decimals, ["%g" % v for v in decimals])
     ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=0.9, handletextpad=0.5)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=0.9, handletextpad=0.5)
     for kind, color, ls, said in (("six", style.OKABE_ITO["blue"], "-", "three dimensions, 2 ms"), ("plane", style.OKABE_ITO["orange"], style.DASHED, "plane, 3.5 ms")):
         c = q["cases"][kind]
         s = np.sort(min(c["rows"], key=lambda r: r["n"][2])["sites"])
         bx.step(np.maximum(s, 0.011), 100 * (np.arange(len(s)) + 1) / len(s), where="post", color=color, ls=ls, lw=style.DATA_PT, label=said)
-        m, e = c["measured"]
-        bx.axvspan(m - e, m + e, color=color, alpha=0.18, lw=0)
-        bx.axvline(m, color=color, lw=0.9)
+        if kind == "six":                                          # the paper on the plane lattice states the colder part of the velocities alone (c)
+            m, e = c["measured"]
+            bx.axvspan(m - e, m + e, color=color, alpha=0.18, lw=0)
+            bx.axvline(m, color=color, lw=0.9)
     bx.set(xscale="log", xlim=(0.01, 5), ylim=(0, 100), xlabel="⟨n⟩ of a site", ylabel="sites below ⟨n⟩ (percent)")
     bx.set_xticks((0.01, 0.1, 1), ["0.01", "0.1", "1"])
-    bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
-    for a, letter in ((ax, "a"), (bx, "b")):
-        style.panel(a, letter, x=-0.05, y=1.09)
-    figures.save(fig, IMAGES, "figv2_experiments", path("experiments"))
+    bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
+    r = best_release(d)
+    edge, colder, P = 0.75, r["colder"], np.array(r["levels"])          # the edge of the first Brillouin zone is Q / 2 = 3 k / 4, along the line of the measurement
+    x = np.linspace(-4.5, 4.5, 1801)
+    f = np.append(P, 0.0)[np.minimum((np.abs(x) / edge).astype(int), len(P))] / (2 * edge)
+    gauss = lambda s, a: a * np.exp(-0.5 * (x / s) ** 2) / (np.sqrt(2 * np.pi) * s)
+    cx.fill_between(x, f, color=style.LIGHT, lw=0, label="model, all atoms")
+    cx.plot(x, gauss(edge * colder["narrow"], colder["share"]) + gauss(edge * colder["wide"], 1 - colder["share"]), color=style.INK, lw=style.DATA_PT, label="fit of two Gaussians")
+    cx.plot(x, gauss(edge * colder["narrow"], colder["share"]), color=style.OKABE_ITO["blue"], lw=style.DATA_PT, ls=style.DASHED, label="its colder part")
+    cx.plot(x, gauss(np.sqrt(d["released"]["measured_nK"][0] / d["released"]["recoil_nK"]), colder["share"]), color=style.OKABE_ITO["vermilion"], lw=style.DATA_PT, ls=style.DOTTED, label="measured colder part")
+    cx.set(xlim=(-3.2, 3.2), ylim=(0, None), xlabel="momentum (ħk)", ylabel="density of the atoms (1/ħk)")
+    cx.legend(loc="lower right", bbox_to_anchor=(1.02, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=0.7, handlelength=1.3, handletextpad=0.35, borderaxespad=0.2)
+    for a, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
+        style.panel(a, letter, x=-0.06, y=1.20)
+    figures.save(fig, IMAGES, "figv2_experiments", path("experiments", "released"))
+
+
+def best_release(d):
+    """the row of results/released.json in the residual field with the probe held, at the Rabi frequency at which all its atoms have the lowest <n>"""
+    return min((r for r in d["released"]["rows"] if (r["field_mG"], r["lowered"]) == (10.0, 1.0)), key=lambda r: r["n"])
 
 
 def tweezer_figure(d):
@@ -653,6 +671,15 @@ def page_values(d):
             v.update({"try_%s" % kind: "%.2f ± %.2f" % (best["n"][2], best["sem"][2]), "try_%s_later" % kind: "%.2f ± %.2f" % (best["n"][3], best["sem"][3]), "try_%s_MHz" % kind: "%.0f" % best["rabi_MHz"],
                       "try_%s_low" % kind: two(np.quantile(best["sites"], 0.1)), "try_%s_high" % kind: two(np.quantile(best["sites"], 0.9)), "try_%s_cold" % kind: two(np.mean(best["sites"][:len(best["sites"]) // 2]))})
         v["try_sites"], v["try_runs"] = "%d" % d["experiments"]["sites"], "%d" % d["experiments"]["runs"]
+    if "stray" in d:                                               # the lattice of three dimensions in a field of 10 mG, at the Rabi frequency with the lowest <n>
+        r = min(d["stray"]["rows"], key=lambda r: r["n"])
+        v.update(stray_n="%.2f ± %.2f" % (r["n"], r["sem"]), stray_read="%.2f ± %.2f" % (r["read"], r["read_sem"]))
+    if "released" in d:                                            # the plane lattice as its paper reads it: <n>, the share and the temperature of the colder part over the Rabi frequencies, with the probe held and lowered
+        q, span = d["released"]["rows"], lambda values, digits: "%.*f to %.*f" % (digits, min(values), digits, max(values))
+        of = lambda field, lowered: [r["colder"] for r in q if (r["field_mG"], r["lowered"]) == (field, lowered)]
+        held, low, calm, best = of(10.0, 1.0), of(10.0, 0.05), of(0.1, 1.0), best_release(d)
+        v.update(rel_all="%.2f ± %.2f" % (best["n"], best["sem"]), rel_MHz="%.0f" % best["rabi_MHz"], rel_n=span([r["n"] for r in held], 2), rel_lowered=span([r["n"] for r in low], 2), rel_calm=span([r["n"] for r in calm], 2), rel_share=span([100 * r["share"] for r in held], 0), rel_nK=span([10 * round(r["T_nK"] / 10) for r in held], 0), rel_sem="%.2f" % max(r["sem"] for r in held + low + calm),
+                 rel_blur="%.0f" % max(100 * abs(LE.released(np.array(r["levels"]), blur)["n"] / r["colder"]["n"] - 1) for r in q if (r["field_mG"], r["lowered"]) == (10.0, 1.0) for blur in (0.5, 1.0)))
     if "tweezer" in d:                                             # the atom in the tweezer: <n> for two angles of the probe, the photons from F' = 3 and the same atom without this level
         rows = {(r["angle_deg"], len(r["levels"])): r for r in d["tweezer"]["rows"]}
         for angle in (45.0, 20.0):
@@ -694,7 +721,7 @@ def page_content():
 
 
 FIGURES = {"methods": (methods_figure, ("map", "light", "pulses")), "schemes": (schemes_figure, ("free", "pulses")), "time": (time_figure, ("map", "light")), "after": (after_figure, ("after", "light")), "errors": (errors_figure, ("errors",)),
-           "shared": (shared_figure, ("shared", "together")), "against": (against_figure, ("methods",)), "experiments": (experiments_figure, ("experiments",)), "tweezer": (tweezer_figure, ("tweezer",)),
+           "shared": (shared_figure, ("shared", "together")), "against": (against_figure, ("methods",)), "experiments": (experiments_figure, ("experiments", "released")), "tweezer": (tweezer_figure, ("tweezer",)),
            "crossed": (crossed_figure, ("crossed",))}
 
 if __name__ == "__main__":

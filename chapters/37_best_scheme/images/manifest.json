@@ -42,7 +42,8 @@
   "../results/crossed.json": "c9eb8521b10b49f6fce3c1df0fea7e923bc50f65b77d02e9f097090fbcd8fd33"
  },
  "figv2_experiments": {
-  "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2"
+  "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
+  "../results/released.json": "79bc9c37dbb1bd6da59fc4abe0cc8701629792b95f3d619eee822aeb8df139ef"
  },
  "figv3_tweezer": {
   "../results/tweezer.json": "79223261cbca8a4cc3e0bcc23c9ef32a1f28bc890f9e177b7b462f7580bcc52d"

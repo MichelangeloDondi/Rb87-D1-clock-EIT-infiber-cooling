@@ -5,7 +5,7 @@ in the lattice site. The cases:
     chapter1(settings)   the stationary state of chapter 1 at its optimum
     chapter6(tones, ..)  the stationary state of chapter 6 for its four tones
     morigi()             the simulation with which G. Morigi, J. Eschner and C. H. Keitel proposed EIT cooling, Phys. Rev. Lett. 85, 4458 (2000), Fig. 3
-    calcium(mode, pi)    the first demonstration, on one 40Ca+ ion: C. F. Roos et al., Phys. Rev. Lett. 85, 5547 (2000), and F. Schmidt-Kaler et al.,
+    calcium(mode, pi, ..) the first demonstration, on one 40Ca+ ion: C. F. Roos et al., Phys. Rev. Lett. 85, 5547 (2000), and F. Schmidt-Kaler et al.,
                          Appl. Phys. B 73, 807 (2001), whose numbers are used here
 
 Frequencies are angular. slowest() returns the stationary state and the rate of the slowest decay to it, from the eigenvalues of the generator next to zero."""
@@ -86,9 +86,10 @@ def morigi(N=16):
 CALCIUM = {"y": (1.62e6, 71.0, 250e-6, 0.18), "z": (3.32e6, 31.0, None, 0.10)}     # frequency (Hz), angle of the wave-vector difference (deg), measured time (s) and <n>
 
 
-def calcium(mode, pi, N=14):
+def calcium(mode, pi, N=14, power=1.0, strong_minus=0.0):
     """the slowest cooling time (s) and the stationary <n> of one 40Ca+ ion in the mode, with the share pi of the power of the weak beam in pi light and the rest in
-    equal parts in sigma+ and sigma- light. Both beams lie 75 MHz above S1/2 -> P1/2 of linewidth 20 MHz, in a field of 4.4 G, with the wave vectors at 125 degrees.
+    equal parts in sigma+ and sigma- light. power multiplies the power of the weak beam, and strong_minus is the share of the strong beam in sigma- light, which takes the place of the sigma- light of the
+    weak one, since the two drive the same transition at two frequencies. Its recoil is taken along the difference of the two wave vectors, as the papers do not give the direction of the strong beam. Both beams lie 75 MHz above S1/2 -> P1/2 of linewidth 20 MHz, in a field of 4.4 G, with the wave vectors at 125 degrees.
     The strong sigma+ beam shifts its state by the frequency of the mode and holds 100 times the power of the weak one. The sigma+ part of the weak beam is 12 MHz from
     two-photon resonance and left out. The levels are S-1/2, S+1/2, P-1/2 and P+1/2, with the squared Clebsch-Gordan coefficients 2/3 (sigma) and 1/3 (pi)"""
     f, angle, _, _ = CALCIUM[mode]
@@ -97,13 +98,15 @@ def calcium(mode, pi, N=14):
     eta = 2 * k * np.sin(np.radians(62.5)) * np.cos(np.radians(angle)) * x0
     zeeman_P = (2 / 3) * C.physical_constants["Bohr magneton"][0] * 4.4e-4 / C.hbar          # the interval of the two sublevels of P1/2
     strong = 2 * np.sqrt(nu * (D + nu))
-    weak = strong / np.sqrt(2 / 3) / 10                                                    # its reduced Rabi frequency
+    weak = np.sqrt(power) * strong / np.sqrt(2 / 3) / 10                                   # the reduced Rabi frequency of the weak beam
     couplings = [(0, 3, strong, 0.0), (1, 3, weak * np.sqrt(pi / 3), eta)]
-    if pi < 1:
+    if strong_minus:
+        couplings.append((1, 2, strong * np.sqrt(strong_minus), eta))
+    elif pi < 1:
         couplings.append((1, 2, weak * np.sqrt((1 - pi) / 3), eta))
     decays = [(3, 0, G * 2 / 3, k * x0), (3, 1, G / 3, k * x0), (2, 1, G * 2 / 3, k * x0), (2, 0, G / 3, k * x0)]
-    rho, rate = slowest([D, D, -zeeman_P, 0.0], couplings, decays, nu, N, ISOTROPIC)
-    return dict(time_s=1 / rate, n_ss=mean(levels(rho, 4)), eta=float(eta), pi=pi)
+    rho, rate = slowest([D, D, -zeeman_P - 3 * zeeman_P * (strong_minus > 0), 0.0], couplings, decays, nu, N, ISOTROPIC)          # the strong beam lies above the weak one by the interval of the sublevels of S1/2, three times that of P1/2
+    return dict(time_s=1 / rate, n_ss=mean(levels(rho, 4)), eta=float(eta), pi=pi, **(dict(power=power, strong_minus=strong_minus) if power != 1.0 or strong_minus else {}))
 
 
 # the D1 line of 87Rb: the magnetic dipole constants (MHz) and g-factors of 5S1/2 and 5P1/2, the nuclear one and the Bohr magneton (MHz/G), as Steck lists them

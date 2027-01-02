@@ -1805,7 +1805,7 @@ def setup_figure(root):
     # samples scatter by 30 percent, one every 5 MHz, and are interpolated between
     FLOOR, windows = 1e-4, ((-1.05, 0.55), (6.15, 7.3))
     for w, (lo, hi) in enumerate(windows):
-        ax4 = fig.add_axes([(0.665, 0.838)[w], 0.56 * k, (0.162, 0.127)[w], 0.12 * k])
+        ax4 = fig.add_axes([(0.665, 0.838)[w], 0.485 * k, (0.162, 0.127)[w], 0.195 * k])
         here = [q for q in lines if lo < q[1] < hi and q[2] > 1e-6]
         grid = np.unique(np.concatenate([np.linspace(lo, hi, 1601)] + [x + hw * np.linspace(-6, 6, 241) for _, x, _ in here]))
         grid = grid[(grid >= lo) & (grid <= hi)]
@@ -1833,8 +1833,6 @@ def setup_figure(root):
             ax4.set_gid("decoration")
             ax4.spines["left"].set_visible(False)
             ax4.tick_params(axis="y", which="both", left=False, labelleft=False)
-    fig.text(0.62, 0.5 * k, "the light at the atoms, as an interferometer\nof 20 MHz resolution would show it over an\nassumed noise floor of 10⁻⁴. The further\nlines of the two drives are gray",
-             fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     # (d) the end face of the fiber under my microscope (images/apparatus/calibration.json gives its scale, from the 158 um radius of the
     # cladding, and the center of the core), with the two diameters that the manufacturer gives
     from PIL import Image
@@ -1845,7 +1843,7 @@ def setup_figure(root):
     image = np.asarray(Image.open(os.path.join(apparatus, "fiber_facet_wide.jpg")).convert("RGB"))
     pix = c["cladding_radius_px"] / cal["cladding_radius_um"]                                       # pixels per micrometer
     cx, cy = c["core_center_px"]
-    ax3 = fig.add_axes([0.62, 0.1 * k, 0.36, 0.3 * k])
+    ax3 = fig.add_axes([0.62, 0.075 * k, 0.36, 0.315 * k])
     ax3.set_anchor("C")
     ax3.set_gid("decoration")
     ax3.axis("off")
@@ -1856,8 +1854,6 @@ def setup_figure(root):
     ax3.plot([-r + 10, -r + 110], [r - 14, r - 14], color=style.INK, lw=1.8, solid_capstyle="butt")
     ax3.text(-r + 60, r - 22, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "d", x=0.0, y=1.0)
-    fig.text(0.62, 0.09 * k, "the end face of the fiber, with an outer\ndiameter of %g µm and a hollow core of %g µm" % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM),
-             fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     save(fig, os.path.join(root, "images"), "setup", [source])
 
 def modulators_figures(root):

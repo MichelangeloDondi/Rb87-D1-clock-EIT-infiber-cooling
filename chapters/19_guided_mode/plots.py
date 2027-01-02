@@ -199,7 +199,7 @@ def test_figure(d):
     figures.save(fig, IMAGES, "fig4_test", [])
 
 
-PAIRS = {"D2 clock, EOM": ("clock pair", style.OKABE_ITO["blue"], "o"), "D2 stretched, EOM": ("stretched pair", style.OKABE_ITO["vermilion"], "s")}
+PAIRS = {"D2 clock, EOM": ("clock pair", style.OKABE_ITO["blue"], "s"), "D2 stretched, EOM": ("stretched pair", style.OKABE_ITO["vermilion"], "o")}
 
 
 def launch_figure(d):

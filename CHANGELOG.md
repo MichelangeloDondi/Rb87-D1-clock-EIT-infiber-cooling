@@ -2,6 +2,39 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 3.3.2
+
+The first page gave ⟨n⟩ of the design to build now for the most favorable launch of the cooling beams into the fiber alone. It now also gives the average over all launches, and the range with an iris in front of each launch lens. No other ⟨n⟩ changes.
+
+![The distribution of the mean axial occupation over 32 sets of conditions for the best launch, averaged over all launches, behind irises and with the first mode alone](chapters/47_launch/images/fig6_sets.png)
+
+**Added:**
+
+- The clock pair with one EOM in the 32 sets of conditions, averaged over all launches of the two cooling beams ([chapter 24](chapters/24_tolerances/README.md#unmeasured-properties-of-the-apparatus)). Its median is 0.11 ± 0.01, and 68 percent of the sets lie between 0.069 and 0.15. For the most favorable launch these values are 0.062 and 0.042 to 0.099.
+- Tests of the two published experiments on EIT cooling whose ⟨n⟩ lies furthest from the model. For a two-dimensional lattice the paper gives the colder part of the velocities after a slow release, in a residual field of 10 mG. Read in this way the model gives 0.13 to 0.19, against 0.07 ± 0.04 measured ([chapter 37](chapters/37_best_scheme/VALIDATION.md#e-published-eit-cooling)). Version 3.3.1 stated 4 to 7 times the measured value, from the mean over the colder half and over all of the sites without a field. For one trapped ion neither a heating by the trap nor impure light in the strong beam explains the difference ([chapter 1](chapters/01_three_level/VALIDATION.md#independent-code-and-published-results)).
+- The three-dimensional lattice of a third experiment in a field of 10 mG. The model then gives 0.15 ± 0.02, against 0.17 ± 0.04 measured and 0.23 ± 0.03 without a field.
+- The factor of 2.1 by which the irises lower this median ([chapter 47](chapters/47_launch/README.md#statistics-over-the-likely-conditions)).
+- An estimate of the atoms lost by light-assisted collisions in [limitations](docs/LIMITATIONS.md#independent-atoms), from chapter 23.
+
+![The model of EIT cooling with the light of two published experiments, against the time, over the sites and after a slow release of the lattice](chapters/37_best_scheme/images/figv2_experiments.png)
+
+**Fixed:**
+
+- Eight stages of chapters 36 and 37 stopped with an error when they were computed anew, since [`core/keep.py`](core/keep.py) did not accept a function with bound arguments. The stored results are not affected.
+
+**Changed:**
+
+- The clock pair is a blue square and the stretched pair a vermilion circle in the figures of the first page and of the [results](docs/RESULTS.md). No marker of Figs. 4 and 5 of the first page hides another one, and Fig. 1 of [chapter 42](chapters/42_noise/README.md) gives each scheme a line of its own.
+- The caption of Fig. 4 on the first page says that the ranges hold for the most favorable launch.
+- The figures of the [limitations](docs/LIMITATIONS.md) are numbered from 1 to 10.
+
+The new values are computed anew with
+
+```bash
+(cd chapters/24_tolerances && python run.py launches)
+(cd chapters/37_best_scheme && python run.py released && python run.py stray)
+```
+
 ## 3.3.1
 
 One factor on the page of the limitations was wrong, and sentences of several pages contradicted a value or a paper. No ⟨n⟩ of a configuration changes.

@@ -41,5 +41,11 @@ measured = published.CALCIUM["y"][2]
 report("the measured cooling time of one calcium ion lies between those of a pure and an impure weak beam", ion[0]["time_s"] < measured < ion[1]["time_s"]
        and all(rel(a["time_s"], b["time_s"]) < 1e-6 for a, b in zip(ion, q["calcium"]["y"])),
        "%.0f and %.0f us against %.0f us" % (1e6 * ion[0]["time_s"], 1e6 * ion[1]["time_s"], 1e6 * measured))
+w = q["weak_beam"]
+strong = published.calcium("y", 1.0, strong_minus=w["strong_minus"])["n_ss"]
+report("sigma- light in the strong beam gives both measured <n> of the ion, and <n> then falls with the power of the weak beam, whose own sigma- part has no such effect",
+       rel(strong, w["modes"]["y"]["strong"][w["powers"].index(1.0)]) < 1e-6 and all(rel(w["modes"][m]["strong"][w["powers"].index(1.0)], published.CALCIUM[m][3]) < 0.05 and w["modes"][m]["strong"][0] > 2.5 * w["modes"][m]["strong"][-1] for m in published.CALCIUM)
+       and all(max(w["modes"][m]["plane"]) < 1.25 * min(w["modes"][m]["plane"]) for m in published.CALCIUM),
+       ", ".join("%s: %s" % (m, " ".join("%.3f" % x for x in w["modes"][m]["strong"])) for m in published.CALCIUM))
 chapter.standard(HERE, plots.MODEL, plots.page_content())
 finish()

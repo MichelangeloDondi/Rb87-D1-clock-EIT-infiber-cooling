@@ -26,7 +26,7 @@ The temperature of the cloud after its transport is not measured. [Chapter 18](.
 
 ![The mean occupation of five clouds from three initial temperatures, and the atoms of the core that end in the axial ground level](../chapters/18_initial_temperature/images/fig1_starts.png)
 
-*__[Chapter 18](../chapters/18_initial_temperature/README.md), Fig. 18.1. Five clouds from three initial temperatures.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms of the core that end trapped in the axial ground level.*
+*__Fig. 2. Five clouds from three initial temperatures__ ([chapter 18](../chapters/18_initial_temperature/README.md)). (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms of the core that end trapped in the axial ground level.*
 
 In light optimized for this start the atoms that stay trapped reach almost the same ⟨n⟩. ⟨n⟩ of the design of chapter 13 rises from <!--v:hot_now0-->0.027<!--/v--> to <!--v:hot_now-->0.028<!--/v-->. In the unchanged light of the design to build now a few atoms keep a high axial energy, which raises its ⟨n⟩ as in Fig. 1. Of its trapped atoms <!--v:cc_ground_hot_now-->98.6<!--/v--> percent still end in the axial ground level, compared with <!--v:cc_ground_now-->98.7<!--/v--> percent from 200/30 µK. The main change is the number of atoms. At 400/60 µK <!--v:hot_ground-->27<!--/v--> percent of the atoms in the core end trapped in the axial ground level, compared with <!--v:hot_ground0-->49<!--/v--> percent at 200/30 µK. Fewer of them start below the depth of the trap.
 
@@ -34,7 +34,7 @@ In light optimized for this start the atoms that stay trapped reach almost the s
 
 ![The mean axial occupation of the configurations with 16 axial levels and with the atoms of the highest levels, also in light searched with them](../chapters/14_polarization/images/figV5_hot.png)
 
-*__Fig. 2. Atoms of the highest axial levels.__ Simulated ⟨n⟩ in pure light of clouds whose sites keep 16 axial levels (filled), and with the atoms of the levels 16 to 23 (open), also in light searched with them (diamonds). At 25 G this search gave no lower ⟨n⟩ ([chapter 14](../chapters/14_polarization/VALIDATION.md#f-the-axial-levels)).*
+*__Fig. 3. Atoms of the highest axial levels.__ Simulated ⟨n⟩ in pure light of clouds whose sites keep 16 axial levels (filled), and with the atoms of the levels 16 to 23 (open), also in light searched with them (diamonds). At 25 G this search gave no lower ⟨n⟩ ([chapter 14](../chapters/14_polarization/VALIDATION.md#f-the-axial-levels)).*
 
 The clouds of the later chapters keep the lowest 16 axial levels, in which 99 percent of the atoms start. The atoms of the higher levels lie far from the axis, where the light of EIT cooling is weak. They would raise ⟨n⟩ of the clock pair with one EOM to <!--v:hot_clock_all-->0.0173 ± 0.0004<!--/v-->, and that of the stretched pair of the D1 line from <!--v:hot_d1s_from-->0.0064<!--/v--> to <!--v:hot_d1s_all-->0.015<!--/v-->, or to <!--v:hot_d1s_light-->0.010<!--/v--> in light searched for them ([chapter 14](../chapters/14_polarization/VALIDATION.md#f-the-axial-levels)).
 
@@ -56,7 +56,7 @@ Chapters 1 to 13 take each cooling beam as purely σ⁺ or σ⁻ about the field
 
 ![The mean axial occupation of the clock pair and of the stretched pair on both lines and with each light against the extinction ratio, with every setting optimized at each ratio](../chapters/14_polarization/images/fig6_alike.png)
 
-*__[Chapter 14](../chapters/14_polarization/README.md#optimized-light-at-each-purity), Fig. 14.6. Light optimized for each purity.__ ⟨n⟩ between 7 and 10 ms of (a) the clock pair and (b) the stretched pair, on the D2 line (brown) and on the D1 line (black).*
+*__Fig. 4. Light optimized for each purity__ ([chapter 14](../chapters/14_polarization/README.md#optimized-light-at-each-purity)). ⟨n⟩ between 7 and 10 ms of (a) the clock pair and (b) the stretched pair, on the D2 line (brown) and on the D1 line (black).*
 
 At an extinction ratio of 20 dB in every tone ⟨n⟩ of the design to build now rises by a factor of <!--v:cc_dB20_now-->1.63 ± 0.05<!--/v--> with the light held. With the light optimized for this purity it reaches <!--v:fair_dB20_cn-->0.023<!--/v-->, and in [a field of 25 G](../chapters/14_polarization/README.md#impure-light-in-a-stronger-field) <!--v:fair_dB20_ch-->0.015<!--/v-->. At 10 dB the factor is <!--v:cc_dB10_now-->10.1 ± 0.3<!--/v-->, and the optimized light gives <!--v:fair_dB10_cn-->0.053<!--/v--> and <!--v:fair_dB10_ch-->0.028<!--/v-->. These values hold for polarization ellipses of the two beams in the same direction, the least favorable case. Without a pump and near zero field ⟨n⟩ of the cloud on the D1 line rises by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> at 20 dB. The opposite component of the probe forms a further Λ system with the control, whose narrow resonance empties |1,−1⟩. In the stretched pair of the D2 line the opposite component of the control makes |1,0⟩ dark ([chapter 27](../chapters/27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair)). The purity inside the fiber is not measured, and its birefringence may change the polarization along the way ([measurements](MEASUREMENT.md#polarization-purity)).
 
@@ -66,7 +66,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ![The mean axial occupation of four clouds against the share of the light in the second guided mode, in the lattice, in the cooling light and in both](../chapters/19_guided_mode/images/fig2_shares.png)
 
-*__Fig. 3. Light in the second guided mode.__ Simulated ⟨n⟩ between 7 and 10 ms against the share of the power in LP₀₂, (a) in the lattice beams, (b) in the cooling light and (c) in both. Every setting is that of one mode ([chapter 19](../chapters/19_guided_mode/README.md)).*
+*__Fig. 5. Light in the second guided mode.__ Simulated ⟨n⟩ between 7 and 10 ms against the share of the power in LP₀₂, (a) in the lattice beams, (b) in the cooling light and (c) in both. Every setting is that of one mode ([chapter 19](../chapters/19_guided_mode/README.md)).*
 
 Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. Light in the LP₀₂ mode changes this profile along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by a factor of <!--v:cc_lp_now-->1.5 ± 0.1<!--/v--> with the light held, and light optimized for it gives no lower ⟨n⟩ ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. By [the launch of the two cooling beams](../chapters/19_guided_mode/README.md#the-launch-of-the-two-cooling-beams) this share gives the clock pair with one EOM an ⟨n⟩ between <!--v:launch_sums_cn_low-->0.023<!--/v--> and <!--v:launch_sums_cn_high-->0.088<!--/v-->. With the light optimized for the least favorable launch it reaches <!--v:lp_design_worst-->0.060<!--/v-->. The long-term design has <!--v:lp_laser-->0.032<!--/v--> at the most favorable launch and <!--v:lp_laser_worst-->0.034<!--/v--> at the least favorable one. An iris in front of each launch lens removes most of this ([chapter 47](../chapters/47_launch/README.md)). The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)).
 
@@ -74,9 +74,9 @@ Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and c
 
 ![The atoms that the model follows, across the core and for three initial temperatures](../images/atoms.png)
 
-*__Fig. 4. Atoms followed by the model.__ (a) The thermal distribution at 200/30 µK across the core. (b) The share of each group at the three initial temperatures. The numbers are in percent.*
+*__Fig. 6. Atoms followed by the model.__ (a) The thermal distribution at 200/30 µK across the core. (b) The share of each group at the three initial temperatures. The numbers are in percent.*
 
-Chapters 8 and 9 follow the bound atoms whose radial orbits stay inside a cut (Fig. 4), where the local depth is a tenth of that on the axis. The later clouds start from the same atoms. At 200/30 µK they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Another <!--v:c9_unbound-->42.5<!--/v--> percent lie above the depth of the trap. The rest are bound atoms at the edge of the core, where the cooling is weakest. With the cut at the wall the model would follow <!--v:c9_cut_kept-->57.4<!--/v--> percent, and ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->rises by 10 percent<!--/v--> ([validation](../chapters/09_radial_motion/VALIDATION.md#the-model)).
+Chapters 8 and 9 follow the bound atoms whose radial orbits stay inside a cut (Fig. 6), where the local depth is a tenth of that on the axis. The later clouds start from the same atoms. At 200/30 µK they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Another <!--v:c9_unbound-->42.5<!--/v--> percent lie above the depth of the trap. The rest are bound atoms at the edge of the core, where the cooling is weakest. With the cut at the wall the model would follow <!--v:c9_cut_kept-->57.4<!--/v--> percent, and ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->rises by 10 percent<!--/v--> ([validation](../chapters/09_radial_motion/VALIDATION.md#the-model)).
 
 Chapter 10 follows each of these atoms wherever its orbit goes. It counts an atom as lost when it reaches the wall of the core or when a recoil lifts it above the bound axial levels of its site. An atom is also lost when it enters a site that binds fewer levels than it occupies. After 10 ms <!--v:c10_lost-->2.1<!--/v--> percent of the atoms are lost. Most of them start with the highest energies. The wall takes <!--v:c10_wall-->0.66<!--/v--> percent of the atoms, mostly after the transverse recoil of their photons has raised their radial energy. In a paired run <!--v:c10_wall_with-->0.61<!--/v--> percent reach it with this recoil and <!--v:c10_wall_free-->0.010<!--/v--> percent without it. A lost atom is only counted, and ⟨n⟩ is the mean over the atoms still trapped.
 
@@ -94,7 +94,7 @@ The atoms start in thermal distributions at a default of 200 µK radially and 30
 
 ![The rates in the trap, from the axial oscillation to the heating by the photons of the lattice](../images/rates.png)
 
-*__Fig. 5. Rates in the trap.__ The motion and the cooling (circles) and the omitted processes that scatter, heat or collide (squares). The cooling rates are the inverse of the time in which ⟨n⟩ falls to 1/e of its start above its final value. A process left of the dashed line acts less than once in the 10 ms of cooling.*
+*__Fig. 7. Rates in the trap.__ The motion and the cooling (circles) and the omitted processes that scatter, heat or collide (squares). The cooling rates are the inverse of the time in which ⟨n⟩ falls to 1/e of its start above its final value. A process left of the dashed line acts less than once in the 10 ms of cooling.*
 
 ### Technical heating
 
@@ -132,23 +132,23 @@ An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in
 
 ![The weight of four approximations of the model for the three initial temperatures](../images/approximations.png)
 
-*__Fig. 6. The weight of the approximations for the three initial temperatures.__ (a) The parameter of the Lamb–Dicke expansion, which must be small for the closed forms of the theory. (b) The thermal ⟨n⟩ of the harmonic oscillator of chapter 1 and of the lattice site. (c) The thermal population of the highest bound level relative to the lowest one, and the atoms lost in 10 ms at the optimum of chapter 7. At 100/15 µK the loss is below 10⁻⁹. (d) The rms radius of the cloud against the core.*
+*__Fig. 8. The weight of the approximations for the three initial temperatures.__ (a) The parameter of the Lamb–Dicke expansion, which must be small for the closed forms of the theory. (b) The thermal ⟨n⟩ of the harmonic oscillator of chapter 1 and of the lattice site. (c) The thermal population of the highest bound level relative to the lowest one, and the atoms lost in 10 ms at the optimum of chapter 7. At 100/15 µK the loss is below 10⁻⁹. (d) The rms radius of the cloud against the core.*
 
 ### The axial motion
 
-The master equation does not expand in η, so that Fig. 6a concerns the closed forms alone. Chapter 1 keeps harmonic levels up to the trap depth. From chapter 2 on the 46 lowest bound states of the site replace them. In every chapter the thermal state is restricted to the bound levels.
+The master equation does not expand in η, so that Fig. 8a concerns the closed forms alone. Chapter 1 keeps harmonic levels up to the trap depth. From chapter 2 on the 46 lowest bound states of the site replace them. In every chapter the thermal state is restricted to the bound levels.
 
 ### The radial motion
 
 ![The mean axial occupation of the same atoms as wave functions and on classical orbits, and the ratio of the two values for every configuration](../chapters/14_polarization/images/figV3_waves.png)
 
-*__Fig. 7. Wave functions and classical orbits.__ (a) and (b) Simulated ⟨n⟩ of the same atoms from 200/30 µK in pure light, with the whole motion as a wave function in three dimensions (circles) or on classical orbits across the core (squares). (c) The ratio of the two values from 7 to 10 ms for every configuration. Thirteen further sets of settings are not drawn ([chapter 14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).*
+*__Fig. 9. Wave functions and classical orbits.__ (a) and (b) Simulated ⟨n⟩ of the same atoms from 200/30 µK in pure light, with the whole motion as a wave function in three dimensions (circles) or on classical orbits across the core (squares). (c) The ratio of the two values from 7 to 10 ms for every configuration. Thirteen further sets of settings are not drawn ([chapter 14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)).*
 
 Chapters 1 to 7 place the atoms on the fiber axis. The clouds from chapter 8 on fill the core, and from chapter 10 on each atom moves across it on a classical orbit. Clouds whose whole motion is a wave function in three dimensions reach <!--v:wave_ratio-->0.99 ± 0.05<!--/v--> times the ⟨n⟩ of the orbits, over <!--v:wave_cases-->39<!--/v--> sets of settings ([chapter 14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)). The radial motion is not cooled in any chapter.
 
 ### Independent atoms
 
-The chapters up to 22 compute one atom at a time, without collisions. Their results hold for a dilute filling of the lattice, up to about a thousand atoms in a cloud of 1.1 mm rms length. [Chapter 23](../chapters/23_density/README.md) puts several atoms in a site and follows the probe through the cloud. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average. The collisions raise ⟨n⟩ of the design to build now by a factor of <!--v:cc_partners_now-->2.1 ± 0.2<!--/v--> with the light held, and to <!--v:fair_a4_cn-->0.022<!--/v--> with the light optimized for them. The model leaves out light-assisted collisions and [the light that the atoms exchange](OPEN_QUESTIONS.md#4-light-exchanged-between-the-atoms).
+The chapters up to 22 compute one atom at a time, without collisions. Their results hold for a dilute filling of the lattice, up to about a thousand atoms in a cloud of 1.1 mm rms length. [Chapter 23](../chapters/23_density/README.md) puts several atoms in a site and follows the probe through the cloud. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average. The collisions raise ⟨n⟩ of the design to build now by a factor of <!--v:cc_partners_now-->2.1 ± 0.2<!--/v--> with the light held, and to <!--v:fair_a4_cn-->0.022<!--/v--> with the light optimized for them. The model leaves out [the light that the atoms exchange](OPEN_QUESTIONS.md#4-light-exchanged-between-the-atoms) and light-assisted collisions. By [an estimate](../chapters/23_density/VALIDATION.md#omitted-effects) they concern less than 2 percent of the atoms for each partner in 10 ms.
 
 ### Settings at other initial temperatures
 
@@ -156,11 +156,11 @@ The optimum of chapter 7 was found at 200/30 µK. There an atom on the axis that
 
 ## Sources of residual heating
 
-One atom at rest on the axis of the fiber, cooled on the D1 line near zero field, is the model system of chapters 1 to 7. Each source of its residual ⟨n⟩ can be removed alone (Fig. 8).
+One atom at rest on the axis of the fiber, cooled on the D1 line near zero field, is the model system of chapters 1 to 7. Each source of its residual ⟨n⟩ can be removed alone (Fig. 10).
 
 ![Factor of each source of residual heating on the mean axial occupation, and its remedy](../images/limits.png)
 
-*__Fig. 8. Sources of residual heating and their remedies.__ Each bar gives the factor of one source on ⟨n⟩ after 10 ms, for one atom on the axis of the fiber. The second bar compares the moving cloud of chapter 10 with this atom. The brown bar compares the D2 line with the D1 line near zero field.*
+*__Fig. 10. Sources of residual heating and their remedies.__ Each bar gives the factor of one source on ⟨n⟩ after 10 ms, for one atom on the axis of the fiber. The second bar compares the moving cloud of chapter 10 with this atom. The brown bar compares the D2 line with the D1 line near zero field.*
 
 One atom on the axis of the D1 line cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms and reaches a stationary <!--v:heat_nss-->4.5 × 10⁻³<!--/v--> ([chapter 7](../chapters/07_f1_interference/README.md)). A three-level atom at the same detuning of <!--v:heat_delta-->45.4<!--/v--> MHz has the EIT limit (Γ/4Δ)² = <!--v:heat_floor-->1.0 × 10⁻³<!--/v--> ([Sect. T.11](../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit)).
 

@@ -10,6 +10,7 @@ where w_b^2 is the share of the beam in the power of the control or of the probe
 in a random direction."""
 import numpy as np
 import scipy.linalg as sla
+from scipy.optimize import least_squares
 
 from . import constants as C, d1, structure
 
@@ -89,3 +90,58 @@ class Site:
                 out.append(float(q @ ladder / q.sum()))
                 k += 1
         return out, photons
+
+    def start(self, start_n, rng):
+        """a wave function with a level of a thermal axial state of the mean start_n and a random sublevel of F = 2"""
+        p = (start_n / (1 + start_n)) ** np.arange(self.N)
+        psi = np.zeros((self.ng + self.ne) * self.N, complex)
+        psi[rng.integers(sum(F == 1 for F, _ in self.states)) * self.N + rng.choice(self.N, p=p / p.sum())] = 1.0
+        return psi
+
+    def carry(self, psi, us, rng, threshold):
+        """the wave function psi after us microseconds in this light and the threshold of its next photon, for light that changes in steps (follow keeps the light)"""
+        ng, ne, N, t, end = self.ng, self.ne, self.N, 0, int(round(us / FINEST_US))
+        size = lambda x: float(np.real(np.vdot(x, x)))
+        while t < end:
+            step = min(DOUBLINGS, int(np.log2(end - t)))
+            while step >= 0:                                         # the longest step without a photon
+                new = self.moves[step] @ psi
+                if size(new) > threshold:
+                    break
+                step -= 1
+            if step >= 0:
+                psi, t = new, t + 2 ** step
+            else:                                                    # the photon falls into the next finest step
+                psi, t = self.moves[0] @ psi, t + 1
+                x = psi[ng * N:].reshape(ne, N)
+                parts = [A @ x @ M.T for A, M in self.jumps]
+                w = np.array([size(q.ravel()) for q in parts])
+                psi = np.zeros_like(psi)
+                psi[:ng * N] = parts[rng.choice(len(w), p=w / w.sum())].ravel()
+                psi, threshold = psi / np.sqrt(size(psi)), rng.random()
+        return psi, threshold
+
+    def levels(self, psi):
+        """the populations of the axial levels"""
+        w = np.sum(np.abs(psi.reshape(-1, self.N)) ** 2, axis=0)
+        return w / w.sum()
+
+
+def released(P, blur=0.0):
+    """what two Gaussians of one center find in the velocities of atoms with the populations P of the axial levels when the lattice is ramped down slowly. An atom of the level n then has a quasimomentum between n and
+    n + 1 times the edge of the first Brillouin zone, each value with the same probability. blur is an rms width over this edge that the size of the cloud adds, whose square the two widths leave out. Returns the share of the
+    narrower Gaussian, the two rms widths over the edge, and <n> of the thermal distribution whose rms width is the narrower one: for it the mean square is (1 + 6 n + 6 n^2) / 3"""
+    q = np.linspace(-1.5 * len(P) - 5 * blur, 1.5 * len(P) + 5 * blur, 6001)
+    f = np.where(np.abs(q) < len(P), np.append(P, 0.0)[np.minimum(np.abs(q).astype(int), len(P))] / 2, 0.0)
+    if blur:
+        k = np.arange(-int(5 * blur / (q[1] - q[0])), int(5 * blur / (q[1] - q[0])) + 1) * (q[1] - q[0])
+        g = np.exp(-0.5 * (k / blur) ** 2)
+        f = np.convolve(f, g / g.sum(), "same")
+    gauss = lambda s: np.exp(-0.5 * (q / s) ** 2) / (np.sqrt(2 * np.pi) * s)
+    wide = lambda s: float(np.hypot(s, blur))
+    fits = [least_squares(lambda x: 100 * (x[0] * gauss(x[1]) + (1 - x[0]) * gauss(x[2]) - f), [a, wide(s), wide(w)], bounds=([0, 0.2, 0.3], [1, 3, 15])) for a in (0.5, 0.8) for s in (0.6, 1.0) for w in (1.5, 3.0)]
+    share, narrow, other = min(fits, key=lambda r: r.cost).x
+    if narrow > other:
+        share, narrow, other = 1 - share, other, narrow
+    narrow, other = (float(np.sqrt(max(s ** 2 - blur ** 2, 0.0))) for s in (narrow, other))
+    return dict(share=float(share), narrow=narrow, wide=other, n=float((-3 + np.sqrt(9 + 6 * max(3 * narrow ** 2 - 1, 0.0))) / 6))

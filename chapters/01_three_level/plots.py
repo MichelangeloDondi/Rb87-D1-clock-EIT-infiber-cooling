@@ -91,13 +91,48 @@ def published_figure(q):
                              xlabel="calculated over published value", log=True, xlim=(0.015, 3.0), ticks=(0.03, 0.1, 0.3, 1), line=1.0)
 
 
+def weak_beam_figure(q):
+    """<n> of the ion against the power of its weak beam: with sigma- light in the strong beam, with a heating by the trap, with the sigma- part of the weak beam and in pure light, beside the measured value (results/published.json)"""
+    w, ion, C = q["weak_beam"], q["calcium"], published.CALCIUM
+    fig, axs = style.figure("two", 6.4, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.80, wspace=0.06)
+    x = 0.01 * np.array(w["powers"])
+    for ax, mode, letter in zip(axs, "yz", "ab"):
+        r, n = w["modes"][mode], C[mode][3]
+        heated = np.array(r["pure"]) + (n - ion[mode][0]["n_ss"]) / np.array(w["powers"])          # the cooling rate goes with the power of the weak beam
+        ax.axhspan(0.97 * n, 1.03 * n, color=style.LIGHT, lw=0, zorder=0)
+        ax.plot(x, r["strong"], color=style.OKABE_ITO["vermilion"], marker="o", ms=4, lw=style.DATA_PT, label="σ⁻ light in the strong beam")
+        ax.plot(x, heated, color=style.OKABE_ITO["bluish_green"], marker="^", ms=4, lw=style.DATA_PT, ls=style.DASHED, label="heating by the trap")
+        ax.plot(x, r["plane"], color=style.OKABE_ITO["blue"], marker="s", ms=4, lw=style.DATA_PT, label="σ⁻ part of the weak beam")
+        ax.plot(x, r["pure"], color=style.INK, marker="D", ms=3.4, lw=style.DATA_PT, ls=style.DOTTED, label="pure light")
+        ax.text(0.0205, 1.07 * n, "measured", ha="right", va="bottom", fontsize=style.TEXT_MIN_PT)
+        ax.set(xscale="log", yscale="log", xlim=(0.0047, 0.0213), ylim=(0.003, 0.7), xlabel="power of the weak beam over that of the strong one")
+        ax.set_xticks([0.005, 0.01, 0.02], ["0.005", "0.01", "0.02"])
+        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        ax.set_title("mode at %.2f MHz" % (1e-6 * C[mode][0]), fontsize=style.LABEL_PT, pad=4)
+        style.panel(ax, letter, x=0.0, y=1.02)
+    axs[0].set_ylabel("stationary ⟨n⟩")
+    axs[0].set_yticks([0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5], ["0.005", "0.01", "0.02", "0.05", "0.1", "0.2", "0.5"])
+    axs[0].yaxis.set_minor_formatter(style.plt.NullFormatter())
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6)
+    figures.save(fig, IMAGES, "figV6_ion", [source("published.json")])
+
+
 def published_values(q, o):
     """the values of the section on the independent program and the two published results (results/published.json)"""
     m, ion, C = q["morigi"], q["calcium"], published.CALCIUM
     span = lambda rows, key, scale, digits: "%.*f to %.*f" % (digits, scale * rows[0][key], digits, scale * rows[1][key])
     return dict(independent=pages.bound(abs(q["chapter1"]["n_ss"] / o["n_ss"] - 1)), impurity="%.0f" % (ion["y"][1]["n_ss"] / ion["y"][0]["n_ss"]), morigi_ground="%.1f" % (100 * m["P0"]), morigi_n="%.4f" % m["n_ss"],
                 morigi_rate="%.4f" % m["n_rate"], ion_time="%.0f" % (1e6 * C["y"][2]), ion_times=span(ion["y"], "time_s", 1e6, 0), ion_n="%.2f" % C["y"][3], ion_ns=span(ion["y"], "n_ss", 1.0, 3), ion_n_z="%.2f" % C["z"][3],
-                ion_ns_z=span(ion["z"], "n_ss", 1.0, 3))
+                ion_ns_z=span(ion["z"], "n_ss", 1.0, 3), **weak_beam_values(q))
+
+
+def weak_beam_values(q):
+    """the two explanations of the measured <n> of the ion that its dependence on the power of the weak beam excludes: the heating by the trap that gives the measured <n>, and sigma- light in the strong beam"""
+    w, ion, C = q["weak_beam"], q["calcium"], published.CALCIUM
+    two = lambda x: "%.0f" % float("%.1e" % x) if x >= 10 else "%.2g" % x
+    return dict(ion_heating=two((C["y"][3] - ion["y"][0]["n_ss"]) / ion["y"][0]["time_s"]), ion_minus=two(100 * w["strong_minus"]), ion_strong_y="%.2f" % w["modes"]["y"]["strong"][w["powers"].index(1.0)], ion_strong_z="%.2f" % w["modes"]["z"]["strong"][w["powers"].index(1.0)],
+                ion_strong_high="%.2f" % w["modes"]["y"]["strong"][0], ion_strong_low="%.2f" % w["modes"]["y"]["strong"][-1], ion_plane_low="%.3f" % w["modes"]["y"]["plane"][0], ion_plane_high="%.3f" % w["modes"]["y"]["plane"][-1])
 
 
 def page_content():
@@ -296,5 +331,6 @@ if __name__ == "__main__":
     figures.truncation_figure(optima, validations, IMAGES, sources, FIGURES["truncation"][1], stationary=True)
     figures.routes_figure(optima, validations, IMAGES, sources, FIGURES["routes"][1], rows=routes(optima, validations))
     published_figure(optimize.load(RESULTS, "published.json"))
+    weak_beam_figure(optimize.load(RESULTS, "published.json"))
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

@@ -269,7 +269,7 @@
  },
  "tests": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
-  "../chapters/01_three_level/results/published.json": "9af094c030a7ca9a27473317552ff8a545cf58a71496987feeeee7382d8417bf",
+  "../chapters/01_three_level/results/published.json": "d9b42d86575f635a3fd4b43a8f4a0535552f9aea72fb4de06c0f808cbe67f4cd",
   "../chapters/14_polarization/results/waves.json": "6ba08ea34a5f707c4c1fbcdb7ac5d7da9cfa5b31112d469d652f7da9a1782090",
   "../chapters/33_aom_light/results/waves.json": "192ae3188034283e643cf9bc47c44edd1f5a6689cccb69a7d28ffba7b665eb86",
   "../chapters/34_cooling_channels/results/again.json": "a33b40917f592cf2b3cbbd04badbed9823453f2e523e50ae5c443ed17f852b00",
@@ -277,6 +277,7 @@
   "../chapters/36_raman_cooling/results/published.json": "22c0cb7ab2925c4dce4f9029631aa165f200063f0485a2b434e3eb7e048f886a",
   "../chapters/36_raman_cooling/results/whole.json": "90e17f78335638a7c787a089eb5c33e159d875327862867db4321ab6c1a41538",
   "../chapters/37_best_scheme/results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
+  "../chapters/37_best_scheme/results/released.json": "79bc9c37dbb1bd6da59fc4abe0cc8701629792b95f3d619eee822aeb8df139ef",
   "../chapters/37_best_scheme/results/tweezer.json": "79223261cbca8a4cc3e0bcc23c9ef32a1f28bc890f9e177b7b462f7580bcc52d",
   "../chapters/39_circular_lattice/results/published.json": "dadefa45e786bf51dcc702e98b3398dda1a5d6f262a7340663488ecc516de353",
   "../chapters/39_circular_lattice/results/second.json": "20371b0a10030f5c721609ad4f49eee01f026b980d77ffc81ab66f287706359f",

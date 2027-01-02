@@ -70,7 +70,13 @@ EIT cooling was proposed with the simulation of a three-level ion [1]. The progr
 
 The first demonstration cooled two modes of one ⁴⁰Ca⁺ ion [2, 3]. For the mode at 1.62 MHz the authors state a cooling time of <!--v:ion_time-->250<!--/v--> µs and ⟨n⟩ = <!--v:ion_n-->0.18<!--/v-->. The program gives <!--v:ion_times-->205 to 306<!--/v--> µs and <!--v:ion_ns-->0.005 to 0.031<!--/v-->. For the mode at 3.32 MHz it gives <!--v:ion_ns_z-->0.005 to 0.018<!--/v--> against <!--v:ion_n_z-->0.10<!--/v-->. The detunings, the ratio of the two intensities, the field and the angles of the beams are those that the authors state. No parameter is adjusted.
 
-The measured cooling time lies between the two computed ones. The measured ⟨n⟩ lie above the computed ones. The model leaves out any heating by the trap and every other light of the experiment. The impure polarization of the weak beam raises ⟨n⟩ about <!--v:impurity-->6<!--/v--> times here, and the authors state a factor of about three [3].
+![The stationary mean occupation of the ion against the power of its weak beam, for light and heating that could explain the measured value](images/figV6_ion.png)
+
+*__Fig. V1.6. The ion against the power of its weak beam.__ The stationary ⟨n⟩ of the program for the two modes: with σ⁻ light in the strong beam, with a heating by the trap, with the σ⁻ part of the weak beam and in pure light. The first two give about the measured ⟨n⟩ (gray) at the power of the experiment, a hundredth of that of the strong beam.*
+
+The measured cooling time lies between the two computed ones. The measured ⟨n⟩ lie above the computed ones, and two explanations fail. The first one is a heating by the trap, which the program leaves out. It would have to be <!--v:ion_heating-->860<!--/v--> quanta per second, and the group measured 14 per second in such a trap [4]. The second one is σ⁻ light in the strong beam. With <!--v:ion_minus-->2.1<!--/v--> percent of it the program gives <!--v:ion_strong_y-->0.18<!--/v--> and <!--v:ion_strong_z-->0.10<!--/v-->, as measured.
+
+In both cases ⟨n⟩ falls with the power of the weak beam, for the σ⁻ light from <!--v:ion_strong_high-->0.35<!--/v--> to <!--v:ion_strong_low-->0.10<!--/v--> over a factor of four. The authors changed this power by a factor of four without an effect on ⟨n⟩ [2]. The σ⁻ part of the weak beam itself leaves ⟨n⟩ between <!--v:ion_plane_low-->0.030<!--/v--> and <!--v:ion_plane_high-->0.033<!--/v--> over this range. It raises ⟨n⟩ about <!--v:impurity-->6<!--/v--> times here, and the authors state a factor of about three [3]. The cause of the remaining difference is open.
 
 ## Reproduction
 
@@ -86,3 +92,4 @@ python checks.py   # one line PASS or FAIL per check
 1. G. Morigi, J. Eschner, and C. H. Keitel, Phys. Rev. Lett. **85**, 4458 (2000).
 2. C. F. Roos, D. Leibfried, A. Mundt, F. Schmidt-Kaler, J. Eschner, and R. Blatt, Phys. Rev. Lett. **85**, 5547 (2000).
 3. F. Schmidt-Kaler, J. Eschner, G. Morigi, C. F. Roos, D. Leibfried, A. Mundt, and R. Blatt, Appl. Phys. B **73**, 807 (2001).
+4. C. Roos, T. Zeiger, H. Rohde, H. C. Nägerl, J. Eschner, D. Leibfried, F. Schmidt-Kaler, and R. Blatt, Phys. Rev. Lett. **83**, 4713 (1999).

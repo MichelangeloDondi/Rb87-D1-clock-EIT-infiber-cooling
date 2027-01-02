@@ -774,6 +774,9 @@ def fair_content(root):
             n = np.array([r["n_window"] for r in rows.values()])
             out.update({"fair_%s_%s" % (k, FAIR_KEYS[name]): two(np.quantile(n, q)) for k, q in (("median", 0.5), ("from", 0.16), ("to", 0.84))})
             out["fair_ground_" + FAIR_KEYS[name]] = "%.0f" % (100 * np.median([r["P0"] for r in rows.values()]))
+    if os.path.exists(there("24_tolerances", "launches.json")):    # the clock pair with one EOM averaged over all launches of the two cooling beams
+        n = np.array([r["n_window"] for r in O.load(os.path.dirname(there("24_tolerances", "launches.json")), "launches.json")["clouds"]["87 D2 clock, EOM"].values()])
+        out.update({"fair_launch_" + k: two(np.quantile(n, q)) for k, q in (("median", 0.5), ("from", 0.16), ("to", 0.84))})
     if os.path.exists(there("33_aom_light", "vapors.json")):
         light = O.load(os.path.dirname(there("33_aom_light", "vapors.json")), "vapors.json")
         for iso, cases in (("85", overview.heavy_rows(root)), ("87", {case: q["rows"] for case, q in light.get("87", {}).items()})):
@@ -1362,7 +1365,7 @@ def examples_content(root):
     with open(os.path.join(places.folder(root, "16_light_powers"), "results", "returned.json"), encoding="utf-8") as f:
         same = next(r for r in json.load(f)["rows"] if (r["name"], r["R"], r["held"]) == ("D2 clock, EOM", 0.25, False))
     both = lambda n, sem: "%.3f ± %.3f" % (n, max(sem, 0.001))
-    return dict(ex_minimal=sci(q["minimal"]["at_the_optimum"], 1), ex_flat="%.0f to %.0f" % flat[1:3], ex_quarter=both(same["n_window"], same["sem_window"]),
+    return dict(ex_minimal=sci(q["minimal"]["at_the_optimum"], 1), ex_flat="%.1f to %.1f" % flat[1:3], ex_quarter=both(same["n_window"], same["sem_window"]),
                 **{k: both(runs[o]["n"], runs[o]["error"]) for k, o in (("ex_held", "--returned 0.25"), ("ex_again", "--returned 0.25 --optimize")) if o in runs})
 
 

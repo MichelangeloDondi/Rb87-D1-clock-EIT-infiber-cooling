@@ -13,6 +13,8 @@
     python run.py crossed    results/crossed.json    the two leading schemes with 5 partners, for two numbers of axial levels and two distributions of the partners' velocities
     python run.py vapor      results/vapor.json       the pulses on 85Rb in the clouds that the vapor of 1e4 and of 1e5 atoms of 87Rb gives
     python run.py experiments results/experiments.json  the model of EIT cooling with the light of two published experiments on 85Rb in free-space lattices (core.lattice_eit)
+    python run.py stray       results/stray.json        the first one of them in a field of 10 mG along the motion, the residual field of the second one
+    python run.py released    results/released.json     the levels of the atoms of the second one of them after the cooling, and the colder part of their velocities after a slow release of the lattice, which the paper states
     python run.py tweezer    results/tweezer.json    one 87Rb atom in an optical tweezer with the light of a third published experiment on EIT cooling, on the D2 line (core.tweezer)
     python run.py longer     results/longer.json     the schemes of the D2 line followed to 20 ms, twice the time of the study, in pure light and at 20 and 10 dB
     python run.py longer_own results/longer_own.json both pairs with settings searched for the last 3 of 20 ms, and their clouds
@@ -48,8 +50,8 @@ if DRAW:
     config.TRAP_POWER_W, config.MODE_RADIUS_UM = config.TRAP_POWER_W * DRAW["lattice"], DRAW["radius_um"]
     config.STARTS = dict(config.STARTS, default=(DRAW["T_uK"], 0.15 * DRAW["T_uK"]))
 config.LATTICE_CIRCULAR = float(os.environ.get("RUN_CIRCULAR", "0"))          # of the stage errors_d1
-ALONE = ("experiments", "vapor", "tweezer")                        # stages of their own process, two for the other isotope and one for another trap
-if sys.argv[1:] in (["experiments"], ["vapor"]):
+ALONE = ("experiments", "released", "stray", "vapor", "tweezer")   # stages of their own process, four for the other isotope and one for another trap
+if sys.argv[1:] in (["experiments"], ["released"], ["stray"], ["vapor"]):
     config.ISOTOPE = 85
 if sys.argv[1:] == ["tweezer"]:
     config.TRAP_WAVELENGTH_NM = 851.0                              # that of core.tweezer.TRAP_NM
@@ -585,6 +587,76 @@ def experiments():
             O.save(RESULTS, "experiments.json", dict(sites=SITES, runs=RUNS, fractions=(0.25, 0.5, 1.0, 2.5), cases=out))
 
 
+RELEASED = ((10.0, 1.0), (10.0, 0.05), (0.1, 1.0))                   # the field along the motion (mG) and the Rabi frequency of the probe at the end over that of the cooling: the residual field that the paper states with the probe held
+                                                                     # and lowered, which the paper does without its amount, and nearly no field
+LOWER_US, LOWER_STEPS = 500.0, 5                                       # the time in which the probe is lowered, and its steps
+
+
+def _released(job):
+    """the populations of the axial levels of every atom of one site of the plane lattice after the cooling, when the probe stays or is lowered at the end"""
+    from core import lattice_eit as LE
+    rabi, number, field_mG, lower = job
+    q, rng = TRIED["plane"], np.random.default_rng((37, 5, number))          # the sites of the stage experiments
+    beams = beams_of("plane", rng)
+    lights = [LE.Site(beams, (rabi, f * q["ratio"] * rabi), q["delta_MHz"], q["nu_kHz"], N=q["N"], B_G=1e-3 * field_mG) for f in ([1.0] if lower == 1.0 else np.linspace(1.0, lower, LOWER_STEPS + 1))]
+    out = []
+    for _ in range(RUNS):
+        psi, threshold = lights[0].carry(lights[0].start(q["start"], rng), 1e3 * q["ms"], rng, rng.random())
+        for light in lights[1:]:
+            psi, threshold = light.carry(psi, LOWER_US / LOWER_STEPS, rng, threshold)
+        out.append(lights[0].levels(psi).tolist())
+    return out
+
+
+def released():
+    from core import constants as C, lattice_eit as LE
+    q, rows, rng = TRIED["plane"], [], np.random.default_rng(37)
+    recoil_nK = 1e9 * (C.HBAR * 2 * np.pi / 780.241e-9) ** 2 / (C.MASS * C.KB)          # twice the recoil energy over k_B
+    with Pool(WORKERS) as pool:
+        for field_mG, lower in RELEASED:
+            for rabi in q["rabi"]:
+                jobs = [(rabi, k, field_mG, lower) for k in range(SITES)]
+                got = pool.map(partial(_kept_release, repr(sorted(q.items()))), jobs, chunksize=1)
+                site = np.array([np.mean(g, axis=0) for g in got])
+                read, n = LE.released(site.mean(axis=0)), site @ np.arange(q["N"])
+                again = [LE.released(site[rng.integers(0, SITES, SITES)].mean(axis=0))["n"] for _ in range(60)]
+                rows.append(dict(rabi_MHz=rabi, field_mG=field_mG, lowered=lower, levels=site.mean(axis=0).tolist(), n=float(n.mean()), sem=float(n.std(ddof=1) / np.sqrt(SITES)), colder=dict(read, sem=float(np.std(again)), T_nK=float(3 * 0.1875 * recoil_nK * read["narrow"] ** 2))))
+                print("%4.1f MHz, %4.1f mG, probe x %.2f: <n> %.3f +- %.3f, colder part %.0f percent with %.3f +- %.3f, %.0f nK" % (rabi, field_mG, lower, rows[-1]["n"], rows[-1]["sem"], 100 * read["share"], read["n"], rows[-1]["colder"]["sem"], rows[-1]["colder"]["T_nK"]), flush=True)
+                O.save(RESULTS, "released.json", dict(sites=SITES, runs=RUNS, measured=q["measured"], measured_nK=(100.0, 20.0), recoil_nK=float(recoil_nK), rows=rows))          # Q = 3 k / 2 in Eq. (4) of the paper, so that the lowest band has 3 / 16 of this temperature
+
+
+STRAY_MG, STRAY_RABI = 10.0, (7.0, 9.0, 11.0, 14.0)
+
+
+def _stray(job):
+    """the mean populations of the axial levels of the atoms of one site of the lattice of three dimensions after the cooling, in the field STRAY_MG along the motion"""
+    from core import lattice_eit as LE
+    rabi, number = job
+    q, rng = TRIED["six"], np.random.default_rng((37, 5, number))          # the sites of the stage experiments
+    light = LE.Site(beams_of("six", rng), (rabi, q["ratio"] * rabi), q["delta_MHz"], q["nu_kHz"], N=q["N"], B_G=1e-3 * STRAY_MG)
+    return np.mean([light.levels(light.carry(light.start(q["start"], rng), 1e3 * q["ms"], rng, rng.random())[0]) for _ in range(RUNS)], axis=0).tolist()
+
+
+def _kept_stray(key, job):
+    return keep.unit(UNITS, "stray_%g_%d" % job, [key, RUNS, STRAY_MG], partial(_stray, job))
+
+
+def stray():
+    q, rows = TRIED["six"], []
+    with Pool(WORKERS) as pool:
+        for rabi in STRAY_RABI:
+            site = np.array(pool.map(partial(_kept_stray, repr(sorted(q.items()))), [(rabi, k) for k in range(SITES)], chunksize=1))
+            n, above = site @ np.arange(q["N"]), 1 - site[:, 0]          # the paper reads the sidebands of a thermal distribution, which count the atoms above the ground level
+            a, e = float(above.mean()), float(above.std(ddof=1) / np.sqrt(SITES))
+            rows.append(dict(rabi_MHz=rabi, n=float(n.mean()), sem=float(n.std(ddof=1) / np.sqrt(SITES)), read=a / (1 - a), read_sem=e / (1 - a) ** 2))
+            print("%4.1f MHz: <n> %.3f +- %.3f, read from the sidebands %.3f +- %.3f" % (rabi, rows[-1]["n"], rows[-1]["sem"], rows[-1]["read"], rows[-1]["read_sem"]), flush=True)
+    O.save(RESULTS, "stray.json", dict(sites=SITES, runs=RUNS, field_mG=STRAY_MG, measured=q["measured"], rows=rows))
+
+
+def _kept_release(key, job):
+    return keep.unit(UNITS, "released_%g_%d_%g_%g" % job, [key, RUNS, LOWER_US, LOWER_STEPS], partial(_released, job))
+
+
 TWEEZER_ATOMS, TWEEZER_PART = 480, 12                              # the atoms of each case of the stage tweezer, and those of one process at a time
 TWEEZER_MS = (0.0, 0.125, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0)
 TWEEZER_CASES = [(angle, (0, 1, 2, 3)) for angle in (45.0, 20.0, 70.0)] + [(45.0, (0, 1, 2))]          # the angle between the probe and the mode, which the paper does not state, and the levels F' that couple. Two modes lie across the axis, 90 degrees apart
@@ -898,7 +970,7 @@ def one_laser():
     O.save(RESULTS, "one_laser.json", dict(rows=rows))
 
 
-STAGES = dict(vapor=vapor, rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, tweezer=tweezer, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
+STAGES = dict(released=released, stray=stray, vapor=vapor, rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, tweezer=tweezer, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
 
 INNER = ("longer_part",)                                           # called by the stage longer_own in a process of its own, and left out of the run of every stage
 

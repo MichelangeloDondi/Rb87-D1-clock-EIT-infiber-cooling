@@ -36,7 +36,7 @@ IMAGES = os.path.join(HERE, "images")
 RESULTS = run.RESULTS
 CLOCK, STRETCHED = run.CLOUDS                                      # the design to build now and the stretched pair, both in the light of one EOM (chapter 14)
 NAMES = {CLOCK: "clock pair, design to build now", STRETCHED: "stretched pair, one EOM"}
-LOOK = {CLOCK: dict(color=style.OKABE_ITO["blue"], marker="s", ls="-"), STRETCHED: dict(color=style.OKABE_ITO["orange"], marker="o", ls=style.DASHED)}
+LOOK = {CLOCK: dict(color=style.OKABE_ITO["blue"], marker="s", ls="-"), STRETCHED: dict(color=style.OKABE_ITO["vermilion"], marker="o", ls=style.DASHED)}
 RISE = 1.25                                                        # the rise of <n> that defines the tolerance
 # what common equipment holds: an offset lock, powers behind a fiber with a servo, synthesizers, a current supply of 1e-4 beside the noise of the mains
 HELD = {"laser frequency": 1.0, "laser power": 2.0, "first drive, frequency": 1e-3, "first drive, power": 2.0, "second drive, frequency": 1e-3, "second drive, power": 2.0,
@@ -167,9 +167,9 @@ def resonances_figure(d):
 
 
 # the configurations of the stages optimized and single: their key in the numbers of the pages, their label, color, marker and whether an EOM makes the light
-SEARCHED = {"87 D2 clock, EOM": ("cn", "⁸⁷Rb, one EOM, clock pair", "blue", "s", True), "87 D2 clock, EOM, 25 G": ("ch", "⁸⁷Rb, one EOM, clock pair at 25 G", "sky_blue", "v", True), "87 D2 stretched, EOM": ("sn", "⁸⁷Rb, one EOM, stretched pair", "orange", "o", True),
-            "87 D2 clock, AOMs": ("ac", "⁸⁷Rb, two EOMs, clock pair", "blue", "s", False), "87 D2 stretched, AOMs": ("as", "⁸⁷Rb, two EOMs, stretched pair", "orange", "o", False),
-            "85 D2 stretched, AOMs": ("hs", "⁸⁵Rb, AOMs alone, stretched pair", "bluish_green", "D", False)}
+SEARCHED = {"87 D2 clock, EOM": ("cn", "⁸⁷Rb, one EOM, clock pair", "blue", "s", True), "87 D2 clock, EOM, 25 G": ("ch", "⁸⁷Rb, one EOM, clock pair at 25 G", "sky_blue", "v", True), "87 D2 stretched, EOM": ("sn", "⁸⁷Rb, one EOM, stretched pair", "vermilion", "o", True),
+            "87 D2 clock, AOMs": ("ac", "⁸⁷Rb, two EOMs, clock pair", "blue", "s", False), "87 D2 stretched, AOMs": ("as", "⁸⁷Rb, two EOMs, stretched pair", "vermilion", "o", False),
+            "85 D2 stretched, AOMs": ("hs", "⁸⁵Rb, AOMs alone, stretched pair", "vermilion", "D", False)}
 
 
 def searched_rows(d, name):
@@ -189,11 +189,11 @@ def optimized_figure(d):
     for j, name in enumerate(shown):
         _, label, color, marker, eom = SEARCHED[name]
         ink = style.OKABE_ITO[color]
-        ax.plot(*steps([r["n_window"] for r in searched_rows(d, name)]), color=ink, lw=2.2 if eom else 1.3, ls="-" if eom else style.DASHED, drawstyle="steps-post", label=label)
+        ax.plot(*steps([r["n_window"] for r in searched_rows(d, name)]), color=ink, lw=2.2 if eom else 1.3, ls="-" if eom else style.DOTTED if marker == "D" else style.DASHED, drawstyle="steps-post", label=label)
         for i, k in enumerate(PROPERTIES):
             q = d["law"]["clouds"][name]["factor"].get(k)
             if q:
-                bx.errorbar([q["value"]], [i + 0.13 * (j - 0.5 * (len(shown) - 1))], xerr=[[max(q["value"] - q["low"], 0)], [max(q["high"] - q["value"], 0)]], ls="none", marker=marker, ms=5, color=ink, mfc=ink if eom else "white", elinewidth=0.8)
+                bx.errorbar([q["value"]], [i + 0.13 * (j - 0.5 * (len(shown) - 1))], xerr=[[max(q["value"] - q["low"], 0)], [max(q["high"] - q["value"], 0)]], ls="none", marker=marker, ms=5, color=ink, fillstyle="left" if not eom and marker != "D" else "full", mfc="white" if marker == "D" else ink, markerfacecoloralt="white", elinewidth=0.8)
     ax.set(xscale="log", xlabel="⟨n⟩ from 7 to 10 ms", ylabel="share of the apparatus below", ylim=(0, 1))
     every = [r["n_window"] for q in shown for r in searched_rows(d, q)]
     ax.set_xticks([0.01, 0.02, 0.05, 0.1], ["0.01", "0.02", "0.05", "0.1"])
@@ -206,6 +206,8 @@ def optimized_figure(d):
     own = searched_rows(d, "87 " + run.UNCHANGED)                  # the clock pair in the light of the ideal conditions, left as it is or with its tones set again, and in the light optimized for each apparatus
     ways = [([r["unchanged"]["n_window"] for r in d["unchanged"]["rows"]], "left as it is", style.MUTED, style.DOTTED), ([r["set_again"]["n_window"] for r in d["unchanged"]["rows"]], "tones set again", style.INK, style.DASHED),
             ([r["n_window"] for r in own], "optimized", style.OKABE_ITO["blue"], "-")]
+    if "launches" in d:                                            # the same light averaged over all launches of the two cooling beams
+        ways.append(([r["n_window"] for r in d["launches"]["clouds"]["87 " + run.UNCHANGED].values()], "optimized, all launches", style.OKABE_ITO["blue"], style.DASHED))
     for n, label, ink, line in ways:
         cx.plot(*steps(n), color=ink, lw=1.6 if line != "-" else 2.2, ls=line, drawstyle="steps-post", label=label)
     cx.set(xscale="log", xlabel="⟨n⟩ from 7 to 10 ms", ylim=(0, 1), xlim=(0.02, 1.15 * max(max(n) for n, *_ in ways)))
@@ -217,7 +219,7 @@ def optimized_figure(d):
     style.panel(ax, "a", x=-0.12, y=1.03)
     style.panel(bx, "b", x=-0.05, y=1.03)
     style.panel(cx, "c", x=-0.05, y=1.03)
-    figures.save(fig, IMAGES, "fig3_apparatus", [os.path.join(RESULTS, k + ".json") for k in ("optimized", "law", "unchanged")])
+    figures.save(fig, IMAGES, "fig3_apparatus", [os.path.join(RESULTS, k + ".json") for k in ("optimized", "law", "unchanged", "launches")])
 
 
 BAND = 1.2                                                         # around the diagonal of Fig. 24.4a
@@ -412,7 +414,7 @@ def phases_figure(d):
     figures.save(fig, IMAGES, "figV1_phases", [os.path.join(RESULTS, "phases.json")])
 
 
-PAIR_LOOK = {"clock": dict(color=style.OKABE_ITO["blue"], marker="s", ls="-"), "stretched": dict(color=style.OKABE_ITO["orange"], marker="o", ls=style.DASHED)}
+PAIR_LOOK = {"clock": dict(color=style.OKABE_ITO["blue"], marker="s", ls="-"), "stretched": dict(color=style.OKABE_ITO["vermilion"], marker="o", ls=style.DASHED)}
 
 
 RANGES_SHOWN = ("80", "110", "200")                                  # of core.aom.CLASSES: the drives of common AOMs by their center frequencies
@@ -544,6 +546,12 @@ def page_values(d):
             v.update({"opt_%s_low" % key: "%.0f" % np.abs(e).min(), "opt_%s_high" % key: "%.0f" % np.abs(e).max(), "opt_%s_mean" % key: "%.0f" % e.mean()})
         for name, q in d["optimized"].get("last_pass", {}).items():          # by how many percent the last pass of the search lowers <n>, and the error
             v.update({"pass_" + SEARCHED[name][0]: "%.0f" % (100 * (1 - q["factor"])), "pass_error_" + SEARCHED[name][0]: "%.0f" % max(1, 100 * q["sem"])})
+    if "launches" in d:                                            # the clock pair with one EOM averaged over all launches of the two cooling beams
+        n = np.array([r["n_window"] for r in d["launches"]["clouds"]["87 D2 clock, EOM"].values()])
+        v.update(launch_median=two(np.median(n)), launch_from=two(np.quantile(n, 0.16)), launch_to=two(np.quantile(n, 0.84)))
+        each, rng = np.array([r["each"] for r in d["launches"]["clouds"]["87 D2 clock, EOM"].values()]), np.random.default_rng(3)          # the errors of the median in percent: clouds drawn again in every apparatus, and apparatus drawn again
+        again = [np.median(each[np.arange(len(each))[:, None], rng.integers(0, each.shape[1], each.shape)].mean(axis=1)) for _ in range(4000)]
+        v.update(launch_atoms="%.0f" % (100 * np.std(again) / np.median(n)), launch_sets="%.0f" % (100 * np.std(np.median(n[rng.integers(0, len(n), (4000, len(n)))], axis=1)) / np.median(n)))
     if "optimized" in d:                                           # the light searched again for each apparatus: opt_median_KEY, the 68 percent range, the atoms in n = 0, and factor and share of each property
         for name, (key, *_) in SEARCHED.items():
             rows = searched_rows(d, name)
@@ -609,7 +617,7 @@ def page_values(d):
 
 
 def page_content():
-    d = load("parameters", "law", "fresh", "unchanged", "optimized", "single", "now", "drives", "shielded", "pulses", "elsewhere_pulses", "phases", "fields")
+    d = load("parameters", "law", "fresh", "unchanged", "optimized", "single", "now", "drives", "shielded", "pulses", "elsewhere_pulses", "phases", "fields", "launches")
     values = page_values(d)
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=pages.contents_block(os.path.join(HERE, "APPENDIX.md"))), values),
@@ -617,7 +625,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("parameters", "law", "fresh", "unchanged", "optimized", "single", "now", "drives", "shielded", "pulses", "elsewhere_pulses", "phases", "fields")
+    d = load("parameters", "law", "fresh", "unchanged", "optimized", "single", "now", "drives", "shielded", "pulses", "elsewhere_pulses", "phases", "fields", "launches")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

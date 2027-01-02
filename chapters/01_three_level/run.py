@@ -68,10 +68,16 @@ PI_SHARES = (1.0, float(np.cos(np.radians(35.0)) ** 2))              # the weak 
                                                                      # the beam and the field, which enclose 125 degrees
 
 
+POWERS = (0.5, 0.7, 1.0, 1.4, 2.0)                                   # of the weak beam, whose power the authors changed by a factor of four
+STRONG_MINUS = 0.021                                                 # the share of the strong beam in sigma- light at which the program gives both measured <n>
+
+
 def independent():
-    """core.published at the optimum of the chapter and for the parameters of the two published results"""
+    """core.published at the optimum of the chapter and for the parameters of the two published results, and the stationary <n> of the ion against the power of its weak beam for three polarizations"""
     out = dict(chapter1=published.chapter1(optimize.load(RESULTS, "optimum.json")), morigi=published.morigi(),
-               calcium={mode: [published.calcium(mode, pi) for pi in PI_SHARES] for mode in published.CALCIUM})
+               calcium={mode: [published.calcium(mode, pi) for pi in PI_SHARES] for mode in published.CALCIUM},
+               weak_beam=dict(powers=POWERS, strong_minus=STRONG_MINUS, modes={mode: dict(pure=[published.calcium(mode, 1.0, power=w)["n_ss"] for w in POWERS], plane=[published.calcium(mode, PI_SHARES[1], power=w)["n_ss"] for w in POWERS],
+                                                                                          strong=[published.calcium(mode, 1.0, power=w, strong_minus=STRONG_MINUS)["n_ss"] for w in POWERS]) for mode in published.CALCIUM}))
     optimize.save(RESULTS, "published.json", out)
 
 

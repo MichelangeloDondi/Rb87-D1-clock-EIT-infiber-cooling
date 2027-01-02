@@ -151,15 +151,21 @@ def surface(rows, value, error, n=160):
     return 100.0 * X, np.exp(Y), np.ma.masked_array(f(np.column_stack([X.ravel(), Y.ravel()])).reshape(X.shape), np.ma.getmaskarray(inside))
 
 
-def label_places(lines, X, Y, Z):
-    """where the contours carry their numbers: on each line the point nearest to LABELS_NM that is far enough from the frame and from the edge of the map"""
-    held = ~np.ma.getmaskarray(Z)
+def label_places(lines, X, Y, Z, rows):
+    """where the contours carry their numbers: on each line the point nearest to LABELS_NM that is far enough from the frame, from the edge of the map and from the lattices computed (rows), or the point farthest from them"""
+    held, dots = ~np.ma.getmaskarray(Z), np.array([[q["wavelength_nm"], np.log(q["power_W"])] for q in rows])
 
     def inside(x, y):
         i, j = np.abs(np.log(Y[:, 0] / y)).argmin(), np.abs(X[0] - x).argmin()
         near = held[max(i - 9, 0):i + 10, max(j - 14, 0):j + 15]
         return bool(near.all() and near.size == 19 * 29)
-    return [min(points, key=lambda q: abs(q[0] - LABELS_NM)) for points in ([q for q in line if inside(*q)] for level in lines.allsegs for line in level) if points]
+    apart = lambda q: np.hypot((dots[:, 0] - q[0]) / (0.10 * np.ptp(X)), (dots[:, 1] - np.log(q[1])) / (0.09 * np.ptp(np.log(Y)))).min()          # from the nearest dot, over the half lengths of a label
+    out = []
+    for points in ([q for q in line if inside(*q)] for level in lines.allsegs for line in level):
+        if points:
+            free = [q for q in points if apart(q) > 1]
+            out.append(min(free, key=lambda q: abs(q[0] - LABELS_NM)) if free else max(points, key=apart))
+    return out
 
 
 def draw_map(ax, rows, what):
@@ -184,7 +190,7 @@ def draw_map(ax, rows, what):
     ax.set_yticks([0.1, 0.2, 0.5, 1, 2], ["0.1", "0.2", "0.5", "1", "2"])
     ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
     ax.set_autoscale_on(False)
-    at = label_places(lines, X, Y, Z)
+    at = label_places(lines, X, Y, Z, rows)
     if at:
         ax.clabel(lines, fmt="%g", fontsize=style.TEXT_MIN_PT, manual=at)
     return mesh

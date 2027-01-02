@@ -52,5 +52,11 @@ for case, _ in plots.CASES:
         single[case] = (eit[0] - pulse[0]) / np.hypot(eit[1], pulse[1])
 report("the pulses of a further laser end lower than EIT cooling with one EOM under each single condition, and within two errors of it under all of them", min(v for k, v in single.items() if k != "all") > 2 and abs(single["all"]) < 2,
        ", ".join("%s %.1f" % q for q in single.items()))
+if "released" in d:                                                # the plane lattice, read as its paper reads it
+    from core import lattice_eit as LE
+    rows, thermal = d["released"]["rows"], (0.07 / 1.07) ** np.arange(22) / 1.07
+    again = [LE.released(np.array(r["levels"]))["n"] / r["colder"]["n"] - 1 for r in rows]
+    report("the colder part of the velocities of the plane lattice follows from the stored levels, and the reading returns a thermal distribution through a blurred momentum", max(map(abs, again)) < 1e-3 and abs(LE.released(thermal, 1.0)["n"] - 0.07) < 0.005,
+           "%d rows, 0.07 read as %.3f" % (len(rows), LE.released(thermal, 1.0)["n"]))
 chapter.refinement(HERE, plots.page_content())
 finish()

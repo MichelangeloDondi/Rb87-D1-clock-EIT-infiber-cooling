@@ -94,13 +94,13 @@ The launch of each cooling beam is then set in this order.
 
 ![The distribution of the mean axial occupation over 32 sets of conditions with light in the second mode, behind irises and with the first mode alone, and its rise against the light outside the first mode](images/fig6_sets.png)
 
-*__Fig. 47.6. Irises in the 32 assumed sets of conditions.__ (a) The share of the sets of [chapter 24](../24_tolerances/README.md#unmeasured-properties-of-the-apparatus) whose ⟨n⟩ lies below a value, for the clock pair with the light searched for each set. (b) ⟨n⟩ over that of the same set with all the light in LP₀₁, against the light outside this mode.*
+*__Fig. 47.6. Irises in the 32 assumed sets of conditions.__ (a) The share of the sets of [chapter 24](../24_tolerances/README.md#unmeasured-properties-of-the-apparatus) whose ⟨n⟩ lies below a value, for the clock pair with the light searched for each set. The dashed line is the average over all launches. (b) ⟨n⟩ over that of the same set with all the light in LP₀₁, against the light outside this mode.*
 
 The sets of chapter 24 hold impure light, less returned light, atoms that share a site and up to 3 percent of the light in LP₀₂. Here an iris in front of every launch lens takes the place of the light in LP₀₂. The irises have the best size for a mode of 19 µm. The mode of each set has its own radius between 18.2 and 19.8 µm, and each set its own length of the fiber.
 
 Behind the irises the median of ⟨n⟩ is <!--v:sets_iris-->0.051<!--/v--> ± <!--v:sets_iris_err-->0.004<!--/v-->, compared with <!--v:sets_before-->0.062<!--/v--> ± <!--v:sets_before_err-->0.006<!--/v--> with the light in LP₀₂ (Fig. 47.6a). In 68 percent of the sets ⟨n⟩ lies between <!--v:sets_iris_from-->0.038<!--/v--> and <!--v:sets_iris_to-->0.067<!--/v-->, and <!--v:sets_lower-->27<!--/v--> of the <!--v:sets_count-->32<!--/v--> sets have a lower ⟨n⟩ than before. The irises leave <!--v:sets_out_low-->0.14<!--/v--> to <!--v:sets_out_high-->0.41<!--/v--> percent of the guided light outside LP₀₁. This raises ⟨n⟩ by <!--v:sets_over-->11<!--/v--> percent in the median over that of LP₀₁ alone, whose median is <!--v:sets_alone-->0.048<!--/v--> ± <!--v:sets_alone_err-->0.003<!--/v-->. The other conditions make the rest.
 
-Chapter 24 gives both cooling beams the same profile, as in the best launch. Gaussian beams of other phases give a higher ⟨n⟩ (Fig. 47.2a), so that the gain of the irises is larger than in Fig. 47.6.
+In these values of chapter 24 both cooling beams have the same profile, as in the best launch. Averaged over all launches its median is <!--v:sets_all-->0.11<!--/v-->, and the irises lower it by a factor of <!--v:sets_all_gain-->2.1<!--/v-->.
 
 ## Omitted effects
 

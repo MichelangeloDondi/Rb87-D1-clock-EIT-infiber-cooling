@@ -1,5 +1,6 @@
 """Checks of the stored parts of a stage (core/keep.py) and of the lock on config.py (core/trap.py): a part is computed again when an input or a constant of its chapter changes, and config.py cannot change after core has read it.
 Run as python core/test_keep.py"""
+import functools
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads: many threads are slower for these small matrices
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -43,6 +44,8 @@ with tempfile.TemporaryDirectory() as folder:
     found = keep.constants(chapter.profile)
     chapter.RING.width = 2.0
     report("an imported module is no constant, and a constant that holds itself is read once", sorted(found) == ["RADIUS_UM", "RING", "SCALES"] and keep.constants(chapter.profile)["RING"] != found["RING"], ", ".join(sorted(found)))
+    bound = functools.partial(chapter.profile, 2.0)
+    report("a function with its arguments bound reads the same constants, and its part is stored", keep.constants(bound) == keep.constants(chapter.profile) and abs(keep.unit(folder, "bound", [2.0], bound) - bound()) < 1e-12)
 
 import config                                                      # noqa: E402
 from core import structure, trap                                   # noqa: E402

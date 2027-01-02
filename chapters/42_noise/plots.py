@@ -17,7 +17,7 @@ from core import figures, optimize as O, pages, style              # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 FILES = ("mains", "beat", "common", "tolerances")
-SCHEMES = {"D2 clock 2": ("clock pair, EIT", style.OKABE_ITO["blue"], "o"), "D2 stretched": ("stretched pair, EIT", style.OKABE_ITO["vermilion"], "s"), "end": ("pulses on |1,−1⟩", style.OKABE_ITO["bluish_green"], "^"),
+SCHEMES = {"D2 clock 2": ("clock pair, EIT", style.OKABE_ITO["blue"], "s"), "D2 stretched": ("stretched pair, EIT", style.OKABE_ITO["vermilion"], "o"), "end": ("pulses on |1,−1⟩", style.OKABE_ITO["bluish_green"], "^"),
            "m = 0": ("pulses on |1,0⟩", style.OKABE_ITO["reddish_purple"], "D")}
 # for each kind of noise: its name in the results, what the figure calls it, the unit, the amplitude that a laboratory has without a remedy and with it (assumed), and the remedy
 SOURCES = (("field", "slow error of the field", "mG", 20.0, 2.0, "calibration between the runs, a shield"),
@@ -48,7 +48,7 @@ def over(value, tolerance, unit):
 
 def tolerances_figure(d):
     rows = d["tolerances"]["rows"]
-    tall = 2.30 + 0.66 * len(SOURCES)
+    tall = 2.30 + 0.72 * len(SOURCES)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
     style.setup()
     ax = fig.add_axes([0.30, 1.15 / tall, 0.37, 1 - 2.30 / tall])
@@ -56,16 +56,15 @@ def tolerances_figure(d):
         ax.axhspan(y - 0.5, y + 0.5, color=style.LIGHT, alpha=0.25 if y % 2 == 0 else 0.0, lw=0, zorder=0)
         got = {s: q["at"] for s, q in rows[name].items() if q["at"] is not None}
         least = min(got.values()) if got else min(q["largest"] for q in rows[name].values())          # the tolerance of the most sensitive scheme is the unit of the row
-        k = 0
         for s, q in rows[name].items():
             _, color, marker = SCHEMES[s]
+            z = y + 0.23 * (list(SCHEMES).index(s) - 1.5)          # each scheme on a line of its own
             if s in got:
-                ax.plot([over(got[s], least, unit)], [y], ls="none", marker=marker, ms=5, color=color, zorder=3)
+                ax.plot([over(got[s], least, unit)], [z], ls="none", marker=marker, ms=4, color=color, zorder=3)
             else:                                                  # the scheme tolerates more than the largest amplitude computed
-                x, z = max(over(q["largest"], least, unit), 1.0), y + 0.13 * (k - 1.5)
-                ax.plot([x], [z], ls="none", marker=marker, ms=3.2, color=color, mfc="white", zorder=3)
+                x = max(over(q["largest"], least, unit), 1.0)
+                ax.plot([x], [z], ls="none", marker=marker, ms=3.6, color=color, mfc="white", zorder=3)
                 ax.annotate("", (1.9 * x, z), (1.12 * x, z), arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8, shrinkA=0, shrinkB=0, mutation_scale=5), zorder=3)
-                k += 1
         a, b = over(without, least, unit), over(with_, least, unit)
         ax.annotate("", (max(b, 1.3e-3), y), (max(a, 1.3e-3), y), arrowprops=dict(arrowstyle="-|>", color=style.MUTED, lw=1.1, shrinkA=0, shrinkB=0, mutation_scale=7), zorder=2)
         ax.text(1.03, y, remedy, transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TEXT_MIN_PT)

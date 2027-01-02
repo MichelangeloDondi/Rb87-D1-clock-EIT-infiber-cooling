@@ -34,8 +34,14 @@ IRIS, GAUSS, OTHER = (style.OKABE_ITO[k] for k in ("blue", "vermilion", "bluish_
 A_UM, INSCRIBED_UM = trap.core_radius_um(), 24.5                   # the radius of the round core whose LP01 has the measured mode radius, and that of the inscribed circle of the fiber (docs/APPARATUS.md)
 
 
+ALL_LAUNCHES = os.path.join(os.path.dirname(HERE), "24_tolerances", "results", "launches.json")
+
+
 def load():
-    return {n: O.load(RESULTS, n + ".json") for n in FILES if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    d = {n: O.load(RESULTS, n + ".json") for n in FILES if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    if os.path.exists(ALL_LAUNCHES):                               # the sets of chapter 24 averaged over all launches of the two cooling beams
+        d["launches"] = np.array([r["n_window"] for r in O.load(os.path.dirname(ALL_LAUNCHES), "launches.json")["clouds"]["87 D2 clock, EOM"].values()])
+    return d
 
 
 def alone():
@@ -249,24 +255,27 @@ def sets_figure(d):
     rows = d["sets"]["rows"]
     fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.85, wspace=0.27)
-    cases = ((GAUSS, "s", "up to 3 percent in LP₀₂", [r["before"] for r in rows], [100 * r["before"]["share"] for r in rows]), (IRIS, "o", "irises of fixed size", [r["iris"] for r in rows], [100 * r["outside"] for r in rows]))
+    cases = ((GAUSS, "s", "up to 3 percent in LP₀₂, best launch", [r["before"] for r in rows], [100 * r["before"]["share"] for r in rows]), (IRIS, "o", "irises of fixed size", [r["iris"] for r in rows], [100 * r["outside"] for r in rows]))
     steps = lambda n: (np.append(min(n), np.sort(n)), np.arange(len(n) + 1) / len(n))
     ax.plot(*steps([r["alone"]["n_window"] for r in rows]), color=style.INK, lw=1.1, ls=style.DOTTED, drawstyle="steps-post")
+    if "launches" in d:
+        ax.plot(*steps(d["launches"]), color=GAUSS, lw=1.3, ls=style.DASHED, drawstyle="steps-post")
     for color, marker, _, got, outside in cases:
         ax.plot(*steps([q["n_window"] for q in got]), color=color, lw=2.0, drawstyle="steps-post")
         ratio = np.array([q["n_window"] / r["alone"]["n_window"] for q, r in zip(got, rows)])
         error = ratio * np.array([np.hypot(q["sem_window"] / q["n_window"], r["alone"]["sem_window"] / r["alone"]["n_window"]) for q, r in zip(got, rows)])
         bx.errorbar(outside, ratio, yerr=error, ls="none", marker=marker, ms=4.0, color=color, elinewidth=0.7, alpha=0.85)
-    ax.set(xscale="log", xlim=(0.02, 0.15), ylim=(0, 1), xlabel="⟨n⟩ from 7 to 10 ms", ylabel="share of the sets below")
-    ax.set_xticks([0.02, 0.05, 0.1], ["0.02", "0.05", "0.1"])
+    ax.set(xscale="log", xlim=(0.02, 0.25), ylim=(0, 1), xlabel="⟨n⟩ from 7 to 10 ms", ylabel="share of the sets below")
+    ax.set_xticks([0.02, 0.05, 0.1, 0.2], ["0.02", "0.05", "0.1", "0.2"])
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     bx.axhline(1, color=style.INK, lw=0.9, ls=style.DOTTED)
     bx.set(xlim=(0, 3), ylim=(0.5, 2.5), xlabel="light outside LP₀₁ (%)", ylabel="⟨n⟩ over that in LP₀₁ alone")
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1.045)
-    fig.legend(handles=[Line2D([], [], color=c, marker=m, lw=2.0, ms=4.5, label=label) for c, m, label, *_ in cases] + [Line2D([], [], color=style.INK, lw=1.1, ls=style.DOTTED, label="LP₀₁ alone")],
-               loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handletextpad=0.5)
-    figures.save(fig, IMAGES, "fig6_sets", [os.path.join(RESULTS, "sets.json")])
+    handles = [Line2D([], [], color=c, marker=m, lw=2.0, ms=4.5, label=label) for c, m, label, *_ in cases]
+    fig.legend(handles=handles[:1] + [Line2D([], [], color=GAUSS, lw=1.3, ls=style.DASHED, label="the same, all launches")] + handles[1:] + [Line2D([], [], color=style.INK, lw=1.1, ls=style.DOTTED, label="LP₀₁ alone")],
+               loc="upper center", ncol=4, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handletextpad=0.5)
+    figures.save(fig, IMAGES, "fig6_sets", [os.path.join(RESULTS, "sets.json")] + [ALL_LAUNCHES] * ("launches" in d))
 
 
 def modes_figure(d):
@@ -347,6 +356,8 @@ def page_values(d):
         gain = np.array([r["iris"]["n_window"] / r["before"]["n_window"] for r in rows])
         v.update(sets_lower="%d" % sum(gain < 1), sets_count="%d" % len(rows), sets_out_low="%.2f" % (100 * min(r["outside"] for r in rows)), sets_out_high="%.2f" % (100 * max(r["outside"] for r in rows)),
                  sets_over="%.0f" % (100 * (np.median([r["iris"]["n_window"] / r["alone"]["n_window"] for r in rows]) - 1)))
+        if "launches" in d:
+            v.update(sets_all=plain(np.median(d["launches"])), sets_all_gain="%.1f" % (np.median(d["launches"]) / np.median([r["iris"]["n_window"] for r in rows])))
     return v
 
 

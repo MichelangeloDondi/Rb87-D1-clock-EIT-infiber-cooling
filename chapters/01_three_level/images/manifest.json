@@ -49,6 +49,9 @@
   "../results/validation_hotter.json": "311c9db98a498a50500139b6b1249ca9a01477ec31eaa732d4a40de91ded3607"
  },
  "figV5_published": {
-  "../results/published.json": "9af094c030a7ca9a27473317552ff8a545cf58a71496987feeeee7382d8417bf"
+  "../results/published.json": "d9b42d86575f635a3fd4b43a8f4a0535552f9aea72fb4de06c0f808cbe67f4cd"
+ },
+ "figV6_ion": {
+  "../results/published.json": "d9b42d86575f635a3fd4b43a8f4a0535552f9aea72fb4de06c0f808cbe67f4cd"
  }
 }

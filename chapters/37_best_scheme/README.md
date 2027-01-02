@@ -14,7 +14,7 @@ The light determines which method reaches the lower ⟨n⟩. Pulses from a furth
 
 ![The lowest mean occupation of EIT cooling and of the Raman pulses in the same conditions of the apparatus, for three sources of light](images/fig1_against.png)
 
-*__Fig. 37.1. Both methods in the same conditions,__ with every setting optimized for each condition. A full symbol is the lowest ⟨n⟩ of a method. The open circles are the clock pair, in (c) at 25 G. (a) ⁸⁷Rb and (b) ⁸⁵Rb with light from the 780 nm laser through AOMs. (c) ⁸⁷Rb with one EOM for EIT cooling and a laser 500 GHz from the line for pulses. The first row holds ideal conditions, and the next six change one of them. The first shaded row holds light of 15 dB, 1 percent in LP₀₂, 10⁴ atoms and a scatter of 10 mG. The last row holds the medians and 68 percent of 32 sets.*
+*__Fig. 37.1. Both methods in the same conditions,__ with every setting optimized for each condition. A full symbol is the lowest ⟨n⟩ of a method. The open squares are the clock pair, in (c) at 25 G. (a) ⁸⁷Rb and (b) ⁸⁵Rb with light from the 780 nm laser through AOMs. (c) ⁸⁷Rb with one EOM for EIT cooling and a laser 500 GHz from the line for pulses. The first row holds ideal conditions, and the next six change one of them. The first shaded row holds light of 15 dB, 1 percent in LP₀₂, 10⁴ atoms and a scatter of 10 mG. The last row holds the medians and 68 percent of 32 sets.*
 
 With a further laser the pulses reach the lower ⟨n⟩ under each single condition (Fig. 37.1c), by a factor of <!--v:lead_far_ideal-->13<!--/v--> for one atom in pure light. Under all conditions together both agree within their errors.
 
@@ -28,7 +28,7 @@ The pulses run at 3.2 G and the stretched pairs between 24 and 50 G. EIT cooling
 
 Raman pulses gave 0.25 in a hollow-core fiber [1] ([Fig. 6b](../../README.md#tests-of-the-model)). In free space the same group reached 0.22 and 0.06(4) with Raman pulses [2, 3], and 0.07(4) and 0.17(4) with EIT cooling [4, 5].
 
-The model gives <!--v:tried_fiber_low-->0.18<!--/v--> to <!--v:tried_fiber_high-->0.46<!--/v--> with the pulses of ref. [1] ([chapter 36](../36_raman_cooling/README.md#tests-of-the-model)) and <!--v:tried_six-->0.23<!--/v--> ± <!--v:tried_six_sem-->0.03<!--/v--> with the light of ref. [5]. For ref. [4] it stays above the measured value ([validation](VALIDATION.md#e-published-eit-cooling)).
+The model gives <!--v:tried_fiber_low-->0.18<!--/v--> to <!--v:tried_fiber_high-->0.46<!--/v--> with the pulses of ref. [1] ([chapter 36](../36_raman_cooling/README.md#tests-of-the-model)) and <!--v:tried_six-->0.23<!--/v--> ± <!--v:tried_six_sem-->0.03<!--/v--> with the light of ref. [5]. Read as in ref. [4] it gives <!--v:rel_n-->0.13 to 0.19<!--/v-->, about twice the measured value ([validation](VALIDATION.md#e-published-eit-cooling)).
 
 For one atom in a tweezer, measured at 1.18(5) [6], it reaches <!--v:tw_45-->0.57 ± 0.01<!--/v--> or <!--v:tw_20-->1.07 ± 0.02<!--/v--> for two angles of the probe.
 
@@ -36,7 +36,7 @@ For one atom in a tweezer, measured at 1.18(5) [6], it reaches <!--v:tw_45-->0.5
 
 ![The mean occupation of the Raman pulses and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios](images/fig2_methods.png)
 
-*__Fig. 37.2. Both methods against the scatter of the field__ from run to run, in (a) pure light and at an extinction ratio of (b) 20 dB and (c) 10 dB. Every point has its light optimized for its condition, from 200/30 µK. The shading spans the three initial temperatures. The EIT schemes have free tones, and the open diamonds are the stretched pair with one laser and an EOM. A line without further markers belongs to a scheme that the scatter leaves as it is.*
+*__Fig. 37.2. Both methods against the scatter of the field__ from run to run, in (a) pure light and at an extinction ratio of (b) 20 dB and (c) 10 dB. Every point has its light optimized for its condition, from 200/30 µK. The shading spans the three initial temperatures. The EIT schemes have free tones, and the open circles are the stretched pair with one laser and an EOM. A line without further markers belongs to a scheme that the scatter leaves as it is.*
 
 The pulses on |1,−1⟩ give the lowest ⟨n⟩ in pure light and in a field that repeats within 20 mG (Fig. 37.2a). At 20 dB the pulses on |1,0⟩ reach the same values within a factor of 1.5. In light of 10 dB or in a field that scatters by 50 mG they give the lowest ⟨n⟩, since neither has an effect on them. Under every condition they reach between <!--v:zero_low-->0.0019<!--/v--> and <!--v:zero_high-->0.0038<!--/v-->. The initial temperature changes every scheme much less than the purity of the light and the scatter of the field.
 

@@ -26,6 +26,7 @@
     python run.py fields        results/fields.json    the share of the light in LP02 at which the clock pair with one EOM reaches the same <n> near 4 G and at 25 G, against the extinction ratio, from the fits of Eq. (24.3) in both fields
     python run.py fresh         results/fresh.json     both pairs in 16 apparatus that had no part in the choice of the form of Eq. (24.3) or in its fit, and a fit to them and all the other cases together
     python run.py phases        results/phases.json    the estimate of both pairs for every pair of phases between the two guided modes in the lattice and in the cooling light, and its mean over a cloud for every launch of the two
+    python run.py launches      results/launches.json  the clock pair with one EOM in the same apparatus and light when the returned light has a phase of its own between the two guided modes: the average over all launches of the two cooling beams
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
@@ -1287,18 +1288,55 @@ def phases(only=None):
     O.save(RESULTS, "phases.json", dict(count=PHASE_COUNT, cloud_mm=CLOUD_MM, least_share=PHASED_SHARE, clouds=out))
 
 
+LAUNCH_CLOUDS = 4                                                  # of the stage launches, the clouds of ATOMS atoms for each apparatus
+
+
+def launched_case():
+    """a cloud of one configuration in one apparatus when the returned light has a phase of its own between the two modes. The pairs of phases then stand for all launches of the two cooling beams"""
+    from core import optima as OP
+    q, name = DRAW, DRAW["cloud"]
+    d1.SECULAR_MIN_MHZ = 3.0
+    p, x = own_problem(name, np.array(q["y"], float), q)
+    p.partners = Partners(q["partners"], q["T_uK"]) if q["partners"] else None
+    s = M.evaluate([(p, x, q["share"], q["share"], q["share"])], ATOMS, "all launches %d" % q["again"], _Serial(), dict(NUMERICS, levels=24 if q["partners"] else 16), PAIRS, OP.home(name), draw=q["again"], order=q["order"])[0]
+    print(json.dumps({k: float(s[k]) for k in ("n_window", "sem_window", "lost_10ms", "P0")}))
+
+
+def launches(only=None):
+    """the clock pair with one EOM in every apparatus at the light of the stage optimized, averaged over all launches of the two cooling beams. The stage optimized gives both beams the same profile, as for the best launch"""
+    name = "87 D2 clock, EOM"
+    rows, cases = O.load(RESULTS, "optimized.json")["clouds"][name], _apparatus(SCATTER_OWN_MG)
+    jobs = [(str(k), dict(q, isotope="87", cloud=name[3:], y=rows[str(k)]["y"], again=i, order=100 * i + int(k))) for i in range(1, LAUNCH_CLOUDS + 1) for k, q in cases.items()]
+
+    def of(job):
+        k, q = job
+
+        def compute():
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "launched_case"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, APPARATUS_DRAW=json.dumps(q)))
+            if r.returncode:
+                raise RuntimeError("the apparatus %s failed" % k)
+            return json.loads(r.stdout.strip().splitlines()[-1])
+        return keep.unit(UNITS, "launches_%s_%d" % (k, q["again"]), q, compute)
+    with ThreadPoolExecutor(int(os.environ.get("OWN_WORKERS", WORKERS))) as pool:
+        got = list(pool.map(of, jobs))
+    clouds = {k: [g["n_window"] for (m, _), g in zip(jobs, got) if m == k] for k in map(str, cases)}
+    n, same = np.array([np.mean(v) for v in clouds.values()]), np.array([rows[k]["n_window"] for k in clouds])
+    print("all launches: median %.3f, 68 percent of the sets %.3f to %.3f. Equal profiles: %.3f, %.3f to %.3f" % (*np.quantile(n, (0.5, 0.16, 0.84)), *np.quantile(same, (0.5, 0.16, 0.84))))
+    O.save(RESULTS, "launches.json", dict(atoms=ATOMS, clouds={name: {k: dict(n_window=float(np.mean(v)), each=v) for k, v in clouds.items()}}))
+
+
 def headline():
     own = float(np.median([r["n_window"] for r in O.load(RESULTS, "optimized.json")["clouds"]["87 D2 clock, EOM"].values()]))
     O.save(RESULTS, "headline.json", dict(n_window=own, label="%s, median", start="default", what="D2 line, clock pair with one EOM, median over the apparatus with the light optimized for each of them"))
 
 
-STAGES = dict(first=first, parameters=parameters, unchanged=unchanged, fields=fields, fresh=fresh, phases=phases, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, law=law, headline=headline)
+STAGES = dict(first=first, parameters=parameters, unchanged=unchanged, fields=fields, fresh=fresh, phases=phases, launches=launches, optimized=optimized, crossed=crossed, shielded=shielded, crossed_shielded=crossed_shielded, single=single, crossed_single=crossed_single, finer=finer, finer_optimized=finer_optimized, finer_shielded=finer_shielded, drives=drives, now=now, pulses=pulses, crossed_pulses=crossed_pulses, finer_pulses=finer_pulses, elsewhere_pulses=elsewhere_pulses, shared=shared, law=law, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["-h"], ["--help"]):
         sys.exit(print(__doc__))
-    if sys.argv[1:] in (["optimized_case"], ["pulsed_case"], ["anywhere_part"], ["unchanged_case"], ["phased_case"]):
-        {"phased_case": phased_case, "optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part, "unchanged_case": unchanged_case}[sys.argv[1]]()
+    if sys.argv[1:] in (["optimized_case"], ["pulsed_case"], ["anywhere_part"], ["unchanged_case"], ["phased_case"], ["launched_case"]):
+        {"launched_case": launched_case, "phased_case": phased_case, "optimized_case": optimized_case, "pulsed_case": pulsed_case, "anywhere_part": anywhere_part, "unchanged_case": unchanged_case}[sys.argv[1]]()
         sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)

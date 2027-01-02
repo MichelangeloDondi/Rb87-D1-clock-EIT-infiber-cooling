@@ -62,6 +62,8 @@ def _stable(v, inside=()):
 
 def constants(compute):
     """{name: digest of the value} of the constants in capital letters that a function reads from its own module, directly or through the functions and the classes of this module that it calls"""
+    while isinstance(compute, functools.partial):                  # its arguments are inputs, which the caller of unit() names
+        compute = compute.func
     home, out, seen, todo = compute.__globals__, {}, set(), [compute]
     while todo:
         f = todo.pop()

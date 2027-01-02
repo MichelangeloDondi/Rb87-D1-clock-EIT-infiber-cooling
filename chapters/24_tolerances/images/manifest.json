@@ -6,6 +6,7 @@
   "../results/parameters.json": "620c88362a6e53cbd2f5f5d8e3946ae632bdedc3d09881226f0e2c10a8c21d14"
  },
  "fig3_apparatus": {
+  "../results/launches.json": "6e6fc4fc5ac013d1cd53c82adc7fec1dd3860d5457cace871cfdd85dec18db5c",
   "../results/law.json": "5bb04d727714982e3fce6aeea68af63a5959bc435b2df3001488db9c6686577c",
   "../results/optimized.json": "b444c36d0e169b312d43ff1a0a905c8686f03b4d3c64d16fcb80d5bbf182013c",
   "../results/unchanged.json": "307fe834e85d2f6f0b5a25fdb1a53c6f43ad1cb68eb3427ed95eaf2f040c724f"
